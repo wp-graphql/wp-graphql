@@ -27,8 +27,8 @@ class Node {
 						],
 					];
 				},
-				'resolveType' => static function ( $node ) {
-					return DataSource::resolve_node_type( $node );
+				'resolveType' => static function ( $node, $context = null, $info = null ) {
+					return DataSource::resolve_node_type( $node, $context, $info );
 				},
 			]
 		);

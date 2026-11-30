@@ -2,6 +2,7 @@
 
 namespace WPGraphQL\Registry\Utils;
 
+use GraphQL\Type\Definition\ObjectType;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL;
 use WPGraphQL\AppContext;
@@ -21,6 +22,35 @@ use WP_Post_Type;
  * @since   1.12.0
  */
 class PostObject {
+
+	/**
+	 * Resolves a post type to its concrete GraphQL type name.
+	 *
+	 * @since x-release-please-version
+	 *
+	 * @param \WP_Post_Type|null                        $post_type_object The registered post type, if available.
+	 * @param mixed                                     $node The node whose type is being resolved.
+	 * @param \WPGraphQL\AppContext|null                $context The current request context.
+	 * @param \GraphQL\Type\Definition\ResolveInfo|null $info The field resolution information.
+	 * @return string|null The resolved type name, or the registered name as a fallback.
+	 */
+	public static function resolve_type_name( ?WP_Post_Type $post_type_object, $node, $context = null, $info = null ): ?string {
+		if ( ! isset( $post_type_object->graphql_single_name ) ) {
+			return null;
+		}
+
+		if ( in_array( $post_type_object->graphql_kind, [ 'interface', 'union' ], true ) && is_callable( $post_type_object->graphql_resolve_type ) ) {
+			$type = call_user_func( $post_type_object->graphql_resolve_type, $node, $context, $info );
+			if ( is_string( $type ) && '' !== $type ) {
+				return $type;
+			}
+			if ( $type instanceof ObjectType ) {
+				return $type->name;
+			}
+		}
+
+		return $post_type_object->graphql_single_name;
+	}
 
 	/**
 	 * Registers a post_type type to the schema as either a GraphQL object, interface, or union.

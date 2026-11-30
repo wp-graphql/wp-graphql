@@ -4,6 +4,7 @@ namespace WPGraphQL\Type\InterfaceType;
 
 use WPGraphQL\Model\Post;
 use WPGraphQL\Registry\TypeRegistry;
+use WPGraphQL\Registry\Utils\PostObject;
 
 class Previewable {
 
@@ -43,13 +44,14 @@ class Previewable {
 						],
 					];
 				},
-				'resolveType' => static function ( Post $post ) use ( $type_registry ) {
+				'resolveType' => static function ( Post $post, $context = null, $info = null ) use ( $type_registry ) {
 					$type = 'Post';
 
 					$post_type_object = isset( $post->post_type ) ? get_post_type_object( $post->post_type ) : null;
+					$type_name        = PostObject::resolve_type_name( $post_type_object, $post, $context, $info );
 
-					if ( isset( $post_type_object->graphql_single_name ) ) {
-						$type = $type_registry->get_type( $post_type_object->graphql_single_name );
+					if ( null !== $type_name ) {
+						$type = $type_registry->get_type( $type_name );
 					}
 
 					return $type;

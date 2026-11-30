@@ -27,6 +27,7 @@ use WPGraphQL\Model\Theme;
 use WPGraphQL\Model\User;
 use WPGraphQL\Model\UserRole;
 use WPGraphQL\Registry\TypeRegistry;
+use WPGraphQL\Registry\Utils\PostObject;
 use WPGraphQL\Type\ObjectType\SettingGroup;
 use WPGraphQL\Utils\Utils;
 
@@ -793,12 +794,14 @@ class DataSource {
 	/**
 	 * Given a node, returns the GraphQL Type
 	 *
-	 * @param mixed $node The node to resolve the type of
+	 * @param mixed                                     $node The node to resolve the type of
+	 * @param \WPGraphQL\AppContext|null                $context The current request context.
+	 * @param \GraphQL\Type\Definition\ResolveInfo|null $info The field resolution information.
 	 *
 	 * @return string
 	 * @throws \GraphQL\Error\UserError If no type is found for the node.
 	 */
-	public static function resolve_node_type( $node ) {
+	public static function resolve_node_type( $node, $context = null, $info = null ) {
 		$type = null;
 
 		if ( true === is_object( $node ) ) {
@@ -811,7 +814,7 @@ class DataSource {
 						if ( ! empty( $parent_post ) ) {
 							/** @var \WP_Post_Type $post_type_object */
 							$post_type_object = get_post_type_object( $parent_post->post_type );
-							$type             = $post_type_object->graphql_single_name ?? null;
+							$type             = PostObject::resolve_type_name( $post_type_object, $node, $context, $info );
 
 							break;
 						}
@@ -819,7 +822,7 @@ class DataSource {
 
 					/** @var \WP_Post_Type $post_type_object */
 					$post_type_object = isset( $node->post_type ) ? get_post_type_object( $node->post_type ) : null;
-					$type             = $post_type_object->graphql_single_name ?? null;
+					$type             = PostObject::resolve_type_name( $post_type_object, $node, $context, $info );
 					break;
 				case $node instanceof Term:
 					/** @var \WP_Taxonomy $tax_object */
