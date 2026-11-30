@@ -71,7 +71,7 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-unused-imports": "^4.4.1",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.1",
+    "lint-staged": "^17.6.2",
     "postcss": "^8.5.33",
     "postcss-focus-visible": "^11.0.0",
     "postcss-import": "^17.0.1",
