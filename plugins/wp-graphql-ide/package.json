@@ -97,7 +97,7 @@
 		"@typescript-eslint/eslint-plugin": "^8.73.0",
 		"@typescript-eslint/parser": "^8.66.0",
 		"@wordpress/e2e-test-utils-playwright": "^3.2.0",
-		"@wordpress/env": "^12.0.0",
+		"@wordpress/env": "^12.2.0",
 		"@wordpress/prettier-config": "^4.57.0",
 		"@wordpress/scripts": "^27.9.0",
 		"adm-zip": "^0.6.1",
@@ -108,7 +108,7 @@
 		"docker-compose": "^1.5.0",
 		"eslint-plugin-jest": "^28.14.0",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.6.1",
+		"lint-staged": "^17.6.2",
 		"rimraf": "^6.1.4",
 		"sort-package-json": "^4.1.0"
 	},
