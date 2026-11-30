@@ -91,7 +91,7 @@
 		"webpack-remove-empty-scripts": "^1.1.1"
 	},
 	"engines": {
-		"node": ">=22.22.1",
+		"node": ">=22.22.2",
 		"npm": ">=10"
 	}
 }
