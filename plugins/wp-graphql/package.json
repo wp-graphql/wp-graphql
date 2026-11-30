@@ -81,7 +81,7 @@
 		"@wordpress/babel-preset-default": "^9.0.0",
 		"@wordpress/env": "^12.2.0",
 		"@wordpress/jest-preset-default": "^14.2.0",
-		"@wordpress/scripts": "^27.9.0",
+		"@wordpress/scripts": "^37.0.0",
 		"babel-jest": "^30.5.2",
 		"babel-plugin-inline-json-import": "^0.3.2",
 		"eslint-plugin-jest": "^28.14.0",

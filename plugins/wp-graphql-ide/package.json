@@ -99,7 +99,7 @@
 		"@wordpress/e2e-test-utils-playwright": "^3.2.0",
 		"@wordpress/env": "^12.2.0",
 		"@wordpress/prettier-config": "^4.57.0",
-		"@wordpress/scripts": "^27.9.0",
+		"@wordpress/scripts": "^37.0.0",
 		"adm-zip": "^0.6.1",
 		"babel-jest": "^30.5.2",
 		"chalk": "^6.0.1",
