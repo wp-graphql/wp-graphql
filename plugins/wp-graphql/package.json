@@ -57,7 +57,7 @@
 		"@wordpress/data": "^10.57.0",
 		"@wordpress/element": "^9.0.0",
 		"@wordpress/hooks": "^4.57.0",
-		"@wordpress/i18n": "^6.30.0",
+		"@wordpress/i18n": "^7.0.0",
 		"@wordpress/icons": "^18.0.0",
 		"antd": "5.29.3",
 		"graphiql": "1.11.5",
