@@ -1,4 +1,3 @@
-/* eslint-env jest */
 /**
  * Canary tests pinning graphql-js v16 behaviors that v17 changes.
  *

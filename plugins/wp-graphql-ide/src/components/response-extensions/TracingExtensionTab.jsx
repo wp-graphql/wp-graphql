@@ -207,10 +207,11 @@ export const TracingExtensionTab = ({ data }) => {
 							formatDuration(slowest.duration)
 						)}
 						{slowestPct > 0 && resolvers.length > 1
-							? sprintf(
+							? ' ' +
+								sprintf(
 									/* translators: %s: pre-formatted percentage string (already includes %), e.g. "42%" */
 									__(
-										' (%s of resolver time)',
+										'(%s of resolver time)',
 										'wpgraphql-ide'
 									),
 									`${slowestPct}%`

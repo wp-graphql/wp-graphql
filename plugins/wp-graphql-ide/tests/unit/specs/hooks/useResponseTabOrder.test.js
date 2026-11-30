@@ -1,4 +1,3 @@
-/* eslint-env browser, jest */
 import { renderHook, act } from '@testing-library/react';
 
 // Mock the preferences adapter — the hook reads a device pref synchronously

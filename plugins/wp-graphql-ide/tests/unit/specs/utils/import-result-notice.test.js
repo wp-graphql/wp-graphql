@@ -1,4 +1,3 @@
-/* eslint-env jest */
 import { importResultToNotice } from '../../../../src/utils/import-result-notice';
 
 describe('importResultToNotice', () => {

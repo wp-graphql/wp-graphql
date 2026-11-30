@@ -1,4 +1,3 @@
-/* global navigator */
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { Button } from '@wordpress/components';
 import { select, useSelect } from '@wordpress/data';

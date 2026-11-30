@@ -1,5 +1,3 @@
-/* eslint-env browser, jest */
-
 // jsdom doesn't ship `window.crypto.subtle` or `TextEncoder` reliably.
 // Node provides both — wire them onto `window` / global before the util
 // reads them. Module-level so the polyfill is in place before the first
