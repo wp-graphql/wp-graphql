@@ -1345,6 +1345,33 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	/**
+	 * @since x-release-please-version
+	 */
+	public function testResolveTypeNameWithoutDefaultGraphqlArgs() {
+		$post_type = register_post_type(
+			'no_gql_args_4761',
+			[
+				'show_in_graphql'     => false,
+				'graphql_single_name' => 'NoGraphqlArgs4761',
+			]
+		);
+		set_error_handler(
+			static function ( $severity, $message, $file, $line ) {
+				throw new \ErrorException( $message, 0, $severity, $file, $line );
+			}
+		);
+		try {
+			$this->assertSame(
+				'NoGraphqlArgs4761',
+				\WPGraphQL\Registry\Utils\PostObject::resolve_type_name( $post_type, null )
+			);
+		} finally {
+			restore_error_handler();
+			unregister_post_type( 'no_gql_args_4761' );
+		}
+	}
+
+	/**
 	 * Registers two concrete types for the shared-interface regression tests.
 	 *
 	 * @since x-release-please-version

@@ -24,7 +24,10 @@ use WP_Post_Type;
 class PostObject {
 
 	/**
-	 * Resolves a post type to its concrete GraphQL type name.
+	 * Resolves a post type's GraphQL type name.
+	 *
+	 * For interface and union kinds, uses the callback result when it is a non-empty
+	 * string or an ObjectType. Otherwise, returns graphql_single_name.
 	 *
 	 * @since x-release-please-version
 	 *
@@ -32,14 +35,14 @@ class PostObject {
 	 * @param mixed                                     $node The node whose type is being resolved.
 	 * @param \WPGraphQL\AppContext|null                $context The current request context.
 	 * @param \GraphQL\Type\Definition\ResolveInfo|null $info The field resolution information.
-	 * @return string|null The resolved type name, or the registered name as a fallback.
+	 * @return string|null The resolved or registered type name, or null if the post type is absent or lacks graphql_single_name.
 	 */
 	public static function resolve_type_name( ?WP_Post_Type $post_type_object, $node, $context = null, $info = null ): ?string {
 		if ( ! isset( $post_type_object->graphql_single_name ) ) {
 			return null;
 		}
 
-		if ( in_array( $post_type_object->graphql_kind, [ 'interface', 'union' ], true ) && is_callable( $post_type_object->graphql_resolve_type ) ) {
+		if ( in_array( $post_type_object->graphql_kind ?? null, [ 'interface', 'union' ], true ) && is_callable( $post_type_object->graphql_resolve_type ?? null ) ) {
 			$type = call_user_func( $post_type_object->graphql_resolve_type, $node, $context, $info );
 			if ( is_string( $type ) && '' !== $type ) {
 				return $type;
