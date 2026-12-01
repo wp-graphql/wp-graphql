@@ -98,6 +98,9 @@ class Admin {
 			return;
 		}
 
+		// The admin scripts need WordPress's react-jsx-runtime script, which WordPress before 6.6 doesn't have.
+		ReactJsxRuntime::init();
+
 		$this->settings = new Settings();
 		$this->settings->init();
 
