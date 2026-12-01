@@ -5,7 +5,7 @@ description: "How the WPGraphQL IDE handles translations, what modern WordPress 
 
 # Internationalization
 
-WPGraphQL IDE requires WordPress 6.1+ and takes advantage of the modern i18n stack introduced in 6.5 ("performant translations" via `.l10n.php` files) and 6.7 (just-in-time textdomain loading) when the host site provides it; older versions fall back to the classic `.mo` loader. This doc explains what the plugin does today, what WordPress expects of it, and what still needs wiring.
+WPGraphQL IDE requires WordPress 6.6+, so it always has the "performant translations" introduced in 6.5 (`.l10n.php` files), and it takes advantage of just-in-time textdomain loading from 6.7 when the host site provides it. This doc explains what the plugin does today, what WordPress expects of it, and what still needs wiring.
 
 ## Textdomain
 

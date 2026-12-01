@@ -1,7 +1,7 @@
 === WPGraphQL IDE ===
 Contributors: jasonbahl, joefusco
 Tags: headless, decoupled, graphql, devtools
-Requires at least: 6.1
+Requires at least: 6.6
 Tested up to: 7.0
 Stable tag: 5.10.0
 Requires PHP: 7.4
@@ -116,6 +116,9 @@ Learn more about how [Appsero collects and uses this data](https://appsero.com/p
 3. Per-user execution history alongside clear, inline error reporting, with tracing, query log, and response-header tabs.
 
 == Upgrade Notice ==
+
+= 5.11.0 =
+**WPGraphQL IDE now requires WordPress 6.6.** It has needed 6.6 since 4.1.0, because it uses parts of WordPress's JavaScript packages that older versions don't include, so on WordPress 6.5 and earlier the IDE page stays blank. The plugin's stated minimum now matches, and WordPress won't install or update it below 6.6. If you're on an older WordPress, update WordPress, or deactivate the IDE and use the GraphiQL IDE bundled with WPGraphQL or an external GraphQL client. Your GraphQL API keeps working either way.
 
 = 5.0.0 =
 Major rebuild on `@wordpress/components` + CodeMirror 6. Saved-document storage moves to WPGraphQL Smart Cache's `graphql_document` post type (install Smart Cache to keep Saved Queries / Document Settings / share links). Three render modes (admin page / drawer / public endpoint). Full breaking-change list and 4.x → 5.0 migration guide in `UPGRADE-5.0.md` (bundled with the plugin) — most user data (open tabs, query history) auto-migrates on first load.
