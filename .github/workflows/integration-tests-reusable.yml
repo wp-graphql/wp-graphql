@@ -194,6 +194,17 @@ jobs:
       - name: Build JavaScript assets
         run: npm run build -- --filter='@wpgraphql/${{ inputs.plugin_name }}...'
 
+      # wp-env activates every plugin in .wp-env.json, and one plugin WordPress
+      # refuses to activate (its "Requires at least" is newer than this job's
+      # WordPress) fails `wp-env start`. Core supports older WordPress versions
+      # than the IDE, so leave those plugins out of activation for this job. It
+      # fails if the plugin under test is the one left out.
+      - name: Leave out plugins this WordPress version is too old for
+        env:
+          WP_VERSION: ${{ inputs.wp }}
+          PLUGIN_NAME: ${{ inputs.plugin_name }}
+        run: node scripts/wp-env-skip-incompatible-plugins.js --plugin="$PLUGIN_NAME"
+
       # Note: we intentionally do NOT cache the wp-env Docker images. The repo's
       # 10GB Actions cache budget is consumed by composer/npm/Playwright caches,
       # so the multi-GB image caches were always evicted before the next run —

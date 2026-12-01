@@ -97,6 +97,13 @@ jobs:
               - package-lock.json
               - .wp-env.json
               - bin/**
+              # Every job activates all of these plugins, and a "Requires at least"
+              # header above the job's WordPress version keeps it out of activation.
+              - scripts/wp-env-skip-incompatible-plugins.js
+              - plugins/wp-graphql/wp-graphql.php
+              - plugins/wp-graphql-smart-cache/wp-graphql-smart-cache.php
+              - plugins/wp-graphql-ide/wpgraphql-ide.php
+              - plugins/wp-graphql-acf/wpgraphql-acf.php
             wp-graphql-smart-cache:
               - .github/workflows/integration-tests-reusable.yml
               - .github/workflows/integration-tests.yml
@@ -113,6 +120,13 @@ jobs:
               - package-lock.json
               - .wp-env.json
               - bin/**
+              # Every job activates all of these plugins, and a "Requires at least"
+              # header above the job's WordPress version keeps it out of activation.
+              - scripts/wp-env-skip-incompatible-plugins.js
+              - plugins/wp-graphql/wp-graphql.php
+              - plugins/wp-graphql-smart-cache/wp-graphql-smart-cache.php
+              - plugins/wp-graphql-ide/wpgraphql-ide.php
+              - plugins/wp-graphql-acf/wpgraphql-acf.php
             wp-graphql-ide:
               - .github/workflows/integration-tests-reusable.yml
               - .github/workflows/integration-tests.yml
@@ -130,6 +144,13 @@ jobs:
               - package-lock.json
               - .wp-env.json
               - bin/**
+              # Every job activates all of these plugins, and a "Requires at least"
+              # header above the job's WordPress version keeps it out of activation.
+              - scripts/wp-env-skip-incompatible-plugins.js
+              - plugins/wp-graphql/wp-graphql.php
+              - plugins/wp-graphql-smart-cache/wp-graphql-smart-cache.php
+              - plugins/wp-graphql-ide/wpgraphql-ide.php
+              - plugins/wp-graphql-acf/wpgraphql-acf.php
             wp-graphql-acf:
               - .github/workflows/integration-tests-reusable.yml
               - .github/workflows/integration-tests.yml
@@ -146,6 +167,13 @@ jobs:
               - package-lock.json
               - .wp-env.json
               - bin/**
+              # Every job activates all of these plugins, and a "Requires at least"
+              # header above the job's WordPress version keeps it out of activation.
+              - scripts/wp-env-skip-incompatible-plugins.js
+              - plugins/wp-graphql/wp-graphql.php
+              - plugins/wp-graphql-smart-cache/wp-graphql-smart-cache.php
+              - plugins/wp-graphql-ide/wpgraphql-ide.php
+              - plugins/wp-graphql-acf/wpgraphql-acf.php
 
       - name: Log detected changes
         run: |
