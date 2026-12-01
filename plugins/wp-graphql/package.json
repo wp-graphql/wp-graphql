@@ -81,16 +81,17 @@
 		"@wordpress/babel-preset-default": "^9.0.0",
 		"@wordpress/env": "^12.2.0",
 		"@wordpress/jest-preset-default": "^14.2.0",
-		"@wordpress/scripts": "^27.9.0",
+		"@wordpress/scripts": "^37.2.0",
 		"babel-jest": "^30.5.2",
 		"babel-plugin-inline-json-import": "^0.3.2",
-		"eslint-plugin-jest": "^28.14.0",
+		"eslint-plugin-jest": "^29.17.2",
+		"globals": "^17.14.0",
 		"lint-staged": "^17.6.2",
 		"sort-package-json": "^4.1.0",
 		"webpack-remove-empty-scripts": "^1.1.1"
 	},
 	"engines": {
-		"node": ">=22.22.1",
+		"node": ">=22.22.2",
 		"npm": ">=10"
 	}
 }

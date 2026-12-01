@@ -17,6 +17,6 @@
 		"react-dom": "^18.3.1"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^27.9.0"
+		"@wordpress/scripts": "^37.2.0"
 	}
 }

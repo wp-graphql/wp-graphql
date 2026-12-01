@@ -1,4 +1,3 @@
-/* eslint-env jest */
 import { parseAliasInUseError } from '../../../../src/utils/parse-publish-error';
 
 describe('parseAliasInUseError', () => {

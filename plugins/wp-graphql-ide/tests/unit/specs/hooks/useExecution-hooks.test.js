@@ -1,4 +1,3 @@
-/* eslint-env browser, jest */
 import { renderHook, act } from '@testing-library/react';
 
 // Mock @wordpress/data so useSelect / useDispatch return controlled

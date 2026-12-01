@@ -71,6 +71,12 @@ module.exports = {
 			'index.js'
 		),
 		updates: path.resolve(process.cwd(), 'packages/updates', 'index.scss'),
+		// Stand-in for WordPress's react-jsx-runtime script before WP 6.6.
+		reactJsxRuntime: path.resolve(
+			process.cwd(),
+			'packages/react-jsx-runtime',
+			'index.js'
+		),
 	},
 	plugins: [
 		...defaults.plugins.filter(
