@@ -14,7 +14,7 @@ In order to use Custom Post Types with WPGraphQL, you must configure the Post Ty
 | `graphql_plural_name`              | string               | No       | Camel case string with no punctuation or spaces. Needs to start with a letter (not a number)                                                                                                   |
 | `graphql_description`              | string               | No       | Custom description for the type in the GraphQL schema. If not set, will fallback to post type's description, then a default description                                                        |
 | `graphql_kind`                     | string               | No       | Allows the type representing the post type to be added to the graph as an object type, interface type or union type. Possible values are 'object', 'interface' or 'union'. Default is 'object' |
-| `graphql_resolve_type`             | callable             | No       | The callback used to resolve the type. Only used if "graphql_kind" is set to "union" or "interface"                                                                                            |
+| `graphql_resolve_type`             | callable             | No       | The callback that picks the GraphQL object type for each entry. Only used if "graphql_kind" is set to "union" or "interface". See [Registering a Post Type as an Interface or Union](#registering-a-post-type-as-an-interface-or-union) |
 | `graphql_interfaces`               | array&lt;string&gt;  | No       | List of Interface names the type should implement. These will be applied in addition to default interfaces such as "Node"                                                                      |
 | `graphql_exclude_interfaces`       | array&lt;string&gt;  | No       | List of Interface names the type _should not_ implement. This is applied after default and custom interfaces are added                                                                         |
 | `graphql_fields`                   | array&lt;$config&gt; | No       | Array of fields to add to the Type. Applied if "graphql_kind" is "interface" or "object"                                                                                                       |
@@ -168,6 +168,90 @@ And if your `graphql_single_name` were `Doc`, you would be able to query a singl
   }
 }
 ```
+
+## Registering a Post Type as an Interface or Union
+
+By default, a post type is added to the Schema as an object type, so every entry has the same fields. When entries come in different shapes, you can register the post type as an interface instead, and give each shape its own object type.
+
+For example, an `event` post type where each event is either in person, with a venue, or virtual, with a stream URL:
+
+```php
+add_action( 'init', function () {
+	register_post_type( 'event', [
+		'public'               => true,
+		'show_in_graphql'      => true,
+		'graphql_single_name'  => 'Event',
+		'graphql_plural_name'  => 'Events',
+		'graphql_kind'         => 'interface',
+		'graphql_resolve_type' => function ( $event ) {
+			$format = get_post_meta( $event->databaseId, 'event_format', true );
+			$type   = 'virtual' === $format ? 'VirtualEvent' : 'InPersonEvent';
+
+			return \WPGraphQL::get_type_registry()->get_type( $type );
+		},
+	] );
+} );
+
+add_action( 'graphql_register_types', function () {
+	register_graphql_object_type( 'InPersonEvent', [
+		'interfaces'      => [ 'Event' ],
+		'eagerlyLoadType' => true,
+		'fields'          => [
+			'venue' => [
+				'type'    => 'String',
+				'resolve' => fn( $event ) => get_post_meta( $event->databaseId, 'venue', true ),
+			],
+		],
+	] );
+
+	register_graphql_object_type( 'VirtualEvent', [
+		'interfaces'      => [ 'Event' ],
+		'eagerlyLoadType' => true,
+		'fields'          => [
+			'streamUrl' => [
+				'type'    => 'String',
+				'resolve' => fn( $event ) => get_post_meta( $event->databaseId, 'stream_url', true ),
+			],
+		],
+	] );
+} );
+```
+
+`Event` is now an interface with the fields every event shares, like `title`, and each event resolves to `InPersonEvent` or `VirtualEvent`. That applies everywhere an event can be returned: the `events` connection, and fields shared with other content like `node`, `contentNode`, `contentNodes`, `nodeByUri` and menu items.
+
+```graphql
+{
+  nodeByUri(uri: "/event/headless-livestream/") {
+    __typename
+    ... on Event {
+      title
+    }
+    ... on VirtualEvent {
+      streamUrl
+    }
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "nodeByUri": {
+      "__typename": "VirtualEvent",
+      "title": "Headless WordPress Livestream",
+      "streamUrl": "https://example.com/live"
+    }
+  }
+}
+```
+
+A few things to know about the `graphql_resolve_type` callback:
+
+- It receives the entry, the request context and the field resolution info, and returns an object type or the name of one. If it returns anything else, the entry can't be resolved and the query returns an error for it.
+- When an entry is previewed, it receives the preview, not the published entry. By default, meta read from a preview during a GraphQL request comes from the entry it previews, so a callback that reads meta, like the one above, works for previews too.
+- Each object type it returns must implement the interface, and must be registered with `eagerlyLoadType`, since no field returns it by name.
+
+To register the post type as a union instead, set `graphql_kind` to `union` and list the object types it can resolve to in `graphql_union_types`. A union has no fields of its own, so each of those object types should implement `ContentNode` (`'interfaces' => [ 'ContentNode' ]`). Without it, the entries work through the post type's own connection, but not through fields shared with other content, like `contentNodes` or `nodeByUri`.
 
 ## Post Type Supports & Interfaces
 
