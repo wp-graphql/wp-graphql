@@ -1345,7 +1345,9 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	/**
-	 * @since x-release-please-version
+	 * A post type with a GraphQL name but without show_in_graphql never gets the
+	 * default GraphQL args. Resolving its type name must not warn about the missing
+	 * graphql_kind property.
 	 */
 	public function testResolveTypeNameWithoutDefaultGraphqlArgs() {
 		$post_type = register_post_type(
@@ -1374,7 +1376,6 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Registers two concrete types for the shared-interface regression tests.
 	 *
-	 * @since x-release-please-version
 	 * @param string   $kind GraphQL kind of the post type.
 	 * @param callable $resolve_type Callback resolving the concrete type.
 	 * @return int[] Published post IDs, in child-type order.
@@ -1420,7 +1421,8 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	/**
-	 * @since x-release-please-version
+	 * Every combination of post type kind, shared-interface root field, and callback return value.
+	 *
 	 * @return array<string,array{string,string,bool}>
 	 */
 	public function abstractPostTypeQueryProvider(): array {
@@ -1436,7 +1438,10 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	/**
-	 * @since x-release-please-version
+	 * Regression test for #4761: interface and union post types resolve to the concrete
+	 * type their graphql_resolve_type callback picks through node, contentNode,
+	 * contentNodes and nodeByUri, and the callback receives the request context and info.
+	 *
 	 * @dataProvider abstractPostTypeQueryProvider
 	 * @param string $kind Post type kind.
 	 * @param string $field Shared-interface query field.
@@ -1484,7 +1489,8 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	/**
-	 * @since x-release-please-version
+	 * Regression test for #4761: a menu item linked to an interface post type resolves
+	 * its connected node to the concrete type.
 	 */
 	public function testAbstractPostTypeThroughMenuItemLinkable() {
 		$ids     = $this->registerAbstractPostType( 'interface', $this->resolve_type() );
@@ -1510,7 +1516,8 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	/**
-	 * @since x-release-please-version
+	 * Regression test for #4761: the Previewable interface resolves an interface post
+	 * type to the concrete type.
 	 */
 	public function testAbstractPostTypeThroughPreviewable() {
 		$ids = $this->registerAbstractPostType( 'interface', $this->resolve_type() );
@@ -1527,7 +1534,83 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	/**
-	 * @since x-release-please-version
+	 * The GraphQL kinds a post type can use to pick its concrete type at runtime.
+	 *
+	 * @return array<string,array{string}>
+	 */
+	public function abstractPostTypeKindProvider(): array {
+		return [
+			'interface' => [ 'interface' ],
+			'union'     => [ 'union' ],
+		];
+	}
+
+	/**
+	 * Regression test for #4761: a preview of an interface or union post type resolves
+	 * to the same concrete type as the post it previews, through contentNode(asPreview:)
+	 * and through node(id:) with the preview's own ID. The callback receives the preview
+	 * revision, as it does through the post type's own fields, and reads the post's meta
+	 * from it.
+	 *
+	 * @dataProvider abstractPostTypeKindProvider
+	 *
+	 * @param string $kind Post type kind.
+	 */
+	public function testAbstractPostTypePreviewResolvesConcreteType( $kind ) {
+		$received_revision = [];
+		$ids               = $this->registerAbstractPostType(
+			$kind,
+			static function ( $post ) use ( &$received_revision ) {
+				$received_revision[] = $post->isRevision;
+				$name                = get_post_meta( $post->databaseId, 'child_type', true );
+				return WPGraphQL::get_type_registry()->get_type( $name );
+			}
+		);
+
+		// Preview the second post, so falling back to a default type can't pass by accident.
+		$preview_id = $this->factory()->post->create(
+			[
+				'post_status' => 'inherit',
+				'post_title'  => 'Preview of Kind4761Two',
+				'post_type'   => 'revision',
+				'post_parent' => $ids[1],
+				'post_name'   => $ids[1] . '-autosave-v1',
+				'post_author' => $this->admin,
+			]
+		);
+
+		wp_set_current_user( $this->admin );
+
+		$actual = $this->graphql(
+			[
+				'query'     => '
+					query ($id: ID!, $previewId: ID!) {
+						contentNode(id: $id, idType: DATABASE_ID, asPreview: true) {
+							__typename
+							isPreview
+						}
+						node(id: $previewId) {
+							__typename
+						}
+					}
+				',
+				'variables' => [
+					'id'        => $ids[1],
+					'previewId' => \GraphQLRelay\Relay::toGlobalId( 'post', (string) $preview_id ),
+				],
+			]
+		);
+
+		$this->assertArrayNotHasKey( 'errors', $actual );
+		$this->assertTrue( $actual['data']['contentNode']['isPreview'] );
+		$this->assertSame( 'Kind4761Two', $actual['data']['contentNode']['__typename'] );
+		$this->assertSame( 'Kind4761Two', $actual['data']['node']['__typename'] );
+		$this->assertContains( true, $received_revision );
+	}
+
+	/**
+	 * Plugins that already patch around #4761 with filters, with and without a callback result.
+	 *
 	 * @return array<string,array{string,bool}>
 	 */
 	public function abstractPostTypeFilterProvider(): array {
@@ -1539,7 +1622,9 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	/**
-	 * @since x-release-please-version
+	 * Plugins that patch around #4761 with the graphql_resolve_node_type or
+	 * graphql_interface_resolve_type filters still get the last word on the type.
+	 *
 	 * @dataProvider abstractPostTypeFilterProvider
 	 * @param string $field Query field.
 	 * @param bool   $null_callback Whether the post type callback returns null.
