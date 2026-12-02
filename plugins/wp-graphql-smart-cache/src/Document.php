@@ -115,7 +115,7 @@ class Document {
 	public function init() {
 		add_filter( 'graphql_request_data', [ $this, 'graphql_query_contains_query_id_cb' ], 10, 2 );
 		add_filter( 'graphql_execute_query_params', [ $this, 'graphql_execute_query_params_cb' ], 10, 2 );
-		// Refresh save failures before other response filters can format or redact the result.
+		// Runs first, so a failed save's debug message is in the response before other filters format or redact it.
 		add_filter( 'graphql_request_results', [ $this, 'persist_pending_document_cb' ], PHP_INT_MIN, 7 );
 
 		add_action( 'post_updated', [ $this, 'after_updated_cb' ], 10, 3 );
@@ -454,7 +454,8 @@ class Document {
 	 * persist_pending_document_cb() uses them to refuse the save under Reject.
 	 *
 	 * Warn before execution so the message is included even when validation later
-	 * prevents the save. Save failures refresh the response's debug log separately.
+	 * prevents the save. A failed save adds its own message to the response's debug
+	 * output (`extensions.debug`) separately.
 	 *
 	 * @param \GraphQL\Language\AST\DocumentNode $ast      The parsed query.
 	 * @param string                             $query_id The queryId sent with it.
@@ -627,8 +628,9 @@ class Document {
 	 * still be persisted when resolvers report errors: the document is bound to its
 	 * hash, so storing it grants nothing.
 	 *
-	 * Runs early on graphql_request_results so a failed save can update the debug
-	 * log before other filters format or redact the response.
+	 * Runs early on graphql_request_results, so a failed save can add its message to
+	 * the response's debug output (`extensions.debug`) before other filters format or
+	 * redact the response.
 	 *
 	 * @param mixed                            $response  The response filtered so far for the GraphQL request.
 	 * @param \WPGraphQL\WPSchema              $schema    The schema object for the root request.
@@ -638,7 +640,7 @@ class Document {
 	 * @param \WPGraphQL\Request|null          $request   Instance of the Request, when available.
 	 * @param ?string                          $query_id  The query id that GraphQL executed.
 	 *
-	 * @return mixed The response, with refreshed debug logs after a failed save when a Request is available.
+	 * @return mixed The response. After a failed save, its `extensions.debug` also includes the failure, when a Request is available.
 	 */
 	public function persist_pending_document_cb( $response, $schema, $operation, $query, $variables, $request, $query_id ) {
 		if ( empty( self::$pending_documents ) ) {

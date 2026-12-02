@@ -158,10 +158,10 @@ class DocumentAuditTest extends \Codeception\TestCase\WPTestCase {
 	}
 
 	/**
-	 * A failed save must leave the executed data intact and report the failure only when debug is enabled.
+	 * Regression test for #4724: a failed save must leave the executed data intact and
+	 * report the failure in `extensions.debug`, only when debug is enabled.
 	 *
 	 * @dataProvider saveFailureDebugProvider
-	 * @since x-release-please-version
 	 */
 	public function testRequestReportsSaveFailureInDebugLog( bool $debug_enabled, bool $object_response, bool $redact_debug ): void {
 		$query    = sprintf( 'query SaveFailure%d%d%d { __typename }', (int) $debug_enabled, (int) $object_response, (int) $redact_debug );
@@ -235,7 +235,6 @@ class DocumentAuditTest extends \Codeception\TestCase\WPTestCase {
 	}
 
 	/**
-	 * @since x-release-please-version
 	 * @return array<string,array{bool,bool,bool}>
 	 */
 	public function saveFailureDebugProvider(): array {
@@ -250,7 +249,7 @@ class DocumentAuditTest extends \Codeception\TestCase\WPTestCase {
 	}
 
 	/**
-	 * @since x-release-please-version
+	 * A request whose save succeeds still stores the document now that it's saved on graphql_request_results.
 	 */
 	public function testSuccessfulRequestPersistsDocument(): void {
 		$query    = 'query SuccessfulSave { __typename }';
