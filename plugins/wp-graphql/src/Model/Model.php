@@ -131,6 +131,41 @@ abstract class Model {
 	}
 
 	/**
+	 * Returns the ID inside a global ID of this model's type, e.g.
+	 * `\WPGraphQL\Model\Post::from_global_id( 'cG9zdDox' )` returns `'1'`.
+	 *
+	 * Returns null when the global ID is malformed or encodes a different type, so a
+	 * `user` global ID passed where a post is expected is rejected instead of being
+	 * read as a post's database ID. Some models share a type (`Post` and `MenuItem`
+	 * both use `post`, `Term` and `Menu` both use `term`), so a match does not prove
+	 * which kind of object the ID points to. Loading it still decides that.
+	 *
+	 * @param string $global_id The global ID to decode.
+	 *
+	 * @return ?string The decoded ID, or null if the global ID isn't one of this model's.
+	 *
+	 * @throws \LogicException If the model does not have a global ID.
+	 * @since x-release-please-version
+	 */
+	public static function from_global_id( string $global_id ): ?string {
+		if ( '' === static::$global_id_type ) {
+			throw new \LogicException( esc_html( sprintf( '%s does not have a global ID.', static::class ) ) );
+		}
+
+		$parts = Relay::fromGlobalId( $global_id );
+
+		// substr() returns false rather than '' on PHP 7.4 when a part is empty.
+		$type = (string) $parts['type'];
+		$id   = (string) $parts['id'];
+
+		if ( static::$global_id_type !== $type || '' === $id ) {
+			return null;
+		}
+
+		return $id;
+	}
+
+	/**
 	 * Magic method to re-map the isset check on the child class looking for properties when
 	 * resolving the fields
 	 *
