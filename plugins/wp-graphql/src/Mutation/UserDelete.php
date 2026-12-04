@@ -4,8 +4,9 @@ namespace WPGraphQL\Mutation;
 
 use GraphQL\Error\UserError;
 use GraphQLRelay\Relay;
+use WPGraphQL\AppContext;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Model\User;
-use WPGraphQL\Utils\Utils;
 
 /**
  * Class UserDelete
@@ -88,9 +89,9 @@ class UserDelete {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload() {
-		return static function ( $input ) {
+		return static function ( $input, ?AppContext $context = null ) {
 			// Get the user ID.
-			$user_id = Utils::get_database_id_from_id( $input['id'] );
+			$user_id = DataSource::get_database_id_from_id( $input['id'], $context ?? \WPGraphQL::get_app_context(), 'user' );
 
 			if ( empty( $user_id ) ) {
 				throw new UserError( esc_html__( 'The user ID passed is invalid', 'wp-graphql' ) );
@@ -117,7 +118,7 @@ class UserDelete {
 			 */
 			$reassign_id = 0;
 			if ( ! empty( $input['reassignId'] ) ) {
-				$reassign_id = Utils::get_database_id_from_id( $input['reassignId'] );
+				$reassign_id = DataSource::get_database_id_from_id( $input['reassignId'], $context ?? \WPGraphQL::get_app_context(), 'user' );
 
 				if ( empty( $reassign_id ) ) {
 					throw new UserError( esc_html__( 'The user ID passed to `reassignId` is invalid', 'wp-graphql' ) );

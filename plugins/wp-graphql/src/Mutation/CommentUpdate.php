@@ -6,7 +6,7 @@ use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
 use WPGraphQL\Data\CommentMutation;
-use WPGraphQL\Utils\Utils;
+use WPGraphQL\Data\DataSource;
 
 /**
  * Class CommentUpdate
@@ -83,7 +83,7 @@ class CommentUpdate {
 			$can_moderate = current_user_can( 'moderate_comments' );
 
 			// Get the database ID for the comment.
-			$comment_id = ! empty( $input['id'] ) ? Utils::get_database_id_from_id( $input['id'] ) : null;
+			$comment_id = ! empty( $input['id'] ) ? DataSource::get_database_id_from_id( $input['id'], $context, 'comment' ) : null;
 
 			// Get the args from the existing comment.
 			$comment_args = ! empty( $comment_id ) ? get_comment( $comment_id, ARRAY_A ) : null;
@@ -274,7 +274,7 @@ class CommentUpdate {
 				$incoming = (string) absint( $incoming );
 				$stored   = (string) absint( $stored );
 			} elseif ( 'parent' === $field ) {
-				$incoming = (string) absint( Utils::get_database_id_from_id( $input[ $field ] ) );
+				$incoming = (string) absint( DataSource::get_database_id_from_id( $input[ $field ], \WPGraphQL::get_app_context(), 'comment' ) );
 				$stored   = (string) absint( $stored );
 			} elseif ( 'date' === $field ) {
 				$timestamp = strtotime( $incoming );

@@ -5,8 +5,8 @@ namespace WPGraphQL\Mutation;
 use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Data\PostObjectMutation;
-use WPGraphQL\Utils\Utils;
 use WP_Post_Type;
 
 /**
@@ -252,7 +252,7 @@ class PostObjectCreate {
 			 */
 			if ( ! empty( $input['authorId'] ) ) {
 				// Ensure authorId is a valid databaseId.
-				$input['authorId'] = Utils::get_database_id_from_id( $input['authorId'] );
+				$input['authorId'] = DataSource::get_database_id_from_id( $input['authorId'], $context, 'user' );
 
 				$author = ! empty( $input['authorId'] ) ? get_user_by( 'ID', $input['authorId'] ) : false;
 

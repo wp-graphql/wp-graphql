@@ -5,7 +5,7 @@ namespace WPGraphQL\Data;
 use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
-use WPGraphQL\Utils\Utils;
+use WPGraphQL\Data\DataSource;
 
 /**
  * Class CommentMutation
@@ -23,7 +23,7 @@ class CommentMutation {
 	 * @param bool                $update        Whether it's an update action
 	 *
 	 * @return array<string,mixed>
-	 * @throws \GraphQL\Error\UserError If the comment author is not provided.
+	 * @throws \GraphQL\Error\UserError If the comment author is not provided, or parent is not a valid ID for a comment.
 	 */
 	public static function prepare_comment_object( array $input, array &$output_args, string $mutation_name, $update = false ) {
 		/**
@@ -96,7 +96,11 @@ class CommentMutation {
 		}
 
 		if ( ! empty( $input['parent'] ) ) {
-			$output_args['comment_parent'] = Utils::get_database_id_from_id( $input['parent'] );
+			$output_args['comment_parent'] = DataSource::get_database_id_from_id( $input['parent'], \WPGraphQL::get_app_context(), 'comment' );
+
+			if ( false === $output_args['comment_parent'] ) {
+				throw new UserError( esc_html__( 'The parent ID is not a valid ID', 'wp-graphql' ) );
+			}
 		}
 
 		if ( $can_moderate && ! empty( $input['type'] ) ) {

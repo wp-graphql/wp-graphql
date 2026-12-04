@@ -5,7 +5,7 @@ namespace WPGraphQL\Data;
 use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
-use WPGraphQL\Utils\Utils;
+use WPGraphQL\Data\DataSource;
 use WP_Taxonomy;
 
 class TermObjectMutation {
@@ -64,7 +64,7 @@ class TermObjectMutation {
 			/**
 			 * Convert parent ID to WordPress ID
 			 */
-			$parent_id = Utils::get_database_id_from_id( $input['parentId'] );
+			$parent_id = DataSource::get_database_id_from_id( $input['parentId'], \WPGraphQL::get_app_context(), 'term' );
 
 			if ( false === $parent_id ) {
 				throw new UserError( esc_html__( 'The parent ID is not a valid ID', 'wp-graphql' ) );
