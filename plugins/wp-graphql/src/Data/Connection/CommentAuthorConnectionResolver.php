@@ -3,12 +3,13 @@
 namespace WPGraphQL\Data\Connection;
 
 /**
- * Connection resolver for guest CommentAuthor nodes.
+ * Resolves connections to CommentAuthor nodes, the authors of comments left without a user account.
  *
- * CommentAuthor models are backed by WP_Comment rows where user_id is 0.
+ * Each node is the author of one comment (a CommentAuthor is modeled from the comment's own
+ * author fields), so a person who left several comments appears once per comment.
  *
  * @package WPGraphQL\Data\Connection
- * @extends \WPGraphQL\Data\Connection\CommentConnectionResolver
+ * @since x-release-please-version
  */
 class CommentAuthorConnectionResolver extends CommentConnectionResolver {
 

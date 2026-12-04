@@ -217,4 +217,134 @@ class CommentAuthorQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 			$this->assertSame( 'CommentAuthor', $node['__typename'] );
 		}
 	}
+
+	/**
+	 * Comments a visitor can't see, as [ comment args, post status, the list's status filter ].
+	 *
+	 * Like the comments connection, the list only includes approved comments unless it's asked for
+	 * another status.
+	 *
+	 * @return array<string,array{array<string,mixed>,string,string}>
+	 */
+	public function hiddenCommentProvider(): array {
+		return [
+			'held for moderation' => [ [ 'comment_approved' => '0' ], 'publish', 'hold' ],
+			'spam'                => [ [ 'comment_approved' => 'spam' ], 'publish', 'spam' ],
+			'trashed'             => [ [ 'comment_approved' => 'trash' ], 'publish', 'trash' ],
+			'on a private post'   => [ [], 'private', 'approve' ],
+			'on a draft'          => [ [], 'draft', 'approve' ],
+		];
+	}
+
+	/**
+	 * A comment author is hidden wherever its comment is, in both entry points, and an
+	 * administrator still sees it.
+	 *
+	 * @dataProvider hiddenCommentProvider
+	 *
+	 * @param array<string,mixed> $comment_args The comment's args.
+	 * @param string              $post_status  The status of the post it's on.
+	 * @param string              $list_status  The comment status to ask the list for.
+	 */
+	public function testCommentAuthorIsHiddenWhereItsCommentIs( array $comment_args, string $post_status, string $list_status ): void {
+		wp_update_post(
+			[
+				'ID'          => $this->post_id,
+				'post_status' => $post_status,
+			]
+		);
+		$comment_id = $this->create_guest_comment( $comment_args );
+
+		$query = '
+			query ( $id: ID!, $status: String ) {
+				commentAuthor( id: $id, idType: DATABASE_ID ) {
+					databaseId
+				}
+				commentAuthors( first: 100, where: { status: $status } ) {
+					nodes {
+						databaseId
+					}
+				}
+			}
+		';
+
+		foreach ( [ 0 => false, $this->admin => true ] as $user_id => $visible ) {
+			wp_set_current_user( $user_id );
+
+			$actual = $this->graphql(
+				[
+					'query'     => $query,
+					'variables' => [
+						'id'     => (string) $comment_id,
+						'status' => $list_status,
+					],
+				]
+			);
+
+			$this->assertArrayNotHasKey( 'errors', $actual, wp_json_encode( $actual ) );
+			$this->assertSame( $visible ? $comment_id : null, $actual['data']['commentAuthor']['databaseId'] ?? null );
+
+			$listed = in_array( $comment_id, wp_list_pluck( $actual['data']['commentAuthors']['nodes'], 'databaseId' ), true );
+			$this->assertSame( $visible, $listed );
+		}
+	}
+
+	/**
+	 * Each node is one comment's author, so someone who commented twice is listed twice.
+	 */
+	public function testCommentAuthorsListsOneNodePerComment(): void {
+		$first  = $this->create_guest_comment();
+		$second = $this->create_guest_comment();
+
+		$actual = $this->graphql( [ 'query' => '{ commentAuthors( first: 100 ) { nodes { databaseId name } } }' ] );
+
+		$this->assertArrayNotHasKey( 'errors', $actual );
+		$ids = wp_list_pluck( $actual['data']['commentAuthors']['nodes'], 'databaseId' );
+		$this->assertContains( $first, $ids );
+		$this->assertContains( $second, $ids );
+	}
+
+	/**
+	 * Filtering by email address needs permission to moderate comments, as on the comments
+	 * connection, so a visitor can't use it to test which address a commenter used.
+	 */
+	public function testAuthorEmailFilterMatchesNothingForVisitors(): void {
+		$comment_id = $this->create_guest_comment();
+		$query      = '{ commentAuthors( where: { authorEmail: "guest@example.com" } ) { nodes { databaseId } } }';
+
+		$actual = $this->graphql( [ 'query' => $query ] );
+		$this->assertArrayNotHasKey( 'errors', $actual );
+		$this->assertSame( [], $actual['data']['commentAuthors']['nodes'] );
+
+		wp_set_current_user( $this->admin );
+		$actual = $this->graphql( [ 'query' => $query ] );
+		$this->assertContains( $comment_id, wp_list_pluck( $actual['data']['commentAuthors']['nodes'], 'databaseId' ) );
+	}
+
+	/**
+	 * Only a comment author's own global ID is accepted. The ID of the comment, or of anything
+	 * else with the same number, is rejected rather than read as the comment's ID.
+	 */
+	public function testCommentAuthorRejectsGlobalIdsOfOtherTypes(): void {
+		$comment_id = $this->create_guest_comment();
+
+		$query = '
+			query ( $id: ID! ) {
+				commentAuthor( id: $id ) {
+					databaseId
+				}
+			}
+		';
+
+		foreach ( [ 'comment', 'post', 'user' ] as $type ) {
+			$actual = $this->graphql(
+				[
+					'query'     => $query,
+					'variables' => [ 'id' => \GraphQLRelay\Relay::toGlobalId( $type, (string) $comment_id ) ],
+				]
+			);
+
+			$this->assertSame( 'The ID input is invalid', $actual['errors'][0]['message'] ?? null, $type );
+		}
+	}
 }
