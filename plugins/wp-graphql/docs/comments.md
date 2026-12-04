@@ -201,6 +201,104 @@ Pagination only counts the comments these rules return, so `pageInfo` and cursor
 
 WordPress 6.9 and later lets editors leave notes on content. Notes are stored as comments of the `note` type, and they're only visible to users who can edit them, in lists and by ID. For users who can't moderate comments, comment lists leave notes out, including when `commentType` or `commentTypeIn` asks for them.
 
+## Comment Authors
+
+A comment's `author` is a `User` when the comment was left by someone with a user account, and a `CommentAuthor` when it was left by a visitor without one. A `CommentAuthor` has the `name` and `url` the visitor entered with their comment. Its `email` is only visible to users who can moderate comments.
+
+```graphql
+{
+  comment(id: 2, idType: DATABASE_ID) {
+    author {
+      node {
+        __typename
+        name
+      }
+    }
+  }
+}
+```
+
+### Querying a Comment Author
+
+`commentAuthor` fetches one comment author, by its global ID:
+
+```graphql
+query GetCommentAuthor($id: ID!) {
+  commentAuthor(id: $id) {
+    id
+    databaseId
+    name
+    url
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "commentAuthor": {
+      "id": "Y29tbWVudF9hdXRob3I6Mg==",
+      "databaseId": 2,
+      "name": "Ada Lovelace",
+      "url": "https://ada.example.com"
+    }
+  }
+}
+```
+
+A comment author doesn't have a database ID of its own, so its `databaseId` is the database ID of the comment they left. To fetch the author of a comment you know the database ID of, pass that with `idType: DATABASE_ID`:
+
+```graphql
+{
+  commentAuthor(id: 3, idType: DATABASE_ID) {
+    name
+    url
+  }
+}
+```
+
+`commentAuthor` returns `null` when:
+
+- the comment was left by a registered user (query it as a `User`, or through the comment's `author`),
+- the comment doesn't exist,
+- or the viewer can't see the comment. A comment author is visible exactly when their comment is, following the rules in [Comment Visibility](#comment-visibility).
+
+An `id` that isn't a comment author's global ID, such as the global ID of the comment itself, of a post or of a user, returns an error.
+
+### Listing Comment Authors
+
+`commentAuthors` lists the authors of comments left without a user account:
+
+```graphql
+{
+  commentAuthors(first: 10) {
+    nodes {
+      databaseId
+      name
+      url
+    }
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "commentAuthors": {
+      "nodes": [
+        { "databaseId": 4, "name": "Ada Lovelace", "url": "https://ada.example.com" },
+        { "databaseId": 3, "name": "Grace Hopper", "url": "https://grace.example.com" },
+        { "databaseId": 2, "name": "Ada Lovelace", "url": "https://ada.example.com" }
+      ]
+    }
+  }
+}
+```
+
+Each node is the author of one comment, so someone who left several comments appears once for each, as Ada Lovelace does above. Comment authors aren't grouped by name or email address, since a visitor can enter any name and the same person can enter different details each time.
+
+`commentAuthors` takes the same arguments as `comments`, except `userId`, since these comments have no user account. It follows the same [visibility rules](#comment-visibility) as the root `comments` list, filters included: for example, for users who can't moderate comments, it only includes approved comments, and `authorEmail` matches nothing.
+
 ## Comment Meta
 
 WordPress allows storing additional metadata with comments. However, WPGraphQL requires explicit registration of meta fields before they can be queried.
