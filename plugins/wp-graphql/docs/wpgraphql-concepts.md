@@ -23,7 +23,7 @@ In WordPress, IDs are not truly unique. There can be a Post with ID `1`, a User 
 
 From PHP, each model's static `to_global_id()` method builds the same ID, so you don't need to know which type it encodes. For example, `\WPGraphQL\Model\Post::to_global_id( 1 )` returns `cG9zdDox`, and `\WPGraphQL\Model\Menu::to_global_id( 3 )` encodes the `term` type that menus use.
 
-`from_global_id()` goes the other way, and only accepts the model's own type. Use it when a field or mutation takes a global ID for one kind of object, so an ID of another kind is rejected instead of being read as a database ID:
+`from_global_id()` goes the other way, and only accepts the model's own type, so an ID of another kind is rejected instead of being read as a database ID:
 
 ```php
 \WPGraphQL\Model\Post::from_global_id( 'cG9zdDox' );    // '1'
@@ -32,6 +32,33 @@ From PHP, each model's static `to_global_id()` method builds the same ID, so you
 ```
 
 It returns a string, so cast it (for example with `absint()`) when you need a database ID. Models that share a type accept each other's IDs, since the ID can't tell them apart: `\WPGraphQL\Model\MenuItem::from_global_id()` accepts a post's ID.
+
+#### Which global IDs a query field accepts
+
+Root query fields that take a global ID for one kind of object, such as `comment(id:)`, `post(id:)` or `user(id:)`, accept it when the `node` field would load it as that kind of object. A global ID for something else returns `null`, instead of the object of the right kind that happens to have the same number:
+
+```graphql
+{
+  # cG9zdDo1 is the global ID of post 5
+  comment(id: "cG9zdDo1") { databaseId } # null, not comment 5
+}
+```
+
+Because the check follows how `node` loads IDs, IDs issued in an older format keep working (menu items used to have `nav_menu_item:<id>` IDs), and so do IDs whose type an extension registers for a loader of the same kind.
+
+To apply the same rule in your own resolvers, pass the global ID and the key of the loader you load the object with:
+
+```php
+$comment_id = \WPGraphQL\Data\DataSource::get_node_id_from_global_id( $args['id'], $context, 'comment' );
+
+if ( null === $comment_id ) {
+	return null; // Malformed, or the ID of a different kind of object.
+}
+
+return $context->get_loader( 'comment' )->load_deferred( $comment_id );
+```
+
+`Model::from_global_id()` is stricter, since it only accepts the model's own type. Use it in PHP code that doesn't have the request's context, or for a type that has never had another ID format.
 
 WPGraphQL allows for a global ID to be passed to the root `node` field, like so:
 

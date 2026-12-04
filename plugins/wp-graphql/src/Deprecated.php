@@ -12,6 +12,7 @@ namespace WPGraphQL;
 use GraphQL\Error\UserError;
 use GraphQLRelay\Relay;
 use WPGraphQL\Data\Connection\PostObjectConnectionResolver;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Model\Post;
 use WPGraphQL\Type\Union\MenuItemObjectUnion;
 use WPGraphQL\Type\Union\PostObjectUnion;
@@ -275,7 +276,10 @@ final class Deprecated {
 						if ( empty( $id_components['id'] ) || empty( $id_components['type'] ) ) {
 							throw new UserError( esc_html__( 'The "id" is invalid', 'wp-graphql' ) );
 						}
-						$post_id = absint( $id_components['id'] );
+						$post_id = absint( DataSource::get_node_id_from_global_id( $args['id'], $context, 'post' ) );
+						if ( ! $post_id ) {
+							return null;
+						}
 					} elseif ( ! empty( $args[ lcfirst( $post_type_object->graphql_single_name . 'Id' ) ] ) ) {
 						$id      = $args[ lcfirst( $post_type_object->graphql_single_name . 'Id' ) ];
 						$post_id = absint( $id );

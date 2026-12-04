@@ -258,6 +258,21 @@ class AppContext {
 	}
 
 	/**
+	 * Whether a loader is registered for $key, so get_loader() can return it instead of throwing.
+	 *
+	 * The type in a global ID is the key of the loader that loads it, so this also says whether
+	 * a global ID of that type can be loaded at all.
+	 *
+	 * @param string $key The name of the loader.
+	 *
+	 * @since x-release-please-version
+	 */
+	public function has_loader( string $key ): bool {
+		// @todo: Remove the isset() when `graphql_data_loaders` is removed.
+		return array_key_exists( $key, $this->loader_classes ) || isset( $this->loaders[ $key ] );
+	}
+
+	/**
 	 * Retrieves loader assigned to $key
 	 *
 	 * @template T of key-of<self::DEFAULT_LOADERS>
@@ -270,8 +285,7 @@ class AppContext {
 	 * @phpstan-return ( $key is T ? new<self::DEFAULT_LOADERS[T]> : \WPGraphQL\Data\Loader\AbstractDataLoader )
 	 */
 	public function get_loader( $key ) {
-		// @todo: Remove the isset() when `graphql_data_loaders` is removed.
-		if ( ! array_key_exists( $key, $this->loader_classes ) && ! isset( $this->loaders[ $key ] ) ) {
+		if ( ! $this->has_loader( $key ) ) {
 			// translators: %s is the key of the loader that was not found.
 			throw new UserError( esc_html( sprintf( __( 'No loader assigned to the key %s', 'wp-graphql' ), $key ) ) );
 		}

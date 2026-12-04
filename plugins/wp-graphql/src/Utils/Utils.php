@@ -335,6 +335,34 @@ class Utils {
 	}
 
 	/**
+	 * Decodes a global ID into the type and ID it encodes.
+	 *
+	 * Returns null unless both parts are present, so callers don't have to guard against the
+	 * partial results Relay::fromGlobalId() returns for malformed input.
+	 *
+	 * @param string $global_id The global ID.
+	 *
+	 * @return ?array{type:string,id:string}
+	 * @since x-release-please-version
+	 */
+	public static function decode_global_id( string $global_id ): ?array {
+		$parts = Relay::fromGlobalId( $global_id );
+
+		// substr() returns false rather than '' on PHP 7.4 when a part is empty.
+		$type = (string) $parts['type'];
+		$id   = (string) $parts['id'];
+
+		if ( '' === $type || '' === $id ) {
+			return null;
+		}
+
+		return [
+			'type' => $type,
+			'id'   => $id,
+		];
+	}
+
+	/**
 	 * Helper function to get the WordPress database ID from a GraphQL ID type input.
 	 *
 	 * Returns false if not a valid ID.
