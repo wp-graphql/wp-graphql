@@ -29,7 +29,7 @@ class PostObject {
 	 * For interface and union kinds, uses the callback result when it is a non-empty
 	 * string or an ObjectType. Otherwise, returns graphql_single_name.
 	 *
-	 * @since x-release-please-version
+	 * @since 2.30.0
 	 *
 	 * @param \WP_Post_Type|null                        $post_type_object The registered post type, if available.
 	 * @param mixed                                     $node The node whose type is being resolved.

@@ -12,21 +12,21 @@ namespace WPGraphQL\Admin;
  * handle, this does nothing.
  *
  * @package WPGraphQL\Admin
- * @since x-release-please-version
+ * @since 2.30.0
  */
 class ReactJsxRuntime {
 
 	/**
 	 * The script handle WordPress registers the JSX runtime under.
 	 *
-	 * @since x-release-please-version
+	 * @since 2.30.0
 	 */
 	public const HANDLE = 'react-jsx-runtime';
 
 	/**
 	 * Registers the stand-in after WordPress registers its default scripts.
 	 *
-	 * @since x-release-please-version
+	 * @since 2.30.0
 	 */
 	public static function init(): void {
 		// WordPress registers its own handle on this action at the default priority.
@@ -43,7 +43,7 @@ class ReactJsxRuntime {
 	 *
 	 * @param \WP_Scripts $scripts The scripts registry.
 	 *
-	 * @since x-release-please-version
+	 * @since 2.30.0
 	 */
 	public static function register( \WP_Scripts $scripts ): void {
 		if ( $scripts->query( self::HANDLE, 'registered' ) ) {

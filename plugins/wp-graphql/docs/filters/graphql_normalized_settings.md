@@ -29,7 +29,7 @@ Filter the normalized settings map before the read and mutation surfaces are der
 
 ## Source
 
-- [`plugins/wp-graphql/src/Data/DataSource.php:475`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Data/DataSource.php#L475)
+- [`plugins/wp-graphql/src/Data/DataSource.php:476`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Data/DataSource.php#L476)
 
 ```php
 apply_filters( 'graphql_normalized_settings', $normalized_settings, $type_registry );
@@ -37,4 +37,4 @@ apply_filters( 'graphql_normalized_settings', $normalized_settings, $type_regist
 
 ## Related
 
-- `DataSource::get_normalized_settings()` in [`plugins/wp-graphql/src/Data/DataSource.php:475`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Data/DataSource.php#L475)
+- `DataSource::get_normalized_settings()` in [`plugins/wp-graphql/src/Data/DataSource.php:476`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Data/DataSource.php#L476)
