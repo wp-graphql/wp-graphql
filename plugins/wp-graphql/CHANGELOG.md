@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.31.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql/v2.30.0...wp-graphql/v2.31.0) (2026-12-04)
+
+
+### New Features
+
+* add RootQuery commentAuthor and commentAuthors entry points ([#4692](https://github.com/wp-graphql/wp-graphql/issues/4692)) ([49e35af](https://github.com/wp-graphql/wp-graphql/commit/49e35afdfc3afeec9f119ad4e67f4710d731c084))
+
+
+### Bug Fixes
+
+* return null when a query field gets a global ID for a different kind of object ([#4789](https://github.com/wp-graphql/wp-graphql/issues/4789)) ([eb88a36](https://github.com/wp-graphql/wp-graphql/commit/eb88a362409bedd8aa3e0b3e0338b6b2d4e72b70))
+
 ## [2.30.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql/v2.29.0...wp-graphql/v2.30.0) (2026-12-04)
 
 
