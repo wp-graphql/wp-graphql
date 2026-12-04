@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.3.1](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-acf/v3.3.0...wp-graphql-acf/v3.3.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.26.2 to 2.28.0 in /plugins/wp-graphql-acf in the wp-graphql-acf-composer-dev-minor-patch group across 1 directory ([#4747](https://github.com/wp-graphql/wp-graphql/issues/4747)) ([5cb4d23](https://github.com/wp-graphql/wp-graphql/commit/5cb4d233e17ae64abae1c04a823b65da57589428))
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.28.0 to 2.29.0 in /plugins/wp-graphql-acf in the wp-graphql-acf-composer-dev-minor-patch group ([#4764](https://github.com/wp-graphql/wp-graphql/issues/4764)) ([5448390](https://github.com/wp-graphql/wp-graphql/commit/54483903d2c2c9d0b36f6fb86ffe0240a1180db0))
+* **deps-dev:** upgrade @wordpress/scripts from 27.9.0 to 37.2.0 ([#4778](https://github.com/wp-graphql/wp-graphql/issues/4778)) ([702b63c](https://github.com/wp-graphql/wp-graphql/commit/702b63c7ebb94780b70cfd2bfd5f9f5cd54ad5e0))
+
 ## [3.3.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-acf/v3.2.1...wp-graphql-acf/v3.3.0) (2026-11-20)
 
 
