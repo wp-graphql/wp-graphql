@@ -37,6 +37,22 @@ class CommentAuthor extends Model {
 	}
 
 	/**
+	 * A comment's author is private wherever the comment is.
+	 *
+	 * A comment author can be loaded on its own, for example through node(id:), without
+	 * going through the comment it belongs to, so it applies the comment's visibility
+	 * itself: held, spam and trashed comments, comments on content the viewer can't see,
+	 * and anything the comment's visibility filters hide.
+	 *
+	 * @since 2.30.0
+	 *
+	 * @return bool
+	 */
+	protected function is_private() {
+		return 'private' === ( new Comment( $this->data ) )->get_visibility();
+	}
+
+	/**
 	 * {@inheritDoc}
 	 */
 	protected function init() {

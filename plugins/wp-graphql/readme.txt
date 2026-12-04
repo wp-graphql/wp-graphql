@@ -4,7 +4,7 @@ Tags: GraphQL, Headless, REST API, Decoupled, React
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.29.0
+Stable tag: 2.30.0
 License: GPL-3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Author: WPGraphQL, WordPress.org
@@ -395,6 +395,29 @@ The `uri` field was non-null on some Types in the Schema but has been changed to
 Composer dependencies are no longer versioned in Github. Recommended install source is WordPress.org or using Composer to get the code from Packagist.org or WPackagist.org.
 
 == Changelog ==
+
+= 2.30.0 =
+
+**New Features**
+
+* add Model::from_global_id() to decode a global ID of the model's own type ([#4786](https://github.com/wp-graphql/wp-graphql/issues/4786))
+* **deps:** bump @wordpress/api-fetch from 7.57.0 to 8.0.0 ([#4753](https://github.com/wp-graphql/wp-graphql/issues/4753))
+* **deps:** bump @wordpress/hooks from 4.57.0 to 5.0.0 ([#4772](https://github.com/wp-graphql/wp-graphql/issues/4772))
+* **deps:** bump @wordpress/i18n from 6.30.0 to 7.0.0 ([#4771](https://github.com/wp-graphql/wp-graphql/issues/4771))
+* **deps:** bump the npm-prod-minor-patch group across 1 directory with 3 updates ([#4770](https://github.com/wp-graphql/wp-graphql/issues/4770))
+* **deps:** bump the npm-prod-minor-patch group across 1 directory with 6 updates ([#4750](https://github.com/wp-graphql/wp-graphql/issues/4750))
+
+**Bug Fixes**
+
+* apply a comment's visibility to its author ([#4787](https://github.com/wp-graphql/wp-graphql/issues/4787))
+* **deps-dev:** bump @wordpress/env from 11.17.0 to 12.0.0 ([#4752](https://github.com/wp-graphql/wp-graphql/issues/4752))
+* **deps-dev:** bump phpcompatibility/phpcompatibility-wp from 3.0.0-alpha2 to 3.0.0-alpha3 in /plugins/wp-graphql ([#4746](https://github.com/wp-graphql/wp-graphql/issues/4746))
+* **deps-dev:** bump phpstan/phpstan from 2.3.5 to 2.3.6 in /plugins/wp-graphql in the wp-graphql-composer-dev-minor-patch group ([#4743](https://github.com/wp-graphql/wp-graphql/issues/4743))
+* **deps-dev:** bump phpstan/phpstan from 2.3.6 to 2.3.7 in /plugins/wp-graphql in the wp-graphql-composer-dev-minor-patch group ([#4767](https://github.com/wp-graphql/wp-graphql/issues/4767))
+* **deps-dev:** bump the npm-dev-minor-patch group across 1 directory with 8 updates ([#4748](https://github.com/wp-graphql/wp-graphql/issues/4748))
+* **deps-dev:** bump the npm-dev-minor-patch group with 3 updates ([#4768](https://github.com/wp-graphql/wp-graphql/issues/4768))
+* **deps-dev:** upgrade @wordpress/scripts from 27.9.0 to 37.2.0 ([#4778](https://github.com/wp-graphql/wp-graphql/issues/4778))
+* resolve concrete types for interface and union post types ([#4774](https://github.com/wp-graphql/wp-graphql/issues/4774))
 
 = 2.29.0 =
 

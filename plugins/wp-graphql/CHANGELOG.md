@@ -1,5 +1,30 @@
 # Changelog
 
+## [2.30.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql/v2.29.0...wp-graphql/v2.30.0) (2026-12-04)
+
+
+### New Features
+
+* add Model::from_global_id() to decode a global ID of the model's own type ([#4786](https://github.com/wp-graphql/wp-graphql/issues/4786)) ([a4800c1](https://github.com/wp-graphql/wp-graphql/commit/a4800c17127a62d1f1094a06e9a6cbc1f352f16e))
+* **deps:** bump @wordpress/api-fetch from 7.57.0 to 8.0.0 ([#4753](https://github.com/wp-graphql/wp-graphql/issues/4753)) ([e924be4](https://github.com/wp-graphql/wp-graphql/commit/e924be45a84d0b97a0010d41fd1be326b949fcd3))
+* **deps:** bump @wordpress/hooks from 4.57.0 to 5.0.0 ([#4772](https://github.com/wp-graphql/wp-graphql/issues/4772)) ([52c47b5](https://github.com/wp-graphql/wp-graphql/commit/52c47b54bca378a69feb1b871614c28b1e6cdf97))
+* **deps:** bump @wordpress/i18n from 6.30.0 to 7.0.0 ([#4771](https://github.com/wp-graphql/wp-graphql/issues/4771)) ([3d6ea55](https://github.com/wp-graphql/wp-graphql/commit/3d6ea556b2c8990b1105615fe693af0e54bade36))
+* **deps:** bump the npm-prod-minor-patch group across 1 directory with 3 updates ([#4770](https://github.com/wp-graphql/wp-graphql/issues/4770)) ([3560a90](https://github.com/wp-graphql/wp-graphql/commit/3560a90322f2ca2830f8357d9c13c466f3da2fb7))
+* **deps:** bump the npm-prod-minor-patch group across 1 directory with 6 updates ([#4750](https://github.com/wp-graphql/wp-graphql/issues/4750)) ([f00a235](https://github.com/wp-graphql/wp-graphql/commit/f00a2354f3e153665e610a88db47212b2ca69706))
+
+
+### Bug Fixes
+
+* apply a comment's visibility to its author ([#4787](https://github.com/wp-graphql/wp-graphql/issues/4787)) ([e9f57bd](https://github.com/wp-graphql/wp-graphql/commit/e9f57bd0a516321e11f66a7fc2732fe134d62074))
+* **deps-dev:** bump @wordpress/env from 11.17.0 to 12.0.0 ([#4752](https://github.com/wp-graphql/wp-graphql/issues/4752)) ([4251596](https://github.com/wp-graphql/wp-graphql/commit/4251596745ad7101ccd35c187a5936571c8c1661))
+* **deps-dev:** bump phpcompatibility/phpcompatibility-wp from 3.0.0-alpha2 to 3.0.0-alpha3 in /plugins/wp-graphql ([#4746](https://github.com/wp-graphql/wp-graphql/issues/4746)) ([a072660](https://github.com/wp-graphql/wp-graphql/commit/a0726604612a903df2cebf211bcc4cfeb5d90e26))
+* **deps-dev:** bump phpstan/phpstan from 2.3.5 to 2.3.6 in /plugins/wp-graphql in the wp-graphql-composer-dev-minor-patch group ([#4743](https://github.com/wp-graphql/wp-graphql/issues/4743)) ([47d60c0](https://github.com/wp-graphql/wp-graphql/commit/47d60c0aa99aeb3e8ee5b90bf1d300e46a006f3f))
+* **deps-dev:** bump phpstan/phpstan from 2.3.6 to 2.3.7 in /plugins/wp-graphql in the wp-graphql-composer-dev-minor-patch group ([#4767](https://github.com/wp-graphql/wp-graphql/issues/4767)) ([a9c9deb](https://github.com/wp-graphql/wp-graphql/commit/a9c9deb02377080b1e18e7a2c790e840eae543fa))
+* **deps-dev:** bump the npm-dev-minor-patch group across 1 directory with 8 updates ([#4748](https://github.com/wp-graphql/wp-graphql/issues/4748)) ([91c7549](https://github.com/wp-graphql/wp-graphql/commit/91c7549e36fafad5b74213324bbff256ff9d0abf))
+* **deps-dev:** bump the npm-dev-minor-patch group with 3 updates ([#4768](https://github.com/wp-graphql/wp-graphql/issues/4768)) ([9b29dee](https://github.com/wp-graphql/wp-graphql/commit/9b29deecd983c54a3bf27ca2b32eaf5be6550adb))
+* **deps-dev:** upgrade @wordpress/scripts from 27.9.0 to 37.2.0 ([#4778](https://github.com/wp-graphql/wp-graphql/issues/4778)) ([702b63c](https://github.com/wp-graphql/wp-graphql/commit/702b63c7ebb94780b70cfd2bfd5f9f5cd54ad5e0))
+* resolve concrete types for interface and union post types ([#4774](https://github.com/wp-graphql/wp-graphql/issues/4774)) ([51178fb](https://github.com/wp-graphql/wp-graphql/commit/51178fb446a214ffa016662d099f0135f7bd4585))
+
 ## [2.29.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql/v2.28.0...wp-graphql/v2.29.0) (2026-11-19)
 
 

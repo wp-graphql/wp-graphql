@@ -146,7 +146,7 @@ abstract class Model {
 	 * @return ?string The decoded ID, or null if the global ID isn't one of this model's.
 	 *
 	 * @throws \LogicException If the model does not have a global ID.
-	 * @since x-release-please-version
+	 * @since 2.30.0
 	 */
 	public static function from_global_id( string $global_id ): ?string {
 		if ( '' === static::$global_id_type ) {
