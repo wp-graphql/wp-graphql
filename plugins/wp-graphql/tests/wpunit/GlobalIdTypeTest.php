@@ -25,6 +25,10 @@ class GlobalIdTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		parent::setUp();
 
 		$admin = $this->factory()->user->create( [ 'role' => 'administrator' ] );
+		if ( is_multisite() ) {
+			// On multisite, only a network administrator can see plugins.
+			grant_super_admin( $admin );
+		}
 		$post  = $this->factory()->post->create(
 			[
 				'post_status' => 'publish',
@@ -38,8 +42,6 @@ class GlobalIdTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			]
 		);
 		$menu  = wp_create_nav_menu( 'Global ID Test Menu' );
-
-		$plugins = array_keys( get_plugins() );
 
 		$this->ids = [
 			'admin'     => $admin,
@@ -63,7 +65,7 @@ class GlobalIdTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					'menu-item-status' => 'publish',
 				]
 			),
-			'plugin'    => $plugins[0],
+			'plugin'    => 'wp-graphql/wp-graphql.php',
 			'theme'     => get_stylesheet(),
 		];
 
@@ -153,7 +155,7 @@ class GlobalIdTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$response = $this->query_field( $field, Relay::toGlobalId( $type, $this->id_for( $key, $field ) ) );
 
 		$this->assertArrayNotHasKey( 'errors', $response, wp_json_encode( $response ) );
-		$this->assertNotNull( $response['data'][ $field ] );
+		$this->assertNotNull( $response['data'][ $field ], sprintf( '%s(id:) returned null for %s', $field, $this->id_for( $key, $field ) ) );
 	}
 
 	/**

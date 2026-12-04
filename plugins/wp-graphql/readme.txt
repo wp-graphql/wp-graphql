@@ -84,7 +84,7 @@ Learn more about how [Appsero collects and uses this data](https://appsero.com/p
 
 == Upgrade Notice ==
 
-= 2.30.0 =
+= 2.31.0 =
 
 **Query fields now return `null` for a global ID of the wrong kind of object.** Fields such as `comment(id:)`, `post(id:)`, `user(id:)` and `menu(id:)` used to read only the number in a global ID, so a post's ID passed to `comment(id:)` returned the comment with the same number. They now return `null` for it, the same as for an ID that points at nothing. IDs WPGraphQL returned for that kind of object keep working, including older formats like `nav_menu_item:<id>` for menu items, and so does `idType: DATABASE_ID`. `theme(id:)` and `userRole(id:)` also return `null` for a malformed ID, where they used to return an error. If a client builds global IDs itself, check that it uses the `id` WPGraphQL returned. Details: https://github.com/wp-graphql/wp-graphql/issues/4788.
 
