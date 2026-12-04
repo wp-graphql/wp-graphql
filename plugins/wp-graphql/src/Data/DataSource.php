@@ -17,6 +17,7 @@ use WPGraphQL\Model\Avatar;
 use WPGraphQL\Model\Comment;
 use WPGraphQL\Model\CommentAuthor;
 use WPGraphQL\Model\Menu;
+use WPGraphQL\Model\MenuItem;
 use WPGraphQL\Model\Plugin;
 use WPGraphQL\Model\Post;
 use WPGraphQL\Model\PostType;
@@ -855,6 +856,9 @@ class DataSource {
 					break;
 				case $node instanceof Menu:
 					$type = 'Menu';
+					break;
+				case $node instanceof MenuItem:
+					$type = 'MenuItem';
 					break;
 				case $node instanceof \_WP_Dependency:
 					$type = isset( $node->type ) ? $node->type : null;
