@@ -14,6 +14,7 @@ use WPGraphQL\Data\Connection\PostObjectConnectionResolver;
 use WPGraphQL\Data\Connection\ThemeConnectionResolver;
 use WPGraphQL\Data\Connection\UserRoleConnectionResolver;
 use WPGraphQL\Data\DataSource;
+use WPGraphQL\Model\CommentAuthor;
 use WPGraphQL\Model\Post;
 use WPGraphQL\Type\Connection\EnqueuedAssets;
 use WPGraphQL\Type\Connection\PostObjects;
@@ -167,7 +168,7 @@ class RootQuery {
 				],
 				'fields'      => static function () {
 					$fields = [
-						'allSettings' => [
+						'allSettings'   => [
 							'type'        => 'Settings',
 							'description' => static function () {
 								return __( 'Entry point to get all settings for the site', 'wp-graphql' );
@@ -176,7 +177,7 @@ class RootQuery {
 								return true;
 							},
 						],
-						'comment'     => [
+						'comment'       => [
 							'type'        => 'Comment',
 							'description' => static function () {
 								return __( 'Returns a Comment', 'wp-graphql' );
@@ -217,7 +218,52 @@ class RootQuery {
 								return $context->get_loader( 'comment' )->load_deferred( $id );
 							},
 						],
-						'contentNode' => [
+						'commentAuthor' => [
+							'type'        => 'CommentAuthor',
+							'description' => static function () {
+								return __( 'The author of a comment left without a user account. Returns null for comments left by a user, and for comments the viewer can\'t see.', 'wp-graphql' );
+							},
+							'args'        => [
+								'id'     => [
+									'type'        => [
+										'non_null' => 'ID',
+									],
+									'description' => static function () {
+										return __( 'The comment author\'s global ID, or with idType DATABASE_ID, the database ID of their comment.', 'wp-graphql' );
+									},
+								],
+								'idType' => [
+									'type'        => 'CommentNodeIdTypeEnum',
+									'description' => static function () {
+										return __( 'Type of unique identifier to fetch a comment author by. Default is Global ID.', 'wp-graphql' );
+									},
+								],
+							],
+							'resolve'     => static function ( $_source, array $args, AppContext $context ) {
+								$id_type = isset( $args['idType'] ) ? $args['idType'] : 'global_id';
+
+								switch ( $id_type ) {
+									case 'database_id':
+										$id = absint( $args['id'] );
+										break;
+									default:
+										// Only a comment author's own global ID: this field is new, so no other ID formats need to keep working.
+										$id = absint( CommentAuthor::from_global_id( $args['id'] ) ?? 0 );
+										if ( ! $id ) {
+											throw new UserError( esc_html__( 'The ID input is invalid', 'wp-graphql' ) );
+										}
+										break;
+								}
+
+								$comment = get_comment( $id );
+								if ( empty( $comment ) || ! empty( $comment->user_id ) ) {
+									return null;
+								}
+
+								return $context->get_loader( 'comment_author' )->load_deferred( $id );
+							},
+						],
+						'contentNode'   => [
 							'type'        => 'ContentNode',
 							'description' => static function () {
 								return __( 'A node used to manage content', 'wp-graphql' );
@@ -305,7 +351,7 @@ class RootQuery {
 								) : null;
 							},
 						],
-						'contentType' => [
+						'contentType'   => [
 							'type'        => 'ContentType',
 							'description' => static function () {
 								return __( 'Fetch a Content Type node by unique Identifier', 'wp-graphql' );
@@ -347,7 +393,7 @@ class RootQuery {
 								return ! empty( $id ) ? $context->get_loader( 'post_type' )->load_deferred( $id ) : null;
 							},
 						],
-						'taxonomy'    => [
+						'taxonomy'      => [
 							'type'        => 'Taxonomy',
 							'description' => static function () {
 								return __( 'Fetch a Taxonomy node by unique Identifier', 'wp-graphql' );
@@ -390,7 +436,7 @@ class RootQuery {
 								return ! empty( $id ) ? $context->get_loader( 'taxonomy' )->load_deferred( $id ) : null;
 							},
 						],
-						'node'        => [
+						'node'          => [
 							'type'        => 'Node',
 							'description' => static function () {
 								return __( 'Fetches an object given its ID', 'wp-graphql' );
@@ -407,7 +453,7 @@ class RootQuery {
 								return ! empty( $args['id'] ) ? DataSource::resolve_node( $args['id'], $context, $info ) : null;
 							},
 						],
-						'nodeByUri'   => [
+						'nodeByUri'     => [
 							'type'        => 'UniformResourceIdentifiable',
 							'description' => static function () {
 								return __( 'Fetches an object given its Unique Resource Identifier', 'wp-graphql' );
@@ -424,7 +470,7 @@ class RootQuery {
 								return ! empty( $args['uri'] ) ? $context->node_resolver->resolve_uri( $args['uri'] ) : null;
 							},
 						],
-						'menu'        => [
+						'menu'          => [
 							'type'        => 'Menu',
 							'description' => static function () {
 								return __( 'A WordPress navigation menu', 'wp-graphql' );
@@ -504,7 +550,7 @@ class RootQuery {
 								return ! empty( $id ) ? $context->get_loader( 'term' )->load_deferred( absint( $id ) ) : null;
 							},
 						],
-						'menuItem'    => [
+						'menuItem'      => [
 							'type'        => 'MenuItem',
 							'description' => static function () {
 								return __( 'A WordPress navigation menu item', 'wp-graphql' );
@@ -545,7 +591,7 @@ class RootQuery {
 								return $context->get_loader( 'post' )->load_deferred( absint( $id ) );
 							},
 						],
-						'plugin'      => [
+						'plugin'        => [
 							'type'        => 'Plugin',
 							'description' => static function () {
 								return __( 'A WordPress plugin', 'wp-graphql' );
@@ -566,7 +612,7 @@ class RootQuery {
 								return ! empty( $id_components['id'] ) ? $context->get_loader( 'plugin' )->load_deferred( $id_components['id'] ) : null;
 							},
 						],
-						'termNode'    => [
+						'termNode'      => [
 							'type'        => 'TermNode',
 							'description' => static function () {
 								return __( 'A node in a taxonomy used to group and relate content nodes', 'wp-graphql' );
@@ -640,7 +686,7 @@ class RootQuery {
 								return ! empty( $term_id ) ? $context->get_loader( 'term' )->load_deferred( $term_id ) : null;
 							},
 						],
-						'theme'       => [
+						'theme'         => [
 							'type'        => 'Theme',
 							'description' => static function () {
 								return __( 'A Theme object', 'wp-graphql' );
@@ -661,7 +707,7 @@ class RootQuery {
 								return DataSource::resolve_theme( $id_components['id'] );
 							},
 						],
-						'user'        => [
+						'user'          => [
 							'type'        => 'User',
 							'description' => static function () {
 								return __( 'Returns a user', 'wp-graphql' );
@@ -732,7 +778,7 @@ class RootQuery {
 								return ! empty( $id ) ? $context->get_loader( 'user' )->load_deferred( $id ) : null;
 							},
 						],
-						'userRole'    => [
+						'userRole'      => [
 							'type'        => 'UserRole',
 							'description' => static function () {
 								return __( 'Returns a user role', 'wp-graphql' );
@@ -753,7 +799,7 @@ class RootQuery {
 								return DataSource::resolve_user_role( $id_components['id'] );
 							},
 						],
-						'viewer'      => [
+						'viewer'        => [
 							'type'        => 'User',
 							'description' => static function () {
 								return __( 'Returns the current user', 'wp-graphql' );
