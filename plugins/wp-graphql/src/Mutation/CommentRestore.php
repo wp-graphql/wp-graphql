@@ -5,7 +5,7 @@ namespace WPGraphQL\Mutation;
 use GraphQL\Error\UserError;
 use GraphQLRelay\Relay;
 use WPGraphQL\AppContext;
-use WPGraphQL\Utils\Utils;
+use WPGraphQL\Data\DataSource;
 
 /**
  * Class CommentRestore
@@ -86,14 +86,14 @@ class CommentRestore {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload() {
-		return static function ( $input ) {
+		return static function ( $input, ?AppContext $context = null ) {
 			// Stop now if a user isn't allowed to delete the comment.
 			if ( ! current_user_can( 'moderate_comments' ) ) {
 				throw new UserError( esc_html__( 'Sorry, you are not allowed to restore this comment.', 'wp-graphql' ) );
 			}
 
 			// Get the database ID for the comment.
-			$comment_id = Utils::get_database_id_from_id( $input['id'] );
+			$comment_id = DataSource::get_database_id_from_id( $input['id'], $context ?? \WPGraphQL::get_app_context(), 'comment' );
 
 			if ( false === $comment_id ) {
 				throw new UserError( esc_html__( 'Sorry, you are not allowed to restore this comment.', 'wp-graphql' ) );

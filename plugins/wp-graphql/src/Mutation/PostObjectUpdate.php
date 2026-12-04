@@ -4,8 +4,8 @@ namespace WPGraphQL\Mutation;
 use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Data\PostObjectMutation;
-use WPGraphQL\Utils\Utils;
 use WP_Post_Type;
 
 class PostObjectUpdate {
@@ -98,7 +98,7 @@ class PostObjectUpdate {
 			}
 
 			// Get the database ID for the post.
-			$post_id       = Utils::get_database_id_from_id( $input['id'] );
+			$post_id       = DataSource::get_database_id_from_id( $input['id'], $context, 'post' );
 			$existing_post = ! empty( $post_id ) ? get_post( $post_id ) : null;
 
 			/**
@@ -140,7 +140,12 @@ class PostObjectUpdate {
 			 */
 			if ( ! empty( $input['authorId'] ) ) {
 				// Ensure authorId is a valid databaseId.
-				$input['authorId'] = Utils::get_database_id_from_id( $input['authorId'] );
+				$input['authorId'] = DataSource::get_database_id_from_id( $input['authorId'], $context, 'user' );
+
+				if ( false === $input['authorId'] ) {
+					throw new UserError( esc_html__( 'The provided `authorId` is not a valid user', 'wp-graphql' ) );
+				}
+
 				// Use the new author for checks.
 				$author_id = $input['authorId'];
 			}

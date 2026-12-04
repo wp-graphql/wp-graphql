@@ -5,8 +5,8 @@ namespace WPGraphQL\Mutation;
 use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Data\MediaItemMutation;
-use WPGraphQL\Utils\Utils;
 
 class MediaItemUpdate {
 	/**
@@ -84,7 +84,7 @@ class MediaItemUpdate {
 			}
 
 			// Get the database ID for the comment.
-			$media_item_id = Utils::get_database_id_from_id( $input['id'] );
+			$media_item_id = DataSource::get_database_id_from_id( $input['id'], $context, 'post' );
 
 			/**
 			 * Get the mediaItem object before deleting it
@@ -129,7 +129,7 @@ class MediaItemUpdate {
 			 * able to edit that parent, the same as when creating a mediaItem.
 			 */
 			if ( ! empty( $input['parentId'] ) ) {
-				$parent_id = Utils::get_database_id_from_id( $input['parentId'] );
+				$parent_id = DataSource::get_database_id_from_id( $input['parentId'], $context, 'post' );
 				$parent    = ! empty( $parent_id ) ? get_post( $parent_id ) : null;
 
 				if ( $parent instanceof \WP_Post ) {
@@ -153,7 +153,12 @@ class MediaItemUpdate {
 			 */
 			if ( ! empty( $input['authorId'] ) ) {
 				// Ensure authorId is a valid databaseId.
-				$input['authorId'] = Utils::get_database_id_from_id( $input['authorId'] );
+				$input['authorId'] = DataSource::get_database_id_from_id( $input['authorId'], $context, 'user' );
+
+				if ( false === $input['authorId'] ) {
+					throw new UserError( esc_html__( 'The provided `authorId` is not a valid user', 'wp-graphql' ) );
+				}
+
 				// Use the new author for checks.
 				$author_id = $input['authorId'];
 			}

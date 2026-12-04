@@ -4,8 +4,8 @@ namespace WPGraphQL\Mutation;
 use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Data\TermObjectMutation;
-use WPGraphQL\Utils\Utils;
 use WP_Taxonomy;
 
 /**
@@ -85,7 +85,7 @@ class TermObjectUpdate {
 	 */
 	public static function mutate_and_get_payload( WP_Taxonomy $taxonomy, $mutation_name ) {
 		return static function ( $input, AppContext $context, ResolveInfo $info ) use ( $taxonomy, $mutation_name ) {
-			$term_id = Utils::get_database_id_from_id( $input['id'] );
+			$term_id = DataSource::get_database_id_from_id( $input['id'], $context, 'term' );
 
 			/**
 			 * Ensure the type for the Global ID matches the type being mutated

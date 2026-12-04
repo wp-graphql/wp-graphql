@@ -5,8 +5,8 @@ namespace WPGraphQL\Mutation;
 use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Data\MediaItemMutation;
-use WPGraphQL\Utils\Utils;
 
 class MediaItemCreate {
 	/**
@@ -168,7 +168,11 @@ class MediaItemCreate {
 			 */
 			if ( ! empty( $input['authorId'] ) ) {
 				// Ensure authorId is a valid databaseId.
-				$input['authorId'] = Utils::get_database_id_from_id( $input['authorId'] );
+				$input['authorId'] = DataSource::get_database_id_from_id( $input['authorId'], $context, 'user' );
+
+				if ( false === $input['authorId'] ) {
+					throw new UserError( esc_html__( 'The provided `authorId` is not a valid user', 'wp-graphql' ) );
+				}
 
 				// Bail if can't edit other users' attachments.
 				if ( get_current_user_id() !== $input['authorId'] && ( ! isset( $post_type_object->cap->edit_others_posts ) || ! current_user_can( $post_type_object->cap->edit_others_posts ) ) ) {
@@ -181,7 +185,11 @@ class MediaItemCreate {
 			// top of the handler. Mirroring that here so the failure happens
 			// before any file is downloaded.
 			if ( ! empty( $input['parentId'] ) ) {
-				$parent_database_id = Utils::get_database_id_from_id( $input['parentId'] );
+				$parent_database_id = DataSource::get_database_id_from_id( $input['parentId'], $context, 'post' );
+
+				if ( false === $parent_database_id ) {
+					throw new UserError( esc_html__( 'The parent ID is not a valid ID', 'wp-graphql' ) );
+				}
 				if ( $parent_database_id ) {
 					$parent_post_type = get_post_type( (int) $parent_database_id );
 					if ( in_array( $parent_post_type, [ 'revision', 'attachment' ], true ) ) {

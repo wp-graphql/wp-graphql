@@ -2,10 +2,10 @@
 
 namespace WPGraphQL\Data;
 
+use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
-use GraphQLRelay\Relay;
 use WPGraphQL\AppContext;
-use WPGraphQL\Utils\Utils;
+use WPGraphQL\Data\DataSource;
 use WP_Post_Type;
 
 /**
@@ -23,7 +23,7 @@ class PostObjectMutation {
 	 * @param string              $mutation_name    The name of the mutation being performed
 	 *
 	 * @return array<string,mixed>
-	 * @throws \Exception
+	 * @throws \GraphQL\Error\UserError If authorId or parentId is not a valid ID for a user or a post.
 	 */
 	public static function prepare_post_object( $input, $post_type_object, $mutation_name ) {
 		$insert_post_args = [];
@@ -42,7 +42,11 @@ class PostObjectMutation {
 		 * out of the args, so an update keeps its stored value.
 		 */
 		if ( ! empty( $input['authorId'] ) ) {
-			$insert_post_args['post_author'] = Utils::get_database_id_from_id( $input['authorId'] );
+			$insert_post_args['post_author'] = DataSource::get_database_id_from_id( $input['authorId'], \WPGraphQL::get_app_context(), 'user' );
+
+			if ( false === $insert_post_args['post_author'] ) {
+				throw new UserError( esc_html__( 'The provided `authorId` is not a valid user', 'wp-graphql' ) );
+			}
 		}
 
 		if ( ! empty( $input['date'] ) && false !== strtotime( $input['date'] ) ) {
@@ -90,7 +94,12 @@ class PostObjectMutation {
 		}
 
 		if ( isset( $input['parentId'] ) ) {
-			$insert_post_args['post_parent'] = Utils::get_database_id_from_id( $input['parentId'] );
+			// An empty string means no parent, the same as 0.
+			$insert_post_args['post_parent'] = '' === $input['parentId'] ? 0 : DataSource::get_database_id_from_id( $input['parentId'], \WPGraphQL::get_app_context(), 'post' );
+
+			if ( false === $insert_post_args['post_parent'] ) {
+				throw new UserError( esc_html__( 'The parent ID is not a valid ID', 'wp-graphql' ) );
+			}
 		}
 
 		if ( isset( $input['menuOrder'] ) ) {
@@ -309,10 +318,10 @@ class PostObjectMutation {
 							 */
 							if ( ! empty( $node['id'] ) ) {
 								if ( ! absint( $node['id'] ) ) {
-									$id_parts = Relay::fromGlobalId( $node['id'] );
+									$term_id = DataSource::get_node_id_from_global_id( $node['id'], \WPGraphQL::get_app_context(), 'term' );
 
-									if ( ! empty( $id_parts['id'] ) ) {
-										$term_exists = get_term_by( 'id', absint( $id_parts['id'] ), $tax_object->name );
+									if ( ! empty( $term_id ) ) {
+										$term_exists = get_term_by( 'id', absint( $term_id ), $tax_object->name );
 										if ( isset( $term_exists->term_id ) ) {
 											$terms_to_connect[] = $term_exists->term_id;
 										}

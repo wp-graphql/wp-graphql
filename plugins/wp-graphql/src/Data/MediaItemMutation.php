@@ -2,9 +2,10 @@
 
 namespace WPGraphQL\Data;
 
+use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
-use WPGraphQL\Utils\Utils;
+use WPGraphQL\Data\DataSource;
 use WP_Post_Type;
 
 /**
@@ -23,6 +24,7 @@ class MediaItemMutation {
 	 * @param array<string,mixed>|false $file             The mediaItem (attachment) file, or false when updating an existing mediaItem
 	 *
 	 * @return array<string,mixed>
+	 * @throws \GraphQL\Error\UserError If authorId or parentId is not a valid ID for a user or a post.
 	 */
 	public static function prepare_media_item( array $input, WP_Post_Type $post_type_object, string $mutation_name, $file ) {
 		$insert_post_args = [];
@@ -68,7 +70,11 @@ class MediaItemMutation {
 		}
 
 		if ( ! empty( $input['authorId'] ) ) {
-			$insert_post_args['post_author'] = Utils::get_database_id_from_id( $input['authorId'] );
+			$insert_post_args['post_author'] = DataSource::get_database_id_from_id( $input['authorId'], \WPGraphQL::get_app_context(), 'user' );
+
+			if ( false === $insert_post_args['post_author'] ) {
+				throw new UserError( esc_html__( 'The provided `authorId` is not a valid user', 'wp-graphql' ) );
+			}
 		}
 
 		if ( ! empty( $input['commentStatus'] ) ) {
@@ -96,7 +102,11 @@ class MediaItemMutation {
 		}
 
 		if ( ! empty( $input['parentId'] ) ) {
-			$insert_post_args['post_parent'] = Utils::get_database_id_from_id( $input['parentId'] );
+			$insert_post_args['post_parent'] = DataSource::get_database_id_from_id( $input['parentId'], \WPGraphQL::get_app_context(), 'post' );
+
+			if ( false === $insert_post_args['post_parent'] ) {
+				throw new UserError( esc_html__( 'The parent ID is not a valid ID', 'wp-graphql' ) );
+			}
 		}
 
 		/**

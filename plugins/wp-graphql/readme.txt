@@ -88,6 +88,8 @@ Learn more about how [Appsero collects and uses this data](https://appsero.com/p
 
 **Query fields now return `null` for a global ID of the wrong kind of object.** Fields such as `comment(id:)`, `post(id:)`, `user(id:)` and `menu(id:)` used to read only the number in a global ID, so a post's ID passed to `comment(id:)` returned the comment with the same number. They now return `null` for it, the same as for an ID that points at nothing. IDs WPGraphQL returned for that kind of object keep working, including older formats like `nav_menu_item:<id>` for menu items, and so does `idType: DATABASE_ID`. `theme(id:)` and `userRole(id:)` also return `null` for a malformed ID, where they used to return an error. If a client builds global IDs itself, check that it uses the `id` WPGraphQL returned. Details: https://github.com/wp-graphql/wp-graphql/issues/4788.
 
+**Mutations now return an error for an ID of the wrong kind of object.** Inputs that take an ID, such as the `id` of the object to update or delete, `authorId`, `parentId` and a comment's `parent`, used to read only the number in a global ID, so a user's ID passed as `parentId` set the parent to the post with the same number. They now return an error and change nothing, and so does a malformed ID, which used to move a post or comment to the top level. Database IDs and IDs WPGraphQL returned for the right kind of object keep working, and `0` or an empty string still clears a post's parent.
+
 = 2.29.0 =
 
 **Share Usage Data moved to GraphQL → Settings → Data Sharing.** Your choice carries over, and the same data is shared, except that the copy sent to https://telemetry.wpgraphql.com no longer includes this site's admin email address or an administrator's name.
