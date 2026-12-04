@@ -1,6 +1,6 @@
 {
   "plugin": "wp-graphql",
-  "generatedAt": "2026-10-20T23:00:58.131Z",
+  "generatedAt": "2026-12-04T23:40:10.268Z",
   "count": 4,
   "hooks": [
     {
@@ -74,7 +74,7 @@
       "emitter": "apply_filters_deprecated",
       "enclosingSymbol": "Deprecated::filters()",
       "file": "plugins/wp-graphql/src/Deprecated.php",
-      "line": 63,
+      "line": 64,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "",
@@ -114,7 +114,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Deprecated.php",
-          "line": 63,
+          "line": 64,
           "symbol": "Deprecated::filters()",
           "emitter": "apply_filters_deprecated"
         }
@@ -123,7 +123,7 @@
       "sourceLocations": [
         {
           "file": "plugins/wp-graphql/src/Deprecated.php",
-          "line": 63
+          "line": 64
         }
       ],
       "occurrences": 1
@@ -139,7 +139,7 @@
       "emitter": "apply_filters_deprecated",
       "enclosingSymbol": "Deprecated::menu_item_connected_object()",
       "file": "plugins/wp-graphql/src/Deprecated.php",
-      "line": 165,
+      "line": 166,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "",
@@ -194,7 +194,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Deprecated.php",
-          "line": 165,
+          "line": 166,
           "symbol": "Deprecated::menu_item_connected_object()",
           "emitter": "apply_filters_deprecated"
         }
@@ -203,7 +203,7 @@
       "sourceLocations": [
         {
           "file": "plugins/wp-graphql/src/Deprecated.php",
-          "line": 165
+          "line": 166
         }
       ],
       "occurrences": 1
@@ -219,7 +219,7 @@
       "emitter": "apply_filters_deprecated",
       "enclosingSymbol": "Deprecated::filters()",
       "file": "plugins/wp-graphql/src/Deprecated.php",
-      "line": 91,
+      "line": 92,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "",
@@ -269,7 +269,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Deprecated.php",
-          "line": 91,
+          "line": 92,
           "symbol": "Deprecated::filters()",
           "emitter": "apply_filters_deprecated"
         }
@@ -278,7 +278,7 @@
       "sourceLocations": [
         {
           "file": "plugins/wp-graphql/src/Deprecated.php",
-          "line": 91
+          "line": 92
         }
       ],
       "occurrences": 1

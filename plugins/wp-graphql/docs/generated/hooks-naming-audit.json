@@ -1,6 +1,6 @@
 {
   "plugin": "wp-graphql",
-  "generatedAt": "2026-11-19T23:37:17.184Z",
+  "generatedAt": "2026-12-04T23:40:10.268Z",
   "audit": {
     "rules": {
       "allowedPrefixes": [
@@ -260,7 +260,7 @@
         "hook": "init_graphql_type_registry",
         "kind": "action",
         "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-        "line": 300,
+        "line": 301,
         "code": "deprecated_prefix",
         "severity": "warning",
         "message": "Hook name uses deprecated prefix \"init_graphql_\".",
@@ -270,7 +270,7 @@
         "hook": "init_graphql_type_registry",
         "kind": "action",
         "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-        "line": 300,
+        "line": 301,
         "code": "nonstandard_prefix",
         "severity": "warning",
         "message": "Hook name does not use the expected WPGraphQL namespace prefix.",

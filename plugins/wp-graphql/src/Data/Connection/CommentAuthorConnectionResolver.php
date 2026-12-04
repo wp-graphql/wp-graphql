@@ -9,7 +9,7 @@ namespace WPGraphQL\Data\Connection;
  * author fields), so a person who left several comments appears once per comment.
  *
  * @package WPGraphQL\Data\Connection
- * @since x-release-please-version
+ * @since 2.31.0
  */
 class CommentAuthorConnectionResolver extends CommentConnectionResolver {
 

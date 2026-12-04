@@ -909,7 +909,7 @@ class DataSource {
 	 *
 	 * @return ?string The decoded ID, or null if the global ID is malformed or loads a different kind of object.
 	 * @throws \GraphQL\Error\UserError If no loader is registered for $loader_key.
-	 * @since x-release-please-version
+	 * @since 2.31.0
 	 */
 	public static function get_node_id_from_global_id( string $global_id, AppContext $context, string $loader_key ): ?string {
 		$parts = Utils::decode_global_id( $global_id );

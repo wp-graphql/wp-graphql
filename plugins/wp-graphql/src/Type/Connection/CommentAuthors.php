@@ -8,7 +8,7 @@ use WPGraphQL\Data\Connection\CommentAuthorConnectionResolver;
  * Registers RootQuery connections to CommentAuthor.
  *
  * @package WPGraphQL\Type\Connection
- * @since x-release-please-version
+ * @since 2.31.0
  */
 class CommentAuthors {
 
@@ -17,7 +17,7 @@ class CommentAuthors {
 	 *
 	 * @return void
 	 * @throws \Exception
-	 * @since x-release-please-version
+	 * @since 2.31.0
 	 */
 	public static function register_connections() {
 		// Reuse the comment connection args, except userId: a CommentAuthor never has a user account.

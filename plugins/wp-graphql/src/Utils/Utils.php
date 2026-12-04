@@ -343,7 +343,7 @@ class Utils {
 	 * @param string $global_id The global ID.
 	 *
 	 * @return ?array{type:string,id:string}
-	 * @since x-release-please-version
+	 * @since 2.31.0
 	 */
 	public static function decode_global_id( string $global_id ): ?array {
 		$parts = Relay::fromGlobalId( $global_id );
