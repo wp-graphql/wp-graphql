@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.6.1](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-smart-cache/v2.6.0...wp-graphql-smart-cache/v2.6.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.26.2 to 2.28.0 in /plugins/wp-graphql-smart-cache in the wp-graphql-smart-cache-composer-dev-minor-patch group ([#4744](https://github.com/wp-graphql/wp-graphql/issues/4744)) ([d93c609](https://github.com/wp-graphql/wp-graphql/commit/d93c609ffe49ea4ab00991a43a00ae45734eb570))
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.28.0 to 2.29.0 in /plugins/wp-graphql-smart-cache in the wp-graphql-smart-cache-composer-dev-minor-patch group ([#4766](https://github.com/wp-graphql/wp-graphql/issues/4766)) ([47fedb2](https://github.com/wp-graphql/wp-graphql/commit/47fedb24f4fb0f45c557f65fcb3ff6e0bc0ea18c))
+* **smart-cache:** show persisted query save failures in the response's debug output ([#4742](https://github.com/wp-graphql/wp-graphql/issues/4742)) ([a08c039](https://github.com/wp-graphql/wp-graphql/commit/a08c03913b29373c52bb9d8b2e71745d51225205))
+
 ## [2.6.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-smart-cache/v2.5.0...wp-graphql-smart-cache/v2.6.0) (2026-11-20)
 
 
