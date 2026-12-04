@@ -41,7 +41,7 @@ No description available.
 
 ## Source
 
-- [`plugins/wp-graphql/src/Deprecated.php:91`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Deprecated.php#L91)
+- [`plugins/wp-graphql/src/Deprecated.php:92`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Deprecated.php#L92)
 
 ```php
 apply_filters_deprecated(
@@ -55,4 +55,4 @@ apply_filters_deprecated(
 
 ## Related
 
-- `Deprecated::filters()` in [`plugins/wp-graphql/src/Deprecated.php:91`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Deprecated.php#L91)
+- `Deprecated::filters()` in [`plugins/wp-graphql/src/Deprecated.php:92`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Deprecated.php#L92)

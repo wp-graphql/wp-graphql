@@ -1,6 +1,6 @@
 {
   "plugin": "wp-graphql",
-  "generatedAt": "2026-12-04T00:12:03.200Z",
+  "generatedAt": "2026-12-04T23:40:10.268Z",
   "stats": {
     "totalHooks": 291,
     "actions": 64,
@@ -224,14 +224,14 @@
         "type": "naming_convention",
         "hook": "init_graphql_type_registry",
         "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-        "line": 300,
+        "line": 301,
         "message": "deprecated_prefix: Hook name uses deprecated prefix \"init_graphql_\"."
       },
       {
         "type": "naming_convention",
         "hook": "init_graphql_type_registry",
         "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-        "line": 300,
+        "line": 301,
         "message": "nonstandard_prefix: Hook name does not use the expected WPGraphQL namespace prefix."
       },
       {
@@ -1565,7 +1565,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "Model::wrap_fields()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 493,
+      "line": 490,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Hook that fires after the data is returned for the field",
@@ -1625,7 +1625,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 493,
+          "line": 490,
           "symbol": "Model::wrap_fields()",
           "emitter": "do_action"
         }
@@ -3950,7 +3950,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::get_visibility()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 366,
+      "line": 363,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter to determine if the data should be considered private or not",
@@ -4005,7 +4005,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 366,
+          "line": 363,
           "symbol": "Model::get_visibility()",
           "emitter": "apply_filters"
         }
@@ -5007,7 +5007,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "TypeRegistry::get_excluded_connections()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 1924,
+      "line": 1926,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the list of GraphQL connections to excluded from the registry.",
@@ -5037,7 +5037,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 1924,
+          "line": 1926,
           "symbol": "TypeRegistry::get_excluded_connections()",
           "emitter": "apply_filters"
         }
@@ -5055,7 +5055,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "TypeRegistry::get_excluded_mutations()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 1951,
+      "line": 1953,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the list of GraphQL mutations to excluded from the registry.",
@@ -5085,7 +5085,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 1951,
+          "line": 1953,
           "symbol": "TypeRegistry::get_excluded_mutations()",
           "emitter": "apply_filters"
         }
@@ -5103,7 +5103,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "TypeRegistry::get_excluded_types()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 1896,
+      "line": 1898,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the list of GraphQL types to exclude from the schema. Note: using this filter directly will NOT remove the type from being referenced as a possible interface or a union type. To remove a GraphQL from the schema **entirely**, please use deregister_graphql_type();",
@@ -5133,7 +5133,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 1896,
+          "line": 1898,
           "symbol": "TypeRegistry::get_excluded_types()",
           "emitter": "apply_filters"
         }
@@ -6052,7 +6052,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "TypeRegistry::get_type()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 1055,
+      "line": 1057,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the type before it is loaded into the registry.",
@@ -6087,7 +6087,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 1055,
+          "line": 1057,
           "symbol": "TypeRegistry::get_type()",
           "emitter": "apply_filters"
         }
@@ -6153,7 +6153,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::html_entity_decode()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 690,
+      "line": 687,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Determine whether html_entity_decode should be applied to the string",
@@ -6198,7 +6198,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 690,
+          "line": 687,
           "symbol": "Model::html_entity_decode()",
           "emitter": "apply_filters"
         }
@@ -6792,7 +6792,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "TypeRegistry::get_introspection_keys()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 940,
+      "line": 942,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the keys that are prepared for introspection.",
@@ -6822,7 +6822,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 940,
+          "line": 942,
           "symbol": "TypeRegistry::get_introspection_keys()",
           "emitter": "apply_filters"
         }
@@ -7669,7 +7669,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::current_user_can_access_field()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 592,
+      "line": 589,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Capability to check required for the field",
@@ -7729,7 +7729,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 592,
+          "line": 589,
           "symbol": "Model::current_user_can_access_field()",
           "emitter": "apply_filters"
         }
@@ -7800,7 +7800,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::prepare_fields()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 663,
+      "line": 660,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the array of fields for the Model before the object is hydrated with it",
@@ -7855,7 +7855,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 663,
+          "line": 660,
           "symbol": "Model::prepare_fields()",
           "emitter": "apply_filters"
         }
@@ -8208,7 +8208,7 @@
       "emitter": "apply_filters_deprecated",
       "enclosingSymbol": "Deprecated::filters()",
       "file": "plugins/wp-graphql/src/Deprecated.php",
-      "line": 63,
+      "line": 64,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "",
@@ -8248,7 +8248,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Deprecated.php",
-          "line": 63,
+          "line": 64,
           "symbol": "Deprecated::filters()",
           "emitter": "apply_filters_deprecated"
         }
@@ -8266,7 +8266,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::get_visibility()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 392,
+      "line": 389,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the visibility name to be returned",
@@ -8316,7 +8316,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 392,
+          "line": 389,
           "symbol": "Model::get_visibility()",
           "emitter": "apply_filters"
         }
@@ -9309,7 +9309,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::get_visibility()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 342,
+      "line": 339,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter to short circuit default is_private check for the model. This is expensive in some cases so this filter lets you prevent this from running by returning a true or false value.",
@@ -9364,7 +9364,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 342,
+          "line": 339,
           "symbol": "Model::get_visibility()",
           "emitter": "apply_filters"
         }
@@ -10029,7 +10029,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::wrap_fields()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 471,
+      "line": 468,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter to short circuit the callback for any field on a type. Returning anything other than null will stop the callback for the field from executing, and will return your data or execute your callback instead.",
@@ -10089,7 +10089,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 471,
+          "line": 468,
           "symbol": "Model::wrap_fields()",
           "emitter": "apply_filters"
         }
@@ -11125,7 +11125,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "TypeRegistry::init_type_registry()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 321,
+      "line": 322,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Fire an action as the type registry is initialized. This executes before the `graphql_register_types` action to allow for earlier hooking",
@@ -11155,7 +11155,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 321,
+          "line": 322,
           "symbol": "TypeRegistry::init_type_registry()",
           "emitter": "do_action"
         }
@@ -11221,7 +11221,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "TypeRegistry::init_type_registry()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 722,
+      "line": 724,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Fire an action as the type registry is initialized. This executes before the `graphql_register_types` action to allow for earlier hooking",
@@ -11251,7 +11251,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 722,
+          "line": 724,
           "symbol": "TypeRegistry::init_type_registry()",
           "emitter": "do_action"
         }
@@ -11491,7 +11491,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "TypeRegistry::init_type_registry()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 732,
+      "line": 734,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Fire an action as the type registry is initialized. This executes during the `graphql_register_types` action to allow for earlier hooking",
@@ -11521,7 +11521,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 732,
+          "line": 734,
           "symbol": "TypeRegistry::init_type_registry()",
           "emitter": "do_action"
         }
@@ -11959,7 +11959,7 @@
       "emitter": "apply_filters_deprecated",
       "enclosingSymbol": "Deprecated::menu_item_connected_object()",
       "file": "plugins/wp-graphql/src/Deprecated.php",
-      "line": 165,
+      "line": 166,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "",
@@ -12014,7 +12014,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Deprecated.php",
-          "line": 165,
+          "line": 166,
           "symbol": "Deprecated::menu_item_connected_object()",
           "emitter": "apply_filters_deprecated"
         }
@@ -12468,7 +12468,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::get_visibility()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 325,
+      "line": 322,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter for the capability to check against for restricted data",
@@ -12523,7 +12523,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 325,
+          "line": 322,
           "symbol": "Model::get_visibility()",
           "emitter": "apply_filters"
         }
@@ -12541,7 +12541,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::prepare_field()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 548,
+      "line": 545,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the data returned by the default callback for the field",
@@ -12601,7 +12601,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 548,
+          "line": 545,
           "symbol": "Model::prepare_field()",
           "emitter": "apply_filters"
         }
@@ -12619,7 +12619,7 @@
       "emitter": "apply_filters_deprecated",
       "enclosingSymbol": "Deprecated::filters()",
       "file": "plugins/wp-graphql/src/Deprecated.php",
-      "line": 91,
+      "line": 92,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "",
@@ -12669,7 +12669,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Deprecated.php",
-          "line": 91,
+          "line": 92,
           "symbol": "Deprecated::filters()",
           "emitter": "apply_filters_deprecated"
         }
@@ -16143,7 +16143,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "TypeRegistry::init()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 300,
+      "line": 301,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Fire an action as the Type registry is being initiated.",
@@ -16173,7 +16173,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 300,
+          "line": 301,
           "symbol": "TypeRegistry::init()",
           "emitter": "do_action"
         }
@@ -16917,13 +16917,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17001,13 +17001,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17085,13 +17085,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17169,13 +17169,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17253,13 +17253,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17337,13 +17337,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17361,7 +17361,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "RootQuery::register_type()",
       "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-      "line": 116,
+      "line": 117,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "",
@@ -17421,13 +17421,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17445,7 +17445,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "RootQuery::register_type()",
       "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-      "line": 133,
+      "line": 134,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "",
@@ -17505,13 +17505,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }

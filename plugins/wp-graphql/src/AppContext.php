@@ -265,7 +265,7 @@ class AppContext {
 	 *
 	 * @param string $key The name of the loader.
 	 *
-	 * @since x-release-please-version
+	 * @since 2.31.0
 	 */
 	public function has_loader( string $key ): bool {
 		// @todo: Remove the isset() when `graphql_data_loaders` is removed.
