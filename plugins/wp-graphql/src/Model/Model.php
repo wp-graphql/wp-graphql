@@ -4,6 +4,7 @@ namespace WPGraphQL\Model;
 
 use Exception;
 use GraphQLRelay\Relay;
+use WPGraphQL\Utils\Utils;
 
 /**
  * Class Model - Abstract class for modeling data for all core types
@@ -152,17 +153,13 @@ abstract class Model {
 			throw new \LogicException( esc_html( sprintf( '%s does not have a global ID.', static::class ) ) );
 		}
 
-		$parts = Relay::fromGlobalId( $global_id );
+		$parts = Utils::decode_global_id( $global_id );
 
-		// substr() returns false rather than '' on PHP 7.4 when a part is empty.
-		$type = (string) $parts['type'];
-		$id   = (string) $parts['id'];
-
-		if ( static::$global_id_type !== $type || '' === $id ) {
+		if ( null === $parts || static::$global_id_type !== $parts['type'] ) {
 			return null;
 		}
 
-		return $id;
+		return $parts['id'];
 	}
 
 	/**

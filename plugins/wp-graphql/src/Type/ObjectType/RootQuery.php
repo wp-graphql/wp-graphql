@@ -209,7 +209,7 @@ class RootQuery {
 										if ( ! isset( $id_components['id'] ) || ! absint( $id_components['id'] ) ) {
 											throw new UserError( esc_html__( 'The ID input is invalid', 'wp-graphql' ) );
 										}
-										$id = absint( $id_components['id'] );
+										$id = absint( DataSource::get_node_id_from_global_id( $args['id'], $context, 'comment' ) );
 
 										break;
 								}
@@ -273,7 +273,10 @@ class RootQuery {
 										if ( ! isset( $id_components['id'] ) || ! absint( $id_components['id'] ) ) {
 											throw new UserError( esc_html__( 'The ID input is invalid. Make sure you set the proper idType for your input.', 'wp-graphql' ) );
 										}
-										$post_id = absint( $id_components['id'] );
+										$post_id = absint( DataSource::get_node_id_from_global_id( $args['id'], $context, 'post' ) );
+										if ( ! $post_id ) {
+											return null;
+										}
 										break;
 								}
 
@@ -338,10 +341,7 @@ class RootQuery {
 										break;
 									case 'id':
 									default:
-										$id_parts = Relay::fromGlobalId( $args['id'] );
-										if ( isset( $id_parts['id'] ) ) {
-											$id = $id_parts['id'];
-										}
+										$id = DataSource::get_node_id_from_global_id( $args['id'], $context, 'post_type' );
 								}
 
 								return ! empty( $id ) ? $context->get_loader( 'post_type' )->load_deferred( $id ) : null;
@@ -381,10 +381,7 @@ class RootQuery {
 										break;
 									case 'id':
 									default:
-										$id_parts = Relay::fromGlobalId( $args['id'] );
-										if ( isset( $id_parts['id'] ) ) {
-											$id = $id_parts['id'];
-										}
+										$id = DataSource::get_node_id_from_global_id( $args['id'], $context, 'taxonomy' );
 								}
 
 								return ! empty( $id ) ? $context->get_loader( 'taxonomy' )->load_deferred( $id ) : null;
@@ -496,7 +493,7 @@ class RootQuery {
 										if ( ! isset( $id_components['id'] ) || ! absint( $id_components['id'] ) ) {
 											throw new UserError( esc_html__( 'The ID input is invalid', 'wp-graphql' ) );
 										}
-										$id = absint( $id_components['id'] );
+										$id = absint( DataSource::get_node_id_from_global_id( $args['id'], $context, 'term' ) );
 
 										break;
 								}
@@ -537,7 +534,7 @@ class RootQuery {
 										if ( ! isset( $id_components['id'] ) || ! absint( $id_components['id'] ) ) {
 											throw new UserError( esc_html__( 'The ID input is invalid', 'wp-graphql' ) );
 										}
-										$id = absint( $id_components['id'] );
+										$id = absint( DataSource::get_node_id_from_global_id( $args['id'], $context, 'post' ) );
 
 										break;
 								}
@@ -561,9 +558,9 @@ class RootQuery {
 								],
 							],
 							'resolve'     => static function ( $source, array $args, AppContext $context ) {
-								$id_components = Relay::fromGlobalId( $args['id'] );
+								$id = DataSource::get_node_id_from_global_id( $args['id'], $context, 'plugin' );
 
-								return ! empty( $id_components['id'] ) ? $context->get_loader( 'plugin' )->load_deferred( $id_components['id'] ) : null;
+								return null !== $id ? $context->get_loader( 'plugin' )->load_deferred( $id ) : null;
 							},
 						],
 						'termNode'    => [
@@ -633,7 +630,7 @@ class RootQuery {
 										if ( ! isset( $id_components['id'] ) || ! absint( $id_components['id'] ) ) {
 											throw new UserError( esc_html__( 'The ID input is invalid', 'wp-graphql' ) );
 										}
-										$term_id = absint( $id_components['id'] );
+										$term_id = absint( DataSource::get_node_id_from_global_id( $args['id'], $context, 'term' ) );
 										break;
 								}
 
@@ -655,10 +652,11 @@ class RootQuery {
 									},
 								],
 							],
-							'resolve'     => static function ( $source, array $args ) {
-								$id_components = Relay::fromGlobalId( $args['id'] );
+							'resolve'     => static function ( $source, array $args, AppContext $context ) {
+								$stylesheet = DataSource::get_node_id_from_global_id( $args['id'], $context, 'theme' );
 
-								return DataSource::resolve_theme( $id_components['id'] );
+								// wp_get_theme() falls back to the active theme when it isn't given a stylesheet.
+								return null !== $stylesheet ? DataSource::resolve_theme( $stylesheet ) : null;
 							},
 						],
 						'user'        => [
@@ -724,8 +722,7 @@ class RootQuery {
 										break;
 									case 'id':
 									default:
-										$id_components = Relay::fromGlobalId( $args['id'] );
-										$id            = absint( $id_components['id'] );
+										$id = absint( DataSource::get_node_id_from_global_id( $args['id'], $context, 'user' ) );
 										break;
 								}
 
@@ -747,10 +744,10 @@ class RootQuery {
 									},
 								],
 							],
-							'resolve'     => static function ( $source, array $args ) {
-								$id_components = Relay::fromGlobalId( $args['id'] );
+							'resolve'     => static function ( $source, array $args, AppContext $context ) {
+								$name = DataSource::get_node_id_from_global_id( $args['id'], $context, 'user_role' );
 
-								return DataSource::resolve_user_role( $id_components['id'] );
+								return null !== $name ? DataSource::resolve_user_role( $name ) : null;
 							},
 						],
 						'viewer'      => [
@@ -863,7 +860,10 @@ class RootQuery {
 								if ( ! isset( $id_components['id'] ) || ! absint( $id_components['id'] ) ) {
 									throw new UserError( esc_html__( 'The ID input is invalid. Make sure you set the proper idType for your input.', 'wp-graphql' ) );
 								}
-								$post_id = absint( $id_components['id'] );
+								$post_id = absint( DataSource::get_node_id_from_global_id( $args['id'], $context, 'post' ) );
+								if ( ! $post_id ) {
+									return null;
+								}
 								break;
 						}
 
@@ -968,7 +968,7 @@ class RootQuery {
 								if ( ! isset( $id_components['id'] ) || ! absint( $id_components['id'] ) ) {
 									throw new UserError( esc_html__( 'The ID input is invalid', 'wp-graphql' ) );
 								}
-								$term_id = absint( $id_components['id'] );
+								$term_id = absint( DataSource::get_node_id_from_global_id( $args['id'], $context, 'term' ) );
 								break;
 						}
 
