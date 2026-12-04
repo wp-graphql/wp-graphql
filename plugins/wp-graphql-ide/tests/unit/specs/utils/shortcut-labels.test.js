@@ -1,5 +1,3 @@
-/* eslint-env browser, jest */
-
 // `displayShortcut` from `@wordpress/keycodes` resolves the platform
 // each call by reading `navigator.platform`. We swap it per test and
 // re-import `shortcut-labels` inside `jest.isolateModules` so the

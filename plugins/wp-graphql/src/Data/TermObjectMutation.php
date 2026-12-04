@@ -41,7 +41,8 @@ class TermObjectMutation {
 			$insert_args['name'] = $input['name'];
 		}
 
-		if ( ! empty( $input['description'] ) ) {
+		// An empty description is a value to save, so a term's description can be cleared.
+		if ( isset( $input['description'] ) ) {
 			$insert_args['description'] = $input['description'];
 		}
 
@@ -126,7 +127,7 @@ class TermObjectMutation {
 	 *
 	 * @return void
 	 *
-	 * @since x-release-please-version
+	 * @since 2.27.0
 	 */
 	public static function update_additional_term_object_data( int $term_id, array $input, WP_Taxonomy $taxonomy, string $mutation_name, AppContext $context, ResolveInfo $info ) {
 
@@ -143,7 +144,7 @@ class TermObjectMutation {
 		 * @param \GraphQL\Type\Definition\ResolveInfo $info          The ResolveInfo passed down to all resolvers
 		 *
 		 * @hookGroup models
-		 * @since x-release-please-version
+		 * @since 2.27.0
 		 */
 		do_action( 'graphql_term_object_mutation_update_additional_data', $term_id, $input, $taxonomy, $mutation_name, $context, $info );
 	}

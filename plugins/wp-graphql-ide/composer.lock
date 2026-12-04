@@ -117,16 +117,16 @@
         },
         {
             "name": "axepress/wp-graphql-stubs",
-            "version": "v2.25.0",
+            "version": "v2.29.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/AxeWP/wp-graphql-stubs.git",
-                "reference": "c53643fec3fa65b5ad85049dfa21c2de2b859547"
+                "reference": "94aed47407ab1e6bd952e8bab450107e4586cfec"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/AxeWP/wp-graphql-stubs/zipball/c53643fec3fa65b5ad85049dfa21c2de2b859547",
-                "reference": "c53643fec3fa65b5ad85049dfa21c2de2b859547",
+                "url": "https://api.github.com/repos/AxeWP/wp-graphql-stubs/zipball/94aed47407ab1e6bd952e8bab450107e4586cfec",
+                "reference": "94aed47407ab1e6bd952e8bab450107e4586cfec",
                 "shasum": ""
             },
             "require": {
@@ -158,7 +158,7 @@
             ],
             "support": {
                 "issues": "https://github.com/AxeWP/wp-graphql-stubs/issues",
-                "source": "https://github.com/AxeWP/wp-graphql-stubs/tree/v2.25.0"
+                "source": "https://github.com/AxeWP/wp-graphql-stubs/tree/v2.29.0"
             },
             "funding": [
                 {
@@ -166,7 +166,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-21T04:27:50+00:00"
+            "time": "2026-11-21T06:52:42+00:00"
         },
         {
             "name": "behat/gherkin",
@@ -2433,11 +2433,11 @@
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.3.2",
+            "version": "2.3.7",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/18bc23a0682f08591529377d271b5c4dfe9ed1dd",
-                "reference": "18bc23a0682f08591529377d271b5c4dfe9ed1dd",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/90c91c2498849ab8cc4e873864bbf1cb2bf6ea12",
+                "reference": "90c91c2498849ab8cc4e873864bbf1cb2bf6ea12",
                 "shasum": ""
             },
             "require": {
@@ -2493,7 +2493,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-24T11:36:00+00:00"
+            "time": "2026-11-19T10:31:11+00:00"
         },
         {
             "name": "phpstan/phpstan-deprecation-rules",

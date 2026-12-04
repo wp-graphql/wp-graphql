@@ -1,5 +1,3 @@
-/* eslint-env browser, jest */
-
 import { parse } from 'graphql';
 import { findCursorPath } from '../../../../plugins/query-composer-panel/src/utils';
 

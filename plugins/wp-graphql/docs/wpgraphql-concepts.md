@@ -23,6 +23,16 @@ In WordPress, IDs are not truly unique. There can be a Post with ID `1`, a User 
 
 From PHP, each model's static `to_global_id()` method builds the same ID, so you don't need to know which type it encodes. For example, `\WPGraphQL\Model\Post::to_global_id( 1 )` returns `cG9zdDox`, and `\WPGraphQL\Model\Menu::to_global_id( 3 )` encodes the `term` type that menus use.
 
+`from_global_id()` goes the other way, and only accepts the model's own type. Use it when a field or mutation takes a global ID for one kind of object, so an ID of another kind is rejected instead of being read as a database ID:
+
+```php
+\WPGraphQL\Model\Post::from_global_id( 'cG9zdDox' );    // '1'
+\WPGraphQL\Model\Comment::from_global_id( 'cG9zdDox' ); // null, it's a post's ID
+\WPGraphQL\Model\Post::from_global_id( 'not-an-id' );   // null
+```
+
+It returns a string, so cast it (for example with `absint()`) when you need a database ID. Models that share a type accept each other's IDs, since the ID can't tell them apart: `\WPGraphQL\Model\MenuItem::from_global_id()` accepts a post's ID.
+
 WPGraphQL allows for a global ID to be passed to the root `node` field, like so:
 
 ```graphql

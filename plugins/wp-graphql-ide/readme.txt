@@ -1,9 +1,9 @@
 === WPGraphQL IDE ===
 Contributors: jasonbahl, joefusco
 Tags: headless, decoupled, graphql, devtools
-Requires at least: 6.1
+Requires at least: 6.6
 Tested up to: 7.0
-Stable tag: 5.8.1
+Stable tag: 5.10.0
 Requires PHP: 7.4
 License: GPL-3.0
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -93,7 +93,7 @@ Open an issue at [github.com/wp-graphql/wp-graphql](https://github.com/wp-graphq
 
 = How does WPGraphQL IDE handle privacy and telemetry? =
 
-WPGraphQL IDE uses the [Appsero SDK](https://appsero.com/privacy-policy) to collect telemetry data **only after user consent**. This helps improve the plugin while respecting user privacy. When telemetry is enabled, the same payloads are also mirrored to WPGraphQL-operated infrastructure at https://telemetry.wpgraphql.com. You can opt out at any time under **GraphQL → Settings → IDE Settings**. Sharing usage data doesn't sign anyone up for email. Email updates about security releases and breaking changes are a separate opt-in in the same place.
+WPGraphQL IDE uses the [Appsero SDK](https://appsero.com/privacy-policy) to collect telemetry data **only after user consent**. This helps improve the plugin while respecting user privacy. When telemetry is enabled, a copy of each payload, without this site's admin email address and an administrator's name, is also sent to WPGraphQL-operated infrastructure at https://telemetry.wpgraphql.com. You can opt out at any time under **GraphQL → Settings → IDE Settings**. Sharing usage data doesn't sign anyone up for email.
 
 == Privacy Policy ==
 
@@ -103,9 +103,9 @@ Appsero SDK **does not gather any data by default.** The SDK only starts gatheri
 
 You can stop sharing at any time by unchecking **Share Usage Data** under **GraphQL → Settings → IDE Settings**. Opting out stops all further check-ins, including the copies sent to https://telemetry.wpgraphql.com. When you opt out, one final request records the opt-out with Appsero (and its copy at https://telemetry.wpgraphql.com). It includes a hashed identifier for your site, but no site details.
 
-When you opt in, each telemetry request is sent to Appsero and a duplicate is sent in a non-blocking request to WPGraphQL-operated infrastructure at https://telemetry.wpgraphql.com (the same categories of data as described for Appsero below).
+When you opt in, each telemetry request is sent to Appsero and a duplicate is sent in a non-blocking request to WPGraphQL-operated infrastructure at https://telemetry.wpgraphql.com (the same categories of data as described for Appsero below, except this site's admin email address and an administrator's name, which the copy leaves out). If you deactivate the plugin from the Plugins screen while opted in, a feedback form may ask why; submitting it sends that reason with the same categories of site details as a regular check-in. If you have not opted in, deactivation skips the form and sends nothing.
 
-Sharing usage data doesn't sign anyone up for email, even though the usage data includes this site's admin email address and an administrator's name. To get emails about security releases and breaking changes, check **Email Updates** under **GraphQL → Settings → IDE Settings** and save. That sends the address you enter (prefilled with the email address of your account), this site's URL and the plugin version to https://telemetry.wpgraphql.com, which emails the address a confirmation link. Nothing is subscribed until the link is clicked. It's a separate choice from usage data, and works whether or not usage data is shared. Unchecking the box sends nothing and doesn't unsubscribe the address. To unsubscribe, use the link in any of the emails.
+Sharing usage data doesn't sign anyone up for email, even though the usage data sent to Appsero includes this site's admin email address and an administrator's name.
 
 Learn more about how [Appsero collects and uses this data](https://appsero.com/privacy-policy/).
 
@@ -117,12 +117,39 @@ Learn more about how [Appsero collects and uses this data](https://appsero.com/p
 
 == Upgrade Notice ==
 
+= 5.11.0 =
+**WPGraphQL IDE now requires WordPress 6.6.** It has needed 6.6 since 4.1.0, because it uses parts of WordPress's JavaScript packages that older versions don't include, so on WordPress 6.5 and earlier the IDE page stays blank. The plugin's stated minimum now matches, and WordPress won't install or update it below 6.6. If you're on an older WordPress, update WordPress, or deactivate the IDE and use the GraphiQL IDE bundled with WPGraphQL or an external GraphQL client. Your GraphQL API keeps working either way.
+
 = 5.0.0 =
 Major rebuild on `@wordpress/components` + CodeMirror 6. Saved-document storage moves to WPGraphQL Smart Cache's `graphql_document` post type (install Smart Cache to keep Saved Queries / Document Settings / share links). Three render modes (admin page / drawer / public endpoint). Full breaking-change list and 4.x → 5.0 migration guide in `UPGRADE-5.0.md` (bundled with the plugin) — most user data (open tabs, query history) auto-migrates on first load.
 
 WPGraphQL IDE follows Semver versioning. Breaking changes will be documented in the Upgrade Notice section above.
 
 == Changelog ==
+
+= 5.10.0 =
+
+**New Features**
+
+* **deps:** bump the npm-prod-minor-patch group across 1 directory with 6 updates ([#4715](https://github.com/wp-graphql/wp-graphql/issues/4715))
+* leave the admin email and an administrator's name out of the usage data copy sent to telemetry.wpgraphql.com ([#4707](https://github.com/wp-graphql/wp-graphql/issues/4707))
+
+**Bug Fixes**
+
+* **deps-dev:** bump @wordpress/e2e-test-utils-playwright from 2.1.0 to 3.0.0 ([#4688](https://github.com/wp-graphql/wp-graphql/issues/4688))
+* **deps-dev:** bump the npm-dev-minor-patch group across 1 directory with 8 updates ([#4714](https://github.com/wp-graphql/wp-graphql/issues/4714))
+* **deps-dev:** bump the wp-graphql-ide-composer-dev-minor-patch group in /plugins/wp-graphql-ide with 2 updates ([#4681](https://github.com/wp-graphql/wp-graphql/issues/4681))
+* **deps-dev:** bump the wp-graphql-ide-composer-dev-minor-patch group in /plugins/wp-graphql-ide with 2 updates ([#4720](https://github.com/wp-graphql/wp-graphql/issues/4720))
+
+= 5.9.0 =
+
+**New Features**
+
+* **deps:** bump the npm-prod-minor-patch group across 1 directory with 6 updates ([#4634](https://github.com/wp-graphql/wp-graphql/issues/4634))
+
+**Bug Fixes**
+
+* only show deactivation feedback when usage tracking is opted in ([#4655](https://github.com/wp-graphql/wp-graphql/issues/4655))
 
 = 5.8.1 =
 

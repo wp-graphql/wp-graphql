@@ -1,4 +1,3 @@
-/* eslint-env browser, jest */
 import {
 	getDocuments,
 	createDocument,

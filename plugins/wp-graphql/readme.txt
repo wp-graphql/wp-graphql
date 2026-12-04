@@ -4,7 +4,7 @@ Tags: GraphQL, Headless, REST API, Decoupled, React
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.26.2
+Stable tag: 2.29.0
 License: GPL-3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Author: WPGraphQL, WordPress.org
@@ -59,7 +59,7 @@ Yes! WPGraphQL works with any client that can make HTTP requests to the GraphQL 
 You can join the WPGraphQL [Discord community](https://discord.gg/AGVBqqyaUY) for support, discussions, and announcements.
 
 = How does WPGraphQL handle privacy and telemetry? =
-WPGraphQL uses the [Appsero SDK](https://appsero.com/privacy-policy) to collect telemetry data **only after user consent**. This helps improve the plugin while respecting user privacy. When telemetry is enabled, the same payloads are also mirrored to WPGraphQL-operated infrastructure at https://telemetry.wpgraphql.com. You can opt out at any time under **GraphQL → Settings**. Sharing usage data doesn't sign anyone up for email. Email updates about security releases and breaking changes are a separate opt-in in the same place.
+WPGraphQL uses the [Appsero SDK](https://appsero.com/privacy-policy) to collect telemetry data **only after user consent**. This helps improve the plugin while respecting user privacy. When telemetry is enabled, a copy of each payload, without this site's admin email address and an administrator's name, is also sent to WPGraphQL-operated infrastructure at https://telemetry.wpgraphql.com. You can opt out at any time under **GraphQL → Settings → Data Sharing**. Sharing usage data doesn't sign anyone up for email. Email updates are a separate choice on the same tab.
 
 == Privacy Policy ==
 
@@ -67,11 +67,13 @@ WPGraphQL uses [Appsero](https://appsero.com) SDK to collect some telemetry data
 
 Appsero SDK **does not gather any data by default.** The SDK starts gathering basic telemetry data **only when a user allows it via the admin notice**.
 
-You can stop sharing at any time by unchecking **Share Usage Data** under **GraphQL → Settings**. Opting out stops all further check-ins, including the copies sent to https://telemetry.wpgraphql.com. When you opt out, one final request records the opt-out with Appsero (and its copy at https://telemetry.wpgraphql.com). It includes a hashed identifier for your site, but no site details.
+You can stop sharing at any time by unchecking **Share usage data with the WPGraphQL team** next to **WPGraphQL** under **GraphQL → Settings → Data Sharing**. Opting out stops all further check-ins, including the copies sent to https://telemetry.wpgraphql.com. When you opt out, one final request records the opt-out with Appsero (and its copy at https://telemetry.wpgraphql.com). It includes a hashed identifier for your site, but no site details.
 
-When you opt in, each telemetry request is sent to Appsero and a duplicate is sent in a non-blocking request to WPGraphQL-operated infrastructure at https://telemetry.wpgraphql.com (the same categories of data as described for Appsero below).
+When you opt in, each telemetry request is sent to Appsero and a duplicate is sent in a non-blocking request to WPGraphQL-operated infrastructure at https://telemetry.wpgraphql.com (the same categories of data as described for Appsero below, except this site's admin email address and an administrator's name, which the copy leaves out). If you deactivate the plugin from the Plugins screen while opted in, a feedback form may ask why; submitting it sends that reason with the same categories of site details as a regular check-in. If you have not opted in, deactivation skips the form and sends nothing.
 
-Sharing usage data doesn't sign anyone up for email, even though the usage data includes this site's admin email address and an administrator's name. To get emails about security releases and breaking changes, check **Email Updates** under **GraphQL → Settings** and save. That sends the address you enter (prefilled with the email address of your account), this site's URL and the plugin version to https://telemetry.wpgraphql.com, which emails the address a confirmation link. Nothing is subscribed until the link is clicked. It's a separate choice from usage data, and works whether or not usage data is shared. Unchecking the box sends nothing and doesn't unsubscribe the address. To unsubscribe, use the link in any of the emails.
+Sharing usage data doesn't sign anyone up for email, even though the usage data sent to Appsero includes this site's admin email address and an administrator's name.
+
+Email updates about security releases and breaking changes, along with occasional product news, are a separate choice, also under **GraphQL → Settings → Data Sharing**. Checking **Email me about security releases, breaking changes and occasional product news in WPGraphQL** and saving sends the address you enter, this site's URL and the WPGraphQL version to https://telemetry.wpgraphql.com, which emails a confirmation link to that address unless it's already subscribed. Nothing is subscribed until the link is clicked. The site keeps a record of the address and when the confirmation was requested until you uncheck the box. Unchecking it doesn't unsubscribe the address; use the unsubscribe link in any of the emails.
 
 Learn more about how [Appsero collects and uses this data](https://appsero.com/privacy-policy/).
 
@@ -81,6 +83,22 @@ Learn more about how [Appsero collects and uses this data](https://appsero.com/p
 2. WPGraphQL settings — configure the GraphQL endpoint, batch queries, query depth limiting, debug mode, and more.
 
 == Upgrade Notice ==
+
+= 2.29.0 =
+
+**Share Usage Data moved to GraphQL → Settings → Data Sharing.** Your choice carries over, and the same data is shared, except that the copy sent to https://telemetry.wpgraphql.com no longer includes this site's admin email address or an administrator's name.
+
+**`updateMediaItem` no longer resets fields left out of the input.** Updating a media item without a `description` used to erase it, and updating it without a `status` reset the status to `inherit`, so a private media item stopped being private. Fields that are left out or `null` now keep their stored values. An empty string now clears `caption`, `description` and `altText`, where it used to be ignored, so check any client that sends empty strings for fields it doesn't mean to change.
+
+**Post and term mutations now save empty values.** An empty string for a post's `title`, `content`, `excerpt` or `password`, a `0` for `menuOrder` or `parentId`, and an empty `description` on term mutations are now saved, where they used to be ignored. This makes it possible to clear these fields, remove a post's password and move a page back to the top level. A title or content of `"0"` is also saved now. Fields that are left out or `null` still keep their stored values, so check any client that sends empty strings or zeros for fields it doesn't mean to change.
+
+= 2.28.0 =
+
+**Fields now see the right post, term or user as the current object.** Values that depend on the current object, such as some SEO, template, block and gallery output, now come from the node a field is selected under, including in lists, where they could come from a different node before. After updating, purge cached GraphQL responses (WPGraphQL Smart Cache, your CDN and your front end) so the corrected values appear. If you have custom resolvers that read the current post with functions like `get_the_ID()` or `is_singular()` in root fields or in Deferred callbacks, check them against https://www.wpgraphql.com/docs/node-context/. Details: https://github.com/wp-graphql/wp-graphql/issues/4572.
+
+= 2.27.1 =
+
+**Posts in custom statuses that aren't public now need `edit_others_posts` to read.** A post in a status a plugin registers with `'public' => false`, such as an editorial workflow status, now returns its content only to its author and to users who can edit other users' posts, the same way WordPress treats drafts and pending posts. Other users who can edit posts still see that the post exists, with its title, slug, link and status, but not its content, as they do for someone else's draft. The same applies to posts left in a status that is no longer registered. If your site relies on the old behavior, the `graphql_restricted_data_cap` filter can change the capability these posts require.
 
 = 2.26.2 =
 
@@ -373,6 +391,55 @@ The `uri` field was non-null on some Types in the Schema but has been changed to
 Composer dependencies are no longer versioned in Github. Recommended install source is WordPress.org or using Composer to get the code from Packagist.org or WPackagist.org.
 
 == Changelog ==
+
+= 2.29.0 =
+
+**New Features**
+
+* add a Data Sharing settings tab for usage data opt-ins ([#4697](https://github.com/wp-graphql/wp-graphql/issues/4697))
+* add email updates to the Data Sharing tab and its opt-in notice ([#4708](https://github.com/wp-graphql/wp-graphql/issues/4708))
+* add TypeRegistry::has_registered_field() to check a field name before a type is built ([#4728](https://github.com/wp-graphql/wp-graphql/issues/4728))
+* **deps:** bump the npm-prod-minor-patch group across 1 directory with 6 updates ([#4715](https://github.com/wp-graphql/wp-graphql/issues/4715))
+* leave the admin email and an administrator's name out of the usage data copy sent to telemetry.wpgraphql.com ([#4707](https://github.com/wp-graphql/wp-graphql/issues/4707))
+
+**Bug Fixes**
+
+* **deps-dev:** bump @wordpress/babel-preset-default from 8.56.0 to 9.0.0 ([#4689](https://github.com/wp-graphql/wp-graphql/issues/4689))
+* **deps-dev:** bump phpstan/phpstan from 2.3.4 to 2.3.5 in /plugins/wp-graphql in the wp-graphql-composer-dev-minor-patch group ([#4718](https://github.com/wp-graphql/wp-graphql/issues/4718))
+* **deps-dev:** bump the npm-dev-minor-patch group across 1 directory with 8 updates ([#4714](https://github.com/wp-graphql/wp-graphql/issues/4714))
+* **deps-dev:** bump the wp-graphql-composer-dev-minor-patch group in /plugins/wp-graphql with 2 updates ([#4684](https://github.com/wp-graphql/wp-graphql/issues/4684))
+* **mutations:** handle failed and disabled password reset emails ([#4680](https://github.com/wp-graphql/wp-graphql/issues/4680))
+* **mutations:** save empty values in post and term mutations ([#4679](https://github.com/wp-graphql/wp-graphql/issues/4679))
+* **mutations:** stop updateMediaItem erasing fields left out of the input ([#4678](https://github.com/wp-graphql/wp-graphql/issues/4678))
+* say that email updates include occasional product news ([#4733](https://github.com/wp-graphql/wp-graphql/issues/4733))
+* stop calling descriptions that name a PHP function ([#4717](https://github.com/wp-graphql/wp-graphql/issues/4717))
+* stop escaping quotes in settings section descriptions ([#4699](https://github.com/wp-graphql/wp-graphql/issues/4699))
+* translate the Extensions page descriptions and Smart Cache setting labels ([#4730](https://github.com/wp-graphql/wp-graphql/issues/4730))
+
+= 2.28.0 =
+
+**New Features**
+
+* give resolvers the right current post, term or user, and restore global state afterward ([#4575](https://github.com/wp-graphql/wp-graphql/issues/4575))
+
+= 2.27.1 =
+
+**Bug Fixes**
+
+* require edit_others_posts to read other users' posts in any non-public status ([#4702](https://github.com/wp-graphql/wp-graphql/issues/4702))
+
+= 2.27.0 =
+
+**New Features**
+
+* add hasPublishedContent user connection arg and deprecate hasPublishedPosts ([#4612](https://github.com/wp-graphql/wp-graphql/issues/4612))
+* **mutations:** add graphql_term_object_mutation_update_additional_data action ([#4623](https://github.com/wp-graphql/wp-graphql/issues/4623))
+* preview the post format from the preview context ([#4617](https://github.com/wp-graphql/wp-graphql/issues/4617))
+
+**Bug Fixes**
+
+* **mutations:** pass updateComment as the mutation name when updating a comment ([#4625](https://github.com/wp-graphql/wp-graphql/issues/4625))
+* only show deactivation feedback when usage tracking is opted in ([#4655](https://github.com/wp-graphql/wp-graphql/issues/4655))
 
 = 2.26.2 =
 

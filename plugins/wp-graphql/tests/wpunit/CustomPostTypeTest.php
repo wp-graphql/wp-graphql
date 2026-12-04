@@ -49,6 +49,10 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	public function tearDown(): void {
+		if ( post_type_exists( 'kind_4761' ) ) {
+			unregister_post_type( 'kind_4761' );
+			flush_rewrite_rules( true );
+		}
 		unregister_post_type( 'cpt_test_cpt' );
 		unregister_taxonomy( 'cpt_test_tax' );
 		$this->clearSchema();
@@ -1338,6 +1342,324 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertTrue( $actual['data']['withUnionKinds']['nodes'][1]['isTypeOne'] );
 
 		unregister_post_type( 'with_union_kind' );
+	}
+
+	/**
+	 * A post type with a GraphQL name but without show_in_graphql never gets the
+	 * default GraphQL args. Resolving its type name must not warn about the missing
+	 * graphql_kind property.
+	 */
+	public function testResolveTypeNameWithoutDefaultGraphqlArgs() {
+		$post_type = register_post_type(
+			'no_gql_args_4761',
+			[
+				'show_in_graphql'     => false,
+				'graphql_single_name' => 'NoGraphqlArgs4761',
+			]
+		);
+		set_error_handler(
+			static function ( $severity, $message, $file, $line ) {
+				throw new \ErrorException( $message, 0, $severity, $file, $line );
+			}
+		);
+		try {
+			$this->assertSame(
+				'NoGraphqlArgs4761',
+				\WPGraphQL\Registry\Utils\PostObject::resolve_type_name( $post_type, null )
+			);
+		} finally {
+			restore_error_handler();
+			unregister_post_type( 'no_gql_args_4761' );
+		}
+	}
+
+	/**
+	 * Registers two concrete types for the shared-interface regression tests.
+	 *
+	 * @param string   $kind GraphQL kind of the post type.
+	 * @param callable $resolve_type Callback resolving the concrete type.
+	 * @return int[] Published post IDs, in child-type order.
+	 */
+	private function registerAbstractPostType( $kind, $resolve_type ) {
+		register_post_type(
+			'kind_4761',
+			[
+				'public'               => true,
+				'show_in_graphql'      => true,
+				'graphql_single_name'  => 'Kind4761',
+				'graphql_plural_name'  => 'Kinds4761',
+				'graphql_kind'         => $kind,
+				'graphql_resolve_type' => $resolve_type,
+				'graphql_union_types'  => [ 'Kind4761One', 'Kind4761Two' ],
+			]
+		);
+
+		$ids = [];
+		foreach ( [ 'Kind4761One', 'Kind4761Two' ] as $name ) {
+			register_graphql_object_type(
+				$name,
+				[
+					'eagerlyLoadType' => true,
+					'interfaces'      => 'interface' === $kind ? [ 'Kind4761' ] : [ 'ContentNode', 'Previewable', 'MenuItemLinkable' ],
+					'fields'          => [
+						'kindName' => [ 'type' => 'String' ],
+					],
+				]
+			);
+			$ids[] = $this->factory()->post->create(
+				[
+					'post_type'   => 'kind_4761',
+					'post_status' => 'publish',
+					'post_title'  => $name,
+					'meta_input'  => [ 'child_type' => $name ],
+				]
+			);
+		}
+		$this->clearSchema();
+
+		return $ids;
+	}
+
+	/**
+	 * Every combination of post type kind, shared-interface root field, and callback return value.
+	 *
+	 * @return array<string,array{string,string,bool}>
+	 */
+	public function abstractPostTypeQueryProvider(): array {
+		$cases = [];
+		foreach ( [ 'interface', 'union' ] as $kind ) {
+			foreach ( [ 'node', 'contentNode', 'contentNodes', 'nodeByUri' ] as $field ) {
+				foreach ( [ false, true ] as $as_string ) {
+					$cases[ $kind . '-' . $field . ( $as_string ? '-string' : '-object' ) ] = [ $kind, $field, $as_string ];
+				}
+			}
+		}
+		return $cases;
+	}
+
+	/**
+	 * Regression test for #4761: interface and union post types resolve to the concrete
+	 * type their graphql_resolve_type callback picks through node, contentNode,
+	 * contentNodes and nodeByUri, and the callback receives the request context and info.
+	 *
+	 * @dataProvider abstractPostTypeQueryProvider
+	 * @param string $kind Post type kind.
+	 * @param string $field Shared-interface query field.
+	 * @param bool   $as_string Whether the callback returns a name instead of an object.
+	 */
+	public function testAbstractPostTypeThroughSharedInterfaces( $kind, $field, $as_string ) {
+		$permalink_structure = get_option( 'permalink_structure' );
+		try {
+			$this->set_permalink_structure( '/%year%/%monthnum%/%day%/%postname%/' );
+			$ids = $this->registerAbstractPostType(
+				$kind,
+				function ( $post, $context, $info ) use ( $as_string ) {
+					$this->assertInstanceOf( \WPGraphQL\AppContext::class, $context );
+					$this->assertInstanceOf( \GraphQL\Type\Definition\ResolveInfo::class, $info );
+					$name = get_post_meta( $post->databaseId, 'child_type', true );
+					return $as_string ? $name : WPGraphQL::get_type_registry()->get_type( $name );
+				}
+			);
+			flush_rewrite_rules( true );
+
+			foreach ( $ids as $index => $id ) {
+				switch ( $field ) {
+					case 'node':
+						$query = '{ node(id:"' . \GraphQLRelay\Relay::toGlobalId( 'post', (string) $id ) . '") { __typename } }';
+						break;
+					case 'contentNode':
+						$query = '{ contentNode(id:"' . $id . '", idType:DATABASE_ID) { __typename } }';
+						break;
+					case 'contentNodes':
+						$query = '{ contentNodes(where:{contentTypes:[KIND_4761], in:[' . $id . ']}) { nodes { __typename } } }';
+						break;
+					case 'nodeByUri':
+						$query = '{ nodeByUri(uri:"' . wp_make_link_relative( get_permalink( $id ) ) . '") { __typename } }';
+						break;
+				}
+				$actual = $this->graphql( [ 'query' => $query ] );
+				$this->assertArrayNotHasKey( 'errors', $actual );
+				$node = 'contentNodes' === $field ? $actual['data'][ $field ]['nodes'][0] : $actual['data'][ $field ];
+				$this->assertSame( [ 'Kind4761One', 'Kind4761Two' ][ $index ], $node['__typename'] );
+			}
+		} finally {
+			$this->set_permalink_structure( $permalink_structure );
+			$this->clearSchema();
+		}
+	}
+
+	/**
+	 * Regression test for #4761: a menu item linked to an interface post type resolves
+	 * its connected node to the concrete type.
+	 */
+	public function testAbstractPostTypeThroughMenuItemLinkable() {
+		$ids     = $this->registerAbstractPostType( 'interface', $this->resolve_type() );
+		$menu_id = wp_create_nav_menu( 'Kind 4761 menu' );
+		try {
+			wp_set_current_user( $this->admin );
+			$item_id = wp_update_nav_menu_item(
+				$menu_id,
+				0,
+				[
+					'menu-item-object-id' => $ids[0],
+					'menu-item-object'    => 'kind_4761',
+					'menu-item-status'    => 'publish',
+					'menu-item-type'      => 'post_type',
+				]
+			);
+			$actual  = $this->graphql( [ 'query' => '{ menuItem(id:"' . $item_id . '", idType:DATABASE_ID) { connectedNode { node { __typename } } } }' ] );
+			$this->assertArrayNotHasKey( 'errors', $actual );
+			$this->assertSame( 'Kind4761One', $actual['data']['menuItem']['connectedNode']['node']['__typename'] );
+		} finally {
+			wp_delete_nav_menu( $menu_id );
+		}
+	}
+
+	/**
+	 * Regression test for #4761: the Previewable interface resolves an interface post
+	 * type to the concrete type.
+	 */
+	public function testAbstractPostTypeThroughPreviewable() {
+		$ids = $this->registerAbstractPostType( 'interface', $this->resolve_type() );
+		WPGraphQL::get_schema();
+		$type = WPGraphQL::get_type_registry()->get_type( 'Previewable' );
+		// No schema field returns Previewable, so exercise its registered resolver directly.
+		$actual = $type->resolveType(
+			new \WPGraphQL\Model\Post( get_post( $ids[0] ) ),
+			new \WPGraphQL\AppContext(),
+			$this->createMock( \GraphQL\Type\Definition\ResolveInfo::class )
+		);
+		$this->assertInstanceOf( \GraphQL\Type\Definition\ObjectType::class, $actual );
+		$this->assertSame( 'Kind4761One', $actual->name );
+	}
+
+	/**
+	 * The GraphQL kinds a post type can use to pick its concrete type at runtime.
+	 *
+	 * @return array<string,array{string}>
+	 */
+	public function abstractPostTypeKindProvider(): array {
+		return [
+			'interface' => [ 'interface' ],
+			'union'     => [ 'union' ],
+		];
+	}
+
+	/**
+	 * Regression test for #4761: a preview of an interface or union post type resolves
+	 * to the same concrete type as the post it previews, through contentNode(asPreview:)
+	 * and through node(id:) with the preview's own ID. The callback receives the preview
+	 * revision, as it does through the post type's own fields, and reads the post's meta
+	 * from it.
+	 *
+	 * @dataProvider abstractPostTypeKindProvider
+	 *
+	 * @param string $kind Post type kind.
+	 */
+	public function testAbstractPostTypePreviewResolvesConcreteType( $kind ) {
+		$received_revision = [];
+		$ids               = $this->registerAbstractPostType(
+			$kind,
+			static function ( $post ) use ( &$received_revision ) {
+				$received_revision[] = $post->isRevision;
+				$name                = get_post_meta( $post->databaseId, 'child_type', true );
+				return WPGraphQL::get_type_registry()->get_type( $name );
+			}
+		);
+
+		// Preview the second post, so falling back to a default type can't pass by accident.
+		$preview_id = $this->factory()->post->create(
+			[
+				'post_status' => 'inherit',
+				'post_title'  => 'Preview of Kind4761Two',
+				'post_type'   => 'revision',
+				'post_parent' => $ids[1],
+				'post_name'   => $ids[1] . '-autosave-v1',
+				'post_author' => $this->admin,
+			]
+		);
+
+		wp_set_current_user( $this->admin );
+
+		$actual = $this->graphql(
+			[
+				'query'     => '
+					query ($id: ID!, $previewId: ID!) {
+						contentNode(id: $id, idType: DATABASE_ID, asPreview: true) {
+							__typename
+							isPreview
+						}
+						node(id: $previewId) {
+							__typename
+						}
+					}
+				',
+				'variables' => [
+					'id'        => $ids[1],
+					'previewId' => \GraphQLRelay\Relay::toGlobalId( 'post', (string) $preview_id ),
+				],
+			]
+		);
+
+		$this->assertArrayNotHasKey( 'errors', $actual );
+		$this->assertTrue( $actual['data']['contentNode']['isPreview'] );
+		$this->assertSame( 'Kind4761Two', $actual['data']['contentNode']['__typename'] );
+		$this->assertSame( 'Kind4761Two', $actual['data']['node']['__typename'] );
+		$this->assertContains( true, $received_revision );
+	}
+
+	/**
+	 * Plugins that already patch around #4761 with filters, with and without a callback result.
+	 *
+	 * @return array<string,array{string,bool}>
+	 */
+	public function abstractPostTypeFilterProvider(): array {
+		return [
+			'null callback with node filter'      => [ 'node', true ],
+			'node filter overrides callback'      => [ 'node', false ],
+			'interface filter overrides callback' => [ 'contentNode', false ],
+		];
+	}
+
+	/**
+	 * Plugins that patch around #4761 with the graphql_resolve_node_type or
+	 * graphql_interface_resolve_type filters still get the last word on the type.
+	 *
+	 * @dataProvider abstractPostTypeFilterProvider
+	 * @param string $field Query field.
+	 * @param bool   $null_callback Whether the post type callback returns null.
+	 */
+	public function testAbstractPostTypeFiltersStillOverride( $field, $null_callback ) {
+		$ids    = $this->registerAbstractPostType(
+			'interface',
+			static function () use ( $null_callback ) {
+				return $null_callback ? null : WPGraphQL::get_type_registry()->get_type( 'Kind4761One' );
+			}
+		);
+		$hook   = 'node' === $field ? 'graphql_resolve_node_type' : 'graphql_interface_resolve_type';
+		$seen   = [];
+		$filter = static function ( $type, $post ) use ( &$seen, $field ) {
+			if ( $post instanceof \WPGraphQL\Model\Post && 'kind_4761' === $post->post_type ) {
+				$seen[] = $type;
+				return 'node' === $field ? 'Kind4761Two' : WPGraphQL::get_type_registry()->get_type( 'Kind4761Two' );
+			}
+			return $type;
+		};
+		add_filter( $hook, $filter, 10, 2 );
+		try {
+			$query  = 'node' === $field
+				? '{ node(id:"' . \GraphQLRelay\Relay::toGlobalId( 'post', (string) $ids[0] ) . '") { __typename } }'
+				: '{ contentNode(id:"' . $ids[0] . '", idType:DATABASE_ID) { __typename } }';
+			$actual = $this->graphql( [ 'query' => $query ] );
+			$this->assertArrayNotHasKey( 'errors', $actual );
+			$this->assertSame( 'Kind4761Two', $actual['data'][ $field ]['__typename'] );
+			$this->assertNotEmpty( $seen );
+			if ( $null_callback ) {
+				$this->assertSame( [ 'Kind4761' ], $seen );
+			}
+		} finally {
+			remove_filter( $hook, $filter, 10 );
+		}
 	}
 
 	public function resolve_type() {

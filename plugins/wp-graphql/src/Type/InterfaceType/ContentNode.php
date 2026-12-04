@@ -7,6 +7,7 @@ use WPGraphQL\Data\Connection\EnqueuedScriptsConnectionResolver;
 use WPGraphQL\Data\Connection\EnqueuedStylesheetConnectionResolver;
 use WPGraphQL\Model\Post;
 use WPGraphQL\Registry\TypeRegistry;
+use WPGraphQL\Registry\Utils\PostObject;
 use WPGraphQL\Type\Connection\EnqueuedAssets;
 
 class ContentNode {
@@ -71,7 +72,7 @@ class ContentNode {
 						},
 					],
 				],
-				'resolveType' => static function ( Post $post ) use ( $type_registry ) {
+				'resolveType' => static function ( Post $post, $context = null, $info = null ) use ( $type_registry ) {
 
 					/**
 					 * The resolveType callback is used at runtime to determine what Type an object
@@ -92,9 +93,10 @@ class ContentNode {
 					}
 
 					$post_type_object = ! empty( $post_type ) ? get_post_type_object( $post_type ) : null;
+					$type_name        = PostObject::resolve_type_name( $post_type_object, $post, $context, $info );
 
-					if ( isset( $post_type_object->graphql_single_name ) ) {
-						$type = $type_registry->get_type( $post_type_object->graphql_single_name );
+					if ( null !== $type_name ) {
+						$type = $type_registry->get_type( $type_name );
 					}
 
 					return ! empty( $type ) ? $type : null;

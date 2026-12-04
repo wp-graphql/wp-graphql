@@ -382,6 +382,10 @@ Filters let your code modify a value as it passes through WPGraphQL — the sche
 
   Capability to check required for the field
 
+- [`graphql_model_node_context_globals`](/filters/graphql_model_node_context_globals)
+
+  Filters the globals saved before a model is set up as the current object, and restored when resolution leaves it.
+
 - [`graphql_model_prepare_fields`](/filters/graphql_model_prepare_fields)
 
   Filter the array of fields for the Model before the object is hydrated with it
@@ -719,6 +723,10 @@ Filters let your code modify a value as it passes through WPGraphQL — the sche
 - [`graphql_allowed_settings_by_group`](/filters/graphql_allowed_settings_by_group)
 
   Filter the $allowed_settings_by_group to allow enabling or disabling groups in the GraphQL Schema.
+
+- [`graphql_email_updates_endpoint`](/filters/graphql_email_updates_endpoint)
+
+  Filters the URL of the telemetry service endpoint that email update confirmation requests are sent to.
 
 - [`graphql_enable_graphiql`](/filters/graphql_enable_graphiql)
 

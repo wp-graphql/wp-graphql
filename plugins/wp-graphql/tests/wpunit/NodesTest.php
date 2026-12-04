@@ -452,7 +452,10 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 */
 	public function testCommentAuthorQuery() {
 
+		// A comment author is only visible where its comment is, and a comment needs a
+		// published post to be visible.
 		$comment_args = [
+			'comment_post_ID'      => $this->factory->post->create( [ 'post_status' => 'publish' ] ),
 			'comment_author_email' => 'yoyoyo@wpgraphql.com',
 			'comment_author'       => 'Test Author',
 			'comment_author_url'   => 'wpgraphql.com',

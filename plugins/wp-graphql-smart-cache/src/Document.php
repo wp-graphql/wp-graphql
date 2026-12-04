@@ -10,6 +10,9 @@ namespace WPGraphQL\SmartCache;
 use GraphQL\Server\OperationParams;
 use WPGraphQL\SmartCache\Admin\Settings;
 use GraphQL\Error\SyntaxError;
+use GraphQL\Language\AST\DocumentNode;
+use GraphQL\Language\AST\NodeKind;
+use GraphQL\Language\Visitor;
 use GraphQL\Server\RequestError;
 
 class Document {
@@ -28,6 +31,34 @@ class Document {
 	const GRAPHQL_NAME               = 'graphqlDocument';
 
 	/**
+	 * Literal arguments mode: queries with values written into their arguments are saved as usual.
+	 *
+	 * @since 2.6.0
+	 */
+	const LITERAL_ARGUMENTS_OFF = 'off';
+
+	/**
+	 * Literal arguments mode: such queries are saved, with a debug message naming the arguments.
+	 *
+	 * @since 2.6.0
+	 */
+	const LITERAL_ARGUMENTS_WARN = 'warn';
+
+	/**
+	 * Literal arguments mode: such queries are refused, not run and not saved.
+	 *
+	 * @since 2.6.0
+	 */
+	const LITERAL_ARGUMENTS_REJECT = 'reject';
+
+	/**
+	 * The literal arguments mode used when none is set.
+	 *
+	 * @since 2.6.0
+	 */
+	const LITERAL_ARGUMENTS_DEFAULT_MODE = self::LITERAL_ARGUMENTS_OFF;
+
+	/**
 	 * Meta key recording how a document came to be stored. Documents registered by
 	 * the automatic persisted query request path carry SOURCE_AUTOMATIC so they can
 	 * be told apart from documents an authorized user created deliberately.
@@ -43,7 +74,11 @@ class Document {
 	 * executes, and only writes it to the database after the request passed
 	 * validation. Keyed by queryId.
 	 *
-	 * @var array<string,array{raw:string,normalized:string,normalized_hash:string}>
+	 * `literal_arguments` lists the arguments holding literal values, found when the
+	 * literal arguments setting is on, so the document is not saved under Reject even
+	 * if the request was only allowed to save once it ran.
+	 *
+	 * @var array<string,array{raw:string,normalized:string,normalized_hash:string,literal_arguments:string[]}>
 	 */
 	private static $pending_documents = [];
 
@@ -80,7 +115,8 @@ class Document {
 	public function init() {
 		add_filter( 'graphql_request_data', [ $this, 'graphql_query_contains_query_id_cb' ], 10, 2 );
 		add_filter( 'graphql_execute_query_params', [ $this, 'graphql_execute_query_params_cb' ], 10, 2 );
-		add_action( 'graphql_return_response', [ $this, 'persist_pending_document_cb' ], 10, 8 );
+		// Runs first, so a failed save's debug message is in the response before other filters format or redact it.
+		add_filter( 'graphql_request_results', [ $this, 'persist_pending_document_cb' ], PHP_INT_MIN, 7 );
 
 		add_action( 'post_updated', [ $this, 'after_updated_cb' ], 10, 3 );
 
@@ -341,8 +377,8 @@ class Document {
 	 *
 	 * The queryId must be the hash of the query it accompanies. A matching pair is
 	 * buffered and served to the persisted query loader for this request; it is
-	 * written to the database by persist_pending_document_cb() only after the
-	 * request passed validation. Alias names are never claimed on this path.
+	 * written to the database by persist_pending_document_cb() on graphql_request_results
+	 * only after the request passed validation. Alias names are never claimed on this path.
 	 *
 	 * @param  array $parsed_body_params Request parameters.
 	 * @param  array $request_context An array containing both body and query params.
@@ -368,11 +404,20 @@ class Document {
 				$resolved = $this->resolve_query_id( $query_id, $query );
 
 				if ( ! $resolved['post'] ) {
+					// A query already stored under its normalized hash, such as one saved in the
+					// admin, only gains this queryId as another alias when it's saved, so it isn't
+					// a new document and the literal arguments setting doesn't apply to it. The
+					// setting is checked first, so a site that leaves it Off doesn't look the query up.
+					$literal_arguments = self::LITERAL_ARGUMENTS_OFF === self::literal_arguments_mode() || self::is_stored_query( $resolved['normalized'], $resolved['normalized_hash'] )
+						? []
+						: $this->check_literal_arguments( $resolved['ast'], $query_id );
+
 					// Serve the verified document for this request; persist after validation.
 					self::$pending_documents[ $query_id ] = [
-						'raw'             => $query,
-						'normalized'      => $resolved['normalized'],
-						'normalized_hash' => $resolved['normalized_hash'],
+						'raw'               => $query,
+						'normalized'        => $resolved['normalized'],
+						'normalized_hash'   => $resolved['normalized_hash'],
+						'literal_arguments' => $literal_arguments,
 					];
 				}
 
@@ -392,6 +437,75 @@ class Document {
 		}
 
 		return $parsed_body_params;
+	}
+
+	/**
+	 * Apply the literal arguments setting to a query about to be saved automatically.
+	 *
+	 * A client that builds values into the query string (an id from the URL, a slug)
+	 * saves a new document for every value it sends. Depending on the setting, this
+	 * does nothing, adds a debug message naming the arguments, or refuses the request
+	 * so the client is told to use variables. This runs before the query executes,
+	 * and a query is stored unless it fails validation, so the warning says so.
+	 *
+	 * When automatic saving isn't allowed for this request yet, there's nothing to
+	 * refuse or warn about, but the arguments are still returned. A request can become
+	 * allowed to save while it runs, for example by logging a user in, and
+	 * persist_pending_document_cb() uses them to refuse the save under Reject.
+	 *
+	 * Warn before execution so the message is included even when validation later
+	 * prevents the save. A failed save adds its own message to the response's debug
+	 * output (`extensions.debug`) separately.
+	 *
+	 * @param \GraphQL\Language\AST\DocumentNode $ast      The parsed query.
+	 * @param string                             $query_id The queryId sent with it.
+	 *
+	 * @return string[] The arguments holding literal values, or an empty array when the setting is Off.
+	 * @throws \GraphQL\Server\RequestError When the setting is Reject and the query has literal argument values.
+	 */
+	private function check_literal_arguments( DocumentNode $ast, string $query_id ): array {
+		$mode = self::literal_arguments_mode();
+		if ( self::LITERAL_ARGUMENTS_OFF === $mode ) {
+			return [];
+		}
+
+		$arguments = self::literal_argument_names( $ast );
+		if ( empty( $arguments ) || ! self::can_auto_persist_document() ) {
+			return $arguments;
+		}
+
+		if ( self::LITERAL_ARGUMENTS_REJECT === $mode ) {
+			// Refuse up front, so the client is told why, rather than storing a document per value.
+			throw new RequestError( self::literalArgumentsMessage( $arguments ) );
+		}
+
+		graphql_debug(
+			self::literalArgumentsWarningMessage( $arguments ),
+			[
+				'type'      => 'LITERAL_ARGUMENTS',
+				'queryId'   => $query_id,
+				'arguments' => $arguments,
+			]
+		);
+
+		return $arguments;
+	}
+
+	/**
+	 * The configured literal arguments mode, or the default when it is missing or unknown.
+	 *
+	 * @return string One of the LITERAL_ARGUMENTS_* modes.
+	 *
+	 * @since 2.6.0
+	 */
+	public static function literal_arguments_mode(): string {
+		$mode = function_exists( 'get_graphql_setting' )
+			? \get_graphql_setting( 'apq_literal_arguments_mode', self::LITERAL_ARGUMENTS_DEFAULT_MODE, 'graphql_persisted_queries_section' )
+			: self::LITERAL_ARGUMENTS_DEFAULT_MODE;
+
+		$modes = [ self::LITERAL_ARGUMENTS_OFF, self::LITERAL_ARGUMENTS_WARN, self::LITERAL_ARGUMENTS_REJECT ];
+
+		return in_array( $mode, $modes, true ) ? $mode : self::LITERAL_ARGUMENTS_DEFAULT_MODE;
 	}
 
 	/**
@@ -509,25 +623,28 @@ class Document {
 	 * Persist a document buffered by graphql_query_contains_query_id_cb() once the
 	 * request that carried it has executed, and only when it passed validation.
 	 *
-	 * A response without a `data` member means graphql-php stopped at parsing or
-	 * validation (including the allow/deny document rule), so nothing is stored.
-	 * Resolver-level errors leave `data` in place and do not block persistence:
-	 * the document is bound to its hash, so storing it grants nothing.
+	 * Parsing or validation failures (including the allow/deny document rule) leave
+	 * no `data` member, so nothing is stored. Responses with accessible `data` can
+	 * still be persisted when resolvers report errors: the document is bound to its
+	 * hash, so storing it grants nothing.
 	 *
-	 * @param mixed                            $filtered_response The filtered response for the GraphQL request.
-	 * @param mixed                            $response          The response for the GraphQL request.
-	 * @param \WPGraphQL\WPSchema              $schema            The schema object for the root request.
-	 * @param ?string                          $operation         The name of the operation.
-	 * @param ?string                          $query             The query that GraphQL executed.
-	 * @param ?array<string,mixed>             $variables         Variables passed to the GraphQL query.
-	 * @param \WPGraphQL\Request               $request           Instance of the Request.
-	 * @param ?string                          $query_id          The query id that GraphQL executed.
+	 * Runs early on graphql_request_results, so a failed save can add its message to
+	 * the response's debug output (`extensions.debug`) before other filters format or
+	 * redact the response.
 	 *
-	 * @return void
+	 * @param mixed                            $response  The response filtered so far for the GraphQL request.
+	 * @param \WPGraphQL\WPSchema              $schema    The schema object for the root request.
+	 * @param ?string                          $operation The name of the operation.
+	 * @param ?string                          $query     The query that GraphQL executed.
+	 * @param ?array<string,mixed>             $variables Variables passed to the GraphQL query.
+	 * @param \WPGraphQL\Request|null          $request   Instance of the Request, when available.
+	 * @param ?string                          $query_id  The query id that GraphQL executed.
+	 *
+	 * @return mixed The response. After a failed save, its `extensions.debug` also includes the failure, when a Request is available.
 	 */
-	public function persist_pending_document_cb( $filtered_response, $response, $schema, $operation, $query, $variables, $request, $query_id ) {
+	public function persist_pending_document_cb( $response, $schema, $operation, $query, $variables, $request, $query_id ) {
 		if ( empty( self::$pending_documents ) ) {
-			return;
+			return $response;
 		}
 
 		// The request may reach this point either by queryId (graphql-php loaded the
@@ -543,7 +660,7 @@ class Document {
 		}
 
 		if ( null === $matched_id ) {
-			return;
+			return $response;
 		}
 
 		$pending = self::$pending_documents[ $matched_id ];
@@ -558,11 +675,16 @@ class Document {
 		}
 
 		if ( ! $passed_validation ) {
-			return;
+			return $response;
 		}
 
 		if ( ! self::can_auto_persist_document() ) {
-			return;
+			return $response;
+		}
+
+		// Covers a request that was only allowed to save once it ran, so it skipped the check up front.
+		if ( ! empty( $pending['literal_arguments'] ) && self::LITERAL_ARGUMENTS_REJECT === self::literal_arguments_mode() ) {
+			return $response;
 		}
 
 		try {
@@ -571,7 +693,18 @@ class Document {
 		} catch ( \Throwable $e ) {
 			// The request already executed; a failed write must not turn a successful response into an error.
 			graphql_debug( sprintf( 'Persisted query document could not be saved: %s', $e->getMessage() ), [ 'queryId' => $matched_id ] );
+
+			if ( $request instanceof \WPGraphQL\Request ) {
+				$logs = $request->debug_log->get_logs();
+				if ( is_array( $response ) ) {
+					$response['extensions']['debug'] = $logs;
+				} else {
+					$response->extensions['debug'] = $logs;
+				}
+			}
 		}
+
+		return $response;
 	}
 
 	/**
@@ -616,6 +749,20 @@ class Document {
 	}
 
 	/**
+	 * Whether the query is already stored under its normalized hash.
+	 *
+	 * @param string $normalized      The normalized query string.
+	 * @param string $normalized_hash The hash of the normalized query string.
+	 *
+	 * @return bool
+	 */
+	private static function is_stored_query( $normalized, $normalized_hash ) {
+		$post = Utils::getPostByTermName( $normalized_hash, self::TYPE_NAME, self::ALIAS_TAXONOMY_NAME );
+
+		return $post instanceof \WP_Post && self::document_holds_query( $post, $normalized, $normalized_hash );
+	}
+
+	/**
 	 * Whether a stored document holds the given query.
 	 *
 	 * A document is identified by the query it holds, not by its slug. Two documents
@@ -650,6 +797,109 @@ class Document {
 	 */
 	public static function queryIdMismatchMessage() {
 		return __( 'The provided queryId does not match the query hash. Alias names for saved GraphQL Documents can only be assigned by an authorized user.', 'wp-graphql-smart-cache' );
+	}
+
+	/**
+	 * The error returned when a query is refused for its literal argument values.
+	 *
+	 * @param string[] $arguments The arguments holding literal values, as `field.argument`.
+	 *
+	 * @return string
+	 *
+	 * @since 2.6.0
+	 */
+	public static function literalArgumentsMessage( array $arguments = [] ) {
+		$message = __( 'This query cannot be saved as a persisted query because it has string or number values written into its arguments. Declare variables for those values and send them in "variables", so one persisted query serves every value.', 'wp-graphql-smart-cache' );
+
+		if ( empty( $arguments ) ) {
+			return $message;
+		}
+
+		// translators: %s is a comma separated list of arguments, such as "post.id, posts.first".
+		return $message . ' ' . sprintf( __( 'Arguments with written values: %s.', 'wp-graphql-smart-cache' ), implode( ', ', $arguments ) );
+	}
+
+	/**
+	 * The debug message added when a query with literal argument values is about to be saved.
+	 *
+	 * @param string[] $arguments The arguments holding literal values, as `field.argument`.
+	 *
+	 * @return string
+	 *
+	 * @since 2.6.0
+	 */
+	public static function literalArgumentsWarningMessage( array $arguments ) {
+		// translators: %s is a comma separated list of arguments, such as "post.id, posts.first".
+		return sprintf( __( 'This query has string or number values written into its arguments (%s), and it is saved as a persisted query unless it fails validation. A client that builds values into the query saves a new query for every value. Declare variables for values that change between requests. With "Automatically saved queries with values written into their arguments" set to Reject, this query would be refused.', 'wp-graphql-smart-cache' ), implode( ', ', $arguments ) );
+	}
+
+	/**
+	 * The arguments in a document that hold string or number literals.
+	 *
+	 * Those are the values a client builds into the query string (an id, a slug),
+	 * which would store a new document for every value. Enum, boolean and null
+	 * literals come from a small fixed set, and a variable's default value is a
+	 * constant its author declared, which requests override through variables, so
+	 * neither counts. A literal nested in an input object or
+	 * a list is reported under the argument that holds it.
+	 *
+	 * @param \GraphQL\Language\AST\DocumentNode $ast The parsed document.
+	 *
+	 * @return string[] Unique `field.argument` names (`@directive.argument` for directives), in document order.
+	 */
+	private static function literal_argument_names( DocumentNode $ast ): array {
+		/** @var array<string,true> $found Argument names holding literals, as keys so each is listed once. */
+		$found = [];
+		/** @var list<string> $owners The fields and directives enclosing the current node. */
+		$owners = [];
+		/** @var list<string> $arguments The argument currently being visited, as `owner.argument`. */
+		$arguments = [];
+
+		$record = static function () use ( &$found, &$arguments ) {
+			$argument = end( $arguments );
+			if ( false !== $argument ) {
+				$found[ $argument ] = true;
+			}
+		};
+
+		Visitor::visit(
+			$ast,
+			[
+				NodeKind::VARIABLE_DEFINITION => static function () {
+					return Visitor::skipNode();
+				},
+				NodeKind::FIELD               => [
+					'enter' => static function ( $node ) use ( &$owners ) {
+						$owners[] = $node->name->value;
+					},
+					'leave' => static function () use ( &$owners ) {
+						array_pop( $owners );
+					},
+				],
+				NodeKind::DIRECTIVE           => [
+					'enter' => static function ( $node ) use ( &$owners ) {
+						$owners[] = '@' . $node->name->value;
+					},
+					'leave' => static function () use ( &$owners ) {
+						array_pop( $owners );
+					},
+				],
+				NodeKind::ARGUMENT            => [
+					'enter' => static function ( $node ) use ( &$owners, &$arguments ) {
+						$owner       = end( $owners );
+						$arguments[] = ( false !== $owner ? $owner . '.' : '' ) . $node->name->value;
+					},
+					'leave' => static function () use ( &$arguments ) {
+						array_pop( $arguments );
+					},
+				],
+				NodeKind::STRING              => $record,
+				NodeKind::INT                 => $record,
+				NodeKind::FLOAT               => $record,
+			]
+		);
+
+		return array_keys( $found );
 	}
 
 	/**
@@ -1056,6 +1306,7 @@ class Document {
 		}
 
 		if ( is_wp_error( $post_id ) ) {
+			/* translators: %s: The hash that identifies the query document. */
 			throw new RequestError( sprintf( __( 'Error save the document data for "%s"', 'wp-graphql-smart-cache' ), $normalized_hash ) );
 		}
 
