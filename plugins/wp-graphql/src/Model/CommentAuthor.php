@@ -44,7 +44,7 @@ class CommentAuthor extends Model {
 	 * itself: held, spam and trashed comments, comments on content the viewer can't see,
 	 * and anything the comment's visibility filters hide.
 	 *
-	 * @since x-release-please-version
+	 * @since 2.30.0
 	 *
 	 * @return bool
 	 */
