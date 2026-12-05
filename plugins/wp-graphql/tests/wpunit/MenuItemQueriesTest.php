@@ -264,6 +264,53 @@ class MenuItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( $child_database_id, $actual['data']['menuItem']['childItems']['nodes'][0]['databaseId'] );
 	}
 
+	/**
+	 * A menu item's global ID refetches it through node(id:), including the `nav_menu_item:<id>`
+	 * IDs menu items used to have.
+	 *
+	 * @throws \Exception
+	 */
+	public function testNodeQueryReturnsMenuItem(): void {
+		$menu_item_id = wp_update_nav_menu_item(
+			$this->menu_id,
+			0,
+			[
+				'menu-item-title'  => 'Custom link',
+				'menu-item-url'    => 'https://example.com',
+				'menu-item-status' => 'publish',
+			]
+		);
+
+		$query = '
+			query ($id: ID!) {
+				node(id: $id) {
+					__typename
+					... on MenuItem {
+						databaseId
+					}
+				}
+			}
+		';
+
+		$global_ids = [
+			\WPGraphQL\Model\MenuItem::to_global_id( $menu_item_id ),
+			\GraphQLRelay\Relay::toGlobalId( 'nav_menu_item', (string) $menu_item_id ),
+		];
+
+		foreach ( $global_ids as $global_id ) {
+			$actual = $this->graphql(
+				[
+					'query'     => $query,
+					'variables' => [ 'id' => $global_id ],
+				]
+			);
+
+			$this->assertArrayNotHasKey( 'errors', $actual, wp_json_encode( $actual ) );
+			$this->assertSame( 'MenuItem', $actual['data']['node']['__typename'] );
+			$this->assertSame( $menu_item_id, $actual['data']['node']['databaseId'] );
+		}
+	}
+
 	public function get_query() {
 		return '
 			query menuItem( $id: ID!, $idType: MenuItemNodeIdTypeEnum) {
