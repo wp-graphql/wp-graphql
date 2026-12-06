@@ -28,6 +28,7 @@ use WPGraphQL\Model\User;
 use WPGraphQL\Model\UserRole;
 use WPGraphQL\Registry\TypeRegistry;
 use WPGraphQL\Registry\Utils\PostObject;
+use WPGraphQL\Registry\Utils\TermObject;
 use WPGraphQL\Type\ObjectType\SettingGroup;
 use WPGraphQL\Utils\Utils;
 
@@ -827,7 +828,7 @@ class DataSource {
 				case $node instanceof Term:
 					/** @var \WP_Taxonomy $tax_object */
 					$tax_object = isset( $node->taxonomyName ) ? get_taxonomy( $node->taxonomyName ) : null;
-					$type       = $tax_object->graphql_single_name;
+					$type       = TermObject::resolve_type_name( $tax_object ?: null, $node, $context, $info );
 					break;
 				case $node instanceof Comment:
 					$type = 'Comment';
