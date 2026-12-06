@@ -14,7 +14,7 @@ In order to use Custom Taxonomies with WPGraphQL, you must configure the Taxonom
 | `graphql_plural_name`              | string               | No       | Camel case string with no punctuation or spaces. Needs to start with a letter (not a number)                                                                                                  |
 | `graphql_description`              | string               | No       | Custom description for the type in the GraphQL schema. If not set, will fallback to taxonomy's description, then a default description                                                        |
 | `graphql_kind`                     | string               | No       | Allows the type representing the taxonomy to be added to the graph as an object type, interface type or union type. Possible values are 'object', 'interface' or 'union'. Default is 'object' |
-| `graphql_resolve_type`             | callable             | No       | The callback used to resolve the type. Only used if "graphql_kind" is set to "union" or "interface"                                                                                           |
+| `graphql_resolve_type`             | callable             | No       | The callback that picks the GraphQL object type for each term. Only used if "graphql_kind" is set to "union" or "interface". See [Registering a Taxonomy as an Interface or Union](#registering-a-taxonomy-as-an-interface-or-union) |
 | `graphql_interfaces`               | array&lt;string&gt;  | No       | List of Interface names the type should implement. These will be applied in addition to default interfaces such as "Node"                                                                     |
 | `graphql_exclude_interfaces`       | array&lt;string&gt;  | No       | List of Interface names the type _should not_ implement. This is applied after default and custom interfaces are added                                                                        |
 | `graphql_fields`                   | array&lt;$config&gt; | No       | Array of fields to add to the Type. Applies if "graphql_kind" is "interface" or "object"                                                                                                      |
@@ -185,3 +185,86 @@ And you'd be able to query a single `documentTag` like so:
   }
 }
 ```
+
+## Registering a Taxonomy as an Interface or Union
+
+By default, a taxonomy is added to the Schema as an object type, so every term has the same fields. When terms come in different shapes, you can register the taxonomy as an interface instead, and give each shape its own object type.
+
+For example, a `location` taxonomy where each term is either a city, with a country, or a venue, with an address:
+
+```php
+add_action( 'init', function () {
+	register_taxonomy( 'location', [ 'post' ], [
+		'public'               => true,
+		'show_in_graphql'      => true,
+		'graphql_single_name'  => 'Location',
+		'graphql_plural_name'  => 'Locations',
+		'graphql_kind'         => 'interface',
+		'graphql_resolve_type' => function ( $location ) {
+			$kind = get_term_meta( $location->databaseId, 'location_kind', true );
+			$type = 'venue' === $kind ? 'Venue' : 'City';
+
+			return \WPGraphQL::get_type_registry()->get_type( $type );
+		},
+	] );
+} );
+
+add_action( 'graphql_register_types', function () {
+	register_graphql_object_type( 'City', [
+		'interfaces'      => [ 'Location' ],
+		'eagerlyLoadType' => true,
+		'fields'          => [
+			'country' => [
+				'type'    => 'String',
+				'resolve' => fn( $location ) => get_term_meta( $location->databaseId, 'country', true ),
+			],
+		],
+	] );
+
+	register_graphql_object_type( 'Venue', [
+		'interfaces'      => [ 'Location' ],
+		'eagerlyLoadType' => true,
+		'fields'          => [
+			'address' => [
+				'type'    => 'String',
+				'resolve' => fn( $location ) => get_term_meta( $location->databaseId, 'address', true ),
+			],
+		],
+	] );
+} );
+```
+
+`Location` is now an interface with the fields every term shares, like `name`, and each term resolves to `City` or `Venue`. That applies everywhere a term can be returned: the `locations` connection, and fields shared with other terms like `node`, `termNode`, `terms`, `nodeByUri` and menu items.
+
+```graphql
+{
+  nodeByUri(uri: "/location/dhaka/") {
+    __typename
+    ... on Location {
+      name
+    }
+    ... on City {
+      country
+    }
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "nodeByUri": {
+      "__typename": "City",
+      "name": "Dhaka",
+      "country": "Bangladesh"
+    }
+  }
+}
+```
+
+A few things to know about the `graphql_resolve_type` callback:
+
+- It receives the term, the request context and the field resolution info, and returns an object type or the name of one. If it returns anything else, the term can't be resolved and the query returns an error for it.
+- Each object type it returns must implement the interface, and must be registered with `eagerlyLoadType`, since no field returns it by name.
+
+To register the taxonomy as a union instead, set `graphql_kind` to `union` and list the object types it can resolve to in `graphql_union_types`. A union has no fields of its own, so each of those object types should implement `TermNode` (`'interfaces' => [ 'TermNode' ]`). Without it, the terms work through the taxonomy's own connection, but not through fields shared with other terms, like `terms` or `nodeByUri`.
