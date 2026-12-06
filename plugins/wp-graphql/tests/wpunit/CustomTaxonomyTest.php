@@ -824,6 +824,236 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'with_interface_kind' );
 	}
 
+	/**
+	 * A taxonomy with a GraphQL name but without show_in_graphql never gets the
+	 * default GraphQL args. Resolving its type name must not warn about the missing
+	 * graphql_kind property.
+	 */
+	public function testTermResolveTypeNameWithoutDefaultGraphqlArgs() {
+		register_taxonomy(
+			'no_gql_args_4784',
+			[],
+			[
+				'show_in_graphql'     => false,
+				'graphql_single_name' => 'NoGraphqlArgs4784',
+			]
+		);
+		set_error_handler(
+			static function ( $severity, $message, $file, $line ) {
+				throw new \ErrorException( $message, 0, $severity, $file, $line );
+			}
+		);
+		try {
+			$this->assertSame(
+				'NoGraphqlArgs4784',
+				\WPGraphQL\Registry\Utils\TermObject::resolve_type_name( get_taxonomy( 'no_gql_args_4784' ), null )
+			);
+		} finally {
+			restore_error_handler();
+			unregister_taxonomy( 'no_gql_args_4784' );
+		}
+	}
+
+	/**
+	 * Registers a taxonomy as an interface or union, with two concrete types and a term of each.
+	 *
+	 * @param string   $kind GraphQL kind of the taxonomy.
+	 * @param callable $resolve_type Callback resolving the concrete type.
+	 * @return int[] Term IDs, in child-type order.
+	 */
+	private function registerAbstractTaxonomy( $kind, $resolve_type ) {
+		register_taxonomy(
+			'kind_4784',
+			[ 'test_custom_tax_cpt' ],
+			[
+				'public'               => true,
+				'show_in_graphql'      => true,
+				'graphql_single_name'  => 'Kind4784',
+				'graphql_plural_name'  => 'Kinds4784',
+				'graphql_kind'         => $kind,
+				'graphql_resolve_type' => $resolve_type,
+				'graphql_union_types'  => [ 'Kind4784One', 'Kind4784Two' ],
+			]
+		);
+
+		$ids = [];
+		foreach ( [ 'Kind4784One', 'Kind4784Two' ] as $name ) {
+			register_graphql_object_type(
+				$name,
+				[
+					'eagerlyLoadType' => true,
+					'interfaces'      => 'interface' === $kind ? [ 'Kind4784' ] : [ 'TermNode', 'MenuItemLinkable' ],
+					'fields'          => [
+						'kindName' => [ 'type' => 'String' ],
+					],
+				]
+			);
+			$id = $this->factory()->term->create(
+				[
+					'taxonomy' => 'kind_4784',
+					'name'     => $name,
+				]
+			);
+			add_term_meta( $id, 'child_type', $name );
+			$ids[] = $id;
+		}
+		$this->clearSchema();
+
+		return $ids;
+	}
+
+	/**
+	 * Every combination of taxonomy kind, shared-interface root field, and callback return value.
+	 *
+	 * @return array<string,array{string,string,bool}>
+	 */
+	public function abstractTaxonomyQueryProvider(): array {
+		$cases = [];
+		foreach ( [ 'interface', 'union' ] as $kind ) {
+			foreach ( [ 'node', 'termNode', 'terms', 'nodeByUri' ] as $field ) {
+				foreach ( [ false, true ] as $as_string ) {
+					$cases[ $kind . '-' . $field . ( $as_string ? '-string' : '-object' ) ] = [ $kind, $field, $as_string ];
+				}
+			}
+		}
+		return $cases;
+	}
+
+	/**
+	 * Regression test for #4784: interface and union taxonomies resolve to the concrete
+	 * type their graphql_resolve_type callback picks through node, termNode, terms and
+	 * nodeByUri, and the callback receives the request context and info.
+	 *
+	 * @dataProvider abstractTaxonomyQueryProvider
+	 * @param string $kind Taxonomy kind.
+	 * @param string $field Shared-interface query field.
+	 * @param bool   $as_string Whether the callback returns a name instead of an object.
+	 */
+	public function testAbstractTaxonomyThroughSharedInterfaces( $kind, $field, $as_string ) {
+		$permalink_structure = get_option( 'permalink_structure' );
+		try {
+			$this->set_permalink_structure( '/%year%/%monthnum%/%day%/%postname%/' );
+			$ids = $this->registerAbstractTaxonomy(
+				$kind,
+				function ( $term, $context, $info ) use ( $as_string ) {
+					$this->assertInstanceOf( \WPGraphQL\AppContext::class, $context );
+					$this->assertInstanceOf( \GraphQL\Type\Definition\ResolveInfo::class, $info );
+					$name = get_term_meta( $term->databaseId, 'child_type', true );
+					return $as_string ? $name : WPGraphQL::get_type_registry()->get_type( $name );
+				}
+			);
+			flush_rewrite_rules( true );
+
+			foreach ( $ids as $index => $id ) {
+				switch ( $field ) {
+					case 'node':
+						$query = '{ node(id:"' . \GraphQLRelay\Relay::toGlobalId( 'term', (string) $id ) . '") { __typename } }';
+						break;
+					case 'termNode':
+						$query = '{ termNode(id:"' . $id . '", idType:DATABASE_ID, taxonomy:KIND4784) { __typename } }';
+						break;
+					case 'terms':
+						$query = '{ terms(where:{taxonomies:[KIND4784], include:[' . $id . ']}) { nodes { __typename } } }';
+						break;
+					case 'nodeByUri':
+						$query = '{ nodeByUri(uri:"' . wp_make_link_relative( get_term_link( $id ) ) . '") { __typename } }';
+						break;
+				}
+				$actual = $this->graphql( [ 'query' => $query ] );
+				$this->assertArrayNotHasKey( 'errors', $actual );
+				$node = 'terms' === $field ? $actual['data'][ $field ]['nodes'][0] : $actual['data'][ $field ];
+				$this->assertSame( [ 'Kind4784One', 'Kind4784Two' ][ $index ], $node['__typename'] );
+			}
+		} finally {
+			$this->set_permalink_structure( $permalink_structure );
+			unregister_taxonomy( 'kind_4784' );
+			$this->clearSchema();
+		}
+	}
+
+	/**
+	 * Regression test for #4784: a menu item linked to a term of an interface taxonomy
+	 * resolves its connected node to the concrete type.
+	 */
+	public function testAbstractTaxonomyThroughMenuItemLinkable() {
+		$ids     = $this->registerAbstractTaxonomy( 'interface', $this->resolve_type() );
+		$menu_id = wp_create_nav_menu( 'Kind 4784 menu' );
+		try {
+			wp_set_current_user( $this->factory()->user->create( [ 'role' => 'administrator' ] ) );
+			$item_id = wp_update_nav_menu_item(
+				$menu_id,
+				0,
+				[
+					'menu-item-object-id' => $ids[0],
+					'menu-item-object'    => 'kind_4784',
+					'menu-item-status'    => 'publish',
+					'menu-item-type'      => 'taxonomy',
+				]
+			);
+			$actual  = $this->graphql( [ 'query' => '{ menuItem(id:"' . $item_id . '", idType:DATABASE_ID) { connectedNode { node { __typename } } } }' ] );
+			$this->assertArrayNotHasKey( 'errors', $actual );
+			$this->assertSame( 'Kind4784One', $actual['data']['menuItem']['connectedNode']['node']['__typename'] );
+		} finally {
+			wp_delete_nav_menu( $menu_id );
+			unregister_taxonomy( 'kind_4784' );
+		}
+	}
+
+	/**
+	 * Plugins that already patch around #4784 with filters, with and without a callback result.
+	 *
+	 * @return array<string,array{string,bool}>
+	 */
+	public function abstractTaxonomyFilterProvider(): array {
+		return [
+			'null callback with node filter'      => [ 'node', true ],
+			'node filter overrides callback'      => [ 'node', false ],
+			'interface filter overrides callback' => [ 'termNode', false ],
+		];
+	}
+
+	/**
+	 * Plugins that patch around #4784 with the graphql_resolve_node_type or
+	 * graphql_interface_resolve_type filters still get the last word on the type.
+	 *
+	 * @dataProvider abstractTaxonomyFilterProvider
+	 * @param string $field Query field.
+	 * @param bool   $null_callback Whether the taxonomy callback returns null.
+	 */
+	public function testAbstractTaxonomyFiltersStillOverride( $field, $null_callback ) {
+		$ids    = $this->registerAbstractTaxonomy(
+			'interface',
+			static function () use ( $null_callback ) {
+				return $null_callback ? null : WPGraphQL::get_type_registry()->get_type( 'Kind4784One' );
+			}
+		);
+		$hook   = 'node' === $field ? 'graphql_resolve_node_type' : 'graphql_interface_resolve_type';
+		$seen   = [];
+		$filter = static function ( $type, $term ) use ( &$seen, $field ) {
+			if ( $term instanceof \WPGraphQL\Model\Term && 'kind_4784' === $term->taxonomyName ) {
+				$seen[] = $type;
+				return 'node' === $field ? 'Kind4784Two' : WPGraphQL::get_type_registry()->get_type( 'Kind4784Two' );
+			}
+			return $type;
+		};
+		add_filter( $hook, $filter, 10, 2 );
+		try {
+			$query  = 'node' === $field
+				? '{ node(id:"' . \GraphQLRelay\Relay::toGlobalId( 'term', (string) $ids[0] ) . '") { __typename } }'
+				: '{ termNode(id:"' . $ids[0] . '", idType:DATABASE_ID, taxonomy:KIND4784) { __typename } }';
+			$actual = $this->graphql( [ 'query' => $query ] );
+			$this->assertArrayNotHasKey( 'errors', $actual );
+			$this->assertSame( 'Kind4784Two', $actual['data'][ $field ]['__typename'] );
+			$this->assertNotEmpty( $seen );
+			if ( $null_callback ) {
+				$this->assertSame( [ 'Kind4784' ], $seen );
+			}
+		} finally {
+			remove_filter( $hook, $filter, 10 );
+			unregister_taxonomy( 'kind_4784' );
+		}
+	}
+
 	public function testRegisterTaxonomyWithUnionKind() {
 		register_taxonomy(
 			'with_union_kind',
