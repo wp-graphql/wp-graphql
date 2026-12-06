@@ -87,6 +87,41 @@ final class ConnectorCredentials {
 	}
 
 	/**
+	 * Whether an incoming value for a connector setting is an API key that
+	 * WordPress would reject, so the caller stores an empty string instead.
+	 *
+	 * This matches the REST settings endpoint: for an AI provider connector that
+	 * uses an API key, a non-empty string is checked with core's
+	 * `_wp_connectors_is_ai_api_key_valid()`, and anything other than `true`
+	 * (including `null` when the provider is not registered in the AI client)
+	 * counts as rejected. Core has no public function for this check, so this
+	 * calls that private one, and does not check when it doesn't exist.
+	 *
+	 * @param string $option_name The option name.
+	 * @param mixed  $value       The incoming value.
+	 *
+	 * @since x-release-please-version
+	 */
+	public static function is_rejected_ai_api_key( string $option_name, $value ): bool {
+		if ( ! is_string( $value ) || '' === $value || ! function_exists( 'wp_get_connectors' ) || ! function_exists( '_wp_connectors_is_ai_api_key_valid' ) ) {
+			return false;
+		}
+
+		foreach ( wp_get_connectors() as $connector_id => $connector ) {
+			$auth = $connector['authentication'] ?? null;
+
+			if ( ! is_array( $auth ) || 'ai_provider' !== ( $connector['type'] ?? null ) || 'api_key' !== ( $auth['method'] ?? null ) || ( $auth['setting_name'] ?? null ) !== $option_name ) {
+				continue;
+			}
+
+			// phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Core's private function.
+			return true !== _wp_connectors_is_ai_api_key_valid( $value, (string) $connector_id );
+		}
+
+		return false;
+	}
+
+	/**
 	 * Masks an API key in WordPress core's format: one bullet per character
 	 * except the last four, capped at 16 bullets, followed by the last four
 	 * characters.
