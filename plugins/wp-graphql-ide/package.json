@@ -68,7 +68,7 @@
 		"@graphiql/toolkit": "^0.9.1",
 		"@lezer/highlight": "^1.2.5",
 		"@wordpress/api-fetch": "^8.2.0",
-		"@wordpress/components": "^42.0.0",
+		"@wordpress/components": "^44.0.0",
 		"@wordpress/data": "^10.57.0",
 		"@wordpress/element": "^9.0.0",
 		"@wordpress/hooks": "^5.0.0",
