@@ -184,4 +184,60 @@ class AbstractPostTypeCacheInvalidationTest extends \Codeception\TestCase\WPTest
 
 		$this->assertNotEmpty( $this->collection->get( $events ) );
 	}
+
+	public function testEditingAnInterfacePostTypeEntryPurgesCachedContentNodes(): void {
+		$event_id = self::factory()->post->create(
+			[
+				'post_type'   => 'sc_event',
+				'post_status' => 'publish',
+			]
+		);
+
+		$content_nodes = $this->cache_query( '{ contentNodes(where: { contentTypes: [ SC_EVENT ] }) { nodes { id } } }' );
+
+		wp_update_post(
+			[
+				'ID'         => $event_id,
+				'post_title' => 'Updated event',
+			]
+		);
+
+		$this->assertEmpty( $this->collection->get( $content_nodes ) );
+	}
+
+	public function testPublishingPurgesListsWhenConcreteTypesAreInTheSchema(): void {
+		// Referencing the concrete type from another field puts it in the schema,
+		// the way WooCommerce's product types are.
+		add_action(
+			'graphql_register_types',
+			static function () {
+				register_graphql_field(
+					'RootQuery',
+					'scFeaturedEvent',
+					[
+						'type'    => 'ScVirtualEvent',
+						'resolve' => static function () {
+							return null;
+						},
+					]
+				);
+			}
+		);
+		\WPGraphQL::clear_schema();
+
+		$events        = $this->cache_query( '{ scEvents { nodes { title } } }' );
+		$content_nodes = $this->cache_query( '{ contentNodes(where: { contentTypes: [ SC_EVENT ] }) { nodes { id } } }' );
+
+		$this->assertContains( $events, $this->collection->get( 'list:scvirtualevent' ) );
+
+		self::factory()->post->create(
+			[
+				'post_type'   => 'sc_event',
+				'post_status' => 'publish',
+			]
+		);
+
+		$this->assertEmpty( $this->collection->get( $events ) );
+		$this->assertEmpty( $this->collection->get( $content_nodes ) );
+	}
 }
