@@ -13,6 +13,7 @@ use GraphQL\Type\Definition\ListOfType;
 use GraphQL\Type\Definition\NonNull;
 use GraphQL\Type\Definition\ObjectType;
 use GraphQL\Type\Definition\Type;
+use GraphQL\Type\Definition\UnionType;
 use GraphQL\Type\Schema;
 use GraphQL\Utils\TypeInfo;
 use WPGraphQL;
@@ -548,7 +549,7 @@ class QueryAnalyzer {
 
 						$field_type = $schema->getType( $field_type );
 
-						if ( ! $field_type instanceof ObjectType && ! $field_type instanceof InterfaceType ) {
+						if ( ! $field_type instanceof ObjectType && ! $field_type instanceof InterfaceType && ! $field_type instanceof UnionType ) {
 							return;
 						}
 
@@ -562,8 +563,14 @@ class QueryAnalyzer {
 									$type_map[] = 'list:' . strtolower( $possible_type );
 								}
 							}
-						} else {
+						} elseif ( $field_type instanceof ObjectType ) {
 							$type_map[] = 'list:' . strtolower( $field_type );
+						}
+
+						// Post types registered as an interface or union are purged by their
+						// graphql_single_name, and their object types are often not in the schema.
+						if ( $field_type instanceof InterfaceType || $field_type instanceof UnionType ) {
+							$type_map = array_merge( $type_map, self::get_abstract_post_type_list_keys( $schema, $field_type ) );
 						}
 					},
 					'leave' => static function ( $node ) use ( $type_info ): void {
@@ -741,6 +748,12 @@ class QueryAnalyzer {
 
 						$named_type = Type::getNamedType( $type );
 
+						// A post type or taxonomy registered as an interface or union carries its
+						// model on the abstract type itself, and its object types may not be in the schema.
+						if ( ( $named_type instanceof InterfaceType || $named_type instanceof UnionType ) && isset( $named_type->config['model'] ) ) {
+							$type_map[] = $named_type->config['model'];
+						}
+
 						if ( $named_type instanceof InterfaceType ) {
 							$possible_types = $schema->getPossibleTypes( $named_type );
 							foreach ( $possible_types as $possible_type ) {
@@ -785,6 +798,63 @@ class QueryAnalyzer {
 		 * @since 1.11.0
 		 */
 		return apply_filters( 'graphql_cache_collection_get_query_models', $map, $schema, $query, $type_info );
+	}
+
+	/**
+	 * Returns the list keys for post types registered as a GraphQL interface or union
+	 * whose entries a list of the given type can return.
+	 *
+	 * The keys use the post type's graphql_single_name, which is what Smart Cache
+	 * purges when an entry is published. The post type's object types are picked by
+	 * graphql_resolve_type, so on a normal request they are often not in the schema.
+	 *
+	 * @param \GraphQL\Type\Schema                                                      $schema     The WPGraphQL Schema.
+	 * @param \GraphQL\Type\Definition\InterfaceType|\GraphQL\Type\Definition\UnionType $field_type The interface or union type the list returns.
+	 *
+	 * @return string[]
+	 */
+	protected static function get_abstract_post_type_list_keys( Schema $schema, Type $field_type ): array {
+		$keys = [];
+
+		foreach ( WPGraphQL::get_allowed_post_types( 'objects' ) as $post_type_object ) {
+			if ( ! in_array( $post_type_object->graphql_kind ?? null, [ 'interface', 'union' ], true ) || empty( $post_type_object->graphql_single_name ) ) {
+				continue;
+			}
+
+			$post_type_type = $schema->getType( ucfirst( $post_type_object->graphql_single_name ) );
+
+			if ( null === $post_type_type ) {
+				continue;
+			}
+
+			if ( $post_type_type->name === $field_type->name || ( $field_type instanceof InterfaceType && self::abstract_type_implements_interface( $post_type_type, $field_type ) ) ) {
+				$keys[] = 'list:' . strtolower( $post_type_object->graphql_single_name );
+			}
+		}
+
+		return $keys;
+	}
+
+	/**
+	 * Whether the entries of an interface or union type implement the given interface.
+	 *
+	 * @param \GraphQL\Type\Definition\Type          $type           The interface or union type.
+	 * @param \GraphQL\Type\Definition\InterfaceType $interface_type The interface to check for.
+	 */
+	protected static function abstract_type_implements_interface( Type $type, InterfaceType $interface_type ): bool {
+		if ( $type instanceof InterfaceType ) {
+			return $type->implementsInterface( $interface_type );
+		}
+
+		if ( $type instanceof UnionType ) {
+			foreach ( $type->getTypes() as $member_type ) {
+				if ( $member_type->implementsInterface( $interface_type ) ) {
+					return true;
+				}
+			}
+		}
+
+		return false;
 	}
 
 	/**
