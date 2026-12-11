@@ -116,6 +116,10 @@ Learn more about how [Appsero collects and uses data](https://appsero.com/privac
 
 == Upgrade Notice ==
 
+= 3.3.1 =
+
+**Sites that bundle ACF in their theme now get their field groups in the schema.** When ACF was included from a theme's `functions.php` instead of installed as a plugin, WPGraphQL for ACF didn't load, so none of its field groups were in the GraphQL Schema. It now loads, and every field group set to show in GraphQL appears, the same as on a site with the ACF plugin. Field groups show in GraphQL unless that setting is turned off. The "Show in GraphQL" setting only appears on a field group once WPGraphQL for ACF loads, so to keep a field group out of the schema, set `'show_in_graphql' => false` where it's registered in PHP or JSON before updating, or turn the setting off right after.
+
 = 3.3.0 =
 
 **A field group no longer replaces a field its type already has.** The field that gives access to a field group is named after its "GraphQL Type Name" setting, so a field group named "Title" adds a `title` field. When that name matched one of the type's own fields, or a field it gets from an interface, such as `title` on posts, the field group's field replaced it. Now the field group isn't added to that type, the type keeps its own field, and, with `GRAPHQL_DEBUG` enabled, a `FIELD_GROUP_FIELD_COLLISION` debug message names the field group, the type and the field. The field group is still added to its other types.
