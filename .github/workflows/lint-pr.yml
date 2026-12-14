@@ -1,6 +1,7 @@
 name: 'Lint Pull Request'
 
 on:
+  # Not pull_request_target: GitHub blocks it in public repositories, and the title check needs only a read-only token.
   pull_request:
     types:
       - opened
