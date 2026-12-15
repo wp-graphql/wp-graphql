@@ -926,11 +926,11 @@ class DataSource {
 	/**
 	 * Returns the database ID for an ID input that takes either a database ID or a global ID.
 	 *
-	 * A database ID is returned as is. A global ID is only accepted if it loads the same kind of
-	 * object as $loader_key does, as get_node_id_from_global_id() decides, so a user's ID passed
-	 * where a post is expected is rejected rather than read as the post with the same number.
-	 *
-	 * Unlike Utils::get_database_id_from_id(), which accepts a global ID of any type.
+	 * A database ID, as an integer or a numeric string, is returned through absint(). A global ID
+	 * is only accepted if it loads the same kind of object as $loader_key does, as
+	 * get_node_id_from_global_id() decides, so a user's ID passed where a post is expected is
+	 * rejected rather than read as the post with the same number. Utils::get_database_id_from_id()
+	 * accepts a global ID of any type.
 	 *
 	 * @param int|string            $id         The ID input: a database ID, as an integer or a numeric string, or a global ID.
 	 * @param \WPGraphQL\AppContext $context    The AppContext of the request.

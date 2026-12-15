@@ -175,7 +175,7 @@ class MediaItemUpdate {
 			/**
 			 * Insert the post object and get the ID
 			 */
-			$post_args       = MediaItemMutation::prepare_media_item( $input, $post_type_object, $mutation_name, false );
+			$post_args       = MediaItemMutation::prepare_media_item( $input, $post_type_object, $mutation_name, false, $context );
 			$post_args['ID'] = $media_item_id;
 
 			$clean_args = wp_slash( (array) $post_args );

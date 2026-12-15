@@ -17,15 +17,16 @@ class CommentMutation {
 	/**
 	 * This handles inserting the comment and creating
 	 *
-	 * @param array<string,mixed> $input         The input for the mutation
-	 * @param array<string,mixed> $output_args   The output args
-	 * @param string              $mutation_name The name of the mutation being performed
-	 * @param bool                $update        Whether it's an update action
+	 * @param array<string,mixed>    $input         The input for the mutation
+	 * @param array<string,mixed>    $output_args   The output args
+	 * @param string                 $mutation_name The name of the mutation being performed
+	 * @param bool                   $update        Whether it's an update action
+	 * @param ?\WPGraphQL\AppContext $context       The AppContext of the request. A new one is created when it isn't passed.
 	 *
 	 * @return array<string,mixed>
 	 * @throws \GraphQL\Error\UserError If the comment author is not provided, or parent is not a valid ID for a comment.
 	 */
-	public static function prepare_comment_object( array $input, array &$output_args, string $mutation_name, $update = false ) {
+	public static function prepare_comment_object( array $input, array &$output_args, string $mutation_name, $update = false, ?AppContext $context = null ) {
 		/**
 		 * Prepare the data for inserting the comment
 		 * NOTE: These are organized in the same order as: https://developer.wordpress.org/reference/functions/wp_insert_comment/
@@ -96,7 +97,7 @@ class CommentMutation {
 		}
 
 		if ( ! empty( $input['parent'] ) ) {
-			$output_args['comment_parent'] = DataSource::get_database_id_from_id( $input['parent'], \WPGraphQL::get_app_context(), 'comment' );
+			$output_args['comment_parent'] = DataSource::get_database_id_from_id( $input['parent'], $context ?? \WPGraphQL::get_app_context(), 'comment' );
 
 			if ( false === $output_args['comment_parent'] ) {
 				throw new UserError( esc_html__( 'The parent ID is not a valid ID', 'wp-graphql' ) );

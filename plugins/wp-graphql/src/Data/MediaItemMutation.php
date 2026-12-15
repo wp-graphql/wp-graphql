@@ -22,11 +22,12 @@ class MediaItemMutation {
 	 * @param \WP_Post_Type             $post_type_object The post_type_object for the mediaItem (attachment)
 	 * @param string                    $mutation_name    The name of the mutation being performed (create, update, etc.)
 	 * @param array<string,mixed>|false $file             The mediaItem (attachment) file, or false when updating an existing mediaItem
+	 * @param ?\WPGraphQL\AppContext    $context          The AppContext of the request. A new one is created when it isn't passed.
 	 *
 	 * @return array<string,mixed>
 	 * @throws \GraphQL\Error\UserError If authorId or parentId is not a valid ID for a user or a post.
 	 */
-	public static function prepare_media_item( array $input, WP_Post_Type $post_type_object, string $mutation_name, $file ) {
+	public static function prepare_media_item( array $input, WP_Post_Type $post_type_object, string $mutation_name, $file, ?AppContext $context = null ) {
 		$insert_post_args = [];
 
 		/**
@@ -70,7 +71,7 @@ class MediaItemMutation {
 		}
 
 		if ( ! empty( $input['authorId'] ) ) {
-			$insert_post_args['post_author'] = DataSource::get_database_id_from_id( $input['authorId'], \WPGraphQL::get_app_context(), 'user' );
+			$insert_post_args['post_author'] = DataSource::get_database_id_from_id( $input['authorId'], $context ?? \WPGraphQL::get_app_context(), 'user' );
 
 			if ( false === $insert_post_args['post_author'] ) {
 				throw new UserError( esc_html__( 'The provided `authorId` is not a valid user', 'wp-graphql' ) );
@@ -102,7 +103,7 @@ class MediaItemMutation {
 		}
 
 		if ( ! empty( $input['parentId'] ) ) {
-			$insert_post_args['post_parent'] = DataSource::get_database_id_from_id( $input['parentId'], \WPGraphQL::get_app_context(), 'post' );
+			$insert_post_args['post_parent'] = DataSource::get_database_id_from_id( $input['parentId'], $context ?? \WPGraphQL::get_app_context(), 'post' );
 
 			if ( false === $insert_post_args['post_parent'] ) {
 				throw new UserError( esc_html__( 'The parent ID is not a valid ID', 'wp-graphql' ) );

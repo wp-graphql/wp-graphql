@@ -18,14 +18,15 @@ class PostObjectMutation {
 	/**
 	 * This handles inserting the post object
 	 *
-	 * @param array<string,mixed> $input            The input for the mutation
-	 * @param \WP_Post_Type       $post_type_object The post_type_object for the type of post being mutated
-	 * @param string              $mutation_name    The name of the mutation being performed
+	 * @param array<string,mixed>    $input            The input for the mutation
+	 * @param \WP_Post_Type          $post_type_object The post_type_object for the type of post being mutated
+	 * @param string                 $mutation_name    The name of the mutation being performed
+	 * @param ?\WPGraphQL\AppContext $context          The AppContext of the request. A new one is created when it isn't passed.
 	 *
 	 * @return array<string,mixed>
 	 * @throws \GraphQL\Error\UserError If authorId or parentId is not a valid ID for a user or a post.
 	 */
-	public static function prepare_post_object( $input, $post_type_object, $mutation_name ) {
+	public static function prepare_post_object( $input, $post_type_object, $mutation_name, ?AppContext $context = null ) {
 		$insert_post_args = [];
 
 		/**
@@ -42,7 +43,7 @@ class PostObjectMutation {
 		 * out of the args, so an update keeps its stored value.
 		 */
 		if ( ! empty( $input['authorId'] ) ) {
-			$insert_post_args['post_author'] = DataSource::get_database_id_from_id( $input['authorId'], \WPGraphQL::get_app_context(), 'user' );
+			$insert_post_args['post_author'] = DataSource::get_database_id_from_id( $input['authorId'], $context ?? \WPGraphQL::get_app_context(), 'user' );
 
 			if ( false === $insert_post_args['post_author'] ) {
 				throw new UserError( esc_html__( 'The provided `authorId` is not a valid user', 'wp-graphql' ) );
@@ -95,7 +96,7 @@ class PostObjectMutation {
 
 		if ( isset( $input['parentId'] ) ) {
 			// An empty string means no parent, the same as 0.
-			$insert_post_args['post_parent'] = '' === $input['parentId'] ? 0 : DataSource::get_database_id_from_id( $input['parentId'], \WPGraphQL::get_app_context(), 'post' );
+			$insert_post_args['post_parent'] = '' === $input['parentId'] ? 0 : DataSource::get_database_id_from_id( $input['parentId'], $context ?? \WPGraphQL::get_app_context(), 'post' );
 
 			if ( false === $insert_post_args['post_parent'] ) {
 				throw new UserError( esc_html__( 'The parent ID is not a valid ID', 'wp-graphql' ) );
@@ -190,7 +191,7 @@ class PostObjectMutation {
 		 * @param \WP_Post_Type       $post_type_object The Post Type Object for the type of post being mutated
 		 * @param string              $mutation_name    The name of the mutation (ex: create, update, delete)
 		 */
-		self::set_object_terms( $post_id, $input, $post_type_object, $mutation_name );
+		self::set_object_terms( $post_id, $input, $post_type_object, $mutation_name, $context );
 
 		/**
 		 * Run an action after the additional data has been updated. This is a great spot to hook into to
@@ -238,14 +239,15 @@ class PostObjectMutation {
 	 * Given a $post_id and $input from the mutation, check to see if any term associations are
 	 * being made, and properly set the relationships
 	 *
-	 * @param int                 $post_id           The ID of the postObject being mutated
-	 * @param array<string,mixed> $input             The input for the mutation
-	 * @param \WP_Post_Type       $post_type_object The Post Type Object for the type of post being mutated
-	 * @param string              $mutation_name     The name of the mutation (ex: create, update, delete)
+	 * @param int                    $post_id           The ID of the postObject being mutated
+	 * @param array<string,mixed>    $input             The input for the mutation
+	 * @param \WP_Post_Type          $post_type_object The Post Type Object for the type of post being mutated
+	 * @param string                 $mutation_name     The name of the mutation (ex: create, update, delete)
+	 * @param ?\WPGraphQL\AppContext $context           The AppContext of the request. A new one is created when it isn't passed.
 	 *
 	 * @return void
 	 */
-	protected static function set_object_terms( int $post_id, array $input, WP_Post_Type $post_type_object, string $mutation_name ) {
+	protected static function set_object_terms( int $post_id, array $input, WP_Post_Type $post_type_object, string $mutation_name, ?AppContext $context = null ) {
 
 		/**
 		 * Fire an action before setting object terms during a GraphQL Post Object Mutation.
@@ -310,6 +312,9 @@ class PostObjectMutation {
 					 * If there are nodes in the term_input
 					 */
 					if ( ! empty( $term_input['nodes'] ) && is_array( $term_input['nodes'] ) ) {
+						// Create the context once for the whole list, not once per term.
+						$context = $context ?? \WPGraphQL::get_app_context();
+
 						foreach ( $term_input['nodes'] as $node ) {
 							$term_exists = false;
 
@@ -318,7 +323,7 @@ class PostObjectMutation {
 							 */
 							if ( ! empty( $node['id'] ) ) {
 								if ( ! absint( $node['id'] ) ) {
-									$term_id = DataSource::get_node_id_from_global_id( $node['id'], \WPGraphQL::get_app_context(), 'term' );
+									$term_id = DataSource::get_node_id_from_global_id( $node['id'], $context, 'term' );
 
 									if ( ! empty( $term_id ) ) {
 										$term_exists = get_term_by( 'id', absint( $term_id ), $tax_object->name );

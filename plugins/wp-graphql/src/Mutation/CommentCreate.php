@@ -241,7 +241,7 @@ class CommentCreate {
 				'comment_date'       => gmdate( 'Y-m-d H:i:s' ),
 			];
 
-			CommentMutation::prepare_comment_object( $input, $comment_args, 'createComment' );
+			CommentMutation::prepare_comment_object( $input, $comment_args, 'createComment', false, $context );
 
 			/**
 			 * Insert the comment and retrieve the ID

@@ -359,7 +359,7 @@ class MediaItemCreate {
 			/**
 			 * Insert the mediaItem object and get the ID
 			 */
-			$media_item_args = MediaItemMutation::prepare_media_item( $input, $post_type_object, 'createMediaItem', $file );
+			$media_item_args = MediaItemMutation::prepare_media_item( $input, $post_type_object, 'createMediaItem', $file, $context );
 
 			/**
 			 * Get the post parent and if it's not set, set it to 0

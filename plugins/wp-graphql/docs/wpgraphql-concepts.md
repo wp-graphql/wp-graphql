@@ -80,7 +80,11 @@ mutation {
 }
 ```
 
-For a post's `parentId`, `0` and an empty string still mean no parent.
+For a post's `parentId`, `0` and an empty string still mean no parent. A media item's `parentId` ignores them and keeps its current parent.
+
+The terms connected to a post, such as `categories: { nodes: [{ id: "..." }] }`, are the exception: a term ID for a different kind of object is treated like a term that doesn't exist, rather than as an error. With `append: false`, the post's terms are replaced by the ones that were found.
+
+Global IDs built from a post type or taxonomy name, such as one that decodes to `page:12`, the format WPGraphQL used before 1.0, are rejected too. Use the `id` field WPGraphQL returns, or the database ID.
 
 For an input that takes either kind of ID, `DataSource::get_database_id_from_id()` returns the database ID, or `false` if the ID is malformed or for a different kind of object:
 

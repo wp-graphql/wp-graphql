@@ -152,7 +152,7 @@ class TermObjectUpdate {
 			/**
 			 * Prepare the $args for mutation
 			 */
-			$args = TermObjectMutation::prepare_object( $input, $taxonomy, $mutation_name );
+			$args = TermObjectMutation::prepare_object( $input, $taxonomy, $mutation_name, $context );
 
 			if ( ! empty( $args ) ) {
 
