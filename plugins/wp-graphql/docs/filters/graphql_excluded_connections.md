@@ -28,7 +28,7 @@ Filter the list of GraphQL connections to excluded from the registry.
 
 ## Source
 
-- [`plugins/wp-graphql/src/Registry/TypeRegistry.php:1924`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Registry/TypeRegistry.php#L1924)
+- [`plugins/wp-graphql/src/Registry/TypeRegistry.php:1926`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Registry/TypeRegistry.php#L1926)
 
 ```php
 apply_filters( 'graphql_excluded_connections', [] );
@@ -36,4 +36,4 @@ apply_filters( 'graphql_excluded_connections', [] );
 
 ## Related
 
-- `TypeRegistry::get_excluded_connections()` in [`plugins/wp-graphql/src/Registry/TypeRegistry.php:1924`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Registry/TypeRegistry.php#L1924)
+- `TypeRegistry::get_excluded_connections()` in [`plugins/wp-graphql/src/Registry/TypeRegistry.php:1926`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Registry/TypeRegistry.php#L1926)

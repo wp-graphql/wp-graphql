@@ -1,6 +1,6 @@
 {
   "plugin": "wp-graphql",
-  "generatedAt": "2026-12-04T00:12:03.200Z",
+  "generatedAt": "2026-12-15T19:36:10.991Z",
   "stats": {
     "totalHooks": 291,
     "actions": 64,
@@ -224,14 +224,14 @@
         "type": "naming_convention",
         "hook": "init_graphql_type_registry",
         "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-        "line": 300,
+        "line": 301,
         "message": "deprecated_prefix: Hook name uses deprecated prefix \"init_graphql_\"."
       },
       {
         "type": "naming_convention",
         "hook": "init_graphql_type_registry",
         "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-        "line": 300,
+        "line": 301,
         "message": "nonstandard_prefix: Hook name does not use the expected WPGraphQL namespace prefix."
       },
       {
@@ -1565,7 +1565,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "Model::wrap_fields()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 493,
+      "line": 490,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Hook that fires after the data is returned for the field",
@@ -1625,7 +1625,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 493,
+          "line": 490,
           "symbol": "Model::wrap_fields()",
           "emitter": "do_action"
         }
@@ -2616,7 +2616,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "CommentMutation::prepare_comment_object()",
       "file": "plugins/wp-graphql/src/Data/CommentMutation.php",
-      "line": 125,
+      "line": 130,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the $insert_post_args",
@@ -2656,7 +2656,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Data/CommentMutation.php",
-          "line": 125,
+          "line": 130,
           "symbol": "CommentMutation::prepare_comment_object()",
           "emitter": "apply_filters"
         }
@@ -2674,7 +2674,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "CommentMutation::update_additional_comment_data()",
       "file": "plugins/wp-graphql/src/Data/CommentMutation.php",
-      "line": 163,
+      "line": 168,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Fires after additional comment mutation data has been updated.",
@@ -2734,7 +2734,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Data/CommentMutation.php",
-          "line": 163,
+          "line": 168,
           "symbol": "CommentMutation::update_additional_comment_data()",
           "emitter": "do_action"
         }
@@ -2752,7 +2752,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "CommentUpdate::maybe_hold_for_moderation()",
       "file": "plugins/wp-graphql/src/Mutation/CommentUpdate.php",
-      "line": 428,
+      "line": 429,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filters whether an edited comment is sent back for moderation. Applied after WordPress's own `pre_comment_approved` filter, which has already decided the default outcome. Return false to let the comment keep its approved status whatever that decision was. This does not run for every edit. A comment that is not already approved keeps the status it has, unchanged content is not re-checked, and the author of the node the comment was left on is exempt, the same exemption WordPress applies. In those cases no decision is made and neither filter is reached.",
@@ -2792,7 +2792,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Mutation/CommentUpdate.php",
-          "line": 428,
+          "line": 429,
           "symbol": "CommentUpdate::maybe_hold_for_moderation()",
           "emitter": "apply_filters"
         }
@@ -3950,7 +3950,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::get_visibility()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 366,
+      "line": 363,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter to determine if the data should be considered private or not",
@@ -4005,7 +4005,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 366,
+          "line": 363,
           "symbol": "Model::get_visibility()",
           "emitter": "apply_filters"
         }
@@ -5007,7 +5007,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "TypeRegistry::get_excluded_connections()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 1924,
+      "line": 1926,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the list of GraphQL connections to excluded from the registry.",
@@ -5037,7 +5037,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 1924,
+          "line": 1926,
           "symbol": "TypeRegistry::get_excluded_connections()",
           "emitter": "apply_filters"
         }
@@ -5055,7 +5055,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "TypeRegistry::get_excluded_mutations()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 1951,
+      "line": 1953,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the list of GraphQL mutations to excluded from the registry.",
@@ -5085,7 +5085,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 1951,
+          "line": 1953,
           "symbol": "TypeRegistry::get_excluded_mutations()",
           "emitter": "apply_filters"
         }
@@ -5103,7 +5103,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "TypeRegistry::get_excluded_types()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 1896,
+      "line": 1898,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the list of GraphQL types to exclude from the schema. Note: using this filter directly will NOT remove the type from being referenced as a possible interface or a union type. To remove a GraphQL from the schema **entirely**, please use deregister_graphql_type();",
@@ -5133,7 +5133,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 1896,
+          "line": 1898,
           "symbol": "TypeRegistry::get_excluded_types()",
           "emitter": "apply_filters"
         }
@@ -6052,7 +6052,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "TypeRegistry::get_type()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 1055,
+      "line": 1057,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the type before it is loaded into the registry.",
@@ -6087,7 +6087,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 1055,
+          "line": 1057,
           "symbol": "TypeRegistry::get_type()",
           "emitter": "apply_filters"
         }
@@ -6153,7 +6153,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::html_entity_decode()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 690,
+      "line": 687,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Determine whether html_entity_decode should be applied to the string",
@@ -6198,7 +6198,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 690,
+          "line": 687,
           "symbol": "Model::html_entity_decode()",
           "emitter": "apply_filters"
         }
@@ -6433,7 +6433,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "PostObjectUpdate::mutate_and_get_payload()",
       "file": "plugins/wp-graphql/src/Mutation/PostObjectUpdate.php",
-      "line": 247,
+      "line": 252,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Fires after a single term is created or updated via a GraphQL mutation The dynamic portion of the hook name, `$taxonomy->name` refers to the taxonomy of the term being mutated",
@@ -6545,7 +6545,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "PostObjectUpdate::mutate_and_get_payload()",
       "file": "plugins/wp-graphql/src/Mutation/PostObjectUpdate.php",
-      "line": 233,
+      "line": 238,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Fires after a single term is created or updated via a GraphQL mutation The dynamic portion of the hook name, `$taxonomy->name` refers to the taxonomy of the term being mutated",
@@ -6590,7 +6590,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Mutation/PostObjectUpdate.php",
-          "line": 233,
+          "line": 238,
           "symbol": "PostObjectUpdate::mutate_and_get_payload()",
           "emitter": "do_action"
         }
@@ -6792,7 +6792,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "TypeRegistry::get_introspection_keys()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 940,
+      "line": 942,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the keys that are prepared for introspection.",
@@ -6822,7 +6822,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 940,
+          "line": 942,
           "symbol": "TypeRegistry::get_introspection_keys()",
           "emitter": "apply_filters"
         }
@@ -7349,7 +7349,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "MediaItemCreate::mutate_and_get_payload()",
       "file": "plugins/wp-graphql/src/Mutation/MediaItemCreate.php",
-      "line": 234,
+      "line": 242,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the allowed protocols for the mutation",
@@ -7399,7 +7399,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Mutation/MediaItemCreate.php",
-          "line": 234,
+          "line": 242,
           "symbol": "MediaItemCreate::mutate_and_get_payload()",
           "emitter": "apply_filters"
         }
@@ -7417,7 +7417,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "MediaItemMutation::prepare_media_item()",
       "file": "plugins/wp-graphql/src/Data/MediaItemMutation.php",
-      "line": 113,
+      "line": 124,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the $insert_post_args",
@@ -7462,7 +7462,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Data/MediaItemMutation.php",
-          "line": 113,
+          "line": 124,
           "symbol": "MediaItemMutation::prepare_media_item()",
           "emitter": "apply_filters"
         }
@@ -7480,7 +7480,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "MediaItemMutation::update_additional_media_item_data()",
       "file": "plugins/wp-graphql/src/Data/MediaItemMutation.php",
-      "line": 154,
+      "line": 165,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Run an action after the additional data has been updated. This is a great spot to hook into to update additional data related to mediaItems, such as updating additional postmeta, or sending emails to Kevin. . .whatever you need to do with the mediaItem.",
@@ -7535,7 +7535,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Data/MediaItemMutation.php",
-          "line": 154,
+          "line": 165,
           "symbol": "MediaItemMutation::update_additional_media_item_data()",
           "emitter": "do_action"
         }
@@ -7669,7 +7669,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::current_user_can_access_field()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 592,
+      "line": 589,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Capability to check required for the field",
@@ -7729,7 +7729,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 592,
+          "line": 589,
           "symbol": "Model::current_user_can_access_field()",
           "emitter": "apply_filters"
         }
@@ -7800,7 +7800,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::prepare_fields()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 663,
+      "line": 660,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the array of fields for the Model before the object is hydrated with it",
@@ -7855,7 +7855,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 663,
+          "line": 660,
           "symbol": "Model::prepare_fields()",
           "emitter": "apply_filters"
         }
@@ -8208,7 +8208,7 @@
       "emitter": "apply_filters_deprecated",
       "enclosingSymbol": "Deprecated::filters()",
       "file": "plugins/wp-graphql/src/Deprecated.php",
-      "line": 63,
+      "line": 64,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "",
@@ -8248,7 +8248,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Deprecated.php",
-          "line": 63,
+          "line": 64,
           "symbol": "Deprecated::filters()",
           "emitter": "apply_filters_deprecated"
         }
@@ -8266,7 +8266,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::get_visibility()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 392,
+      "line": 389,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the visibility name to be returned",
@@ -8316,7 +8316,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 392,
+          "line": 389,
           "symbol": "Model::get_visibility()",
           "emitter": "apply_filters"
         }
@@ -8800,7 +8800,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "PostObjectMutation::prepare_post_object()",
       "file": "plugins/wp-graphql/src/Data/PostObjectMutation.php",
-      "line": 119,
+      "line": 129,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the $insert_post_args",
@@ -8845,7 +8845,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Data/PostObjectMutation.php",
-          "line": 119,
+          "line": 129,
           "symbol": "PostObjectMutation::prepare_post_object()",
           "emitter": "apply_filters"
         }
@@ -8863,7 +8863,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "PostObjectMutation::set_object_terms()",
       "file": "plugins/wp-graphql/src/Data/PostObjectMutation.php",
-      "line": 254,
+      "line": 265,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Fire an action before setting object terms during a GraphQL Post Object Mutation. One example use for this hook would be to create terms from the input that may not exist yet, so that they can be set as a relation below.",
@@ -8908,7 +8908,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Data/PostObjectMutation.php",
-          "line": 254,
+          "line": 265,
           "symbol": "PostObjectMutation::set_object_terms()",
           "emitter": "do_action"
         }
@@ -8926,7 +8926,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "PostObjectMutation::update_additional_post_object_data()",
       "file": "plugins/wp-graphql/src/Data/PostObjectMutation.php",
-      "line": 203,
+      "line": 213,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Run an action after the additional data has been updated. This is a great spot to hook into to update additional data related to postObjects, such as setting relationships, updating additional postmeta, or sending emails to Kevin. . .whatever you need to do with the postObject.",
@@ -8991,7 +8991,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Data/PostObjectMutation.php",
-          "line": 203,
+          "line": 213,
           "symbol": "PostObjectMutation::update_additional_post_object_data()",
           "emitter": "do_action"
         }
@@ -9009,7 +9009,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "PostObjectMutation::set_object_terms()",
       "file": "plugins/wp-graphql/src/Data/PostObjectMutation.php",
-      "line": 298,
+      "line": 309,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter whether to allow terms to be created during a post mutation. If a post mutation includes term input for a term that does not already exist, this will allow terms to be created in order to connect the term to the post object, but if filtered to false, this will prevent the term that doesn't already exist from being created during the mutation of the post.",
@@ -9044,7 +9044,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Data/PostObjectMutation.php",
-          "line": 298,
+          "line": 309,
           "symbol": "PostObjectMutation::set_object_terms()",
           "emitter": "apply_filters"
         }
@@ -9309,7 +9309,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::get_visibility()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 342,
+      "line": 339,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter to short circuit default is_private check for the model. This is expensive in some cases so this filter lets you prevent this from running by returning a true or false value.",
@@ -9364,7 +9364,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 342,
+          "line": 339,
           "symbol": "Model::get_visibility()",
           "emitter": "apply_filters"
         }
@@ -10029,7 +10029,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::wrap_fields()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 471,
+      "line": 468,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter to short circuit the callback for any field on a type. Returning anything other than null will stop the callback for the field from executing, and will return your data or execute your callback instead.",
@@ -10089,7 +10089,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 471,
+          "line": 468,
           "symbol": "Model::wrap_fields()",
           "emitter": "apply_filters"
         }
@@ -11125,7 +11125,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "TypeRegistry::init_type_registry()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 321,
+      "line": 322,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Fire an action as the type registry is initialized. This executes before the `graphql_register_types` action to allow for earlier hooking",
@@ -11155,7 +11155,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 321,
+          "line": 322,
           "symbol": "TypeRegistry::init_type_registry()",
           "emitter": "do_action"
         }
@@ -11221,7 +11221,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "TypeRegistry::init_type_registry()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 722,
+      "line": 724,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Fire an action as the type registry is initialized. This executes before the `graphql_register_types` action to allow for earlier hooking",
@@ -11251,7 +11251,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 722,
+          "line": 724,
           "symbol": "TypeRegistry::init_type_registry()",
           "emitter": "do_action"
         }
@@ -11491,7 +11491,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "TypeRegistry::init_type_registry()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 732,
+      "line": 734,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Fire an action as the type registry is initialized. This executes during the `graphql_register_types` action to allow for earlier hooking",
@@ -11521,7 +11521,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 732,
+          "line": 734,
           "symbol": "TypeRegistry::init_type_registry()",
           "emitter": "do_action"
         }
@@ -11959,7 +11959,7 @@
       "emitter": "apply_filters_deprecated",
       "enclosingSymbol": "Deprecated::menu_item_connected_object()",
       "file": "plugins/wp-graphql/src/Deprecated.php",
-      "line": 165,
+      "line": 166,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "",
@@ -12014,7 +12014,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Deprecated.php",
-          "line": 165,
+          "line": 166,
           "symbol": "Deprecated::menu_item_connected_object()",
           "emitter": "apply_filters_deprecated"
         }
@@ -12468,7 +12468,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::get_visibility()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 325,
+      "line": 322,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter for the capability to check against for restricted data",
@@ -12523,7 +12523,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 325,
+          "line": 322,
           "symbol": "Model::get_visibility()",
           "emitter": "apply_filters"
         }
@@ -12541,7 +12541,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "Model::prepare_field()",
       "file": "plugins/wp-graphql/src/Model/Model.php",
-      "line": 548,
+      "line": 545,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the data returned by the default callback for the field",
@@ -12601,7 +12601,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Model/Model.php",
-          "line": 548,
+          "line": 545,
           "symbol": "Model::prepare_field()",
           "emitter": "apply_filters"
         }
@@ -12619,7 +12619,7 @@
       "emitter": "apply_filters_deprecated",
       "enclosingSymbol": "Deprecated::filters()",
       "file": "plugins/wp-graphql/src/Deprecated.php",
-      "line": 91,
+      "line": 92,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "",
@@ -12669,7 +12669,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Deprecated.php",
-          "line": 91,
+          "line": 92,
           "symbol": "Deprecated::filters()",
           "emitter": "apply_filters_deprecated"
         }
@@ -14063,7 +14063,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "TermObjectMutation::prepare_object()",
       "file": "plugins/wp-graphql/src/Data/TermObjectMutation.php",
-      "line": 114,
+      "line": 115,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the $insert_args",
@@ -14108,7 +14108,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Data/TermObjectMutation.php",
-          "line": 114,
+          "line": 115,
           "symbol": "TermObjectMutation::prepare_object()",
           "emitter": "apply_filters"
         }
@@ -14126,7 +14126,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "TermObjectMutation::update_additional_term_object_data()",
       "file": "plugins/wp-graphql/src/Data/TermObjectMutation.php",
-      "line": 149,
+      "line": 150,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Fires after a term has been created or updated via a GraphQL mutation. This is a great spot to hook into to update additional data related to terms, such as termmeta or relationships, using the mutation input.",
@@ -14181,7 +14181,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Data/TermObjectMutation.php",
-          "line": 149,
+          "line": 150,
           "symbol": "TermObjectMutation::update_additional_term_object_data()",
           "emitter": "do_action"
         }
@@ -16143,7 +16143,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "TypeRegistry::init()",
       "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-      "line": 300,
+      "line": 301,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Fire an action as the Type registry is being initiated.",
@@ -16173,7 +16173,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Registry/TypeRegistry.php",
-          "line": 300,
+          "line": 301,
           "symbol": "TypeRegistry::init()",
           "emitter": "do_action"
         }
@@ -16191,7 +16191,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "CommentUpdate::maybe_hold_for_moderation()",
       "file": "plugins/wp-graphql/src/Mutation/CommentUpdate.php",
-      "line": 403,
+      "line": 404,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filters the approval status of a comment whose content was edited. WordPress does not re-moderate an edited comment, so when a caller without the `moderate_comments` capability edits the content of an approved comment WPGraphQL re-runs the checks core applies to a new comment. This is core's own filter: `wp_check_comment_data()` ends by applying it, and a site's moderation plugin, role-based auto-approve rule, or similar integration hooks it to have its say about a comment. Firing it here gives those integrations the same say about an edit that they already have about a new comment. Return `1` (or `true`) to keep the comment approved. Anything else — `0`, `'spam'`, `'trash'`, or a `WP_Error` — holds it for review. An edit puts an approved comment back in the queue rather than moving it to spam or trash. This mirrors core's `wp_check_comment_data()`, which ends by applying the same filter, so an integration written against core behaves the same way here. Because of the post-author exemption above, this filter is not reached when a post's author edits their own comment on that post; core fires it with `1` for new comments, so integration authors should not assume it runs for every edit.",
@@ -16226,7 +16226,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Mutation/CommentUpdate.php",
-          "line": 403,
+          "line": 404,
           "symbol": "CommentUpdate::maybe_hold_for_moderation()",
           "emitter": "apply_filters"
         }
@@ -16917,13 +16917,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17001,13 +17001,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17085,13 +17085,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17169,13 +17169,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17253,13 +17253,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17337,13 +17337,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17361,7 +17361,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "RootQuery::register_type()",
       "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-      "line": 116,
+      "line": 117,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "",
@@ -17421,13 +17421,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }
@@ -17445,7 +17445,7 @@
       "emitter": "do_action",
       "enclosingSymbol": "RootQuery::register_type()",
       "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-      "line": 133,
+      "line": 134,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "",
@@ -17505,13 +17505,13 @@
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 116,
+          "line": 117,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         },
         {
           "file": "plugins/wp-graphql/src/Type/ObjectType/RootQuery.php",
-          "line": 133,
+          "line": 134,
           "symbol": "RootQuery::register_type()",
           "emitter": "do_action"
         }

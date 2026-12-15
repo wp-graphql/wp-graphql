@@ -30,7 +30,7 @@ Filters whether an edited comment is sent back for moderation. Applied after Wor
 
 ## Source
 
-- [`plugins/wp-graphql/src/Mutation/CommentUpdate.php:428`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Mutation/CommentUpdate.php#L428)
+- [`plugins/wp-graphql/src/Mutation/CommentUpdate.php:429`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Mutation/CommentUpdate.php#L429)
 
 ```php
 apply_filters( 'graphql_comment_update_requires_moderation', $requires_moderation, $comment_args, $raw_comment_args );
@@ -38,4 +38,4 @@ apply_filters( 'graphql_comment_update_requires_moderation', $requires_moderatio
 
 ## Related
 
-- `CommentUpdate::maybe_hold_for_moderation()` in [`plugins/wp-graphql/src/Mutation/CommentUpdate.php:428`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Mutation/CommentUpdate.php#L428)
+- `CommentUpdate::maybe_hold_for_moderation()` in [`plugins/wp-graphql/src/Mutation/CommentUpdate.php:429`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Mutation/CommentUpdate.php#L429)
