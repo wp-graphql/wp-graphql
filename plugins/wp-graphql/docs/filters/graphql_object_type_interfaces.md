@@ -39,7 +39,7 @@ No description available.
 
 ## Source
 
-- [`plugins/wp-graphql/src/Deprecated.php:63`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Deprecated.php#L63)
+- [`plugins/wp-graphql/src/Deprecated.php:64`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Deprecated.php#L64)
 
 ```php
 apply_filters_deprecated( 'graphql_object_type_interfaces', [ $interfaces, $config, $type ], '1.4.1', 'graphql_type_interfaces', __( 'This will be removed in the next major release of WPGraphQL.', 'wp-graphql' ) );
@@ -47,4 +47,4 @@ apply_filters_deprecated( 'graphql_object_type_interfaces', [ $interfaces, $conf
 
 ## Related
 
-- `Deprecated::filters()` in [`plugins/wp-graphql/src/Deprecated.php:63`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Deprecated.php#L63)
+- `Deprecated::filters()` in [`plugins/wp-graphql/src/Deprecated.php:64`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Deprecated.php#L64)
