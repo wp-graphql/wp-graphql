@@ -651,6 +651,35 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	/**
+	 * Regression test for #4817: restoreComment returned no error for a comment ID that does not exist,
+	 * with both restoredId and comment null. It should return the same error as a failed restore.
+	 */
+	public function testRestoreNonexistentCommentReturnsError() {
+		wp_set_current_user( $this->admin );
+
+		$query = '
+		mutation restoreCommentTest( $id: ID! ) {
+			restoreComment( input: { id: $id } ) {
+				restoredId
+				comment {
+					databaseId
+				}
+			}
+		}
+		';
+
+		$actual = $this->graphql(
+			[
+				'query'     => $query,
+				'variables' => [ 'id' => \GraphQLRelay\Relay::toGlobalId( 'comment', 987654 ) ],
+			]
+		);
+
+		$this->assertArrayHasKey( 'errors', $actual );
+		$this->assertSame( 'The Comment could not be restored', $actual['errors'][0]['message'] );
+	}
+
+	/**
 	 * Runs createComment anonymously against a post and returns the error message,
 	 * or null when the comment was accepted.
 	 *
