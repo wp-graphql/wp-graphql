@@ -84,6 +84,10 @@ Learn more about how [Appsero collects and uses this data](https://appsero.com/p
 
 == Upgrade Notice ==
 
+= 2.31.1 =
+
+**For extensions that extend WPGraphQL's type classes: `$fields`, `$interfaces` and `WPSchema::$config` changed.** WPGraphQL now ships graphql-php 15.52, whose type and schema classes declare their own typed `$fields`, `$interfaces` and `$config` properties. To stay compatible, `WPObjectType` and `WPInterfaceType` no longer have public `$fields` and `$interfaces` properties. Read a type's fields with `getFields()` or `getField()`, which return field definitions rather than the field config arrays `$fields` held, and its interfaces with `getInterfaces()`. `WPSchema::$config` is now typed `SchemaConfig`, and holds the config after the `graphql_schema_config` filter has run. A class that extends a graphql-php class directly and declares a property with the same name as one graphql-php now declares, such as `$fields` or `$values`, has to declare it exactly as graphql-php does or use another name, or PHP stops with a fatal error. The schema itself is unchanged.
+
 = 2.31.0 =
 
 **Query fields now return `null` for a global ID of the wrong kind of object.** Fields such as `comment(id:)`, `post(id:)`, `user(id:)` and `menu(id:)` used to read only the number in a global ID, so a post's ID passed to `comment(id:)` returned the comment with the same number. They now return `null` for it, the same as for an ID that points at nothing. IDs WPGraphQL returned for that kind of object keep working, including older formats like `nav_menu_item:<id>` for menu items, and so does `idType: DATABASE_ID`. `theme(id:)` and `userRole(id:)` also return `null` for a malformed ID, where they used to return an error. If a client builds global IDs itself, check that it uses the `id` WPGraphQL returned. Details: https://github.com/wp-graphql/wp-graphql/issues/4788.

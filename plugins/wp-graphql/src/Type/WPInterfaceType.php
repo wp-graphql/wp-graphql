@@ -22,16 +22,6 @@ class WPInterfaceType extends InterfaceType {
 	public $type_registry;
 
 	/**
-	 * @var array<string, array<string, mixed>>
-	 */
-	public $fields;
-
-	/**
-	 * @var \GraphQL\Type\Definition\InterfaceType[]
-	 */
-	public $interfaces = [];
-
-	/**
 	 * WPInterfaceType constructor.
 	 *
 	 * @param array<string,mixed>              $config The configuration array for setting up the WPInterfaceType.
@@ -59,7 +49,7 @@ class WPInterfaceType extends InterfaceType {
 		 */
 		$config['name']       = apply_filters( 'graphql_type_name', $name, $config, $this );
 		$config['fields']     = function () use ( $config ) {
-			return ! empty( $this->fields ) ? $this->fields : $this->get_fields( $config, $this->type_registry );
+			return ! empty( $this->prepared_fields ) ? $this->prepared_fields : $this->get_fields( $config, $this->type_registry );
 		};
 		$config['interfaces'] = $this->getInterfaces();
 
@@ -102,11 +92,11 @@ class WPInterfaceType extends InterfaceType {
 	 * @return \GraphQL\Type\Definition\InterfaceType[]
 	 */
 	public function getInterfaces(): array {
-		if ( ! empty( $this->interfaces ) ) {
-			return $this->interfaces;
+		if ( ! empty( $this->resolved_interfaces ) ) {
+			return $this->resolved_interfaces;
 		}
-		$this->interfaces = $this->get_implemented_interfaces();
-		return $this->interfaces;
+		$this->resolved_interfaces = $this->get_implemented_interfaces();
+		return $this->resolved_interfaces;
 	}
 
 	/**

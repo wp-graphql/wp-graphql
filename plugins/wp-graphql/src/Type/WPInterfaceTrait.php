@@ -15,6 +15,27 @@ use WPGraphQL\Registry\TypeRegistry;
 trait WPInterfaceTrait {
 
 	/**
+	 * The type's field configs, once get_fields() has prepared them.
+	 *
+	 * Kept apart from graphql-php's own $fields property, which holds the
+	 * field definitions it builds from these.
+	 *
+	 * @var array<string, array<string, mixed>>
+	 */
+	private $prepared_fields = [];
+
+	/**
+	 * The interfaces the type implements, including inherited ones, once
+	 * getInterfaces() has resolved them.
+	 *
+	 * Kept apart from graphql-php's own $interfaces property, which it fills
+	 * from the type's config.
+	 *
+	 * @var array<string, \GraphQL\Type\Definition\InterfaceType>
+	 */
+	private $resolved_interfaces = [];
+
+	/**
 	 * Given an array of interfaces, this gets the Interfaces the Type should implement including inherited interfaces.
 	 *
 	 * @return \GraphQL\Type\Definition\InterfaceType[]
@@ -204,8 +225,8 @@ trait WPInterfaceTrait {
 		$fields = $this->prepare_fields( $fields, $config['name'], $config );
 		$fields = $type_registry->prepare_fields( $fields, $config['name'] );
 
-		$this->fields = $fields;
-		return $this->fields;
+		$this->prepared_fields = $fields;
+		return $this->prepared_fields;
 	}
 
 	/**

@@ -19,7 +19,7 @@ class WPSchema extends Schema {
 	 *
 	 * @var \GraphQL\Type\SchemaConfig
 	 */
-	public $config;
+	public SchemaConfig $config;
 
 	/**
 	 * Holds the $filterable_config which allows WordPress access to modifying the
