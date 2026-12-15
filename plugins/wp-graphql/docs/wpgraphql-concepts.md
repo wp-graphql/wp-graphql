@@ -60,6 +60,42 @@ return $context->get_loader( 'comment' )->load_deferred( $comment_id );
 
 `Model::from_global_id()` is stricter, since it only accepts the model's own type. Use it in PHP code that doesn't have the request's context, or for a type that has never had another ID format.
 
+#### Which global IDs a mutation accepts
+
+Mutations follow the same rule for every input that takes an ID, such as the `id` of the object to update or delete, `authorId`, `parentId` and a comment's `parent`. These inputs also accept a database ID. A global ID for a different kind of object is treated as invalid, so the mutation returns an error and changes nothing:
+
+```graphql
+mutation {
+  # cG9zdDoxMg== is page 12, and dXNlcjo3 is user 7
+  updatePage(input: { id: "cG9zdDoxMg==", parentId: "dXNlcjo3" }) {
+    page { databaseId }
+  }
+}
+```
+
+```json
+{
+  "errors": [{ "message": "The parent ID is not a valid ID" }],
+  "data": { "updatePage": null }
+}
+```
+
+For a post's `parentId`, `0` and an empty string still mean no parent. A media item's `parentId` ignores them and keeps its current parent.
+
+The terms connected to a post, such as `categories: { nodes: [{ id: "..." }] }`, are the exception: a term ID for a different kind of object is treated like a term that doesn't exist, rather than as an error. With `append: false`, the post's terms are replaced by the ones that were found.
+
+Global IDs built from a post type or taxonomy name, such as one that decodes to `page:12`, the format WPGraphQL used before 1.0, are rejected too. Use the `id` field WPGraphQL returns, or the database ID.
+
+For an input that takes either kind of ID, `DataSource::get_database_id_from_id()` returns the database ID, or `false` if the ID is malformed or for a different kind of object:
+
+```php
+$parent_id = \WPGraphQL\Data\DataSource::get_database_id_from_id( $input['parentId'], $context, 'post' );
+
+if ( false === $parent_id ) {
+	throw new \GraphQL\Error\UserError( __( 'The parent ID is not a valid ID', 'your-textdomain' ) );
+}
+```
+
 WPGraphQL allows for a global ID to be passed to the root `node` field, like so:
 
 ```graphql

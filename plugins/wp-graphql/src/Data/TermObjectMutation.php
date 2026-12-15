@@ -5,7 +5,7 @@ namespace WPGraphQL\Data;
 use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
-use WPGraphQL\Utils\Utils;
+use WPGraphQL\Data\DataSource;
 use WP_Taxonomy;
 
 class TermObjectMutation {
@@ -16,13 +16,14 @@ class TermObjectMutation {
 	 *
 	 * @throws \GraphQL\Error\UserError User error for invalid term.
 	 *
-	 * @param array<string,mixed> $input         The input from the GraphQL Request
-	 * @param \WP_Taxonomy        $taxonomy The Taxonomy object for the type of term being mutated
-	 * @param string              $mutation_name The name of the mutation (create, update, etc)
+	 * @param array<string,mixed>    $input         The input from the GraphQL Request
+	 * @param \WP_Taxonomy           $taxonomy The Taxonomy object for the type of term being mutated
+	 * @param string                 $mutation_name The name of the mutation (create, update, etc)
+	 * @param ?\WPGraphQL\AppContext $context       The AppContext of the request. A new one is created when it isn't passed.
 	 *
 	 * @return array<string,mixed>
 	 */
-	public static function prepare_object( array $input, WP_Taxonomy $taxonomy, string $mutation_name ) {
+	public static function prepare_object( array $input, WP_Taxonomy $taxonomy, string $mutation_name, ?AppContext $context = null ) {
 		$insert_args = [];
 
 		/**
@@ -64,7 +65,7 @@ class TermObjectMutation {
 			/**
 			 * Convert parent ID to WordPress ID
 			 */
-			$parent_id = Utils::get_database_id_from_id( $input['parentId'] );
+			$parent_id = DataSource::get_database_id_from_id( $input['parentId'], $context ?? \WPGraphQL::get_app_context(), 'term' );
 
 			if ( false === $parent_id ) {
 				throw new UserError( esc_html__( 'The parent ID is not a valid ID', 'wp-graphql' ) );

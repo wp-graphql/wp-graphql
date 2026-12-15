@@ -4,8 +4,8 @@ namespace WPGraphQL\Mutation;
 use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Data\UserMutation;
-use WPGraphQL\Utils\Utils;
 
 class UserUpdate {
 	/**
@@ -64,7 +64,7 @@ class UserUpdate {
 	public static function mutate_and_get_payload() {
 		return static function ( $input, AppContext $context, ResolveInfo $info ) {
 			// Get the user ID.
-			$user_id = Utils::get_database_id_from_id( $input['id'] );
+			$user_id = DataSource::get_database_id_from_id( $input['id'], $context, 'user' );
 
 			if ( empty( $user_id ) ) {
 				throw new UserError( esc_html__( 'The user ID passed is invalid', 'wp-graphql' ) );

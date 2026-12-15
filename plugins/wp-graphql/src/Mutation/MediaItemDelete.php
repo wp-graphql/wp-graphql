@@ -3,8 +3,9 @@ namespace WPGraphQL\Mutation;
 
 use GraphQL\Error\UserError;
 use GraphQLRelay\Relay;
+use WPGraphQL\AppContext;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Model\Post;
-use WPGraphQL\Utils\Utils;
 
 class MediaItemDelete {
 	/**
@@ -87,7 +88,7 @@ class MediaItemDelete {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload() {
-		return static function ( $input ) {
+		return static function ( $input, ?AppContext $context = null ) {
 			$post_type_object = get_post_type_object( 'attachment' );
 
 			if ( empty( $post_type_object ) ) {
@@ -106,7 +107,7 @@ class MediaItemDelete {
 			}
 
 			// Get the database ID for the comment.
-			$media_item_id = Utils::get_database_id_from_id( $input['id'] );
+			$media_item_id = DataSource::get_database_id_from_id( $input['id'], $context ?? \WPGraphQL::get_app_context(), 'post' );
 
 			/**
 			 * Get the mediaItem object before deleting it

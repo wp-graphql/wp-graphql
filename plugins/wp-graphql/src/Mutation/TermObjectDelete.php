@@ -4,8 +4,9 @@ namespace WPGraphQL\Mutation;
 
 use GraphQL\Error\UserError;
 use GraphQLRelay\Relay;
+use WPGraphQL\AppContext;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Model\Term;
-use WPGraphQL\Utils\Utils;
 use WP_Taxonomy;
 
 /**
@@ -96,9 +97,9 @@ class TermObjectDelete {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload( WP_Taxonomy $taxonomy, string $mutation_name ) {
-		return static function ( $input ) use ( $taxonomy ) {
+		return static function ( $input, ?AppContext $context = null ) use ( $taxonomy ) {
 			// Get the database ID for the comment.
-			$term_id = Utils::get_database_id_from_id( $input['id'] );
+			$term_id = DataSource::get_database_id_from_id( $input['id'], $context ?? \WPGraphQL::get_app_context(), 'term' );
 
 			if ( empty( $term_id ) ) {
 				// Translators: The placeholder is the name of the taxonomy for the term being deleted

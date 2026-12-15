@@ -122,7 +122,7 @@ class DocumentSlugTest extends \Codeception\TestCase\WPTestCase {
 		}';
 		$actual   = do_graphql_request( $mutation, 'Update', [
 			'input' => [
-				'id'    => \GraphQLRelay\Relay::toGlobalId( 'graphql_document', (string) $post_id ),
+				'id'    => \GraphQLRelay\Relay::toGlobalId( 'post', (string) $post_id ),
 				'alias' => [],
 			],
 		] );
@@ -156,7 +156,7 @@ class DocumentSlugTest extends \Codeception\TestCase\WPTestCase {
 		}';
 		$actual   = do_graphql_request( $mutation, 'Update', [
 			'input' => [
-				'id'    => \GraphQLRelay\Relay::toGlobalId( 'graphql_document', (string) $post_id ),
+				'id'    => \GraphQLRelay\Relay::toGlobalId( 'post', (string) $post_id ),
 				'slug'  => 'homepage-posts',
 				'title' => 'Homepage Posts Renamed',
 			],

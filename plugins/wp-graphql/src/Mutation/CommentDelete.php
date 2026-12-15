@@ -4,8 +4,9 @@ namespace WPGraphQL\Mutation;
 
 use GraphQL\Error\UserError;
 use GraphQLRelay\Relay;
+use WPGraphQL\AppContext;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Model\Comment;
-use WPGraphQL\Utils\Utils;
 
 class CommentDelete {
 	/**
@@ -85,7 +86,7 @@ class CommentDelete {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload() {
-		return static function ( $input ) {
+		return static function ( $input, ?AppContext $context = null ) {
 			/**
 			 * A caller who is not logged in can neither moderate comments nor own one, so they can
 			 * never pass the check below. Rejecting them before the comment is looked up means they
@@ -101,7 +102,7 @@ class CommentDelete {
 			$can_moderate = current_user_can( 'moderate_comments' );
 
 			// Get the database ID for the comment.
-			$comment_id = Utils::get_database_id_from_id( $input['id'] );
+			$comment_id = DataSource::get_database_id_from_id( $input['id'], $context ?? \WPGraphQL::get_app_context(), 'comment' );
 
 			// Get the post object before deleting it.
 			$comment_before_delete = ! empty( $comment_id ) ? get_comment( $comment_id ) : false;

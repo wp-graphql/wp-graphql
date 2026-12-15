@@ -602,10 +602,11 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		$this->assertEquals( $expected, $actual['data'] );
 
 		// Test with globalId
-		$this->create_variables['input']['parentId'] = \GraphQLRelay\Relay::toGlobalId( 'post', $this->parentId );
+		$this->create_variables['input']['parentId'] = \GraphQLRelay\Relay::toGlobalId( 'post', (string) $post );
 
 		$actual = $this->createMediaItemMutation();
 		$this->assertArrayNotHasKey( 'errors', $actual );
+		$this->assertSame( $post, get_post( $actual['data']['createMediaItem']['mediaItem']['databaseId'] )->post_parent );
 
 		$this->create_variables['input']['parentId'] = $this->parentId;
 	}

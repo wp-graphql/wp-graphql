@@ -6,7 +6,7 @@ use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
 use WPGraphQL\Data\CommentMutation;
-use WPGraphQL\Utils\Utils;
+use WPGraphQL\Data\DataSource;
 
 /**
  * Class CommentUpdate
@@ -83,7 +83,7 @@ class CommentUpdate {
 			$can_moderate = current_user_can( 'moderate_comments' );
 
 			// Get the database ID for the comment.
-			$comment_id = ! empty( $input['id'] ) ? Utils::get_database_id_from_id( $input['id'] ) : null;
+			$comment_id = ! empty( $input['id'] ) ? DataSource::get_database_id_from_id( $input['id'], $context, 'comment' ) : null;
 
 			// Get the args from the existing comment.
 			$comment_args = ! empty( $comment_id ) ? get_comment( $comment_id, ARRAY_A ) : null;
@@ -157,13 +157,13 @@ class CommentUpdate {
 
 			// A caller without moderation rights may edit what their comment says, nothing else.
 			if ( ! $can_moderate ) {
-				self::assert_only_content_changes( $input, $raw_comment_args );
+				self::assert_only_content_changes( $input, $raw_comment_args, $context );
 			}
 
 			/**
 			 * Map all of the args from GraphQL to WordPress friendly args array
 			 */
-			CommentMutation::prepare_comment_object( $input, $comment_args, 'update', true );
+			CommentMutation::prepare_comment_object( $input, $comment_args, 'update', true, $context );
 
 			// Keep the stored byline. prepare_comment_object() back-fills `author`,
 			// `authorEmail` and `authorUrl` from the caller's own account when they are
@@ -235,12 +235,13 @@ class CommentUpdate {
 	 * extension registers on `UpdateCommentInput` is that extension's to authorize, through the
 	 * hooks it writes its own data on.
 	 *
-	 * @param array<string,mixed> $input        The input for the mutation.
-	 * @param array<string,mixed> $comment_args The comment as it is currently stored.
+	 * @param array<string,mixed>   $input        The input for the mutation.
+	 * @param array<string,mixed>   $comment_args The comment as it is currently stored.
+	 * @param \WPGraphQL\AppContext $context      The AppContext of the request.
 	 *
 	 * @throws \GraphQL\Error\UserError If a restricted field is being changed.
 	 */
-	private static function assert_only_content_changes( array $input, array $comment_args ): void {
+	private static function assert_only_content_changes( array $input, array $comment_args, AppContext $context ): void {
 		$restricted_fields = [
 			'commentOn'   => 'comment_post_ID',
 			'author'      => 'comment_author',
@@ -274,7 +275,7 @@ class CommentUpdate {
 				$incoming = (string) absint( $incoming );
 				$stored   = (string) absint( $stored );
 			} elseif ( 'parent' === $field ) {
-				$incoming = (string) absint( Utils::get_database_id_from_id( $input[ $field ] ) );
+				$incoming = (string) absint( DataSource::get_database_id_from_id( $input[ $field ], $context, 'comment' ) );
 				$stored   = (string) absint( $stored );
 			} elseif ( 'date' === $field ) {
 				$timestamp = strtotime( $incoming );

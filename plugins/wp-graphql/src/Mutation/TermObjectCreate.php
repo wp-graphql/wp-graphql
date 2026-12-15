@@ -143,7 +143,7 @@ class TermObjectCreate {
 			/**
 			 * Prepare the object for insertion
 			 */
-			$args = TermObjectMutation::prepare_object( $input, $taxonomy, $mutation_name );
+			$args = TermObjectMutation::prepare_object( $input, $taxonomy, $mutation_name, $context );
 
 			/**
 			 * Ensure a name was provided

@@ -4,9 +4,10 @@ namespace WPGraphQL\Mutation;
 
 use GraphQL\Error\UserError;
 use GraphQLRelay\Relay;
+use WPGraphQL\AppContext;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Data\PostObjectMutation;
 use WPGraphQL\Model\Post;
-use WPGraphQL\Utils\Utils;
 use WP_Post_Type;
 
 class PostObjectDelete {
@@ -109,9 +110,9 @@ class PostObjectDelete {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload( WP_Post_Type $post_type_object, string $mutation_name ) {
-		return static function ( $input ) use ( $post_type_object ) {
+		return static function ( $input, ?AppContext $context = null ) use ( $post_type_object ) {
 			// Get the database ID for the post.
-			$post_id = Utils::get_database_id_from_id( $input['id'] );
+			$post_id = DataSource::get_database_id_from_id( $input['id'], $context ?? \WPGraphQL::get_app_context(), 'post' );
 
 			/**
 			 * Stop now if a user isn't allowed to delete a post
