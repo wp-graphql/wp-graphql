@@ -1016,6 +1016,7 @@ class TypeRegistry {
 				$prepared_type = new WPInputObjectType( $config, $this );
 				break;
 			case 'scalar':
+				/** @var WPScalarConfig $config */
 				$prepared_type = new WPScalar( $config, $this );
 				break;
 			case 'union':

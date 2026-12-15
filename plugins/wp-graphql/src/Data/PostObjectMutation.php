@@ -503,7 +503,7 @@ class PostObjectMutation {
 	public static function remove_edit_lock( int $post_id ) {
 		$post = get_post( $post_id );
 
-		if ( empty( $post ) ) {
+		if ( empty( $post ) || empty( $post->ID ) ) {
 			return false;
 		}
 

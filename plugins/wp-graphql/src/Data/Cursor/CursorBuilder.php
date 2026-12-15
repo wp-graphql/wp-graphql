@@ -62,7 +62,7 @@ class CursorBuilder {
 			'graphql_cursor_ordering_field',
 			[
 				'key'   => esc_sql( $key ),
-				'value' => esc_sql( $value ),
+				'value' => self::escape_value( $value ),
 				'type'  => ! empty( $type ) ? esc_sql( $type ) : '',
 				'order' => ! empty( $order ) ? esc_sql( $order ) : '',
 			],
@@ -84,10 +84,31 @@ class CursorBuilder {
 
 		// Escape the filtered array
 		foreach ( $field as $field_key => $value ) {
-			$escaped_field[ $field_key ] = esc_sql( $value );
+			$escaped_field[ $field_key ] = self::escape_value( $value );
 		}
 
 		$this->fields[] = $escaped_field;
+	}
+
+	/**
+	 * Escapes a value for SQL the same way esc_sql() does. Strings and other
+	 * scalars are escaped as strings, arrays are escaped recursively, and any
+	 * other value becomes an empty string.
+	 *
+	 * @param mixed $value The value to escape.
+	 *
+	 * @return string|array<array-key,mixed>
+	 */
+	private static function escape_value( $value ) {
+		if ( is_array( $value ) ) {
+			return array_map( [ self::class, 'escape_value' ], $value );
+		}
+
+		if ( ! is_scalar( $value ) ) {
+			return '';
+		}
+
+		return esc_sql( (string) $value );
 	}
 
 	/**
