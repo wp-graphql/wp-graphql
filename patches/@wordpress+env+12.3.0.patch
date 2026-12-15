@@ -1,8 +1,8 @@
 diff --git a/node_modules/@wordpress/env/lib/runtime/docker/docker-config.js b/node_modules/@wordpress/env/lib/runtime/docker/docker-config.js
-index d7003a0..a79b07f 100644
+index c7859fb..4eb1bf5 100644
 --- a/node_modules/@wordpress/env/lib/runtime/docker/docker-config.js
 +++ b/node_modules/@wordpress/env/lib/runtime/docker/docker-config.js
-@@ -244,7 +244,9 @@ RUN rm /tmp/composer-setup.php`;
+@@ -245,7 +245,9 @@ RUN rm /tmp/composer-setup.php`;
  	dockerFileContent += `
  USER $HOST_UID:$HOST_GID
  ENV PATH="\${PATH}:/home/$HOST_USERNAME/.composer/vendor/bin"
