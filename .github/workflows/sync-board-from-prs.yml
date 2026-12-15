@@ -9,36 +9,22 @@ name: Sync Work Queue From PRs
 # next to the code it reads. It only ever reads public pull request data and
 # writes a Status field on the project; it changes nothing in this repository.
 #
-# It runs on `pull_request_target`, not `pull_request`, because most pull
-# requests here come from forks and a fork's `pull_request` run gets a
-# read-only token and no secrets, so it could not write to the project.
-# `pull_request_target` is only dangerous when a workflow executes the pull
-# request's code; this one never does. See the three rules under `on:` below,
-# which are what make that true, and keep them.
+# It runs on a schedule, not on pull request events. Most pull requests here
+# come from forks, and a fork's `pull_request` run gets a read-only token and
+# no secrets, so it could not write to the project. `pull_request_target`
+# would have the token, but GitHub blocks it in public repositories by default,
+# and polling avoids that class of trigger entirely. The script sweeps every
+# open pull request on each run, so an event would only have made the next
+# sweep happen sooner.
 
 on:
-  # `pull_request_target` so the job still runs, with secrets, for pull requests
-  # from forks, which is most of them here. A fork's `pull_request` run gets a
-  # read-only token and no secrets, so it could not write to the project.
-  #
-  # THE SAFETY OF THIS TRIGGER RESTS ON THREE RULES. Do not break them:
-  #   1. Never check out the pull request's head. The default checkout is the
-  #      BASE branch, which is why a pull request cannot alter the workflow or
-  #      the script that run here with a token.
-  #   2. Never run code the pull request authored. No `npm ci`, no lockfile
-  #      install, no build step, nothing that executes its package.json.
-  #   3. Never interpolate `github.event.pull_request.*` into a `run:` block.
-  #      The script re-reads what it needs from the API instead.
-  # If you need any of those, split this into a no-secret job plus a
-  # `workflow_run` job rather than relaxing a rule.
-  pull_request_target:
-    # `edited` matters: "Closes #123" is often added after opening, and without
-    # it those pull requests would never register.
-    types: [opened, edited, reopened, ready_for_review]
   schedule:
-    # Backstop only, not the main path. Catches a dropped webhook or a failed
-    # run. The job is idempotent: it only moves an item not already in target.
-    - cron: '17 */6 * * *'
+    # The main path, every half hour. An issue moves on the first run after a
+    # pull request that closes it is opened, or after "Closes #123" is added to
+    # one. GitHub can delay scheduled runs when it's busy, so treat half an hour
+    # as typical, not guaranteed. The job is idempotent: it only moves an item
+    # not already in the target status.
+    - cron: '17,47 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -50,8 +36,8 @@ permissions:
   contents: read
 
 concurrency:
-  # Never let two runs write the project at once. Pull request events can
-  # arrive in bursts, so these queue rather than overlap.
+  # Never let two runs write the project at once. A manual run can overlap a
+  # scheduled one, so they queue rather than run together.
   group: sync-board-from-prs
   cancel-in-progress: false
 
@@ -83,8 +69,8 @@ jobs:
           IN_PROGRESS_OPTION_ID: ${{ vars.BOARD_IN_PROGRESS_OPTION_ID }}
         run: |
           # Skip quiet, deliberately: an unset variable or secret means the board
-          # sync is not configured (or was turned off), and that must not fail a
-          # check on every pull request. Everything that IS configured but wrong,
+          # sync is not configured (or was turned off), and that must not fail
+          # every scheduled run. Everything that IS configured but wrong,
           # a bad token or a mistyped option id, fails loudly inside the script.
           if [ -z "$PROJECT_ID" ] || [ -z "$GH_TOKEN" ]; then
             echo "Board sync is not configured (BOARD_PROJECT_ID or BOARD_SYNC_TOKEN missing); nothing to do."
