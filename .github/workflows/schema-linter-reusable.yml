@@ -184,6 +184,23 @@ jobs:
           # Flush rewrite rules to ensure GraphQL endpoint is registered
           npm run wp-env run cli -- wp rewrite flush 2>/dev/null || true
 
+      # The schema depends on the active theme: its templates become Template_* types and
+      # ContentTemplateEnum values, and post formats are only linkable from menus when the
+      # theme supports them. Without this step the schema follows whatever WordPress's
+      # default theme is, and when 7.2 made "Ipsum" the default, a schema generated on 7.2
+      # differed from the baseline generated on 7.0 (Twenty Twenty-Five) in ways that have
+      # nothing to do with WPGraphQL. Pin the theme so the PR schema and the release
+      # baseline are always built the same way. Change it here and in the other workflow
+      # (schema-linter-reusable.yml / upload-schema-artifact.yml) together. Fails the job
+      # if the theme can't be activated, since a schema built on another theme isn't a
+      # valid comparison.
+      - name: Activate the theme for schema generation
+        env:
+          SCHEMA_THEME: twentytwentyfive
+        run: |
+          npm run wp-env run cli -- wp theme activate "$SCHEMA_THEME"
+          npm run wp-env run cli -- wp theme list --status=active
+
       - name: Generate the Static Schema
         run: |
           npm run wp-env run cli -- wp graphql generate-static-schema --output=/var/www/html/schema.graphql
