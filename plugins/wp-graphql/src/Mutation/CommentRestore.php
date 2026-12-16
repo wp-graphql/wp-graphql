@@ -99,8 +99,10 @@ class CommentRestore {
 				throw new UserError( esc_html__( 'Sorry, you are not allowed to restore this comment.', 'wp-graphql' ) );
 			}
 
-			// Delete the comment.
-			wp_untrash_comment( $comment_id );
+			// Restore the comment. wp_untrash_comment() returns false when the comment does not exist or is not in the trash.
+			if ( ! wp_untrash_comment( $comment_id ) ) {
+				throw new UserError( esc_html__( 'The Comment could not be restored', 'wp-graphql' ) );
+			}
 
 			$comment = get_comment( $comment_id );
 
