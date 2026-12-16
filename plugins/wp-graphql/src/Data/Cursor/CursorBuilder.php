@@ -48,6 +48,10 @@ class CursorBuilder {
 	 */
 	public function add_field( string $key, $value, ?string $type = null, ?string $order = null, $object_cursor = null ) {
 
+		// esc_sql() escapes any value it gets, but the WordPress stubs only accept a
+		// string or an array of strings, and $value can be anything a cursor holds.
+		/** @var string|array<array-key,string> $value */
+
 		/**
 		 * Filters the field used for ordering when cursors are used for pagination
 		 *
@@ -62,7 +66,7 @@ class CursorBuilder {
 			'graphql_cursor_ordering_field',
 			[
 				'key'   => esc_sql( $key ),
-				'value' => self::escape_value( $value ),
+				'value' => esc_sql( $value ),
 				'type'  => ! empty( $type ) ? esc_sql( $type ) : '',
 				'order' => ! empty( $order ) ? esc_sql( $order ) : '',
 			],
@@ -82,33 +86,14 @@ class CursorBuilder {
 
 		$escaped_field = [];
 
-		// Escape the filtered array
+		// Escape the filtered array. Filters can return any value, and esc_sql()
+		// escapes all of them (see the note above).
+		/** @var string|array<array-key,string> $value */
 		foreach ( $field as $field_key => $value ) {
-			$escaped_field[ $field_key ] = self::escape_value( $value );
+			$escaped_field[ $field_key ] = esc_sql( $value );
 		}
 
 		$this->fields[] = $escaped_field;
-	}
-
-	/**
-	 * Escapes a value for SQL the same way esc_sql() does. Strings and other
-	 * scalars are escaped as strings, arrays are escaped recursively, and any
-	 * other value becomes an empty string.
-	 *
-	 * @param mixed $value The value to escape.
-	 *
-	 * @return string|array<array-key,mixed>
-	 */
-	private static function escape_value( $value ) {
-		if ( is_array( $value ) ) {
-			return array_map( [ self::class, 'escape_value' ], $value );
-		}
-
-		if ( ! is_scalar( $value ) ) {
-			return '';
-		}
-
-		return esc_sql( (string) $value );
 	}
 
 	/**
