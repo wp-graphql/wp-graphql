@@ -39,16 +39,6 @@ class WPObjectType extends ObjectType {
 	public $type_registry;
 
 	/**
-	 * @var array<string, array<string, mixed>>
-	 */
-	public $fields;
-
-	/**
-	 * @var array<\GraphQL\Type\Definition\InterfaceType>
-	 */
-	public $interfaces = [];
-
-	/**
 	 * WPObjectType constructor.
 	 *
 	 * Sets up a WPObjectType instance with the given configuration and type registry.
@@ -100,7 +90,7 @@ class WPObjectType extends ObjectType {
 		 * @return array<string, array<string, mixed>> $fields
 		 */
 		$config['fields'] = function () use ( $config ) {
-			return ! empty( $this->fields ) ? $this->fields : $this->get_fields( $config, $this->type_registry );
+			return ! empty( $this->prepared_fields ) ? $this->prepared_fields : $this->get_fields( $config, $this->type_registry );
 		};
 
 		/**
@@ -128,11 +118,11 @@ class WPObjectType extends ObjectType {
 	 * @return \GraphQL\Type\Definition\InterfaceType[]
 	 */
 	public function getInterfaces(): array {
-		if ( ! empty( $this->interfaces ) ) {
-			return $this->interfaces;
+		if ( ! empty( $this->resolved_interfaces ) ) {
+			return $this->resolved_interfaces;
 		}
-		$this->interfaces = $this->get_implemented_interfaces();
-		return $this->interfaces;
+		$this->resolved_interfaces = $this->get_implemented_interfaces();
+		return $this->resolved_interfaces;
 	}
 
 	/**
