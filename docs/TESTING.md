@@ -248,7 +248,7 @@ The root `codecov.yml` and `plugins/wp-graphql/codecov.yml` files define ignored
 
 ### CI Coverage Uploads
 
-Only integration jobs marked with the chart icon upload coverage to Codecov. For the core `wp-graphql` plugin, the current coverage upload comes from the WP 7.0 / PHP 8.4 / `twentytwentyfive` / single-site matrix row. The remaining theme and multisite rows run as plain test jobs to keep CI faster.
+Only integration jobs marked with the chart icon upload coverage to Codecov. For the core `wp-graphql` plugin, the current coverage upload comes from the WP 7.2 / PHP 8.4 / `twentytwentyfive` / single-site matrix row. The remaining theme and multisite rows run as plain test jobs to keep CI faster.
 
 Coverage upload steps are skipped for Dependabot PRs. If the chart-marked job fails, is skipped, or does not produce `plugins/wp-graphql/tests/_output/coverage.xml`, Codecov can show stale or missing coverage for the PR.
 

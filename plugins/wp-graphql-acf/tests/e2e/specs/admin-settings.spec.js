@@ -74,7 +74,8 @@ describe('Admin settings (ACF field group list)', () => {
 			.filter({ hasText: 'FooGraphql' })
 			.first();
 		await expect(row).toBeVisible();
-		await expect(row.locator('td.column-title a.row-title')).toBeVisible();
+		// WordPress 7.1 renders the title cell as a <th scope="row">, earlier versions as a <td>.
+		await expect(row.locator('.column-title a.row-title')).toBeVisible();
 		await expect(
 			row
 				.locator('td.column-acf-wpgraphql-type')

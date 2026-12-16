@@ -12,7 +12,7 @@
  * Domain Path:       /languages
  * Version:           5.10.0
  * Requires at least: 6.6
- * Tested up to:      7.0
+ * Tested up to:      7.2
  * Requires PHP:      7.4
  * Requires Plugins:  wp-graphql
  *
