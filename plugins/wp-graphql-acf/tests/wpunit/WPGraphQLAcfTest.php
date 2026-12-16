@@ -12,6 +12,34 @@ class WPGraphQLAcfTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase 
 		$this->assertTrue( $plugin->can_load_plugin() );
 	}
 
+	/**
+	 * Regression test for #4518: ACF bundled in a theme is loaded after plugins_loaded, so the
+	 * plugin must check for ACF on after_setup_theme, and before WPGraphQL fires graphql_init there.
+	 */
+	public function test_plugin_init_waits_for_theme_and_runs_before_graphql_init(): void {
+		$find_init = static function ( string $hook ): ?int {
+			global $wp_filter;
+			if ( empty( $wp_filter[ $hook ] ) ) {
+				return null;
+			}
+			foreach ( $wp_filter[ $hook ]->callbacks as $priority => $callbacks ) {
+				foreach ( $callbacks as $callback ) {
+					$function = $callback['function'];
+					if ( is_array( $function ) && $function[0] instanceof \WPGraphQLAcf && 'init' === $function[1] ) {
+						return (int) $priority;
+					}
+				}
+			}
+			return null;
+		};
+
+		$this->assertNull( $find_init( 'plugins_loaded' ), 'The plugin must not check for ACF on plugins_loaded, before a theme can load ACF.' );
+
+		$priority = $find_init( 'after_setup_theme' );
+		$this->assertNotNull( $priority, 'The plugin should initialize on after_setup_theme.' );
+		$this->assertLessThan( 10, $priority, 'The plugin must initialize before WPGraphQL fires graphql_init (after_setup_theme, priority 10).' );
+	}
+
 	public function test_fire_wpgraphql_acf_init_fires_action(): void {
 		$plugin  = new \WPGraphQLAcf();
 		$fired   = false;
