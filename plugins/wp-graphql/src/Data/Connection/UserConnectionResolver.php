@@ -136,8 +136,8 @@ class UserConnectionResolver extends AbstractConnectionResolver {
 						}
 					}
 
-					$query_args['orderby'] = esc_sql( $orderby_input['field'] );
-					$query_args['order']   = esc_sql( $order );
+					$query_args['orderby'] = esc_sql( (string) $orderby_input['field'] );
+					$query_args['order']   = esc_sql( (string) $order );
 				}
 			}
 		}

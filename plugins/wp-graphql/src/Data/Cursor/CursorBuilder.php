@@ -48,6 +48,10 @@ class CursorBuilder {
 	 */
 	public function add_field( string $key, $value, ?string $type = null, ?string $order = null, $object_cursor = null ) {
 
+		// esc_sql() escapes any value it gets, but the WordPress stubs only accept a
+		// string or an array of strings, and $value can be anything a cursor holds.
+		/** @var string|array<array-key,string> $value */
+
 		/**
 		 * Filters the field used for ordering when cursors are used for pagination
 		 *
@@ -82,7 +86,9 @@ class CursorBuilder {
 
 		$escaped_field = [];
 
-		// Escape the filtered array
+		// Escape the filtered array. Filters can return any value, and esc_sql()
+		// escapes all of them (see the note above).
+		/** @var string|array<array-key,string> $value */
 		foreach ( $field as $field_key => $value ) {
 			$escaped_field[ $field_key ] = esc_sql( $value );
 		}

@@ -275,7 +275,7 @@ class User {
 								}
 
 								if ( ! empty( $args['rating'] ) ) {
-									$avatar_args['rating'] = esc_sql( $args['rating'] );
+									$avatar_args['rating'] = esc_sql( (string) $args['rating'] );
 								}
 
 								return DataSource::resolve_avatar( $user->userId, $avatar_args );

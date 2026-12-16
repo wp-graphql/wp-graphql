@@ -78,7 +78,7 @@ class WPScalar extends CustomScalarType {
 			throw new \InvalidArgumentException( 'Filtered WPScalar config cannot be empty.' );
 		}
 
-		/** @var non-empty-array<string,mixed> $config */
+		/** @var CustomScalarConfig $config */
 		parent::__construct( $config );
 	}
 }
