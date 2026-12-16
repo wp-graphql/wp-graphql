@@ -680,6 +680,44 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	/**
+	 * Regression test for #4840: restoreComment on an approved comment that was never trashed
+	 * moved it to pending and reported success. It should return an error and leave the comment approved.
+	 */
+	public function testRestoreApprovedCommentNotInTrashReturnsErrorAndKeepsStatus() {
+		wp_set_current_user( $this->admin );
+
+		$post_id    = $this->factory()->post->create( [ 'post_status' => 'publish' ] );
+		$comment_id = $this->factory()->comment->create(
+			[
+				'comment_post_ID'  => $post_id,
+				'comment_approved' => '1',
+			]
+		);
+
+		$query = '
+		mutation restoreCommentTest( $id: ID! ) {
+			restoreComment( input: { id: $id } ) {
+				restoredId
+				comment {
+					databaseId
+				}
+			}
+		}
+		';
+
+		$actual = $this->graphql(
+			[
+				'query'     => $query,
+				'variables' => [ 'id' => \GraphQLRelay\Relay::toGlobalId( 'comment', $comment_id ) ],
+			]
+		);
+
+		$this->assertArrayHasKey( 'errors', $actual );
+		$this->assertSame( 'The Comment could not be restored', $actual['errors'][0]['message'] );
+		$this->assertSame( 'approved', wp_get_comment_status( $comment_id ) );
+	}
+
+	/**
 	 * Runs createComment anonymously against a post and returns the error message,
 	 * or null when the comment was accepted.
 	 *
