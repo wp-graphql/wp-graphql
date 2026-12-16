@@ -848,6 +848,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'NoGraphqlArgs4784',
 				\WPGraphQL\Registry\Utils\TermObject::resolve_type_name( get_taxonomy( 'no_gql_args_4784' ), null )
 			);
+			$this->assertNull( \WPGraphQL\Registry\Utils\TermObject::resolve_type_name( null, null ) );
 		} finally {
 			restore_error_handler();
 			unregister_taxonomy( 'no_gql_args_4784' );
