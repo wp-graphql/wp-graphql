@@ -808,6 +808,8 @@ class QueryAnalyzer {
 	 * purges when an entry is published. The post type's object types are picked by
 	 * graphql_resolve_type, so on a normal request they are often not in the schema.
 	 *
+	 * @since x-release-please-version
+	 *
 	 * @param \GraphQL\Type\Schema                                                      $schema     The WPGraphQL Schema.
 	 * @param \GraphQL\Type\Definition\InterfaceType|\GraphQL\Type\Definition\UnionType $field_type The interface or union type the list returns.
 	 *
@@ -837,6 +839,8 @@ class QueryAnalyzer {
 
 	/**
 	 * Whether the entries of an interface or union type implement the given interface.
+	 *
+	 * @since x-release-please-version
 	 *
 	 * @param \GraphQL\Type\Definition\Type          $type           The interface or union type.
 	 * @param \GraphQL\Type\Definition\InterfaceType $interface_type The interface to check for.
