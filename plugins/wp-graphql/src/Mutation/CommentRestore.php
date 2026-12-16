@@ -105,7 +105,7 @@ class CommentRestore {
 				throw new UserError( esc_html__( 'The Comment could not be restored', 'wp-graphql' ) );
 			}
 
-			// Restore the comment. wp_untrash_comment() returns false when the comment does not exist or is not in the trash.
+			// Restore the comment. wp_untrash_comment() can still fail, for example when the status update fails.
 			if ( ! wp_untrash_comment( $comment_id ) ) {
 				throw new UserError( esc_html__( 'The Comment could not be restored', 'wp-graphql' ) );
 			}
