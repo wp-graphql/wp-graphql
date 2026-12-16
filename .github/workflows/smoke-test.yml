@@ -227,8 +227,8 @@ jobs:
       matrix:
         include:
           # Latest stable
-          - name: 'wp-graphql-ide / WP 7.0 / PHP 8.3'
-            wp: '7.0'
+          - name: 'wp-graphql-ide / WP 7.2 / PHP 8.3'
+            wp: '7.2'
             php: '8.3'
           # Oldest supported (the IDE requires WordPress 6.6; PHP 7.4 floor)
           - name: 'wp-graphql-ide / WP 6.6 / PHP 7.4'

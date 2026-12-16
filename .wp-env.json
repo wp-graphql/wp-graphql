@@ -1,6 +1,6 @@
 {
   "$schema": "https://schemas.wp.org/trunk/wp-env.json",
-  "core": "https://wordpress.org/wordpress-7.0.zip",
+  "core": "https://wordpress.org/wordpress-7.2.zip",
   "plugins": [
     "./plugins/wp-graphql",
     "./plugins/wp-graphql-smart-cache",
