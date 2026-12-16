@@ -255,6 +255,14 @@ class UpdateSettings {
 				}
 
 				$value = $prepared['value'];
+
+				/**
+				 * Like the REST API, store an empty key when the AI provider
+				 * rejects it.
+				 */
+				if ( ConnectorCredentials::is_rejected_ai_api_key( $option_name, $value ) ) {
+					$value = '';
+				}
 			}
 
 			update_option( $option_name, $value );
