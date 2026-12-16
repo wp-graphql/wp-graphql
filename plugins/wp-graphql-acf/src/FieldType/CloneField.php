@@ -29,12 +29,20 @@ class CloneField {
 						return 'NULL';
 					}
 
+					// With no fields selected, ACF stores the clone's "Fields" setting as an empty string,
+					// not an empty list. A clone that clones nothing adds nothing to the schema.
+					$clone_keys = isset( $sub_field_group['clone'] ) && is_array( $sub_field_group['clone'] ) ? $sub_field_group['clone'] : [];
+
+					if ( empty( $clone_keys ) ) {
+						return 'NULL';
+					}
+
 					$cloned_fields = array_filter(
 						array_map(
 							static function ( $cloned ) {
 								return acf_get_field( $cloned );
 							},
-							$sub_field_group['clone']
+							$clone_keys
 						)
 					);
 
@@ -47,7 +55,7 @@ class CloneField {
 								}
 								return $field_config->get_registry()->get_field_group_graphql_type_name( $cloned_group ) . '_Fields';
 							},
-							$sub_field_group['clone']
+							$clone_keys
 						)
 					);
 
