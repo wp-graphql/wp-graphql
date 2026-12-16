@@ -7,7 +7,7 @@ In this guide, we will show how to get started using WPGraphQL for Advanced Cust
 
 _If you are upgrading from another version, we recommend heading over to the [Upgrade Guide](./upgrade-guide.md)._
 
-In order to use [WPGraphQL for ACF,](https://wordpress.org/plugins/wpgraphql-acf/) you will need a supported version of [WPGraphQL](https://www.wpgraphql.com/docs/quick-start#install) and [Advanced Custom Fields](https://www.advancedcustomfields.com/resources/getting-started-with-acf/) installed and activated. [Secure Custom Fields](#using-secure-custom-fields) works in place of Advanced Custom Fields.
+In order to use [WPGraphQL for ACF,](https://wordpress.org/plugins/wpgraphql-acf/) you will need a supported version of [WPGraphQL](https://www.wpgraphql.com/docs/quick-start#install) and [Advanced Custom Fields](https://www.advancedcustomfields.com/resources/getting-started-with-acf/) installed and activated. [Secure Custom Fields](#using-secure-custom-fields) works in place of Advanced Custom Fields, and ACF can also be [included in your theme](#using-acf-included-in-a-theme).
 
 ## Install from the WordPress Dashboard
 
@@ -42,6 +42,23 @@ You can either Upload the .zip file to your WordPress dashboard under the “Plu
 [Secure Custom Fields](https://wordpress.org/plugins/secure-custom-fields/) (SCF) is the WordPress.org fork of ACF, and WPGraphQL for ACF works with it the same way it works with ACF PRO. SCF includes the field types that are PRO-only in ACF, such as Repeater, Flexible Content, Clone and Gallery, along with Options Pages and ACF Blocks, and they're all exposed to the GraphQL schema with nothing extra to configure.
 
 Install and activate either ACF or SCF, not both. The full WPGraphQL for ACF test suite runs against SCF in CI, alongside ACF Free and ACF PRO.
+
+## Using ACF included in a theme
+
+ACF can be [included in a theme or plugin](https://www.advancedcustomfields.com/resources/including-acf-within-a-plugin-or-theme/) instead of installed as its own plugin. WPGraphQL for ACF works with ACF included this way, and its field groups appear in the GraphQL Schema the same as with the ACF plugin. WPGraphQL for ACF itself still needs to be installed and activated as a plugin.
+
+WPGraphQL for ACF checks whether ACF is loaded on the `after_setup_theme` action, at priority 5, so ACF needs to be included by then:
+
+- **Works:** including ACF directly in your theme's `functions.php`, as the ACF guide above shows, or from a plugin or must-use plugin.
+- **Doesn't work:** including ACF from a hook that runs later, such as an `after_setup_theme` callback at the default priority (10) or an `init` callback. WPGraphQL for ACF won't find ACF, and none of your field groups will be in the schema.
+
+```php
+// In your theme's functions.php
+define( 'MY_ACF_PATH', get_stylesheet_directory() . '/includes/acf/' );
+include_once MY_ACF_PATH . 'acf.php';
+```
+
+ACF included in a theme is supported starting with WPGraphQL for ACF 3.3.1. In earlier versions, WPGraphQL for ACF checked for ACF before the theme loaded, so it didn't load and no field groups were added to the schema.
 
 ## Verifying Installation
 
