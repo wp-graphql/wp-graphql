@@ -1,6 +1,6 @@
 import { describe, it, beforeEach } from "node:test"
 import assert from "node:assert/strict"
-import { request, setFetch } from "../core/client.js"
+import { request, setFetch, UpstreamResponseError } from "../core/client.js"
 
 const ENDPOINT = "https://example.com/graphql"
 
@@ -88,6 +88,57 @@ describe("request — APQ fallback", () => {
     const result = await request({ query: "query Foo { foo }" })
     assert.equal(calls.length, 1)
     assert.deepEqual(result.errors, [{ message: "something else" }])
+  })
+})
+
+/**
+ * A response whose body is an HTML page, the way a firewall in front of the
+ * GraphQL endpoint answers a request it rejects. `json()` throws the same
+ * SyntaxError the platform fetch throws for it.
+ */
+function htmlResponse(status) {
+  return async () => ({
+    ok: status >= 200 && status < 300,
+    status,
+    json: async () => JSON.parse("<!DOCTYPE html><title>Blocked</title>"),
+  })
+}
+
+describe("request — a response that is not JSON", () => {
+  it("rejects a GET with an UpstreamResponseError carrying the status", async () => {
+    setFetch(htmlResponse(406))
+
+    await assert.rejects(
+      () => request({ query: "query Foo { foo }" }),
+      (error) => {
+        assert.ok(error instanceof UpstreamResponseError)
+        assert.equal(error.name, "UpstreamResponseError")
+        assert.equal(error.status, 406)
+        assert.match(error.message, /not JSON \(HTTP 406\)/)
+        assert.ok(error.cause instanceof SyntaxError)
+        return true
+      }
+    )
+  })
+
+  it("rejects a POST the same way", async () => {
+    setFetch(htmlResponse(502))
+
+    await assert.rejects(
+      () => request({ query: "mutation DoIt { doIt }" }),
+      (error) => error instanceof UpstreamResponseError && error.status === 502
+    )
+  })
+
+  it("still returns a JSON body sent with an error status", async () => {
+    setFetch(async () => ({
+      ok: false,
+      status: 500,
+      json: async () => ({ errors: [{ message: "Internal server error" }] }),
+    }))
+
+    const result = await request({ query: "query Foo { foo }" })
+    assert.deepEqual(result.errors, [{ message: "Internal server error" }])
   })
 })
 

@@ -134,6 +134,29 @@ describe("getTemplateStaticProps", () => {
     assert.deepEqual(result, { notFound: true, revalidate: 5 })
   })
 
+  it("returns notFound when the backend rejects the URI with an HTML 406", async () => {
+    // What a vulnerability scanner's request produced on 2026-12-17: the
+    // origin's firewall answered the seed query with a "406 Not Acceptable"
+    // HTML page, and parsing it as JSON turned every such request into a 500.
+    setFetch(async () => ({
+      ok: false,
+      status: 406,
+      json: async () => JSON.parse("<!DOCTYPE html><title>406</title>"),
+    }))
+
+    configure({
+      templates: { index: () => null },
+      Layout: { queries: {} },
+    })
+
+    const result = await getTemplateStaticProps({
+      params: {
+        wordpressNode: ["(X(A))", "blog", "..", "Windows", "logon.aspx"],
+      },
+    })
+    assert.deepEqual(result, { notFound: true, revalidate: 5 })
+  })
+
   it("uses the front-page template when uri is '/'", async () => {
     const responses = [
       {

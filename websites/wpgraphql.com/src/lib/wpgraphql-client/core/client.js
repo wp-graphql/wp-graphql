@@ -11,6 +11,41 @@ export function setFetch(fn) {
   _fetch = fn
 }
 
+/**
+ * Thrown when the GraphQL endpoint answers with a body that is not JSON,
+ * such as the HTML error page a firewall or proxy sends when it rejects a
+ * request. `status` is the HTTP status of that response, so a caller can
+ * tell a request the backend refused (a 4xx) from a backend that is down
+ * (a 5xx). The JSON parse error is kept as `cause`.
+ */
+export class UpstreamResponseError extends Error {
+  /**
+   * @param {string} message
+   * @param {{ status?: number, cause?: unknown }} [details]
+   */
+  constructor(message, { status, cause } = {}) {
+    super(message, { cause })
+    this.name = "UpstreamResponseError"
+    this.status = status
+  }
+}
+
+/**
+ * Parse a response body as JSON. A body that is JSON is returned whatever
+ * the status, since GraphQL errors can arrive with a 4xx or 5xx. A body that
+ * is not JSON throws an UpstreamResponseError instead of a bare SyntaxError.
+ */
+async function readJson(res) {
+  try {
+    return await res.json()
+  } catch (error) {
+    throw new UpstreamResponseError(
+      `wpgraphql-client/client: the GraphQL endpoint returned a response that is not JSON (HTTP ${res.status})`,
+      { status: res.status, cause: error }
+    )
+  }
+}
+
 function asDocument(query) {
   if (typeof query === "string") return parse(query)
   if (query && query.kind === "Document") return query
@@ -74,7 +109,7 @@ async function postJson(endpoint, body) {
     },
     body: JSON.stringify(body),
   })
-  return res.json()
+  return readJson(res)
 }
 
 async function getJson(url) {
@@ -101,7 +136,7 @@ async function getJson(url) {
     // This layer should always go to the network.
     cache: "no-store",
   })
-  return res.json()
+  return readJson(res)
 }
 
 /**

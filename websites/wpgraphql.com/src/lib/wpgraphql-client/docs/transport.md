@@ -12,6 +12,7 @@ Behavior:
 4. Otherwise build `GET ${endpoint}?queryId=${queryId}&variables=${enc}&operationName=...`.
 5. If the GET URL would exceed 6000 chars, fall back to POST with `{ queryId, query, variables }` (correct, but not network-cacheable).
 6. Send the GET. If the response contains a GraphQL error matching `PersistedQueryNotFound`, retry as POST with both `queryId` and `query` so the server registers the document. Subsequent GETs hit.
+7. Parse the body as JSON, whatever the HTTP status, since GraphQL errors can come back with a 4xx or 5xx. If the body is not JSON, for example the HTML error page a firewall or proxy sends when it rejects a request, throw an `UpstreamResponseError` with the response's `status` (the JSON parse error is its `cause`).
 
 `setFetch(fn)` is provided for tests; the default uses `globalThis.fetch`.
 
@@ -109,6 +110,12 @@ query WpGraphQLClientSeed($uri: String!) {
 ```
 
 The seed query is itself sent as a GET-with-queryId, so it benefits from the same caching as template queries.
+
+### When the backend rejects the URI
+
+Vulnerability scanners request URIs full of attack payloads, and the seed query carries the URI to the backend in its `variables`, so a firewall in front of WordPress may reject it with an HTML error page. When the seed query fails with an `UpstreamResponseError` whose status is 400, 406 or 414, `resolveTemplate()` returns `{ notFound: true }` (and logs a warning) so the page answers 404 instead of 500.
+
+Every other failure still throws: a 401 or 403, a 404 from a wrong endpoint, a 408 or 429, any 5xx, a network error, and any failure for the front page. Those can affect every URI at once, so treating them as "not found" would replace good cached pages with 404s the next time ISR revalidates during an outage. Throwing keeps Next serving the last good page.
 
 ## Server-only by design
 

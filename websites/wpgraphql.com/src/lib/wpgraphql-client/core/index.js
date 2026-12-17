@@ -2,7 +2,7 @@
 // JS environment with fetch + Web Crypto (Node 22+, Cloudflare Workers,
 // Deno, modern browsers).
 
-export { request, setFetch } from "./client.js"
+export { request, setFetch, UpstreamResponseError } from "./client.js"
 export { getGraphqlEndpoint } from "./endpoint.js"
 export { sha256 } from "./hash.js"
 export { printQuery, getOperation } from "./print.js"
