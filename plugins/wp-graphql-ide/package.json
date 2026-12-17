@@ -90,8 +90,8 @@
 		"vaul": "^1.1.2"
 	},
 	"devDependencies": {
-		"@babel/preset-env": "^7.29.14",
-		"@babel/preset-react": "^8.0.1",
+		"@babel/preset-env": "^7.29.17",
+		"@babel/preset-react": "^8.1.5",
 		"@playwright/test": "^1.65.2",
 		"@testing-library/jest-dom": "^7.0.1",
 		"@testing-library/react": "^16.3.3",
