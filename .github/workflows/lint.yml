@@ -81,7 +81,9 @@ jobs:
               - plugins/wp-graphql/**/*.tsx
               - plugins/wp-graphql/eslint.config.cjs
               - plugins/wp-graphql/package.json
-              - plugins/wp-graphql/package-lock.json
+              - package.json
+              - package-lock.json
+              - .nvmrc
               - plugins/wp-graphql/composer.json
               - plugins/wp-graphql/composer.lock
               - plugins/wp-graphql/phpcs.xml.dist
@@ -107,7 +109,9 @@ jobs:
               - plugins/wp-graphql-ide/**/*.tsx
               - plugins/wp-graphql-ide/eslint.config.cjs
               - plugins/wp-graphql-ide/package.json
-              - plugins/wp-graphql-ide/package-lock.json
+              - package.json
+              - package-lock.json
+              - .nvmrc
               - plugins/wp-graphql-ide/composer.json
               - plugins/wp-graphql-ide/composer.lock
               - plugins/wp-graphql-ide/phpcs.xml.dist
@@ -125,7 +129,9 @@ jobs:
               - plugins/wp-graphql-acf/**/*.tsx
               - plugins/wp-graphql-acf/eslint.config.js
               - plugins/wp-graphql-acf/package.json
-              - plugins/wp-graphql-acf/package-lock.json
+              - package.json
+              - package-lock.json
+              - .nvmrc
               - plugins/wp-graphql-acf/composer.json
               - plugins/wp-graphql-acf/composer.lock
               - plugins/wp-graphql-acf/phpcs.xml.dist
