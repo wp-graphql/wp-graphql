@@ -10,6 +10,22 @@ const jestPlugin = require('eslint-plugin-jest');
 const globals = require('globals');
 
 /**
+ * Whether a rule setting turns the rule on.
+ *
+ * Used by isVitestEntry() below. eslint-config-prettier 10.2+ turns off
+ * Vitest's formatting rules, so the Prettier entries now mention `vitest/`
+ * rules too, set to `'off'`. Only an entry that turns a `vitest/` rule on
+ * belongs to the Vitest config.
+ *
+ * @param {string|number|Array} setting A rule setting, such as `'off'` or `['error', {}]`.
+ * @return {boolean} False for `'off'` or `0`, true otherwise.
+ */
+const isRuleOn = (setting) => {
+	const severity = Array.isArray(setting) ? setting[0] : setting;
+	return severity !== 'off' && severity !== 0;
+};
+
+/**
  * The wp-scripts default config lints unit tests with the Vitest plugin
  * (wp-scripts 36+ runs `test-unit-js` on Vitest), but tests/unit runs on Jest.
  * Drop the Vitest entries and lint the same files with the Jest plugin, as
@@ -20,7 +36,9 @@ const globals = require('globals');
  */
 const isVitestEntry = (entry) =>
 	Boolean(entry.plugins?.vitest) ||
-	Object.keys(entry.rules || {}).some((rule) => rule.startsWith('vitest/'));
+	Object.entries(entry.rules || {}).some(
+		([rule, setting]) => rule.startsWith('vitest/') && isRuleOn(setting)
+	);
 
 /**
  * `jsdoc/no-undefined-types` with `JSX` added to the upstream defined types, so
