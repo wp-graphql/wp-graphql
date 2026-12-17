@@ -79,6 +79,7 @@ jobs:
               - plugins/wp-graphql/**/*.jsx
               - plugins/wp-graphql/**/*.ts
               - plugins/wp-graphql/**/*.tsx
+              - plugins/wp-graphql/eslint.config.cjs
               - plugins/wp-graphql/package.json
               - plugins/wp-graphql/package-lock.json
               - plugins/wp-graphql/composer.json
@@ -104,6 +105,7 @@ jobs:
               - plugins/wp-graphql-ide/**/*.jsx
               - plugins/wp-graphql-ide/**/*.ts
               - plugins/wp-graphql-ide/**/*.tsx
+              - plugins/wp-graphql-ide/eslint.config.cjs
               - plugins/wp-graphql-ide/package.json
               - plugins/wp-graphql-ide/package-lock.json
               - plugins/wp-graphql-ide/composer.json
