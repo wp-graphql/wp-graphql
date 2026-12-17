@@ -44,6 +44,11 @@ const routes = [
     title: /^Add field for unencoded content - WPGraphQL Recipes$/,
     description: /^The following adds a field to the NodeWithContentEditor/,
   },
+  {
+    path: "/docs/quick-start",
+    title: /^Quick Start - WPGraphQL Docs$/,
+    description: /^WPGraphQL is a WordPress plugin/,
+  },
 ]
 
 test.describe("SEO tags", () => {
@@ -78,6 +83,12 @@ test.describe("SEO tags", () => {
         "content",
         route.title
       )
+      await expect(
+        page.locator('meta[property="og:description"]')
+      ).toHaveAttribute("content", route.description ?? /\S/)
+      await expect(
+        page.locator('meta[name="twitter:description"]')
+      ).toHaveAttribute("content", route.description ?? /\S/)
     })
   }
 
