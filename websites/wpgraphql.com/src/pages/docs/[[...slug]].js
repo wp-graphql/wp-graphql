@@ -168,9 +168,10 @@ export default function Doc({
   const product = DOCS_PRODUCTS[productKey] ?? DOCS_PRODUCTS[CORE_PRODUCT_KEY]
 
   // Docs are markdown from the monorepo, not WordPress nodes, so there is no
-  // `seo` field here. Title and description come from the file's frontmatter,
-  // scoped by product so ACF and Smart Cache pages do not collide with core
-  // pages of the same name.
+  // `seo` field here. The title comes from the file's frontmatter, scoped by
+  // product so ACF and Smart Cache pages do not collide with core pages of the
+  // same name. The description comes from the frontmatter too, or else from the
+  // first sentence of the doc's opening paragraph.
   const docTitle = source?.frontmatter?.title
   const seo = (
     <Seo
