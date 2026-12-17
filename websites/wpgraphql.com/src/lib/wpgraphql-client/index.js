@@ -14,6 +14,7 @@ export {
   getRegistry,
   request,
   setFetch,
+  UpstreamResponseError,
   getGraphqlEndpoint,
   sha256,
   printQuery,

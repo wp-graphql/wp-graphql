@@ -113,3 +113,72 @@ describe("resolveTemplate", () => {
     await assert.rejects(() => resolveTemplate({}), /uri must be a string/)
   })
 })
+
+describe("resolveTemplate — the backend rejects the URI", () => {
+  function rejectingFetch(status) {
+    const calls = []
+    const fn = async (url, init) => {
+      calls.push({ url, init })
+      return {
+        ok: false,
+        status,
+        json: async () => JSON.parse("<!DOCTYPE html><title>Blocked</title>"),
+      }
+    }
+    return { fn, calls }
+  }
+
+  beforeEach(() => {
+    configure({ templates: { index: () => null }, Layout: { queries: {} } })
+  })
+
+  for (const status of [400, 406, 414]) {
+    it(`returns notFound when the seed query gets an HTML ${status}`, async () => {
+      const { fn, calls } = rejectingFetch(status)
+      setFetch(fn)
+
+      const uri = "/(X(A))/blog/../../Windows/WinSxS/logon.aspx/"
+      const out = await resolveTemplate({ uri, params: {} })
+
+      assert.equal(out.notFound, true)
+      assert.equal(out.uri, uri)
+      // The template and layout queries never run.
+      assert.equal(calls.length, 1)
+    })
+  }
+
+  // These mean the backend or the proxy is unwell, not that this URI is bad.
+  // Returning notFound for them would replace good cached pages with 404s the
+  // next time ISR revalidates during an outage.
+  for (const status of [200, 401, 403, 404, 408, 429, 500, 502, 503]) {
+    it(`still throws when the seed query gets an HTML ${status}`, async () => {
+      setFetch(rejectingFetch(status).fn)
+
+      await assert.rejects(
+        () => resolveTemplate({ uri: "/blog/", params: {} }),
+        (error) =>
+          error.name === "UpstreamResponseError" && error.status === status
+      )
+    })
+  }
+
+  it("still throws for the front page, even with a 406", async () => {
+    setFetch(rejectingFetch(406).fn)
+
+    await assert.rejects(
+      () => resolveTemplate({ uri: "/", params: {} }),
+      (error) => error.name === "UpstreamResponseError"
+    )
+  })
+
+  it("still throws when fetch itself fails", async () => {
+    setFetch(async () => {
+      throw new TypeError("fetch failed")
+    })
+
+    await assert.rejects(
+      () => resolveTemplate({ uri: "/blog/", params: {} }),
+      /fetch failed/
+    )
+  })
+})
