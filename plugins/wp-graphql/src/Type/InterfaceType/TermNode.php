@@ -6,6 +6,7 @@ use WPGraphQL\Data\Connection\EnqueuedScriptsConnectionResolver;
 use WPGraphQL\Data\Connection\EnqueuedStylesheetConnectionResolver;
 use WPGraphQL\Model\Term;
 use WPGraphQL\Registry\TypeRegistry;
+use WPGraphQL\Registry\Utils\TermObject;
 use WPGraphQL\Type\Connection\EnqueuedAssets;
 
 class TermNode {
@@ -45,7 +46,7 @@ class TermNode {
 				'description' => static function () {
 					return __( 'Base interface for taxonomy terms such as categories and tags. Terms are used to organize and classify content.', 'wp-graphql' );
 				},
-				'resolveType' => static function ( $term ) use ( $type_registry ) {
+				'resolveType' => static function ( $term, $context = null, $info = null ) use ( $type_registry ) {
 
 					/**
 					 * The resolveType callback is used at runtime to determine what Type an object
@@ -59,8 +60,9 @@ class TermNode {
 
 					if ( isset( $term->taxonomyName ) ) {
 						$tax_object = get_taxonomy( $term->taxonomyName );
-						if ( isset( $tax_object->graphql_single_name ) ) {
-							$type = $type_registry->get_type( $tax_object->graphql_single_name );
+						$type_name  = TermObject::resolve_type_name( $tax_object ?: null, $term, $context, $info );
+						if ( null !== $type_name ) {
+							$type = $type_registry->get_type( $type_name );
 						}
 					}
 

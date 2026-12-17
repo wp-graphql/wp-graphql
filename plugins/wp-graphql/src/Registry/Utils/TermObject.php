@@ -2,6 +2,7 @@
 
 namespace WPGraphQL\Registry\Utils;
 
+use GraphQL\Type\Definition\ObjectType;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL;
 use WPGraphQL\AppContext;
@@ -20,6 +21,38 @@ use WP_Taxonomy;
  * @since   1.12.0
  */
 class TermObject {
+
+	/**
+	 * Resolves a taxonomy's GraphQL type name.
+	 *
+	 * For interface and union kinds, uses the callback result when it is a non-empty
+	 * string or an ObjectType. Otherwise, returns graphql_single_name.
+	 *
+	 * @since x-release-please-version
+	 *
+	 * @param \WP_Taxonomy|null                         $tax_object The registered taxonomy, if available.
+	 * @param mixed                                     $node The node whose type is being resolved.
+	 * @param \WPGraphQL\AppContext|null                $context The current request context.
+	 * @param \GraphQL\Type\Definition\ResolveInfo|null $info The field resolution information.
+	 * @return string|null The resolved or registered type name, or null if the taxonomy is absent or lacks graphql_single_name.
+	 */
+	public static function resolve_type_name( ?WP_Taxonomy $tax_object, $node, $context = null, $info = null ): ?string {
+		if ( ! isset( $tax_object->graphql_single_name ) ) {
+			return null;
+		}
+
+		if ( in_array( $tax_object->graphql_kind ?? null, [ 'interface', 'union' ], true ) && is_callable( $tax_object->graphql_resolve_type ?? null ) ) {
+			$type = call_user_func( $tax_object->graphql_resolve_type, $node, $context, $info );
+			if ( is_string( $type ) && '' !== $type ) {
+				return $type;
+			}
+			if ( $type instanceof ObjectType ) {
+				return $type->name;
+			}
+		}
+
+		return $tax_object->graphql_single_name;
+	}
 
 	/**
 	 * Registers a taxonomy type to the schema as either a GraphQL object, interface, or union.

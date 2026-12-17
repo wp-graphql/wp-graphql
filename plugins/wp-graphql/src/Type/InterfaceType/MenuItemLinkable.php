@@ -6,6 +6,7 @@ use WPGraphQL\Model\Post;
 use WPGraphQL\Model\Term;
 use WPGraphQL\Registry\TypeRegistry;
 use WPGraphQL\Registry\Utils\PostObject;
+use WPGraphQL\Registry\Utils\TermObject;
 
 class MenuItemLinkable {
 
@@ -36,7 +37,8 @@ class MenuItemLinkable {
 						case $node instanceof Term && isset( $node->taxonomyName ):
 							/** @var \WP_Taxonomy $tax_object */
 							$tax_object = get_taxonomy( $node->taxonomyName );
-							$type       = $type_registry->get_type( $tax_object->graphql_single_name );
+							$type_name  = TermObject::resolve_type_name( $tax_object ?: null, $node, $context, $info );
+							$type       = null !== $type_name ? $type_registry->get_type( $type_name ) : null;
 							break;
 						default:
 							$type = null;
