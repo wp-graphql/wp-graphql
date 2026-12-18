@@ -27,6 +27,24 @@ import { orderedSiblings } from "lib/sibling-nav"
 
 import components from "components/Docs/MdxComponents"
 
+// Merging a docs change deploys the site (.github/workflows/deploy-website-docs.yml),
+// so a rendered page only needs an occasional refresh, mostly to pick up
+// WordPress menu changes. A short time here makes crawlers trigger a rebuild of
+// nearly every page they visit.
+const REVALIDATE_SECONDS = 60 * 60
+
+// For 404s and incomplete pages, which may be down to a temporary failure.
+const RETRY_SECONDS = 30
+
+/**
+ * How long to cache a rendered page. The GraphQL client returns no menu, rather
+ * than throwing, when WordPress responds with a GraphQL error, so a page without
+ * its menu is retried soon instead of being kept for the full time.
+ */
+function revalidateFor(layoutData) {
+  return layoutData?.menu ? REVALIDATE_SECONDS : RETRY_SECONDS
+}
+
 function toSlugParts(slugParam) {
   if (Array.isArray(slugParam)) {
     return slugParam
@@ -233,7 +251,7 @@ export async function getStaticProps({ params }) {
   // falling through, so a core doc can never shadow a product key.
   const resolved = productFromSlugParts(slugParts)
   if (!resolved) {
-    return { notFound: true, revalidate: 30 }
+    return { notFound: true, revalidate: RETRY_SECONDS }
   }
 
   const { product, restParts } = resolved
@@ -253,11 +271,11 @@ export async function getStaticProps({ params }) {
           layoutData,
           productKey: product.key,
         },
-        revalidate: 30,
+        revalidate: revalidateFor(layoutData),
       }
     } catch (e) {
       console.error("docs hub failed to render", e)
-      return { notFound: true, revalidate: 30 }
+      return { notFound: true, revalidate: RETRY_SECONDS }
     }
   }
 
@@ -283,7 +301,7 @@ export async function getStaticProps({ params }) {
     docsNavData = normalizeDocsNav(product, await getDocsNav(product))
   } catch (e) {
     console.error("docs nav unavailable", { product: product.key }, e)
-    return { notFound: true, revalidate: 30 }
+    return { notFound: true, revalidate: RETRY_SECONDS }
   }
 
   try {
@@ -292,7 +310,7 @@ export async function getStaticProps({ params }) {
     if (!docSlug) {
       const first = flattenDocsNav(docsNavData)[0]
       if (!first?.href) {
-        return { notFound: true, revalidate: 30 }
+        return { notFound: true, revalidate: RETRY_SECONDS }
       }
       return {
         redirect: { destination: first.href, permanent: false },
@@ -330,7 +348,7 @@ export async function getStaticProps({ params }) {
         uri: requestedUri,
         description,
       },
-      revalidate: 30,
+      revalidate: revalidateFor(layoutData),
     }
   } catch (e) {
     // Literal first argument so route-controlled params can't be
@@ -346,7 +364,7 @@ export async function getStaticProps({ params }) {
     // site down (observed: raw { } or <text,text> in prose). A 404 with
     // revalidate isolates the bad page, keeps the error in the logs, and
     // self-heals once the content (or a transient fetch failure) is fixed.
-    return { notFound: true, revalidate: 30 }
+    return { notFound: true, revalidate: RETRY_SECONDS }
   }
 }
 
