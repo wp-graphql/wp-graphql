@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.3.1](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-acf/v3.3.0...wp-graphql-acf/v3.3.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **acf:** detect ACF bundled in a theme by checking on after_setup_theme ([#4806](https://github.com/wp-graphql/wp-graphql/issues/4806)) ([4888fb8](https://github.com/wp-graphql/wp-graphql/commit/4888fb875030b2bfb0af127676e27c095e884aad))
+* **acf:** skip an empty prefixed clone field instead of crashing the schema build ([#4807](https://github.com/wp-graphql/wp-graphql/issues/4807)) ([d2cdebe](https://github.com/wp-graphql/wp-graphql/commit/d2cdebefea1a073907d2df16a5128e4923747b50))
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.26.2 to 2.28.0 in /plugins/wp-graphql-acf in the wp-graphql-acf-composer-dev-minor-patch group across 1 directory ([#4747](https://github.com/wp-graphql/wp-graphql/issues/4747)) ([5cb4d23](https://github.com/wp-graphql/wp-graphql/commit/5cb4d233e17ae64abae1c04a823b65da57589428))
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.28.0 to 2.29.0 in /plugins/wp-graphql-acf in the wp-graphql-acf-composer-dev-minor-patch group ([#4764](https://github.com/wp-graphql/wp-graphql/issues/4764)) ([5448390](https://github.com/wp-graphql/wp-graphql/commit/54483903d2c2c9d0b36f6fb86ffe0240a1180db0))
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.29.0 to 2.30.0 in /plugins/wp-graphql-acf in the wp-graphql-acf-composer-dev-minor-patch group ([#4809](https://github.com/wp-graphql/wp-graphql/issues/4809)) ([9bfc44b](https://github.com/wp-graphql/wp-graphql/commit/9bfc44b7a16131f95170901ae85493670176e451))
+* **deps-dev:** bump the npm dev group, with the @wordpress/env patch regenerated ([#4821](https://github.com/wp-graphql/wp-graphql/issues/4821)) ([42e2b0d](https://github.com/wp-graphql/wp-graphql/commit/42e2b0d3f8961ee3d9111978e1b82f209cf09d23))
+* **deps-dev:** upgrade @wordpress/scripts from 27.9.0 to 37.2.0 ([#4778](https://github.com/wp-graphql/wp-graphql/issues/4778)) ([702b63c](https://github.com/wp-graphql/wp-graphql/commit/702b63c7ebb94780b70cfd2bfd5f9f5cd54ad5e0))
+* support WordPress 7.2 in the test matrix and Tested up to headers ([#4830](https://github.com/wp-graphql/wp-graphql/issues/4830)) ([cccaa33](https://github.com/wp-graphql/wp-graphql/commit/cccaa33c0d40c7ca3d74643623b1ca19c842f484))
+
 ## [3.3.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-acf/v3.2.1...wp-graphql-acf/v3.3.0) (2026-11-20)
 
 
