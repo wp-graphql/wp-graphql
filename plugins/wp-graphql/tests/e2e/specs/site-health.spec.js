@@ -117,8 +117,12 @@ async function readSettings(page) {
  * @param {import('@playwright/test').Page} page The Playwright page object.
  */
 async function submitSettings(page) {
-	await page.getByRole('button', { name: 'Save Changes' }).click();
-	await page.waitForURL(/settings-updated=true/);
+	// Start waiting before the click. Once the page loads, WordPress removes `settings-updated`
+	// from the address bar, so a wait that starts after the click can miss it and never finish.
+	await Promise.all([
+		page.waitForURL(/settings-updated=true/),
+		page.getByRole('button', { name: 'Save Changes' }).click(),
+	]);
 }
 
 /**
