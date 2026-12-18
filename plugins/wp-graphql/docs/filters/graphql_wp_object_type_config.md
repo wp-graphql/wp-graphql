@@ -29,7 +29,7 @@ Filter the config of WPObjectType
 
 ## Source
 
-- [`plugins/wp-graphql/src/Type/WPObjectType.php:80`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPObjectType.php#L80)
+- [`plugins/wp-graphql/src/Type/WPObjectType.php:70`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPObjectType.php#L70)
 
 ```php
 apply_filters( 'graphql_wp_object_type_config', $config, $this );
@@ -37,4 +37,4 @@ apply_filters( 'graphql_wp_object_type_config', $config, $this );
 
 ## Related
 
-- `WPObjectType::__construct()` in [`plugins/wp-graphql/src/Type/WPObjectType.php:80`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPObjectType.php#L80)
+- `WPObjectType::__construct()` in [`plugins/wp-graphql/src/Type/WPObjectType.php:70`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPObjectType.php#L70)

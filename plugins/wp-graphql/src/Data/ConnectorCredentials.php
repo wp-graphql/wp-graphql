@@ -100,7 +100,7 @@ final class ConnectorCredentials {
 	 * @param string $option_name The option name.
 	 * @param mixed  $value       The incoming value.
 	 *
-	 * @since x-release-please-version
+	 * @since 2.32.0
 	 */
 	public static function is_rejected_ai_api_key( string $option_name, $value ): bool {
 		if ( ! is_string( $value ) || '' === $value || ! function_exists( 'wp_get_connectors' ) || ! function_exists( '_wp_connectors_is_ai_api_key_valid' ) ) {

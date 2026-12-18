@@ -31,7 +31,7 @@ Filter all object fields, passing the $typename as a param This is useful when s
 
 ## Source
 
-- [`plugins/wp-graphql/src/Type/WPObjectType.php:183`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPObjectType.php#L183)
+- [`plugins/wp-graphql/src/Type/WPObjectType.php:173`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPObjectType.php#L173)
 
 ```php
 apply_filters( 'graphql_object_fields', $fields, $type_name, $this, $this->type_registry );
@@ -39,7 +39,7 @@ apply_filters( 'graphql_object_fields', $fields, $type_name, $this, $this->type_
 
 ## Related
 
-- `WPObjectType::prepare_fields()` in [`plugins/wp-graphql/src/Type/WPObjectType.php:183`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPObjectType.php#L183)
+- `WPObjectType::prepare_fields()` in [`plugins/wp-graphql/src/Type/WPObjectType.php:173`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPObjectType.php#L173)
 
 ## Recipes
 

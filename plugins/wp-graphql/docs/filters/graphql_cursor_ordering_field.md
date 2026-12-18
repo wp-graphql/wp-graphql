@@ -30,7 +30,7 @@ Filters the field used for ordering when cursors are used for pagination
 
 ## Source
 
-- [`plugins/wp-graphql/src/Data/Cursor/CursorBuilder.php:61`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Data/Cursor/CursorBuilder.php#L61)
+- [`plugins/wp-graphql/src/Data/Cursor/CursorBuilder.php:65`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Data/Cursor/CursorBuilder.php#L65)
 
 ```php
 apply_filters(
@@ -48,4 +48,4 @@ apply_filters(
 
 ## Related
 
-- `CursorBuilder::add_field()` in [`plugins/wp-graphql/src/Data/Cursor/CursorBuilder.php:61`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Data/Cursor/CursorBuilder.php#L61)
+- `CursorBuilder::add_field()` in [`plugins/wp-graphql/src/Data/Cursor/CursorBuilder.php:65`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Data/Cursor/CursorBuilder.php#L65)

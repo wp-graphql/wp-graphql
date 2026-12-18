@@ -30,7 +30,7 @@ Filters the interfaces applied to an object type
 
 ## Source
 
-- [`plugins/wp-graphql/src/Type/WPInterfaceTrait.php:40`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceTrait.php#L40)
+- [`plugins/wp-graphql/src/Type/WPInterfaceTrait.php:61`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceTrait.php#L61)
 
 ```php
 apply_filters( 'graphql_type_interfaces', $interfaces, $this->config, $this );
@@ -38,4 +38,4 @@ apply_filters( 'graphql_type_interfaces', $interfaces, $this->config, $this );
 
 ## Related
 
-- `WPInterfaceTrait::get_implemented_interfaces()` in [`plugins/wp-graphql/src/Type/WPInterfaceTrait.php:40`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceTrait.php#L40)
+- `WPInterfaceTrait::get_implemented_interfaces()` in [`plugins/wp-graphql/src/Type/WPInterfaceTrait.php:61`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceTrait.php#L61)
