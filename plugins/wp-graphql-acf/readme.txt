@@ -4,7 +4,7 @@ Tags: GraphQL, ACF, API, NextJS, Headless
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.3
-Stable tag: 3.3.0
+Stable tag: 3.3.1
 License: GPL-3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -173,6 +173,19 @@ ACF Field Groups that did not have "graphql_types" defined AND were assigned to 
 This release is a complete re-architecture of WPGraphQL for ACF, introducing breaking changes to the GraphQL Schema and PHP API. Please read the [upgrade guide](https://www.wpgraphql.com/docs/acf/upgrade-guide) before upgrading.
 
 == Changelog ==
+
+= 3.3.1 =
+
+**Bug Fixes**
+
+* **acf:** detect ACF bundled in a theme by checking on after_setup_theme ([#4806](https://github.com/wp-graphql/wp-graphql/issues/4806))
+* **acf:** skip an empty prefixed clone field instead of crashing the schema build ([#4807](https://github.com/wp-graphql/wp-graphql/issues/4807))
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.26.2 to 2.28.0 in /plugins/wp-graphql-acf in the wp-graphql-acf-composer-dev-minor-patch group across 1 directory ([#4747](https://github.com/wp-graphql/wp-graphql/issues/4747))
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.28.0 to 2.29.0 in /plugins/wp-graphql-acf in the wp-graphql-acf-composer-dev-minor-patch group ([#4764](https://github.com/wp-graphql/wp-graphql/issues/4764))
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.29.0 to 2.30.0 in /plugins/wp-graphql-acf in the wp-graphql-acf-composer-dev-minor-patch group ([#4809](https://github.com/wp-graphql/wp-graphql/issues/4809))
+* **deps-dev:** bump the npm dev group, with the @wordpress/env patch regenerated ([#4821](https://github.com/wp-graphql/wp-graphql/issues/4821))
+* **deps-dev:** upgrade @wordpress/scripts from 27.9.0 to 37.2.0 ([#4778](https://github.com/wp-graphql/wp-graphql/issues/4778))
+* support WordPress 7.2 in the test matrix and Tested up to headers ([#4830](https://github.com/wp-graphql/wp-graphql/issues/4830))
 
 = 3.3.0 =
 
