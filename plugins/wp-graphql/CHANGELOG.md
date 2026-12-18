@@ -1,5 +1,29 @@
 # Changelog
 
+## [2.32.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql/v2.31.0...wp-graphql/v2.32.0) (2026-12-18)
+
+
+### New Features
+
+* **deps:** bump @wordpress/element from 9.0.0 to 10.1.0 ([#4804](https://github.com/wp-graphql/wp-graphql/issues/4804)) ([72d8380](https://github.com/wp-graphql/wp-graphql/commit/72d8380af12d94d52f910f51da0bfb66e4c51a6d))
+* **deps:** bump the npm-prod-minor-patch group across 1 directory with 13 updates ([#4822](https://github.com/wp-graphql/wp-graphql/issues/4822)) ([32c9a33](https://github.com/wp-graphql/wp-graphql/commit/32c9a33120fa0b32abdf25dcc3fc206f90f60628))
+* **settings:** check AI provider API keys in updateSettings like the REST API ([#4796](https://github.com/wp-graphql/wp-graphql/issues/4796)) ([50c72bf](https://github.com/wp-graphql/wp-graphql/commit/50c72bff5494153edaf050bb205c0ff8010a0563))
+
+
+### Bug Fixes
+
+* **deps-dev:** bump @wordpress/babel-preset-default from 9.0.0 to 10.1.0 ([#4802](https://github.com/wp-graphql/wp-graphql/issues/4802)) ([e2a1c14](https://github.com/wp-graphql/wp-graphql/commit/e2a1c149526f4f84b8c9b1a9e5997e8c42b894fa))
+* **deps-dev:** bump PHPStan to 2.4 and fix the errors it reports ([#4819](https://github.com/wp-graphql/wp-graphql/issues/4819)) ([4791aa1](https://github.com/wp-graphql/wp-graphql/commit/4791aa17fff6d6aee71095c05fb09e5c3fc2051e))
+* **deps-dev:** bump the npm dev group, with the @wordpress/env patch regenerated ([#4821](https://github.com/wp-graphql/wp-graphql/issues/4821)) ([42e2b0d](https://github.com/wp-graphql/wp-graphql/commit/42e2b0d3f8961ee3d9111978e1b82f209cf09d23))
+* **deps-dev:** bump the npm-dev-minor-patch group across 1 directory with 3 updates ([#4826](https://github.com/wp-graphql/wp-graphql/issues/4826)) ([55434a7](https://github.com/wp-graphql/wp-graphql/commit/55434a7e97ff8e0fe336d2add8a3ef84ce9a46d6))
+* **deps:** bump webonyx/graphql-php to 15.52.5 ([#4828](https://github.com/wp-graphql/wp-graphql/issues/4828)) ([756d521](https://github.com/wp-graphql/wp-graphql/commit/756d521100479a259dd3ee8a8a32b81deca3ab49))
+* let node(id:) return menu items ([#4790](https://github.com/wp-graphql/wp-graphql/issues/4790)) ([d242554](https://github.com/wp-graphql/wp-graphql/commit/d24255408497c88dcace1611d0f7250ad53c820a))
+* purge Smart Cache responses for post types registered as an interface or union ([#4805](https://github.com/wp-graphql/wp-graphql/issues/4805)) ([17c337c](https://github.com/wp-graphql/wp-graphql/commit/17c337cfd39e9c05b5e8d822894e74a07141f684))
+* resolve concrete types for interface and union taxonomies ([#4795](https://github.com/wp-graphql/wp-graphql/issues/4795)) ([141e4f7](https://github.com/wp-graphql/wp-graphql/commit/141e4f7453e469be224d6967215d3016e2f7705d))
+* restoreComment no longer moves an approved comment that is not in the trash to pending ([#4842](https://github.com/wp-graphql/wp-graphql/issues/4842)) ([4624127](https://github.com/wp-graphql/wp-graphql/commit/4624127ec4baa07790dcb780d8831d3df3e1f2ed))
+* **restoreComment:** return an error when the comment does not exist or cannot be restored ([#4824](https://github.com/wp-graphql/wp-graphql/issues/4824)) ([467b4b0](https://github.com/wp-graphql/wp-graphql/commit/467b4b07c911b9158277d524d45e55e6dbb3bd91))
+* support WordPress 7.2 in the test matrix and Tested up to headers ([#4830](https://github.com/wp-graphql/wp-graphql/issues/4830)) ([cccaa33](https://github.com/wp-graphql/wp-graphql/commit/cccaa33c0d40c7ca3d74643623b1ca19c842f484))
+
 ## [2.31.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql/v2.30.0...wp-graphql/v2.31.0) (2026-12-15)
 
 

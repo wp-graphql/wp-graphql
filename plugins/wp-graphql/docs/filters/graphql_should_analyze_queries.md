@@ -28,7 +28,7 @@ Filters whether to analyze queries for all GraphQL requests.
 
 ## Source
 
-- [`plugins/wp-graphql/src/Utils/QueryAnalyzer.php:172`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Utils/QueryAnalyzer.php#L172)
+- [`plugins/wp-graphql/src/Utils/QueryAnalyzer.php:173`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Utils/QueryAnalyzer.php#L173)
 
 ```php
 apply_filters( 'graphql_should_analyze_queries', $query_analyzer_enabled );
@@ -36,4 +36,4 @@ apply_filters( 'graphql_should_analyze_queries', $query_analyzer_enabled );
 
 ## Related
 
-- `QueryAnalyzer::is_enabled()` in [`plugins/wp-graphql/src/Utils/QueryAnalyzer.php:172`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Utils/QueryAnalyzer.php#L172)
+- `QueryAnalyzer::is_enabled()` in [`plugins/wp-graphql/src/Utils/QueryAnalyzer.php:173`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Utils/QueryAnalyzer.php#L173)

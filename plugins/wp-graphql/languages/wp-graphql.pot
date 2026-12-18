@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-15T19:36:11+00:00\n"
-"Project-Id-Version: WPGraphQL 2.31.0\n"
+"POT-Creation-Date: 2026-12-18T19:23:36+00:00\n"
+"Project-Id-Version: WPGraphQL 2.32.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-graphql\n"
 "X-Domain: wp-graphql\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -1200,11 +1200,11 @@ msgstr ""
 #: src/Data/Cursor/TermObjectCursor.php:215
 #: src/Data/Cursor/TermObjectCursor.php:236
 #: src/Data/Cursor/UserCursor.php:258
-#: src/Data/DataSource.php:1046
-#: src/Data/DataSource.php:1073
-#: src/Data/DataSource.php:1097
-#: src/Data/DataSource.php:1121
-#: src/Data/DataSource.php:1145
+#: src/Data/DataSource.php:1051
+#: src/Data/DataSource.php:1078
+#: src/Data/DataSource.php:1102
+#: src/Data/DataSource.php:1126
+#: src/Data/DataSource.php:1150
 #: src/Data/Loader/AbstractDataLoader.php:499
 #: src/Data/Loader/AbstractDataLoader.php:519
 #: src/Data/Loader/AbstractDataLoader.php:540
@@ -1213,58 +1213,58 @@ msgid "This method will be removed in the next major release. Use %s instead."
 msgstr ""
 
 #. translators: %s is the name of the taxonomy.
-#: src/Data/DataSource.php:143
-#: src/Data/DataSource.php:150
+#: src/Data/DataSource.php:145
+#: src/Data/DataSource.php:152
 #, php-format
 msgid "No taxonomy was found with the name %s"
 msgstr ""
 
 #. translators: %s is the name of the theme stylesheet.
-#: src/Data/DataSource.php:190
+#: src/Data/DataSource.php:192
 #, php-format
 msgid "No theme was found with the stylesheet: %s"
 msgstr ""
 
 #. translators: %s is the name of the user role.
-#: src/Data/DataSource.php:243
+#: src/Data/DataSource.php:245
 #, php-format
 msgid "No user role was found with the name %s"
 msgstr ""
 
-#: src/Data/DataSource.php:618
+#: src/Data/DataSource.php:620
 msgid "The site URL is read-only and cannot be changed through the API."
 msgstr ""
 
-#: src/Data/DataSource.php:651
+#: src/Data/DataSource.php:653
 msgid "The base URL where the site's application and content management backend are served. Can differ from the `homeUrl` field when the front end and backend are served from different addresses, such as on headless or decoupled installs."
 msgstr ""
 
-#: src/Data/DataSource.php:663
+#: src/Data/DataSource.php:665
 msgid "The address at which visitors reach the site's front end. Can differ from the `url` field when the front end and the content management backend are served from different addresses, such as on headless or decoupled installs."
 msgstr ""
 
-#: src/Data/DataSource.php:679
+#: src/Data/DataSource.php:681
 msgid "The structure used to build the URLs for content on the site."
 msgstr ""
 
-#: src/Data/DataSource.php:687
+#: src/Data/DataSource.php:689
 msgid "The prefix used in the URLs of category archive pages."
 msgstr ""
 
-#: src/Data/DataSource.php:695
+#: src/Data/DataSource.php:697
 msgid "The prefix used in the URLs of tag archive pages."
 msgstr ""
 
-#: src/Data/DataSource.php:885
+#: src/Data/DataSource.php:890
 msgid "No type was found matching the node"
 msgstr ""
 
-#: src/Data/DataSource.php:965
+#: src/Data/DataSource.php:970
 msgid "An ID needs to be provided to resolve a node."
 msgstr ""
 
 #. translators: %s is the global ID.
-#: src/Data/DataSource.php:982
+#: src/Data/DataSource.php:987
 #, php-format
 msgid "The global ID isn't recognized ID: %s"
 msgstr ""
@@ -1919,6 +1919,11 @@ msgstr ""
 #: src/Mutation/CommentRestore.php:92
 #: src/Mutation/CommentRestore.php:99
 msgid "Sorry, you are not allowed to restore this comment."
+msgstr ""
+
+#: src/Mutation/CommentRestore.php:105
+#: src/Mutation/CommentRestore.php:110
+msgid "The Comment could not be restored"
 msgstr ""
 
 #: src/Mutation/CommentUpdate.php:48
@@ -2769,31 +2774,31 @@ msgid "You cannot register duplicate Types to the Schema. The Type '%1$s' alread
 msgstr ""
 
 #. translators: %s is the Field name.
-#: src/Registry/TypeRegistry.php:1129
+#: src/Registry/TypeRegistry.php:1130
 #, php-format
 msgid "The registered field '%s' does not have a Type defined. Make sure to define a type for all fields."
 msgstr ""
 
 #. translators: %1$s is the Field name, %2$s is the type name the field belongs to. %3$s is the non-existent type name being referenced.
-#: src/Registry/TypeRegistry.php:1158
+#: src/Registry/TypeRegistry.php:1159
 #, php-format
 msgid "The field '%1$s' on Type '%2$s' is configured to return '%3$s' which is a non-existent Type in the Schema. Make sure to define a valid type for all fields. This might occur if there was a typo with '%3$s', or it needs to be registered to the Schema."
 msgstr ""
 
 #. translators: %1$s is the field name, %2$s is the type name.
-#: src/Registry/TypeRegistry.php:1294
+#: src/Registry/TypeRegistry.php:1295
 #, php-format
 msgid "The field '%1$s' on Type '%2$s' is invalid. Field names cannot start with a number."
 msgstr ""
 
 #. translators: %1$s is the field name, %2$s is the type name.
-#: src/Registry/TypeRegistry.php:1356
+#: src/Registry/TypeRegistry.php:1357
 #, php-format
 msgid "You cannot register duplicate fields on the same Type. The field '%1$s' already exists on the type '%2$s'. Make sure to give the field a unique name."
 msgstr ""
 
 #: src/Registry/Utils/PostObject.php:76
-#: src/Registry/Utils/TermObject.php:42
+#: src/Registry/Utils/TermObject.php:75
 #, php-format
 msgid "The %s type"
 msgstr ""
@@ -2801,7 +2806,7 @@ msgstr ""
 #. translators: %1$s is the post type name, %2$s is the graphql kind.
 #. translators: %1$s is the term object singular name, %2$s is the graphql kind.
 #: src/Registry/Utils/PostObject.php:108
-#: src/Registry/Utils/TermObject.php:68
+#: src/Registry/Utils/TermObject.php:101
 #, php-format
 msgid "%1$s is registered as a GraphQL %2$s, but has no way to resolve the type. Ensure \"graphql_resolve_type\" is a valid callback function"
 msgstr ""
@@ -2935,32 +2940,32 @@ msgstr ""
 msgid "Details about the mediaItem"
 msgstr ""
 
-#: src/Registry/Utils/TermObject.php:89
+#: src/Registry/Utils/TermObject.php:122
 msgid "Registering a taxonomy with \"graphql_kind\" => \"union\" requires \"graphql_union_types\" to be a valid array of possible GraphQL type names."
 msgstr ""
 
 #. translators: %1$s is the term object singular name, %2$s is the term object plural name.
-#: src/Registry/Utils/TermObject.php:135
+#: src/Registry/Utils/TermObject.php:168
 #, php-format
 msgid "Connection between the %1$s type and its children %2$s."
 msgstr ""
 
 #. translators: %s is the term object singular name.
-#: src/Registry/Utils/TermObject.php:156
+#: src/Registry/Utils/TermObject.php:189
 #, php-format
 msgid "Connection between the %1$s type and its parent %1$s."
 msgstr ""
 
-#: src/Registry/Utils/TermObject.php:178
+#: src/Registry/Utils/TermObject.php:211
 msgid "The ancestors of the node. Default ordered as lowest (closest to the child) to highest (closest to the root)."
 msgstr ""
 
-#: src/Registry/Utils/TermObject.php:319
+#: src/Registry/Utils/TermObject.php:352
 #: src/Type/ObjectType/Comment.php:126
 msgid "Deprecated in favor of databaseId"
 msgstr ""
 
-#: src/Registry/Utils/TermObject.php:322
+#: src/Registry/Utils/TermObject.php:355
 msgid "The unique numeric identifier for the term."
 msgstr ""
 
@@ -4280,7 +4285,7 @@ msgid "Avatar object for user. The avatar object can be retrieved in different s
 msgstr ""
 
 #: src/Type/InterfaceType/Commenter.php:60
-#: src/Type/InterfaceType/TermNode.php:74
+#: src/Type/InterfaceType/TermNode.php:76
 #: src/Type/ObjectType/User.php:109
 msgid "Identifies the primary key from the database."
 msgstr ""
@@ -4375,7 +4380,7 @@ msgid "The permalink of the post"
 msgstr ""
 
 #: src/Type/InterfaceType/ContentNode.php:192
-#: src/Type/InterfaceType/TermNode.php:125
+#: src/Type/InterfaceType/TermNode.php:127
 #: src/Type/ObjectType/Avatar.php:87
 #: src/Type/ObjectType/Comment.php:170
 #: src/Type/ObjectType/CommentAuthor.php:52
@@ -4527,7 +4532,7 @@ msgstr ""
 msgid "Term node with hierarchical (parent/child) relationships"
 msgstr ""
 
-#: src/Type/InterfaceType/MenuItemLinkable.php:24
+#: src/Type/InterfaceType/MenuItemLinkable.php:25
 msgid "Content that can be referenced by navigation menu items. Provides the essential fields needed to create links within navigation structures."
 msgstr ""
 
@@ -4536,7 +4541,7 @@ msgid "An object with a globally unique identifier. All objects that can be iden
 msgstr ""
 
 #: src/Type/InterfaceType/Node.php:25
-#: src/Type/InterfaceType/UniformResourceIdentifiable.php:40
+#: src/Type/InterfaceType/UniformResourceIdentifiable.php:41
 msgid "The globally unique ID for the object"
 msgstr ""
 
@@ -4653,67 +4658,67 @@ msgstr ""
 msgid "Content that supports a draft preview mode. Allows viewing unpublished changes before they are made publicly available. Previewing unpublished changes requires appropriate permissions."
 msgstr ""
 
-#: src/Type/InterfaceType/TermNode.php:46
+#: src/Type/InterfaceType/TermNode.php:47
 msgid "Base interface for taxonomy terms such as categories and tags. Terms are used to organize and classify content."
 msgstr ""
 
-#: src/Type/InterfaceType/TermNode.php:83
+#: src/Type/InterfaceType/TermNode.php:85
 msgid "The number of objects connected to the object"
 msgstr ""
 
-#: src/Type/InterfaceType/TermNode.php:89
+#: src/Type/InterfaceType/TermNode.php:91
 msgid "The description of the object"
 msgstr ""
 
-#: src/Type/InterfaceType/TermNode.php:95
+#: src/Type/InterfaceType/TermNode.php:97
 msgid "The human friendly name of the object."
 msgstr ""
 
-#: src/Type/InterfaceType/TermNode.php:101
+#: src/Type/InterfaceType/TermNode.php:103
 msgid "An alphanumeric identifier for the object unique to its type."
 msgstr ""
 
-#: src/Type/InterfaceType/TermNode.php:107
+#: src/Type/InterfaceType/TermNode.php:109
 msgid "The ID of the term group that this term object belongs to"
 msgstr ""
 
-#: src/Type/InterfaceType/TermNode.php:113
+#: src/Type/InterfaceType/TermNode.php:115
 msgid "The taxonomy ID that the object is associated with"
 msgstr ""
 
-#: src/Type/InterfaceType/TermNode.php:119
+#: src/Type/InterfaceType/TermNode.php:121
 msgid "The name of the taxonomy that the object is associated with"
 msgstr ""
 
-#: src/Type/InterfaceType/TermNode.php:131
+#: src/Type/InterfaceType/TermNode.php:133
 msgid "The link to the term"
 msgstr ""
 
-#: src/Type/InterfaceType/UniformResourceIdentifiable.php:27
+#: src/Type/InterfaceType/UniformResourceIdentifiable.php:28
 msgid "An interface for content that can be accessed via a unique URI/URL path. Implemented by content types that have their own permalinks."
 msgstr ""
 
-#: src/Type/InterfaceType/UniformResourceIdentifiable.php:34
+#: src/Type/InterfaceType/UniformResourceIdentifiable.php:35
 msgid "The unique resource identifier path"
 msgstr ""
 
-#: src/Type/InterfaceType/UniformResourceIdentifiable.php:46
+#: src/Type/InterfaceType/UniformResourceIdentifiable.php:47
 msgid "Whether the node is a Content Node"
 msgstr ""
 
-#: src/Type/InterfaceType/UniformResourceIdentifiable.php:55
+#: src/Type/InterfaceType/UniformResourceIdentifiable.php:56
 msgid "Whether the node is a Term"
 msgstr ""
 
-#: src/Type/InterfaceType/UniformResourceIdentifiable.php:64
+#: src/Type/InterfaceType/UniformResourceIdentifiable.php:65
 msgid "Whether the node represents the front page."
 msgstr ""
 
-#: src/Type/InterfaceType/UniformResourceIdentifiable.php:73
+#: src/Type/InterfaceType/UniformResourceIdentifiable.php:74
 msgid "Whether  the node represents the blog page."
 msgstr ""
 
-#: src/Type/InterfaceType/UniformResourceIdentifiable.php:82
+#: src/Type/InterfaceType/UniformResourceIdentifiable.php:83
 msgid "Whether the node is a Comment"
 msgstr ""
 
@@ -6034,31 +6039,31 @@ msgid "%1$s fields must be an array, an iterable, or an InputObjectField instanc
 msgstr ""
 
 #. translators: %s is the name of the interface.
-#: src/Type/WPInterfaceTrait.php:85
+#: src/Type/WPInterfaceTrait.php:106
 #, php-format
 msgid "The \"%s\" Interface attempted to implement itself, which is not allowed"
 msgstr ""
 
 #. translators: %s is the name of the GraphQL type.
-#: src/Type/WPInterfaceTrait.php:102
+#: src/Type/WPInterfaceTrait.php:123
 #, php-format
 msgid "Invalid Interface registered to the \"%s\" Type. Interfaces can only be registered with an interface name or a valid instance of an InterfaceType"
 msgstr ""
 
 #. translators: %1$s is the name of the interface, %2$s is the name of the type.
-#: src/Type/WPInterfaceTrait.php:118
+#: src/Type/WPInterfaceTrait.php:139
 #, php-format
 msgid "\"%1$s\" is not a valid Interface Type and cannot be implemented as an Interface on the \"%2$s\" Type"
 msgstr ""
 
 #. translators: %1$s is the field name, %2$s is the type name.
-#: src/Type/WPInterfaceTrait.php:289
+#: src/Type/WPInterfaceTrait.php:310
 #, php-format
 msgid "Invalid Interface field %1$s registered to the \"%2$s\" Type. Fields must be registered a valid GraphQL `type`."
 msgstr ""
 
 #. translators: 1: Object type name, 2: Field name, 3: Argument name, 4: Expected argument type, 5: Actual argument type.
-#: src/Type/WPInterfaceTrait.php:345
+#: src/Type/WPInterfaceTrait.php:366
 #, php-format
 msgid "Interface field argument \"%1$s.%2$s(%3$s:)\" expected to be of type \"%4$s\" but got \"%5$s\". Please ensure the field arguments match the interface field arguments or rename the argument."
 msgstr ""

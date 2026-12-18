@@ -30,7 +30,7 @@ Filter the resolve type method for all interfaces
 
 ## Source
 
-- [`plugins/wp-graphql/src/Type/WPInterfaceType.php:82`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceType.php#L82)
+- [`plugins/wp-graphql/src/Type/WPInterfaceType.php:72`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceType.php#L72)
 
 ```php
 apply_filters( 'graphql_interface_resolve_type', $type, $obj, $this );
@@ -38,4 +38,4 @@ apply_filters( 'graphql_interface_resolve_type', $type, $obj, $this );
 
 ## Related
 
-- `WPInterfaceType::__construct()` in [`plugins/wp-graphql/src/Type/WPInterfaceType.php:82`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceType.php#L82)
+- `WPInterfaceType::__construct()` in [`plugins/wp-graphql/src/Type/WPInterfaceType.php:72`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceType.php#L72)

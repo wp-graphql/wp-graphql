@@ -28,7 +28,7 @@ class TermObject {
 	 * For interface and union kinds, uses the callback result when it is a non-empty
 	 * string or an ObjectType. Otherwise, returns graphql_single_name.
 	 *
-	 * @since x-release-please-version
+	 * @since 2.32.0
 	 *
 	 * @param \WP_Taxonomy|null                         $tax_object The registered taxonomy, if available.
 	 * @param mixed                                     $node The node whose type is being resolved.

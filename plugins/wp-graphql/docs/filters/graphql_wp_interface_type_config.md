@@ -29,7 +29,7 @@ Filter the config of WPInterfaceType
 
 ## Source
 
-- [`plugins/wp-graphql/src/Type/WPInterfaceType.php:94`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceType.php#L94)
+- [`plugins/wp-graphql/src/Type/WPInterfaceType.php:84`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceType.php#L84)
 
 ```php
 apply_filters( 'graphql_wp_interface_type_config', $config, $this );
@@ -37,4 +37,4 @@ apply_filters( 'graphql_wp_interface_type_config', $config, $this );
 
 ## Related
 
-- `WPInterfaceType::__construct()` in [`plugins/wp-graphql/src/Type/WPInterfaceType.php:94`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceType.php#L94)
+- `WPInterfaceType::__construct()` in [`plugins/wp-graphql/src/Type/WPInterfaceType.php:84`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceType.php#L84)

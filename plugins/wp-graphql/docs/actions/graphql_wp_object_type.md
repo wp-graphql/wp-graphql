@@ -29,7 +29,7 @@ Run an action when the WPObjectType is instantiating
 
 ## Source
 
-- [`plugins/wp-graphql/src/Type/WPObjectType.php:120`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPObjectType.php#L120)
+- [`plugins/wp-graphql/src/Type/WPObjectType.php:110`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPObjectType.php#L110)
 
 ```php
 do_action( 'graphql_wp_object_type', $config, $this );
@@ -37,4 +37,4 @@ do_action( 'graphql_wp_object_type', $config, $this );
 
 ## Related
 
-- `WPObjectType::__construct()` in [`plugins/wp-graphql/src/Type/WPObjectType.php:120`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPObjectType.php#L120)
+- `WPObjectType::__construct()` in [`plugins/wp-graphql/src/Type/WPObjectType.php:110`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPObjectType.php#L110)

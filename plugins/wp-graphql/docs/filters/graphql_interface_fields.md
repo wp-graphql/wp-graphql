@@ -29,7 +29,7 @@ Filter all interface fields, passing the $typename as a param This is useful whe
 
 ## Source
 
-- [`plugins/wp-graphql/src/Type/WPInterfaceType.php:136`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceType.php#L136)
+- [`plugins/wp-graphql/src/Type/WPInterfaceType.php:126`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceType.php#L126)
 
 ```php
 apply_filters( 'graphql_interface_fields', $fields, $type_name );
@@ -37,4 +37,4 @@ apply_filters( 'graphql_interface_fields', $fields, $type_name );
 
 ## Related
 
-- `WPInterfaceType::prepare_fields()` in [`plugins/wp-graphql/src/Type/WPInterfaceType.php:136`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceType.php#L136)
+- `WPInterfaceType::prepare_fields()` in [`plugins/wp-graphql/src/Type/WPInterfaceType.php:126`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceType.php#L126)

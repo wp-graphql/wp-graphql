@@ -4,7 +4,7 @@ Tags: GraphQL, Headless, REST API, Decoupled, React
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.31.0
+Stable tag: 2.32.0
 License: GPL-3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Author: WPGraphQL, WordPress.org
@@ -403,6 +403,28 @@ The `uri` field was non-null on some Types in the Schema but has been changed to
 Composer dependencies are no longer versioned in Github. Recommended install source is WordPress.org or using Composer to get the code from Packagist.org or WPackagist.org.
 
 == Changelog ==
+
+= 2.32.0 =
+
+**New Features**
+
+* **deps:** bump @wordpress/element from 9.0.0 to 10.1.0 ([#4804](https://github.com/wp-graphql/wp-graphql/issues/4804))
+* **deps:** bump the npm-prod-minor-patch group across 1 directory with 13 updates ([#4822](https://github.com/wp-graphql/wp-graphql/issues/4822))
+* **settings:** check AI provider API keys in updateSettings like the REST API ([#4796](https://github.com/wp-graphql/wp-graphql/issues/4796))
+
+**Bug Fixes**
+
+* **deps-dev:** bump @wordpress/babel-preset-default from 9.0.0 to 10.1.0 ([#4802](https://github.com/wp-graphql/wp-graphql/issues/4802))
+* **deps-dev:** bump PHPStan to 2.4 and fix the errors it reports ([#4819](https://github.com/wp-graphql/wp-graphql/issues/4819))
+* **deps-dev:** bump the npm dev group, with the @wordpress/env patch regenerated ([#4821](https://github.com/wp-graphql/wp-graphql/issues/4821))
+* **deps-dev:** bump the npm-dev-minor-patch group across 1 directory with 3 updates ([#4826](https://github.com/wp-graphql/wp-graphql/issues/4826))
+* **deps:** bump webonyx/graphql-php to 15.52.5 ([#4828](https://github.com/wp-graphql/wp-graphql/issues/4828))
+* let node(id:) return menu items ([#4790](https://github.com/wp-graphql/wp-graphql/issues/4790))
+* purge Smart Cache responses for post types registered as an interface or union ([#4805](https://github.com/wp-graphql/wp-graphql/issues/4805))
+* resolve concrete types for interface and union taxonomies ([#4795](https://github.com/wp-graphql/wp-graphql/issues/4795))
+* restoreComment no longer moves an approved comment that is not in the trash to pending ([#4842](https://github.com/wp-graphql/wp-graphql/issues/4842))
+* **restoreComment:** return an error when the comment does not exist or cannot be restored ([#4824](https://github.com/wp-graphql/wp-graphql/issues/4824))
+* support WordPress 7.2 in the test matrix and Tested up to headers ([#4830](https://github.com/wp-graphql/wp-graphql/issues/4830))
 
 = 2.31.0 =
 
