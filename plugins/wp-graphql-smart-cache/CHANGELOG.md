@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.6.1](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-smart-cache/v2.6.0...wp-graphql-smart-cache/v2.6.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.26.2 to 2.28.0 in /plugins/wp-graphql-smart-cache in the wp-graphql-smart-cache-composer-dev-minor-patch group ([#4744](https://github.com/wp-graphql/wp-graphql/issues/4744)) ([d93c609](https://github.com/wp-graphql/wp-graphql/commit/d93c609ffe49ea4ab00991a43a00ae45734eb570))
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.28.0 to 2.29.0 in /plugins/wp-graphql-smart-cache in the wp-graphql-smart-cache-composer-dev-minor-patch group ([#4766](https://github.com/wp-graphql/wp-graphql/issues/4766)) ([47fedb2](https://github.com/wp-graphql/wp-graphql/commit/47fedb24f4fb0f45c557f65fcb3ff6e0bc0ea18c))
+* **deps-dev:** bump axepress/wp-graphql-stubs from 2.29.0 to 2.30.0 in /plugins/wp-graphql-smart-cache in the wp-graphql-smart-cache-composer-dev-minor-patch group ([#4810](https://github.com/wp-graphql/wp-graphql/issues/4810)) ([c3180d4](https://github.com/wp-graphql/wp-graphql/commit/c3180d4be6447dba68ee39bc0b372af183995b46))
+* purge Smart Cache responses for post types registered as an interface or union ([#4805](https://github.com/wp-graphql/wp-graphql/issues/4805)) ([17c337c](https://github.com/wp-graphql/wp-graphql/commit/17c337cfd39e9c05b5e8d822894e74a07141f684))
+* return an error when a mutation gets an ID for a different kind of object ([#4793](https://github.com/wp-graphql/wp-graphql/issues/4793)) ([5bc7cbc](https://github.com/wp-graphql/wp-graphql/commit/5bc7cbc00720bd66f2926c76a4edf3b81d8b6793))
+* **smart-cache:** show persisted query save failures in the response's debug output ([#4742](https://github.com/wp-graphql/wp-graphql/issues/4742)) ([a08c039](https://github.com/wp-graphql/wp-graphql/commit/a08c03913b29373c52bb9d8b2e71745d51225205))
+* support WordPress 7.2 in the test matrix and Tested up to headers ([#4830](https://github.com/wp-graphql/wp-graphql/issues/4830)) ([cccaa33](https://github.com/wp-graphql/wp-graphql/commit/cccaa33c0d40c7ca3d74643623b1ca19c842f484))
+
 ## [2.6.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-smart-cache/v2.5.0...wp-graphql-smart-cache/v2.6.0) (2026-11-20)
 
 
