@@ -170,6 +170,8 @@ query GetPosts{
 
 ## Caching
 
+Every response has a [cache policy](/docs/cache-policy) that decides whether it can be cached, by whom and for how long, and WPGraphQL sends the `Cache-Control` header from it. Responses for authenticated viewers, previews and responses with errors are never stored.
+
 ### WPGraphQL Smart Cache
 
 WPGraphQL provides an extension plugin, WPGraphQL Smart Cache, which is designed to work with network/edge caching (i.e. Varnish, Cloudflare, Fastly). 

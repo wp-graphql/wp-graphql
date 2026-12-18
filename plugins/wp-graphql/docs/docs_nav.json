@@ -135,6 +135,10 @@
 			"href": "/docs/node-context"
 		},
 		{
+			"title": "Cache Policy",
+			"href": "/docs/cache-policy"
+		},
+		{
 			"title": "Mutations",
 			"href": "/docs/graphql-mutations"
 		},
