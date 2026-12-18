@@ -1,0 +1,38 @@
+name: Deploy Website On Docs Change
+
+# Rebuilds wpgraphql.com when plugin docs change on main.
+#
+# The site renders the markdown in plugins/*/docs, but Vercel only deploys when
+# it considers the website itself affected, so it skips merges that only touch
+# docs. This asks Vercel for a production build of main through a deploy hook.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      # Every product's docs folder, including docs_nav.json and images. These
+      # are the `docsFolder` values in
+      # websites/wpgraphql.com/src/lib/docs-products.ts.
+      - 'plugins/*/docs/**'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy:
+    name: Trigger Vercel deploy
+    runs-on: ubuntu-latest
+    # Forks don't have the deploy hook secret, so the job could only fail there.
+    if: github.repository == 'wp-graphql/wp-graphql'
+    steps:
+      - name: Call the deploy hook
+        env:
+          # Anyone with this URL can start a build, so it has to stay a secret.
+          DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DOCS_DEPLOY_HOOK }}
+        # Fails if the secret is missing or Vercel rejects the request, so docs
+        # can't go stale behind a passing run. A pass means Vercel accepted the
+        # request, not that the build finished: check Vercel for that.
+        run: |
+          curl --fail --silent --show-error --max-time 30 -X POST \
+            "${DEPLOY_HOOK_URL:?The VERCEL_DOCS_DEPLOY_HOOK secret is not set}"

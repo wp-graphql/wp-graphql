@@ -76,6 +76,12 @@ This directory contains GitHub Actions workflows that automate our development, 
 - Configured via Vercel dashboard with root directory set to `websites/wpgraphql.com`
 - Environment variables are managed in Vercel dashboard
 
+### 9. Deploy Website On Docs Change (`deploy-website-docs.yml`)
+
+- Triggers a Vercel production build when `plugins/*/docs/**` changes on `main`, because Vercel skips merges that don't affect the website itself
+- Can be run manually via `workflow_dispatch`
+- Requires the `VERCEL_DOCS_DEPLOY_HOOK` secret: the URL of a deploy hook for the `main` branch, created in the Vercel project under Settings → Git → Deploy Hooks
+
 ## PR Validation
 
 ### PR Title Validation (`lint-pr.yml`)
