@@ -84,6 +84,8 @@ jobs:
               - package.json
               - package-lock.json
               - .nvmrc
+              - .prettierrc.js
+              - .prettierignore
               - plugins/wp-graphql/composer.json
               - plugins/wp-graphql/composer.lock
               - plugins/wp-graphql/phpcs.xml.dist
@@ -112,6 +114,8 @@ jobs:
               - package.json
               - package-lock.json
               - .nvmrc
+              - .prettierrc.js
+              - .prettierignore
               - plugins/wp-graphql-ide/composer.json
               - plugins/wp-graphql-ide/composer.lock
               - plugins/wp-graphql-ide/phpcs.xml.dist
@@ -132,6 +136,8 @@ jobs:
               - package.json
               - package-lock.json
               - .nvmrc
+              - .prettierrc.js
+              - .prettierignore
               - plugins/wp-graphql-acf/composer.json
               - plugins/wp-graphql-acf/composer.lock
               - plugins/wp-graphql-acf/phpcs.xml.dist
