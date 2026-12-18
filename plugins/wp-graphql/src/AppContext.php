@@ -164,6 +164,13 @@ class AppContext {
 	private $store = [];
 
 	/**
+	 * The cache policy for the operation being executed.
+	 *
+	 * @var \WPGraphQL\Cache\CachePolicy|null
+	 */
+	private $cache_policy;
+
+	/**
 	 * AppContext constructor.
 	 */
 	public function __construct() {
@@ -397,6 +404,43 @@ class AppContext {
 
 		// Still set the property for backward compatibility
 		$this->$name = $value;
+	}
+
+	/**
+	 * Returns the cache policy for the operation being executed.
+	 *
+	 * Add a restriction when a response depends on something outside the query and its
+	 * variables, such as a cookie or a session header a resolver reads:
+	 *
+	 * ```php
+	 * $context->cache_policy()->no_store( 'guest cart' );
+	 * ```
+	 *
+	 * In a batch sent over HTTP, the operations share one policy while they execute, so a
+	 * restriction added by any of them applies to all of them.
+	 *
+	 * @see \WPGraphQL\Cache\CachePolicy
+	 * @since x-release-please-version
+	 */
+	public function cache_policy(): Cache\CachePolicy {
+		if ( null === $this->cache_policy ) {
+			$this->cache_policy = new Cache\CachePolicy();
+		}
+
+		return $this->cache_policy;
+	}
+
+	/**
+	 * Sets the cache policy for the operation about to execute.
+	 *
+	 * @internal Called by \WPGraphQL\Request as it starts each execution. Add restrictions to
+	 *           the policy `cache_policy()` returns rather than replacing it.
+	 *
+	 * @param \WPGraphQL\Cache\CachePolicy $cache_policy The policy.
+	 * @since x-release-please-version
+	 */
+	public function set_cache_policy( Cache\CachePolicy $cache_policy ): void {
+		$this->cache_policy = $cache_policy;
 	}
 
 	/**

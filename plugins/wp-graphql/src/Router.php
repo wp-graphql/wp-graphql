@@ -48,6 +48,14 @@ class Router {
 	protected static $request;
 
 	/**
+	 * A debug message for the response, set when a filter sent weaker cache headers than the
+	 * request's cache policy called for.
+	 *
+	 * @var string|null
+	 */
+	protected static $cache_policy_debug_message;
+
+	/**
 	 * Initialize the WPGraphQL Router
 	 *
 	 * @return void
@@ -371,24 +379,42 @@ class Router {
 			}
 		}
 
+		// The response's cache policy is final from here: every operation has run.
+		$cache_policy = $request instanceof Request ? $request->finalize_cache_policy() : null;
+
 		/**
 		 * Responses vary on the preview context header: a cache that keys responses
 		 * without it could otherwise serve a previewed response in place of the
 		 * published one, or vice versa. Sent unconditionally so caches learn the axis
-		 * before ever storing a response.
+		 * before ever storing a response. Headers the cache policy varies on follow it.
 		 */
-		$headers['Vary'] = isset( $headers['Vary'] ) && '' !== $headers['Vary']
-			? $headers['Vary'] . ', X-GraphQL-Preview'
-			: 'X-GraphQL-Preview';
+		$vary = isset( $headers['Vary'] ) && '' !== $headers['Vary']
+			? array_map( 'trim', explode( ',', $headers['Vary'] ) )
+			: [];
+
+		$vary[] = 'X-GraphQL-Preview';
+
+		if ( null !== $cache_policy ) {
+			$vary = array_merge( $vary, $cache_policy->get_vary() );
+		}
+
+		$unique_vary = [];
+		foreach ( $vary as $vary_header ) {
+			if ( '' !== $vary_header && ! isset( $unique_vary[ strtolower( $vary_header ) ] ) ) {
+				$unique_vary[ strtolower( $vary_header ) ] = $vary_header;
+			}
+		}
+
+		$headers['Vary'] = implode( ', ', $unique_vary );
 
 		/**
-		 * A request carrying preview context may expose draft content to the authorized
-		 * viewer, so no cache may store the response at all. This is deliberately
-		 * stronger than the authenticated no-cache headers above: `no-cache` only
-		 * requires revalidation before reuse, while `no-store` forbids storage.
+		 * Send what the cache policy decided: `no-store` for an authenticated viewer, a preview
+		 * or an error response, and any lifetime something set. The no-cache headers above are
+		 * stricter than anything the policy sends, so they're left alone when sent.
 		 */
-		if ( $request instanceof Request && is_array( $request->app_context->preview ) ) {
-			$headers['Cache-Control'] = 'no-store, private';
+		$policy_cache_control = null !== $cache_policy ? $cache_policy->get_cache_control_header() : null;
+		if ( null !== $policy_cache_control && ! $send_no_cache_headers ) {
+			$headers['Cache-Control'] = $policy_cache_control;
 		}
 
 		/**
@@ -399,8 +425,88 @@ class Router {
 		 * @since 0.0.5
 		 */
 		$headers = apply_filters( 'graphql_response_headers_to_send', $headers );
+		$headers = is_array( $headers ) ? $headers : [];
 
-		return is_array( $headers ) ? $headers : [];
+		// A filter may still send something weaker than the policy decided. Say so when debugging.
+		self::$cache_policy_debug_message = null;
+		if ( null !== $policy_cache_control && null !== $cache_policy && \WPGraphQL::debug() ) {
+			self::$cache_policy_debug_message = self::get_weakened_cache_policy_message( $cache_policy, $policy_cache_control, $headers['Cache-Control'] ?? '' );
+		}
+
+		return $headers;
+	}
+
+	/**
+	 * Describes how the `Cache-Control` header that will be sent is weaker than what the cache
+	 * policy called for, or returns null when it isn't.
+	 *
+	 * @param \WPGraphQL\Cache\CachePolicy $cache_policy  The response's cache policy.
+	 * @param string                       $policy_header The `Cache-Control` value the policy called for.
+	 * @param mixed                        $sent_header   The `Cache-Control` value that will be sent.
+	 *
+	 * @since x-release-please-version
+	 */
+	protected static function get_weakened_cache_policy_message( Cache\CachePolicy $cache_policy, string $policy_header, $sent_header ): ?string {
+		$sent_header   = is_string( $sent_header ) ? strtolower( $sent_header ) : '';
+		$sent_no_store = false !== strpos( $sent_header, 'no-store' );
+
+		$weakened = ( false !== strpos( $policy_header, 'no-store' ) && ! $sent_no_store )
+			|| ( false !== strpos( $policy_header, 'private' ) && ! $sent_no_store && false === strpos( $sent_header, 'private' ) );
+
+		if ( ! $weakened ) {
+			return null;
+		}
+
+		$reasons = [];
+		foreach ( $cache_policy->get_reasons() as $reason ) {
+			if ( in_array( $reason['directive'], [ 'no-store', 'private' ], true ) ) {
+				$reasons[] = $reason['reason'];
+			}
+		}
+
+		return sprintf(
+			/* translators: 1: The Cache-Control value the cache policy called for, 2: the Cache-Control value being sent instead, 3: the reasons for the policy's restrictions. */
+			__( 'The cache policy called for "Cache-Control: %1$s", but a filter changed it to "%2$s", so caches may store this response. The policy\'s reasons: %3$s.', 'wp-graphql' ),
+			$policy_header,
+			'' !== $sent_header ? $sent_header : __( '(none)', 'wp-graphql' ),
+			implode( ', ', array_unique( $reasons ) )
+		);
+	}
+
+	/**
+	 * Adds the message about weakened cache headers to the response's debug output, if any.
+	 *
+	 * @param mixed $response The response, or the list of responses for a batch.
+	 *
+	 * @return mixed
+	 * @since x-release-please-version
+	 */
+	protected static function add_cache_policy_debug_message( $response ) {
+		if ( null === self::$cache_policy_debug_message ) {
+			return $response;
+		}
+
+		$entry = [
+			'type'    => 'CACHE_POLICY_WEAKENED',
+			'message' => self::$cache_policy_debug_message,
+		];
+
+		$add = static function ( $single ) use ( $entry ) {
+			if ( is_array( $single ) ) {
+				$single['extensions']['debug'][] = $entry;
+			} elseif ( $single instanceof \GraphQL\Executor\ExecutionResult ) {
+				$single->extensions['debug'][] = $entry;
+			}
+
+			return $single;
+		};
+
+		// A batch is a list of responses, and the headers apply to all of them.
+		if ( is_array( $response ) && ! empty( $response ) && array_keys( $response ) === range( 0, count( $response ) - 1 ) ) {
+			return array_map( $add, $response );
+		}
+
+		return $add( $response );
 	}
 
 	/**
@@ -608,6 +714,7 @@ class Router {
 
 		if ( false === headers_sent() ) {
 			self::prepare_headers( $response, $response, $query, $operation_name, $variables );
+			$response = self::add_cache_policy_debug_message( $response );
 		}
 
 		/**

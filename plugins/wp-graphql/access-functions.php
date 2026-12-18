@@ -1185,3 +1185,39 @@ function get_graphql_admin_notices(): array {
 	$admin_notices = \WPGraphQL\Admin\AdminNotices::get_instance();
 	return $admin_notices->get_admin_notices();
 }
+
+/**
+ * Whether any cache may store the response to the current GraphQL HTTP request.
+ *
+ * Answers from the response's cache policy, which merges the policy of every operation in the
+ * request. The answer is final once every operation has run, for example on
+ * `graphql_response_headers_to_send` or `graphql_process_http_request_response`; earlier, it can
+ * still become stricter. Returns false when there is no GraphQL HTTP request, since there is no
+ * response to store.
+ *
+ * @see \WPGraphQL\Cache\CachePolicy::is_storable()
+ *
+ * @since x-release-please-version
+ */
+function graphql_response_is_storable(): bool {
+	$request = \WPGraphQL\Router::get_request();
+
+	return $request instanceof \WPGraphQL\Request && $request->get_cache_policy()->is_storable();
+}
+
+/**
+ * Whether a shared cache, such as a CDN or Varnish, may store the response to the current
+ * GraphQL HTTP request.
+ *
+ * Final at the same point as graphql_response_is_storable(), and false when there is no GraphQL
+ * HTTP request.
+ *
+ * @see \WPGraphQL\Cache\CachePolicy::is_shared_cacheable()
+ *
+ * @since x-release-please-version
+ */
+function graphql_response_is_shared_cacheable(): bool {
+	$request = \WPGraphQL\Router::get_request();
+
+	return $request instanceof \WPGraphQL\Request && $request->get_cache_policy()->is_shared_cacheable();
+}

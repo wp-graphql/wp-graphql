@@ -8,6 +8,7 @@ use GraphQL\GraphQL;
 use GraphQL\Server\OperationParams;
 use GraphQL\Server\ServerConfig;
 use GraphQL\Server\StandardServer;
+use WPGraphQL\Cache\CachePolicy;
 use WPGraphQL\Model\NodeContext;
 use WPGraphQL\Server\ValidationRules\DisableIntrospection;
 use WPGraphQL\Server\ValidationRules\QueryDepth;
@@ -125,6 +126,35 @@ class Request {
 	protected $authentication_error = null;
 
 	/**
+	 * The cache policy for the HTTP response: the merge of every operation's policy.
+	 *
+	 * @var \WPGraphQL\Cache\CachePolicy
+	 */
+	private $cache_policy;
+
+	/**
+	 * The final cache policy of the operation whose response is being returned.
+	 *
+	 * @var \WPGraphQL\Cache\CachePolicy|null
+	 */
+	private $operation_cache_policy;
+
+	/**
+	 * The request that was executing when this one started, so a nested `graphql()` call's
+	 * restrictions reach the response its data ends up in.
+	 *
+	 * @var \WPGraphQL\Request|null
+	 */
+	private $parent_request;
+
+	/**
+	 * The requests currently executing, outermost first.
+	 *
+	 * @var \WPGraphQL\Request[]
+	 */
+	private static $executing_requests = [];
+
+	/**
 	 * Constructor
 	 *
 	 * @param array<string,mixed> $data The request data (for Non-HTTP requests).
@@ -180,6 +210,9 @@ class Request {
 
 		// Inject the type registry into the app context.
 		$this->app_context->type_registry = $this->type_registry;
+
+		// The HTTP response's cache policy, which every operation's policy is merged into.
+		$this->cache_policy = new CachePolicy();
 
 		// The query analyzer tracks nodes, models, list types and more
 		// to return in headers and debug messages to help developers understand
@@ -306,6 +339,19 @@ class Request {
 		$this->app_context->viewer = wp_get_current_user();
 
 		/**
+		 * Start a cache policy for this execution. A batch sent over HTTP executes its
+		 * operations together, so they share it. A response for an authenticated viewer
+		 * depends on who they are, so no cache may store it.
+		 */
+		$this->app_context->set_cache_policy( new CachePolicy() );
+
+		if ( $this->app_context->viewer->exists() ) {
+			$this->app_context->cache_policy()
+				->no_store( __( 'authenticated viewer', 'wp-graphql' ) )
+				->make_private( __( 'authenticated viewer', 'wp-graphql' ) );
+		}
+
+		/**
 		 * Set the preview context for the request, if provided (the `X-GraphQL-Preview`
 		 * header, or the `preview` object in the request `extensions`). This carries the
 		 * request-scoped preview params (the post being previewed, and the previewed
@@ -373,6 +419,13 @@ class Request {
 		 * @since 0.0.5
 		 */
 		do_action( 'graphql_before_execute', $this );
+
+		// Track the execution, so a `graphql()` call made while it runs merges its cache
+		// policy into this one. Done last, so a request that fails to start is not tracked.
+		$parent               = end( self::$executing_requests );
+		$this->parent_request = $parent instanceof self && $parent !== $this ? $parent : null;
+
+		self::$executing_requests[] = $this;
 	}
 
 	/**
@@ -674,6 +727,10 @@ class Request {
 		// from before execution, so the hooks that run on the response see the request's own state.
 		NodeContext::end_request( $this->app_context );
 
+		// This request is no longer executing. A `graphql()` call made from a hook on its
+		// response is not part of its operations.
+		$this->stop_tracking_execution();
+
 		/**
 		 * If the params and the $response are both arrays
 		 * treat this as a batch request and map over the array to apply the
@@ -719,6 +776,15 @@ class Request {
 		 * @since 0.0.5
 		 */
 		do_action( 'graphql_after_execute', $filtered_response, $this );
+
+		// A nested `graphql()` call's data ends up in the response of the operation that made
+		// it, so its restrictions have to as well.
+		if ( null !== $this->parent_request ) {
+			$parent_policy = $this->parent_request->app_context->cache_policy();
+			if ( ! $parent_policy->is_final() ) {
+				$parent_policy->merge( $this->cache_policy );
+			}
+		}
 
 		/**
 		 * Return the filtered response
@@ -771,6 +837,10 @@ class Request {
 		 */
 		do_action( 'graphql_execute', $response, $this->schema, $operation, $query, $variables, $this );
 
+		// Settle this operation's cache policy before anything is returned, so the hooks below
+		// and the HTTP headers answer from the same final policy.
+		$operation_cache_policy = $this->get_final_operation_cache_policy( $response );
+
 		/**
 		 * Add the debug log to the request
 		 */
@@ -780,6 +850,16 @@ class Request {
 				$response['extensions']['debug'] = $logs;
 			} else {
 				$response->extensions['debug'] = $logs;
+			}
+
+			// Say why the response can't be cached by a shared cache, when debugging.
+			if ( \WPGraphQL::debug() && ! $operation_cache_policy->is_shared_cacheable() ) {
+				$cache_policy_debug = self::get_cache_policy_debug_output( $operation_cache_policy );
+				if ( is_array( $response ) ) {
+					$response['extensions']['cachePolicy'] = $cache_policy_debug;
+				} else {
+					$response->extensions['cachePolicy'] = $cache_policy_debug;
+				}
 			}
 		}
 
@@ -833,6 +913,160 @@ class Request {
 		\WPGraphQL::set_is_graphql_request( false );
 
 		return $filtered_response;
+	}
+
+	/**
+	 * Returns the cache policy for the HTTP response: the merge of every operation's policy,
+	 * including any `graphql()` calls made while they executed.
+	 *
+	 * It is final once the response headers are being prepared, after every operation has run.
+	 * For the policy of one operation, such as when storing its result in an object cache on
+	 * `graphql_return_response`, use get_operation_cache_policy().
+	 *
+	 * @since x-release-please-version
+	 */
+	public function get_cache_policy(): CachePolicy {
+		return $this->cache_policy;
+	}
+
+	/**
+	 * Returns the final cache policy of the operation whose response is being returned, for
+	 * code that runs on `graphql_request_results` or `graphql_return_response`. Null before
+	 * the first operation's response is returned.
+	 *
+	 * @since x-release-please-version
+	 */
+	public function get_operation_cache_policy(): ?CachePolicy {
+		return $this->operation_cache_policy;
+	}
+
+	/**
+	 * Settles the HTTP response's cache policy, so the response headers are built from it.
+	 *
+	 * @internal Called by \WPGraphQL\Router when it prepares the response headers. Safe to call
+	 *           more than once.
+	 *
+	 * @since x-release-please-version
+	 */
+	public function finalize_cache_policy(): CachePolicy {
+		if ( ! $this->cache_policy->is_final() ) {
+			// The preview context can be set on AppContext directly, so check it here too.
+			$this->add_preview_restrictions( $this->cache_policy );
+			$this->cache_policy->finalize();
+		}
+
+		return $this->cache_policy;
+	}
+
+	/**
+	 * Builds an operation's final cache policy from the policy it executed with, plus what
+	 * only its response shows, and merges it into the HTTP response's policy.
+	 *
+	 * @param mixed|array<string,mixed>|object $response The operation's response.
+	 */
+	private function get_final_operation_cache_policy( $response ): CachePolicy {
+		// A copy, because the operations of a batch sent over HTTP share the policy they
+		// executed with, and an error in one of them is not a reason to skip storing another.
+		$policy = clone $this->app_context->cache_policy();
+
+		$this->add_preview_restrictions( $policy );
+
+		if ( self::response_has_errors( $response ) ) {
+			/**
+			 * Filters whether a response that carries errors may be cached.
+			 *
+			 * By default it may not: an error response is sent with `Cache-Control: no-store`
+			 * and caches that read the cache policy skip it, so one failure, such as a timeout
+			 * or a resolver throwing, isn't served to every other client until it expires.
+			 *
+			 * @param bool               $cache_error_responses Whether a response with errors may be cached. Default false.
+			 * @param \WPGraphQL\Request $request               The request the response belongs to.
+			 * @hookGroup caching
+			 * @since x-release-please-version
+			 */
+			$cache_error_responses = (bool) apply_filters( 'graphql_cache_error_responses', false, $this );
+
+			if ( ! $cache_error_responses ) {
+				$policy->no_store( __( 'response has errors', 'wp-graphql' ) );
+			}
+		}
+
+		$policy->finalize();
+		$this->operation_cache_policy = $policy;
+
+		if ( ! $this->cache_policy->is_final() ) {
+			$this->cache_policy->merge( $policy );
+		}
+
+		return $policy;
+	}
+
+	/**
+	 * Adds the restrictions for preview context to a cache policy. A preview shows the
+	 * authorized viewer content that isn't public, so no cache may store it.
+	 *
+	 * @param \WPGraphQL\Cache\CachePolicy $policy The policy to restrict.
+	 */
+	private function add_preview_restrictions( CachePolicy $policy ): void {
+		if ( ! is_array( $this->app_context->preview ) ) {
+			return;
+		}
+
+		$policy
+			->no_store( __( 'preview', 'wp-graphql' ) )
+			->make_private( __( 'preview', 'wp-graphql' ) );
+	}
+
+	/**
+	 * Stops tracking this request as executing.
+	 */
+	private function stop_tracking_execution(): void {
+		$index = array_search( $this, self::$executing_requests, true );
+
+		if ( false !== $index ) {
+			array_splice( self::$executing_requests, (int) $index, 1 );
+		}
+	}
+
+	/**
+	 * Whether an operation's response carries errors.
+	 *
+	 * @param mixed|array<string,mixed>|object $response The operation's response.
+	 */
+	private static function response_has_errors( $response ): bool {
+		if ( is_array( $response ) ) {
+			return ! empty( $response['errors'] );
+		}
+
+		if ( is_object( $response ) ) {
+			// Only public properties, so a response of another shape can't cause a fatal error.
+			$properties = get_object_vars( $response );
+
+			return ! empty( $properties['errors'] );
+		}
+
+		return false;
+	}
+
+	/**
+	 * The debug output describing why a response can't be cached by a shared cache.
+	 *
+	 * @param \WPGraphQL\Cache\CachePolicy $policy The operation's final cache policy.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function get_cache_policy_debug_output( CachePolicy $policy ): array {
+		$reasons = [];
+
+		foreach ( $policy->get_reasons() as $reason ) {
+			$reasons[] = sprintf( '%s: %s', $reason['directive'], $reason['reason'] ); // i18n-ignore
+		}
+
+		return [
+			'storable'        => $policy->is_storable(),
+			'sharedCacheable' => $policy->is_shared_cacheable(),
+			'reasons'         => $reasons,
+		];
 	}
 
 	/**
