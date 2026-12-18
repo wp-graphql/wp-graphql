@@ -170,6 +170,32 @@ responses (mirroring `@wordpress/api-fetch`'s middleware) so long IDE
 sessions that outlive the bootstrap nonce don't start silently
 failing.
 
+## [5.11.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-ide/v5.10.0...wp-graphql-ide/v5.11.0) (2026-12-18)
+
+
+### New Features
+
+* **deps:** bump @wordpress/element from 9.0.0 to 10.1.0 ([#4804](https://github.com/wp-graphql/wp-graphql/issues/4804)) ([72d8380](https://github.com/wp-graphql/wp-graphql/commit/72d8380af12d94d52f910f51da0bfb66e4c51a6d))
+* **deps:** bump @wordpress/hooks from 4.57.0 to 5.0.0 ([#4772](https://github.com/wp-graphql/wp-graphql/issues/4772)) ([52c47b5](https://github.com/wp-graphql/wp-graphql/commit/52c47b54bca378a69feb1b871614c28b1e6cdf97))
+* **deps:** bump @wordpress/i18n from 6.30.0 to 7.0.0 ([#4771](https://github.com/wp-graphql/wp-graphql/issues/4771)) ([3d6ea55](https://github.com/wp-graphql/wp-graphql/commit/3d6ea556b2c8990b1105615fe693af0e54bade36))
+* **deps:** bump the npm-prod-minor-patch group across 1 directory with 13 updates ([#4822](https://github.com/wp-graphql/wp-graphql/issues/4822)) ([32c9a33](https://github.com/wp-graphql/wp-graphql/commit/32c9a33120fa0b32abdf25dcc3fc206f90f60628))
+* **deps:** bump the npm-prod-minor-patch group across 1 directory with 6 updates ([#4750](https://github.com/wp-graphql/wp-graphql/issues/4750)) ([f00a235](https://github.com/wp-graphql/wp-graphql/commit/f00a2354f3e153665e610a88db47212b2ca69706))
+
+
+### Bug Fixes
+
+* **deps-dev:** bump @wordpress/env from 11.17.0 to 12.0.0 ([#4752](https://github.com/wp-graphql/wp-graphql/issues/4752)) ([4251596](https://github.com/wp-graphql/wp-graphql/commit/4251596745ad7101ccd35c187a5936571c8c1661))
+* **deps-dev:** bump the npm dev group, with the @wordpress/env patch regenerated ([#4821](https://github.com/wp-graphql/wp-graphql/issues/4821)) ([42e2b0d](https://github.com/wp-graphql/wp-graphql/commit/42e2b0d3f8961ee3d9111978e1b82f209cf09d23))
+* **deps-dev:** bump the npm-dev-minor-patch group across 1 directory with 3 updates ([#4826](https://github.com/wp-graphql/wp-graphql/issues/4826)) ([55434a7](https://github.com/wp-graphql/wp-graphql/commit/55434a7e97ff8e0fe336d2add8a3ef84ce9a46d6))
+* **deps-dev:** bump the npm-dev-minor-patch group across 1 directory with 8 updates ([#4748](https://github.com/wp-graphql/wp-graphql/issues/4748)) ([91c7549](https://github.com/wp-graphql/wp-graphql/commit/91c7549e36fafad5b74213324bbff256ff9d0abf))
+* **deps-dev:** bump the npm-dev-minor-patch group with 3 updates ([#4768](https://github.com/wp-graphql/wp-graphql/issues/4768)) ([9b29dee](https://github.com/wp-graphql/wp-graphql/commit/9b29deecd983c54a3bf27ca2b32eaf5be6550adb))
+* **deps-dev:** bump the wp-graphql-ide-composer-dev-minor-patch group across 1 directory with 2 updates ([#4745](https://github.com/wp-graphql/wp-graphql/issues/4745)) ([18f4dfd](https://github.com/wp-graphql/wp-graphql/commit/18f4dfdf6340471899fd190427adea6ce4c7c42b))
+* **deps-dev:** bump the wp-graphql-ide-composer-dev-minor-patch group across 1 directory with 5 updates ([#4811](https://github.com/wp-graphql/wp-graphql/issues/4811)) ([8978245](https://github.com/wp-graphql/wp-graphql/commit/897824511427bae334a8d9f8d744ceae4ce125fd))
+* **deps-dev:** bump the wp-graphql-ide-composer-dev-minor-patch group in /plugins/wp-graphql-ide with 2 updates ([#4765](https://github.com/wp-graphql/wp-graphql/issues/4765)) ([1af38af](https://github.com/wp-graphql/wp-graphql/commit/1af38af2b9a68b6125f3dd28b494d889182f6e94))
+* **deps-dev:** upgrade @wordpress/scripts from 27.9.0 to 37.2.0 ([#4778](https://github.com/wp-graphql/wp-graphql/issues/4778)) ([702b63c](https://github.com/wp-graphql/wp-graphql/commit/702b63c7ebb94780b70cfd2bfd5f9f5cd54ad5e0))
+* **ide:** require WordPress 6.6 ([#4777](https://github.com/wp-graphql/wp-graphql/issues/4777)) ([566985e](https://github.com/wp-graphql/wp-graphql/commit/566985e47fe3816f0dc2b68c57bd9b4e81bd6bca))
+* support WordPress 7.2 in the test matrix and Tested up to headers ([#4830](https://github.com/wp-graphql/wp-graphql/issues/4830)) ([cccaa33](https://github.com/wp-graphql/wp-graphql/commit/cccaa33c0d40c7ca3d74643623b1ca19c842f484))
+
 ## [5.10.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-ide/v5.9.0...wp-graphql-ide/v5.10.0) (2026-11-20)
 
 
