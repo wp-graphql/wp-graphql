@@ -35,7 +35,6 @@ CHANGELOG.md
 codeception.dist.yml
 codecov.yml
 codeception.yml
-composer.json
 composer.lock
 package-lock.json
 package.json

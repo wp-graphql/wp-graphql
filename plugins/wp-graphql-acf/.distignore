@@ -36,7 +36,6 @@ behat.yml
 bin
 c3.php
 circle.yml
-composer.json
 composer.lock
 multisite.xml
 multisite.xml.dist
