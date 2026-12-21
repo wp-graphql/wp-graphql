@@ -42,7 +42,6 @@ c3.php
 CHANGELOG.md
 codeception.dist.yml
 codeception.yml
-composer.json
 composer.lock
 docker-compose.yml
 netlify.toml
