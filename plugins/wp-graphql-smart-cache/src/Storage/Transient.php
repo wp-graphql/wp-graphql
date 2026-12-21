@@ -55,8 +55,8 @@ class Transient {
 		// The transient string + our prefix as it is stored in the options database
 		$transient_option_name = $wpdb->esc_like( '_transient_' . $prefix . '_' ) . '%';
 
-		// Make database query to get out transients
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching
+		// Make database query to get out transients. WordPress has no API to list transients by prefix.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- prepared above; listing transients by prefix needs a LIKE query on the options table.
 		$transients = $wpdb->get_results( $wpdb->prepare( "SELECT `option_name` FROM $wpdb->options WHERE `option_name` LIKE %s", $transient_option_name ), ARRAY_A ); //db call ok
 
 		if ( is_wp_error( $transients ) ) {

@@ -114,7 +114,7 @@ class Results extends Query {
 			// If we know that the results were pulled from cache, add messaging
 			if ( isset( $this->is_cached[ $key ] ) && true === $this->is_cached[ $key ] ) {
 				$message = [
-					'message'  => __( 'This response was not executed at run-time but has been returned from the GraphQL Object Cache', 'wp-graphql-smart-cache' ),
+					'message'  => __( 'This response was not executed at run-time but has been returned from the GraphQL Object Cache', 'wpgraphql-smart-cache' ),
 					'cacheKey' => $key,
 				];
 			}

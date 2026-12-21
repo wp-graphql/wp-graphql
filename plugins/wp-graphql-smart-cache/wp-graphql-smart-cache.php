@@ -7,12 +7,10 @@
  * Author: WPGraphQL
  * Author URI: http://www.wpgraphql.com
  * Requires at least: 6.0
- * Tested up to: 7.2
  * Requires PHP: 7.4
  * Requires WPGraphQL: 2.0.0
  * WPGraphQL Tested Up To: 2.0.0
- * Text Domain: wp-graphql-smart-cache
- * Domain Path: /languages
+ * Text Domain: wpgraphql-smart-cache
  * Version: 2.6.1
  * License: GPL-3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -182,11 +180,11 @@ function show_admin_notice() {
 			<div class="error notice">
 				<p>
 					<?php
-					// translators: placeholder is the version number of the WPGraphQL Plugin that this plugin depends on
-					$text = sprintf( 'WPGraphQL (v%s+) must be active for "wp-graphql-smart-cache" to work', WPGRAPHQL_SMART_CACHE_WPGRAPHQL_REQUIRED_MIN_VERSION );
-
-					// phpcs:ignore
-					esc_html_e( $text, 'wp-graphql-smart-cache' );
+					printf(
+						// translators: %s is the minimum version of WPGraphQL this plugin requires.
+						esc_html__( 'WPGraphQL (v%s+) must be active for WPGraphQL Smart Cache to work.', 'wpgraphql-smart-cache' ),
+						esc_html( WPGRAPHQL_SMART_CACHE_WPGRAPHQL_REQUIRED_MIN_VERSION )
+					);
 					?>
 				</p>
 			</div>

@@ -463,7 +463,7 @@ class Invalidation {
 		}
 
 		// Delete the cached results associated with this post/key
-		$this->purge_nodes( 'term', $term->term_id, 'term_updated', [ 'meta_key' => $meta_key ] );
+		$this->purge_nodes( 'term', $term->term_id, 'term_updated', [ 'meta_key' => $meta_key ] ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- context passed to the purge, not a query argument.
 	}
 
 	/**
@@ -713,7 +713,7 @@ class Invalidation {
 		}
 
 		// Delete the cached results associated with this key
-		$this->purge_nodes( 'user', $user->ID, 'user_meta_updated', [ 'meta_key' => $meta_key ] );
+		$this->purge_nodes( 'user', $user->ID, 'user_meta_updated', [ 'meta_key' => $meta_key ] ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- context passed to the purge, not a query argument.
 	}
 
 	/**
@@ -795,7 +795,7 @@ class Invalidation {
 		}
 
 		// Delete the cached results associated with this post/key
-		$this->purge_nodes( 'post', $post->ID, sprintf( 'postmeta_changed (meta_key %s)', $meta_key ), [ 'meta_key' => $meta_key ] );
+		$this->purge_nodes( 'post', $post->ID, sprintf( 'postmeta_changed (meta_key %s)', $meta_key ), [ 'meta_key' => $meta_key ] ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- context passed to the purge, not a query argument.
 	}
 
 	/**
@@ -919,7 +919,7 @@ class Invalidation {
 			return;
 		}
 
-		$this->purge_nodes( 'term', $term->term_id, 'menu_meta_updated', [ 'meta_key' => $meta_key ] );
+		$this->purge_nodes( 'term', $term->term_id, 'menu_meta_updated', [ 'meta_key' => $meta_key ] ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- context passed to the purge, not a query argument.
 	}
 
 	/**
@@ -1024,7 +1024,7 @@ class Invalidation {
 			return;
 		}
 
-		$this->purge_nodes( 'post', $post->ID, 'menu_item_meta_changed', [ 'meta_key' => $meta_key ] );
+		$this->purge_nodes( 'post', $post->ID, 'menu_item_meta_changed', [ 'meta_key' => $meta_key ] ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- context passed to the purge, not a query argument.
 	}
 
 	/**

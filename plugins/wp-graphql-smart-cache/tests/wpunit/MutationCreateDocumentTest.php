@@ -52,7 +52,7 @@ class MutationCreateDocumentTest extends \Codeception\TestCase\WPTestCase {
 
         codecept_debug( $actual );
 
-        $this->assertEquals( $actual['errors'][0]['message'], "Invalid graphql query string \"$query_string\"" );
+        $this->assertEquals( $actual['errors'][0]['message'], "Invalid graphql query string “{$query_string}”" );
     }
 
     public function testCreateDocumentMutationWorks() {
@@ -109,7 +109,7 @@ class MutationCreateDocumentTest extends \Codeception\TestCase\WPTestCase {
 
         codecept_debug( $actual );
 
-        $this->assertEquals( $actual['errors'][0]['message'], "This query has already been associated with another query \"$query_title\"" );
+        $this->assertEquals( $actual['errors'][0]['message'], "This query has already been associated with another query “{$query_title}”" );
 
         // Trying to create/save another document with alias that is already in use, should throw error
         $variables = [
@@ -125,7 +125,7 @@ class MutationCreateDocumentTest extends \Codeception\TestCase\WPTestCase {
 
         codecept_debug( $actual );
 
-        $this->assertEquals( $actual['errors'][0]['message'], "Alias \"foo\" already in use by another query \"$query_title\"" );
+        $this->assertEquals( $actual['errors'][0]['message'], "Alias “foo” already in use by another query “{$query_title}”" );
 
     }
 
@@ -203,7 +203,7 @@ class MutationCreateDocumentTest extends \Codeception\TestCase\WPTestCase {
 
         codecept_debug( $actual );
 
-        $this->assertEquals( $actual['errors'][0]['message'], "Invalid value for allow/deny grant: \"$query_grant\"" );
+        $this->assertEquals( $actual['errors'][0]['message'], "Invalid value for allow/deny grant: “{$query_grant}”" );
     }
 
     public function testCreateDocumentMutationMaxAgeHeaderWorks() {
@@ -280,7 +280,7 @@ class MutationCreateDocumentTest extends \Codeception\TestCase\WPTestCase {
 
         codecept_debug( $actual );
 
-        $this->assertEquals( $actual['errors'][0]['message'], "Invalid max age header value \"$query_age\". Must be greater than or equal to zero" );
+        $this->assertEquals( $actual['errors'][0]['message'], "Invalid max age header value “{$query_age}”. Must be greater than or equal to zero" );
     }
 
     public function testCreateDocumentMutationDescriptionWorks() {

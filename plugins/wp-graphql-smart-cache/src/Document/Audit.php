@@ -175,7 +175,7 @@ class Audit {
 			$sql .= $wpdb->prepare( ' LIMIT %d', $limit );
 		}
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- fragments are prepared above; audit query over a private post type with no caching layer.
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter -- every fragment of $sql is built with $wpdb->prepare() above; audit query over a private post type with no caching layer.
 		$ids = $wpdb->get_col( $sql );
 
 		return array_map( 'intval', $ids );
@@ -322,26 +322,26 @@ class Audit {
 
 		$counts = self::get_counts();
 		?>
-		<h2><?php esc_html_e( 'Automatically Registered Documents', 'wp-graphql-smart-cache' ); ?></h2>
-		<p><?php esc_html_e( 'Documents registered by the automatic persisted query flow are marked as such; ones stored by earlier versions are recognised by having no author. Alias names on those documents that were not derived from the document hash could only have been claimed before this version required it, so review them. Deleting automatically registered documents is safe: a client that still uses one re-sends the full query on its next request and the document is registered again under its verified hash.', 'wp-graphql-smart-cache' ); ?></p>
+		<h2><?php esc_html_e( 'Automatically Registered Documents', 'wpgraphql-smart-cache' ); ?></h2>
+		<p><?php esc_html_e( 'Documents registered by the automatic persisted query flow are marked as such; ones stored by earlier versions are recognised by having no author. Alias names on those documents that were not derived from the document hash could only have been claimed before this version required it, so review them. Deleting automatically registered documents is safe: a client that still uses one re-sends the full query on its next request and the document is registered again under its verified hash.', 'wpgraphql-smart-cache' ); ?></p>
 		<table class="widefat striped" style="max-width: 40em;">
 			<tbody>
 				<tr>
-					<td><?php esc_html_e( 'Automatically registered documents', 'wp-graphql-smart-cache' ); ?></td>
+					<td><?php esc_html_e( 'Automatically registered documents', 'wpgraphql-smart-cache' ); ?></td>
 					<td><strong><?php echo esc_html( number_format_i18n( $counts['automatic'] ) ); ?></strong></td>
-					<td><a href="<?php echo esc_url( self::get_list_url( self::VIEW_AUTOMATIC ) ); ?>"><?php esc_html_e( 'Review', 'wp-graphql-smart-cache' ); ?></a></td>
+					<td><a href="<?php echo esc_url( self::get_list_url( self::VIEW_AUTOMATIC ) ); ?>"><?php esc_html_e( 'Review', 'wpgraphql-smart-cache' ); ?></a></td>
 				</tr>
 				<tr>
-					<td><?php esc_html_e( 'Of those, carrying an unverified alias name', 'wp-graphql-smart-cache' ); ?></td>
+					<td><?php esc_html_e( 'Of those, carrying an unverified alias name', 'wpgraphql-smart-cache' ); ?></td>
 					<td><strong><?php echo esc_html( number_format_i18n( $counts['unverified'] ) ); ?></strong></td>
-					<td><a href="<?php echo esc_url( self::get_list_url( self::VIEW_UNVERIFIED ) ); ?>"><?php esc_html_e( 'Review', 'wp-graphql-smart-cache' ); ?></a></td>
+					<td><a href="<?php echo esc_url( self::get_list_url( self::VIEW_UNVERIFIED ) ); ?>"><?php esc_html_e( 'Review', 'wpgraphql-smart-cache' ); ?></a></td>
 				</tr>
 			</tbody>
 		</table>
 		<p>
-			<a class="button button-secondary" href="<?php echo esc_url( self::get_purge_url() ); ?>" onclick="return window.confirm( <?php echo esc_js( (string) wp_json_encode( __( 'Delete all automatically registered documents? Documents you have granted, denied, or grouped are kept.', 'wp-graphql-smart-cache' ) ) ); ?> );"><?php esc_html_e( 'Delete automatically registered documents', 'wp-graphql-smart-cache' ); ?></a>
+			<a class="button button-secondary" href="<?php echo esc_url( self::get_purge_url() ); ?>" onclick="return window.confirm( <?php echo esc_js( (string) wp_json_encode( __( 'Delete all automatically registered documents? Documents you have granted, denied, or grouped are kept.', 'wpgraphql-smart-cache' ) ) ); ?> );"><?php esc_html_e( 'Delete automatically registered documents', 'wpgraphql-smart-cache' ); ?></a>
 		</p>
-		<p class="description"><?php esc_html_e( 'Documents you have granted, denied, or placed in a group are kept. The same audit is available from WP-CLI: wp graphql smart-cache documents audit', 'wp-graphql-smart-cache' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Documents you have granted, denied, or placed in a group are kept. The same audit is available from WP-CLI: wp graphql smart-cache documents audit', 'wpgraphql-smart-cache' ); ?></p>
 		<?php
 	}
 
@@ -353,7 +353,7 @@ class Audit {
 	 */
 	public function handle_purge_request() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'wp-graphql-smart-cache' ), '', [ 'response' => 403 ] );
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'wpgraphql-smart-cache' ), '', [ 'response' => 403 ] );
 		}
 		check_admin_referer( self::NONCE_ACTION );
 
@@ -409,7 +409,7 @@ class Audit {
 				esc_html(
 					sprintf(
 						// translators: %s: number of documents deleted.
-						_n( '%s automatically registered GraphQL document was deleted.', '%s automatically registered GraphQL documents were deleted.', $deleted, 'wp-graphql-smart-cache' ),
+						_n( '%s automatically registered GraphQL document was deleted.', '%s automatically registered GraphQL documents were deleted.', $deleted, 'wpgraphql-smart-cache' ),
 						number_format_i18n( $deleted )
 					)
 				)
@@ -430,21 +430,21 @@ class Audit {
 		?>
 		<div class="notice notice-warning">
 			<p>
-				<strong><?php esc_html_e( 'WPGraphQL Smart Cache:', 'wp-graphql-smart-cache' ); ?></strong>
+				<strong><?php esc_html_e( 'WPGraphQL Smart Cache:', 'wpgraphql-smart-cache' ); ?></strong>
 				<?php
 				echo esc_html(
 					sprintf(
 						// translators: %s: number of documents.
-						_n( '%s automatically registered GraphQL document carries an alias name that was not derived from its hash. Earlier versions let any request claim such an alias, so review these documents and delete the ones you do not recognize.', '%s automatically registered GraphQL documents carry alias names that were not derived from their hash. Earlier versions let any request claim such an alias, so review these documents and delete the ones you do not recognize.', $counts['unverified'], 'wp-graphql-smart-cache' ),
+						_n( '%s automatically registered GraphQL document carries an alias name that was not derived from its hash. Earlier versions let any request claim such an alias, so review these documents and delete the ones you do not recognize.', '%s automatically registered GraphQL documents carry alias names that were not derived from their hash. Earlier versions let any request claim such an alias, so review these documents and delete the ones you do not recognize.', $counts['unverified'], 'wpgraphql-smart-cache' ),
 						number_format_i18n( $counts['unverified'] )
 					)
 				);
 				?>
 			</p>
 			<p>
-				<a class="button button-primary" href="<?php echo esc_url( self::get_list_url( self::VIEW_UNVERIFIED ) ); ?>"><?php esc_html_e( 'Review documents', 'wp-graphql-smart-cache' ); ?></a>
-				<a class="button" href="<?php echo esc_url( self::get_settings_url() ); ?>"><?php esc_html_e( 'Open the audit panel', 'wp-graphql-smart-cache' ); ?></a>
-				<a href="<?php echo esc_url( $dismiss_url ); ?>"><?php esc_html_e( 'Dismiss', 'wp-graphql-smart-cache' ); ?></a>
+				<a class="button button-primary" href="<?php echo esc_url( self::get_list_url( self::VIEW_UNVERIFIED ) ); ?>"><?php esc_html_e( 'Review documents', 'wpgraphql-smart-cache' ); ?></a>
+				<a class="button" href="<?php echo esc_url( self::get_settings_url() ); ?>"><?php esc_html_e( 'Open the audit panel', 'wpgraphql-smart-cache' ); ?></a>
+				<a href="<?php echo esc_url( $dismiss_url ); ?>"><?php esc_html_e( 'Dismiss', 'wpgraphql-smart-cache' ); ?></a>
 			</p>
 		</div>
 		<?php
@@ -465,14 +465,14 @@ class Audit {
 			'<a href="%s"%s>%s <span class="count">(%s)</span></a>',
 			esc_url( self::get_list_url( self::VIEW_AUTOMATIC ) ),
 			self::VIEW_AUTOMATIC === $current ? ' class="current" aria-current="page"' : '',
-			esc_html__( 'Automatic', 'wp-graphql-smart-cache' ),
+			esc_html__( 'Automatic', 'wpgraphql-smart-cache' ),
 			esc_html( number_format_i18n( $counts['automatic'] ) )
 		);
 		$views[ self::VIEW_UNVERIFIED ] = sprintf(
 			'<a href="%s"%s>%s <span class="count">(%s)</span></a>',
 			esc_url( self::get_list_url( self::VIEW_UNVERIFIED ) ),
 			self::VIEW_UNVERIFIED === $current ? ' class="current" aria-current="page"' : '',
-			esc_html__( 'Unverified alias', 'wp-graphql-smart-cache' ),
+			esc_html__( 'Unverified alias', 'wpgraphql-smart-cache' ),
 			esc_html( number_format_i18n( $counts['unverified'] ) )
 		);
 
@@ -524,7 +524,7 @@ class Audit {
 			if ( isset( $term_links[ $index ] ) && ! self::is_hash_alias( $term->name ) ) {
 				$term_links[ $index ] .= sprintf(
 					' <span class="dashicons dashicons-warning" style="color:#d63638;" title="%1$s"></span><span class="screen-reader-text">%1$s</span>',
-					esc_attr__( 'Unverified alias: not derived from the document hash', 'wp-graphql-smart-cache' )
+					esc_attr__( 'Unverified alias: not derived from the document hash', 'wpgraphql-smart-cache' )
 				);
 			}
 		}
