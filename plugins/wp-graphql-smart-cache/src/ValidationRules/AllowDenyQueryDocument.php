@@ -98,14 +98,14 @@ class AllowDenyQueryDocument extends ValidationRule {
 	 * @return string
 	 */
 	public static function deniedDocumentMessage() {
-		return __( 'This query document has been blocked.', 'wp-graphql-smart-cache' );
+		return __( 'This query document has been blocked.', 'wpgraphql-smart-cache' );
 	}
 
 	/**
 	 * @return string
 	 */
 	public static function notFoundDocumentMessage() {
-		return __( 'Not Found. Only pre-defined queries are allowed.', 'wp-graphql-smart-cache' );
+		return __( 'Not Found. Only pre-defined queries are allowed.', 'wpgraphql-smart-cache' );
 	}
 
 }

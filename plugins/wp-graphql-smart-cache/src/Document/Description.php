@@ -22,7 +22,7 @@ class Description {
 				$register_type_name = ucfirst( Document::GRAPHQL_NAME );
 				$config             = [
 					'type'        => 'String',
-					'description' => __( 'Description for the saved GraphQL document', 'wp-graphql-smart-cache' ),
+					'description' => __( 'Description for the saved GraphQL document', 'wpgraphql-smart-cache' ),
 				];
 
 				register_graphql_field( 'Create' . $register_type_name . 'Input', 'description', $config );

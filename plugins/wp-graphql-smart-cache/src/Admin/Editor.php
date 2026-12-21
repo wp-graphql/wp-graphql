@@ -76,7 +76,7 @@ class Editor {
 		try {
 			// Check for empty post_content when publishing the query and throw
 			if ( 'publish' === $post['post_status'] && empty( $post['post_content'] ) ) {
-				throw new RequestError( __( 'Query string is empty', 'wp-graphql-smart-cache' ) );
+				throw new RequestError( esc_html__( 'Query string is empty', 'wpgraphql-smart-cache' ) );
 			}
 
 			$normalized = $document->valid_or_throw( wp_unslash( $post['post_content'] ), $post['ID'] );
@@ -286,7 +286,7 @@ class Editor {
 			AdminErrors::add_message(
 				sprintf(
 					/* translators: %s: The reason the max age value is not valid. */
-					__( 'Invalid max age %s.', 'wp-graphql-smart-cache' ),
+					__( 'Invalid max age %s.', 'wpgraphql-smart-cache' ),
 					$value->get_error_message()
 				)
 			);
@@ -321,10 +321,10 @@ class Editor {
 		$post = get_post();
 		if ( $post && Document::TYPE_NAME === $post->post_type ) {
 			if ( 'Excerpt' === $string ) {
-				return __( 'Description', 'wp-graphql-smart-cache' );
+				return __( 'Description', 'wpgraphql-smart-cache' );
 			}
 			if ( 'Excerpts are optional hand-crafted summaries of your content that can be used in your theme. <a href="%s">Learn more about manual excerpts</a>.' === $string ) {
-				return __( 'Add the query description.', 'wp-graphql-smart-cache' );
+				return __( 'Add the query description.', 'wpgraphql-smart-cache' );
 			}
 		}
 		return $string;
@@ -338,7 +338,7 @@ class Editor {
 	 */
 	public function add_description_column_to_admin_cb( $columns ) {
 		// Use 'description' as the text the user sees
-		$columns['excerpt'] = __( 'Description', 'wp-graphql-smart-cache' );
+		$columns['excerpt'] = __( 'Description', 'wpgraphql-smart-cache' );
 		return $columns;
 	}
 

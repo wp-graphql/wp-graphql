@@ -490,7 +490,7 @@ class AdminEditorDocumentCest {
 
 		// should see our admin error
 		$I->seeElement('//*[@id="plugin-message"]');
-		$I->see('Invalid graphql query string "{ __typename broken"', '//*[@id="plugin-message"]');
+		$I->see('Invalid graphql query string “{ __typename broken”', '//*[@id="plugin-message"]');
 
 		$I->click('Move to Trash');
 
@@ -502,7 +502,7 @@ class AdminEditorDocumentCest {
 
 		// should not see our admin error
 		$I->dontSeeElement('//*[@id="plugin-message"]');
-		$I->dontSee('Invalid graphql query string "{ __typename broken"', '//*[@id="plugin-message"]');
+		$I->dontSee('Invalid graphql query string “{ __typename broken”', '//*[@id="plugin-message"]');
 
 		// Go to list of saved documents in trash. Restore to 'untrash' it.
 		$I->amOnPage('/wp-admin/edit.php?post_status=trash&post_type=graphql_document');
@@ -516,6 +516,6 @@ class AdminEditorDocumentCest {
 
 		// should not see our admin error
 		$I->dontSeeElement('//*[@id="plugin-message"]');
-		$I->dontSee('Invalid graphql query string "{ __typename broken"', '//*[@id="plugin-message"]');
+		$I->dontSee('Invalid graphql query string “{ __typename broken”', '//*[@id="plugin-message"]');
 	}
 }

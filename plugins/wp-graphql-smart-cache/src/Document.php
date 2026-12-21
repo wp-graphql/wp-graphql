@@ -135,10 +135,10 @@ class Document {
 		register_post_type(
 			'graphql_document',
 			[
-				'description'         => __( 'Saved GraphQL Documents', 'wp-graphql-smart-cache' ),
+				'description'         => __( 'Saved GraphQL Documents', 'wpgraphql-smart-cache' ),
 				'labels'              => [
-					'name'          => __( 'GraphQL Documents', 'wp-graphql-smart-cache' ),
-					'singular_name' => __( 'GraphQL Document', 'wp-graphql-smart-cache' ),
+					'name'          => __( 'GraphQL Documents', 'wpgraphql-smart-cache' ),
+					'singular_name' => __( 'GraphQL Document', 'wpgraphql-smart-cache' ),
 				],
 				'public'              => false,
 				'publicly_queryable'  => false,
@@ -159,11 +159,11 @@ class Document {
 			self::ALIAS_TAXONOMY_NAME,
 			self::TYPE_NAME,
 			[
-				'description'        => __( 'Alias names for saved GraphQL queries', 'wp-graphql-smart-cache' ),
+				'description'        => __( 'Alias names for saved GraphQL queries', 'wpgraphql-smart-cache' ),
 				'hierarchical'       => false,
 				'labels'             => [
-					'name'          => __( 'Alias Names', 'wp-graphql-smart-cache' ),
-					'singular_name' => __( 'Alias Name', 'wp-graphql-smart-cache' ),
+					'name'          => __( 'Alias Names', 'wpgraphql-smart-cache' ),
+					'singular_name' => __( 'Alias Name', 'wpgraphql-smart-cache' ),
 				],
 				'public'             => false,
 				'publicly_queryable' => false,
@@ -181,7 +181,7 @@ class Document {
 				$register_type_name = ucfirst( self::GRAPHQL_NAME );
 				$config             = [
 					'type'        => [ 'list_of' => [ 'non_null' => 'String' ] ],
-					'description' => __( 'Alias names for saved GraphQL query documents', 'wp-graphql-smart-cache' ),
+					'description' => __( 'Alias names for saved GraphQL query documents', 'wpgraphql-smart-cache' ),
 				];
 
 				register_graphql_field( 'Create' . $register_type_name . 'Input', 'alias', $config );
@@ -276,7 +276,7 @@ class Document {
 		$existing_post = ! empty( $aliases ) ? $this->find_document_using_alias( $aliases, $post ) : false;
 		if ( $existing_post ) {
 			// Translators: The placeholders are the input aliases and the existing post containing a matching alias
-			throw new RequestError( sprintf( __( 'Alias "%1$s" already in use by another query "%2$s"', 'wp-graphql-smart-cache' ), join( ', ', $aliases ), $existing_post->post_title ) );
+			throw new RequestError( sprintf( esc_html__( 'Alias “%1$s” already in use by another query “%2$s”', 'wpgraphql-smart-cache' ), esc_html( join( ', ', $aliases ) ), esc_html( $existing_post->post_title ) ) );
 		}
 
 		// Make sure the normalized hash for the query string isset.
@@ -476,7 +476,7 @@ class Document {
 
 		if ( self::LITERAL_ARGUMENTS_REJECT === $mode ) {
 			// Refuse up front, so the client is told why, rather than storing a document per value.
-			throw new RequestError( self::literalArgumentsMessage( $arguments ) );
+			throw new RequestError( esc_html( self::literalArgumentsMessage( $arguments ) ) );
 		}
 
 		graphql_debug(
@@ -732,11 +732,11 @@ class Document {
 		$post = Utils::getPostByTermName( $query_id, self::TYPE_NAME, self::ALIAS_TAXONOMY_NAME );
 		if ( $post && ! self::document_holds_query( $post, $normalized, $normalized_hash ) ) {
 			// translators: existing query title
-			throw new RequestError( sprintf( __( 'This queryId has already been associated with another query "%s"', 'wp-graphql-smart-cache' ), $post->post_title ) );
+			throw new RequestError( sprintf( esc_html__( 'This queryId has already been associated with another query “%s”', 'wpgraphql-smart-cache' ), esc_html( $post->post_title ) ) );
 		}
 
 		if ( ! $is_hash && ! $post ) {
-			throw new RequestError( self::queryIdMismatchMessage() );
+			throw new RequestError( esc_html( self::queryIdMismatchMessage() ) );
 		}
 
 		return [
@@ -796,7 +796,7 @@ class Document {
 	 * @return string
 	 */
 	public static function queryIdMismatchMessage() {
-		return __( 'The provided queryId does not match the query hash. Alias names for saved GraphQL Documents can only be assigned by an authorized user.', 'wp-graphql-smart-cache' );
+		return __( 'The provided queryId does not match the query hash. Alias names for saved GraphQL Documents can only be assigned by an authorized user.', 'wpgraphql-smart-cache' );
 	}
 
 	/**
@@ -809,14 +809,14 @@ class Document {
 	 * @since 2.6.0
 	 */
 	public static function literalArgumentsMessage( array $arguments = [] ) {
-		$message = __( 'This query cannot be saved as a persisted query because it has string or number values written into its arguments. Declare variables for those values and send them in "variables", so one persisted query serves every value.', 'wp-graphql-smart-cache' );
+		$message = __( 'This query cannot be saved as a persisted query because it has string or number values written into its arguments. Declare variables for those values and send them in “variables”, so one persisted query serves every value.', 'wpgraphql-smart-cache' );
 
 		if ( empty( $arguments ) ) {
 			return $message;
 		}
 
 		// translators: %s is a comma separated list of arguments, such as "post.id, posts.first".
-		return $message . ' ' . sprintf( __( 'Arguments with written values: %s.', 'wp-graphql-smart-cache' ), implode( ', ', $arguments ) );
+		return $message . ' ' . sprintf( __( 'Arguments with written values: %s.', 'wpgraphql-smart-cache' ), implode( ', ', $arguments ) );
 	}
 
 	/**
@@ -830,7 +830,7 @@ class Document {
 	 */
 	public static function literalArgumentsWarningMessage( array $arguments ) {
 		// translators: %s is a comma separated list of arguments, such as "post.id, posts.first".
-		return sprintf( __( 'This query has string or number values written into its arguments (%s), and it is saved as a persisted query unless it fails validation. A client that builds values into the query saves a new query for every value. Declare variables for values that change between requests. With "Automatically saved queries with values written into their arguments" set to Reject, this query would be refused.', 'wp-graphql-smart-cache' ), implode( ', ', $arguments ) );
+		return sprintf( __( 'This query has string or number values written into its arguments (%s), and it is saved as a persisted query unless it fails validation. A client that builds values into the query saves a new query for every value. Declare variables for values that change between requests. With "Automatically saved queries with values written into their arguments" set to Reject, this query would be refused.', 'wpgraphql-smart-cache' ), implode( ', ', $arguments ) );
 	}
 
 	/**
@@ -1053,7 +1053,7 @@ class Document {
 			graphql_debug(
 				sprintf(
 					/* translators: 1: the requested name, 2: the title of the document already using it */
-					__( 'The name "%1$s" is already in use by the saved GraphQL document "%2$s", so it was not added to this document. Documents are stored under the hash of the query they hold.', 'wp-graphql-smart-cache' ),
+					__( 'The name "%1$s" is already in use by the saved GraphQL document "%2$s", so it was not added to this document. Documents are stored under the hash of the query they hold.', 'wpgraphql-smart-cache' ),
 					$alias,
 					$existing->post_title
 				)
@@ -1097,14 +1097,14 @@ class Document {
 			$existing_post = Utils::getPostByTermName( $normalized_hash, self::TYPE_NAME, self::ALIAS_TAXONOMY_NAME );
 			if ( $existing_post && $existing_post->ID !== $post_id ) {
 				// Translators: The placeholder is the existing saved query with matching hash/query-id
-				throw new RequestError( sprintf( __( 'This query has already been associated with another query "%s"', 'wp-graphql-smart-cache' ), $existing_post->post_title ) );
+				throw new RequestError( sprintf( esc_html__( 'This query has already been associated with another query “%s”', 'wpgraphql-smart-cache' ), esc_html( $existing_post->post_title ) ) );
 			}
 
 			// Format the query string and save that
 			return \GraphQL\Language\Printer::doPrint( $ast );
 		} catch ( SyntaxError $e ) {
 			// Translators: The placeholder is the query string content
-			throw new RequestError( sprintf( __( 'Invalid graphql query string "%s"', 'wp-graphql-smart-cache' ), $post_content ) );
+			throw new RequestError( sprintf( esc_html__( 'Invalid graphql query string “%s”', 'wpgraphql-smart-cache' ), esc_html( $post_content ) ) );
 		}
 	}
 
@@ -1238,7 +1238,7 @@ class Document {
 			$definition_count = $ast->definitions->count();
 			for ( $i = 0; $i < $definition_count; $i++ ) {
 				$node              = $ast->definitions->offsetGet( $i );
-				$operation_names[] = isset( $node->name->value ) ? $node->name->value : __( 'A Persisted Query', 'wp-graphql-smart-cache' );
+				$operation_names[] = isset( $node->name->value ) ? $node->name->value : __( 'A Persisted Query', 'wpgraphql-smart-cache' );
 			}
 			$data = [
 				'post_content' => \GraphQL\Language\Printer::doPrint( $ast ),
@@ -1253,7 +1253,7 @@ class Document {
 			// If the hash for the query string loads a post with a different query string,
 			// This means this hash was previously used as an alias for a query
 			// translators: existing query title
-			throw new RequestError( sprintf( __( 'This query has already been associated with another query "%s"', 'wp-graphql-smart-cache' ), $post->post_title ) );
+			throw new RequestError( sprintf( esc_html__( 'This query has already been associated with another query “%s”', 'wpgraphql-smart-cache' ), esc_html( $post->post_title ) ) );
 		} else {
 			$post_id = $post->ID;
 		}
@@ -1307,7 +1307,7 @@ class Document {
 
 		if ( is_wp_error( $post_id ) ) {
 			/* translators: %s: The hash that identifies the query document. */
-			throw new RequestError( sprintf( __( 'Error save the document data for "%s"', 'wp-graphql-smart-cache' ), $normalized_hash ) );
+			throw new RequestError( sprintf( esc_html__( 'Error save the document data for “%s”', 'wpgraphql-smart-cache' ), esc_html( $normalized_hash ) ) );
 		}
 
 		$post_id = (int) $post_id;

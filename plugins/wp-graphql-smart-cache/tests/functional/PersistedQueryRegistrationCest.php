@@ -21,7 +21,7 @@ class PersistedQueryRegistrationCest {
 	// A query with a value written into an argument, and its printer output.
 	const LITERAL_RAW_QUERY        = '{ posts(first: 5) { nodes { title } } }';
 	const LITERAL_NORMALIZED_QUERY = "{\n  posts(first: 5) {\n    nodes {\n      title\n    }\n  }\n}\n";
-	const LITERAL_ARGUMENTS_REJECT_MESSAGE = 'This query cannot be saved as a persisted query because it has string or number values written into its arguments. Declare variables for those values and send them in "variables", so one persisted query serves every value. Arguments with written values: posts.first.';
+	const LITERAL_ARGUMENTS_REJECT_MESSAGE = 'This query cannot be saved as a persisted query because it has string or number values written into its arguments. Declare variables for those values and send them in “variables”, so one persisted query serves every value. Arguments with written values: posts.first.';
 
 	public function _before( FunctionalTester $I ) {
 		$I->dontHavePostInDatabase( [ 'post_type' => 'graphql_document' ] );
@@ -212,7 +212,7 @@ class PersistedQueryRegistrationCest {
 		] ) );
 		$I->seeResponseContainsJson( [
 			'errors' => [
-				[ 'message' => 'This queryId has already been associated with another query "Homepage Posts"' ],
+				[ 'message' => 'This queryId has already been associated with another query “Homepage Posts”' ],
 			],
 		] );
 		$I->assertEquals( 1, $I->grabNumRecords( $I->grabPostsTableName(), [ 'post_type' => 'graphql_document' ] ) );
@@ -268,7 +268,7 @@ class PersistedQueryRegistrationCest {
 			],
 		] ) );
 		$I->seeResponseContainsJson( [ 'data' => [ 'posts' => [ 'nodes' => [] ] ] ] );
-		$I->dontSeeResponseContainsJson( [ 'errors' => [ [ 'message' => 'This queryId has already been associated with another query "RaceProbe"' ] ] ] );
+		$I->dontSeeResponseContainsJson( [ 'errors' => [ [ 'message' => 'This queryId has already been associated with another query “RaceProbe”' ] ] ] );
 		$I->assertEquals( 2, $I->grabNumRecords( $I->grabPostsTableName(), [ 'post_type' => 'graphql_document' ] ) );
 
 		// And the hash still executes the stored document.

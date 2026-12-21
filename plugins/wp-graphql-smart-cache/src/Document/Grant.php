@@ -38,9 +38,9 @@ class Grant {
 			self::TAXONOMY_NAME,
 			Document::TYPE_NAME,
 			[
-				'description'        => __( 'Allow/Deny access grant for a saved GraphQL query document', 'wp-graphql-smart-cache' ),
+				'description'        => __( 'Allow/Deny access grant for a saved GraphQL query document', 'wpgraphql-smart-cache' ),
 				'labels'             => [
-					'name' => __( 'Allow/Deny', 'wp-graphql-smart-cache' ),
+					'name' => __( 'Allow/Deny', 'wpgraphql-smart-cache' ),
 				],
 				'hierarchical'       => false,
 				'public'             => false,
@@ -64,7 +64,7 @@ class Grant {
 				$register_type_name = ucfirst( Document::GRAPHQL_NAME );
 				$config             = [
 					'type'        => 'String',
-					'description' => __( 'Allow, deny or default access grant for specific query', 'wp-graphql-smart-cache' ),
+					'description' => __( 'Allow, deny or default access grant for specific query', 'wpgraphql-smart-cache' ),
 				];
 
 				register_graphql_field( 'Create' . $register_type_name . 'Input', 'grant', $config );
@@ -121,7 +121,7 @@ class Grant {
 
 		if ( ! in_array( $input['grant'], [ self::ALLOW, self::DENY, self::USE_DEFAULT ], true ) ) {
 			// Translators: The placeholder is the input allow/deny value
-			throw new RequestError( sprintf( __( 'Invalid value for allow/deny grant: "%s"', 'wp-graphql-smart-cache' ), $input['grant'] ) );
+			throw new RequestError( sprintf( esc_html__( 'Invalid value for allow/deny grant: “%s”', 'wpgraphql-smart-cache' ), esc_html( $input['grant'] ) ) );
 		}
 
 		return $input;

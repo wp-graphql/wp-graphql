@@ -1,14 +1,14 @@
 === WPGraphQL Smart Cache ===
 Contributors: jasonbahl, markkelnar
 Tags: WPGraphQL, Cache, API, Persisted Queries, Performance
-Requires at least: 5.6
+Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 2.6.1
 Requires WPGraphQL: 2.0.0
 WPGraphQL Tested Up To: 2.0.0
-License: GPLv2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
+License: GPL-3
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 WPGraphQL Smart Cache is a WordPress plugin that provides fast, accurate API responses by intelligently caching and invalidating WPGraphQL queries.
 
@@ -79,26 +79,11 @@ Learn more about how [Appsero collects and uses this data](https://appsero.com/p
 
 = 2.3.3 =
 
-**Security Fixes**
-
-Two fixes, both of which change behavior that some sites may be relying on.
-
-**Saved query allow and deny rules now apply to authenticated requests.** The "Allow only specific queries" and "Deny some specific queries" modes were previously enforced only for logged out callers, so an authenticated client could run queries the allow list was meant to block, including documents marked Deny. The rules now apply to every request, with one exemption: users who can `manage_options` can still run ad-hoc queries, which is what keeps the IDE working for administrators.
-
-If your application relies on authenticated clients running queries outside the allow list, either add those documents to the allow list, or exempt a capability your clients hold:
-
-`add_filter( 'graphql_smart_cache_grant_exempt_capability', function () { return 'edit_posts'; } );`
-
-If you have granted IDE access to non-administrators, note that WPGraphQL IDE gates on `manage_graphql_ide` rather than `manage_options`, so those users are now subject to the allow list as well. Filter the capability to the one your IDE access uses.
-
-**Automatically saved query documents are now limited.** Automatic Persisted Queries saved a document for every distinct query with nothing bounding the total, and garbage collection is off by default and prunes by age rather than by count, so the posts table could grow without end. A limit now applies, 5000 by default, and the oldest automatically saved documents are removed as new ones arrive. Removing one is safe, because a client that sends an ID the server no longer knows re-sends the full query, which is part of the protocol. Documents you have granted, denied, or placed in a Group are never removed. A new setting also controls who may save documents automatically, and it defaults to anyone, so nothing changes unless you narrow it.
+Security fixes. Saved query allow and deny rules now apply to logged-in requests too, except for users who can manage options (see the graphql_smart_cache_grant_exempt_capability filter). Automatically saved documents are now limited to 5000, oldest removed first. See the persisted queries docs.
 
 = 2.3.2 =
 
-**Security Fix**
-This release closes an issue where a request carrying both a query and a queryId could store the query as a GraphQL Document and claim the queryId as an alias name without authorization. The automatic persisted query flow now only accepts a queryId that is the SHA-256 hash of the query it accompanies, and documents are validated before they are stored.
-
-After updating, open "GraphQL > Settings > Saved Queries". A new panel shows how many automatically registered documents exist and how many carry an alias name that was not derived from the document hash, with a button to delete the automatically registered ones. Deleting them is safe: clients that still use one re-send the full query on their next request. Documents you have granted, denied, or grouped are kept. The same audit is available as `wp graphql smart-cache documents audit` and `wp graphql smart-cache documents purge`.
+Security fix. A queryId sent with a query must now be the SHA-256 hash of that query. Review automatically registered documents under GraphQL > Settings > Saved Queries, or with wp graphql smart-cache documents audit. Deleting them is safe, clients re-send the full query.
 
 = 2.0.1 =
 
@@ -114,24 +99,7 @@ This fixes a regression to WPGraphQL v1.20.0 where the Query Analyzer became opt
 
 = 1.2.0 =
 
-**Code Removal**
-This release removes some code specific to WP Engine that's been moved to WP Engine's MU Plugins.
-
-Updating to WPGraphQL Smart Cache v1.2.0 or newer should be done at the same time as updating to [WPGraphQL v1.16.0](https://github.com/wp-graphql/wp-graphql/releases)
-otherwise some caches might not evict properly in response to data changes.
-
-**Garbage Collection of GraphQL Document**
-When using "Automated Persisted Queries", documents are stored in the "GraphQL Document" post type and as client queries change over time an excess of persisted queries can be stored.
-
-Garbage collection allows for documents to be purged after a certain amount of time.
-
-You can enable "Garbage Collection" under "GraphQL > Settings > Saved Queries" and checking the option to "Delete Old Queries".
-
-When enabling this feature, documents that are not associated with a "Group" will be purged after xx amount of days according to the settings.
-
-Before enabling this setting, we recommend going through your saved GraphQL Documents and assigning a "group" to any that you want to skip garbage collection.
-
-Groups are like bookmarks or collections for your GraphQL Documents. You can use them for whatever reason you like, but if a document is grouped, it will not be automatically garbage collected.
+Update together with WPGraphQL v1.16.0 or newer, or some caches may not be cleared when data changes. Adds optional garbage collection of automatically saved documents under GraphQL > Settings > Saved Queries. Documents in a Group are never removed.
 
 = 0.2.0 =
 

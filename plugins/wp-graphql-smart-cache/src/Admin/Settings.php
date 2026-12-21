@@ -102,8 +102,8 @@ class Settings {
 				register_graphql_settings_section(
 					'graphql_persisted_queries_section',
 					[
-						'title' => __( 'Saved Queries', 'wp-graphql-smart-cache' ),
-						'desc'  => __( 'Saved/Persisted GraphQL Queries', 'wp-graphql-smart-cache' ),
+						'title' => __( 'Saved Queries', 'wpgraphql-smart-cache' ),
+						'desc'  => __( 'Saved/Persisted GraphQL Queries', 'wpgraphql-smart-cache' ),
 					]
 				);
 
@@ -111,14 +111,14 @@ class Settings {
 					'graphql_persisted_queries_section',
 					[
 						'name'              => Grant::GLOBAL_SETTING_NAME,
-						'label'             => __( 'Allow/Deny Mode', 'wp-graphql-smart-cache' ),
-						'desc'              => __( 'Allow or deny specific queries. Or leave your graphql endpoint wideopen with the public option (not recommended).', 'wp-graphql-smart-cache' ),
+						'label'             => __( 'Allow/Deny Mode', 'wpgraphql-smart-cache' ),
+						'desc'              => __( 'Allow or deny specific queries. Or leave your graphql endpoint wideopen with the public option (not recommended).', 'wpgraphql-smart-cache' ),
 						'type'              => 'radio',
 						'default'           => Grant::GLOBAL_DEFAULT,
 						'options'           => [
-							Grant::GLOBAL_PUBLIC  => __( 'Public', 'wp-graphql-smart-cache' ),
-							Grant::GLOBAL_ALLOWED => __( 'Allow only specific queries', 'wp-graphql-smart-cache' ),
-							Grant::GLOBAL_DENIED  => __( 'Deny some specific queries', 'wp-graphql-smart-cache' ),
+							Grant::GLOBAL_PUBLIC  => __( 'Public', 'wpgraphql-smart-cache' ),
+							Grant::GLOBAL_ALLOWED => __( 'Allow only specific queries', 'wpgraphql-smart-cache' ),
+							Grant::GLOBAL_DENIED  => __( 'Deny some specific queries', 'wpgraphql-smart-cache' ),
 						],
 						'sanitize_callback' => function ( $value ) {
 							// If the value changed, trigger cache purge
@@ -138,14 +138,14 @@ class Settings {
 					'graphql_persisted_queries_section',
 					[
 						'name'    => 'apq_auto_persist_mode',
-						'label'   => __( 'Who can save new queries automatically', 'wp-graphql-smart-cache' ),
-						'desc'    => __( 'Automatic Persisted Queries let a client send a query once and reuse its ID afterwards. Choose who is allowed to save a new query this way. "Anyone" matches how this has always worked. Saving is always bounded by the limit below.', 'wp-graphql-smart-cache' ),
+						'label'   => __( 'Who can save new queries automatically', 'wpgraphql-smart-cache' ),
+						'desc'    => __( 'Automatic Persisted Queries let a client send a query once and reuse its ID afterwards. Choose who is allowed to save a new query this way. "Anyone" matches how this has always worked. Saving is always bounded by the limit below.', 'wpgraphql-smart-cache' ),
 						'type'    => 'radio',
 						'default' => Document::AUTO_PERSIST_PUBLIC,
 						'options' => [
-							Document::AUTO_PERSIST_PUBLIC => __( 'Anyone, including logged out visitors', 'wp-graphql-smart-cache' ),
-							Document::AUTO_PERSIST_AUTHENTICATED => __( 'Logged in users only', 'wp-graphql-smart-cache' ),
-							Document::AUTO_PERSIST_OFF    => __( 'Nobody, saved queries must be created deliberately', 'wp-graphql-smart-cache' ),
+							Document::AUTO_PERSIST_PUBLIC => __( 'Anyone, including logged out visitors', 'wpgraphql-smart-cache' ),
+							Document::AUTO_PERSIST_AUTHENTICATED => __( 'Logged in users only', 'wpgraphql-smart-cache' ),
+							Document::AUTO_PERSIST_OFF    => __( 'Nobody, saved queries must be created deliberately', 'wpgraphql-smart-cache' ),
 						],
 					]
 				);
@@ -154,14 +154,14 @@ class Settings {
 					'graphql_persisted_queries_section',
 					[
 						'name'              => 'apq_literal_arguments_mode',
-						'label'             => __( 'Automatically saved queries with values written into their arguments', 'wp-graphql-smart-cache' ),
-						'desc'              => __( 'A client that builds values into the query text, such as an ID from the URL, instead of sending them as variables saves a new query for every value. Choose what happens when such a query is saved automatically. String and number values count, enum, boolean and null values do not, so a constant like first: 10 counts too. Try "Warn" first to see which queries would be refused: its messages are in the debug output of the response, so GraphQL debugging must be enabled. "Reject" returns an error instead of data for those requests, so turn it on once your clients send variables. Queries saved in the admin or through the GraphQL document mutations, and queries already saved, are not affected.', 'wp-graphql-smart-cache' ),
+						'label'             => __( 'Automatically saved queries with values written into their arguments', 'wpgraphql-smart-cache' ),
+						'desc'              => __( 'A client that builds values into the query text, such as an ID from the URL, instead of sending them as variables saves a new query for every value. Choose what happens when such a query is saved automatically. String and number values count, enum, boolean and null values do not, so a constant like first: 10 counts too. Try "Warn" first to see which queries would be refused: its messages are in the debug output of the response, so GraphQL debugging must be enabled. "Reject" returns an error instead of data for those requests, so turn it on once your clients send variables. Queries saved in the admin or through the GraphQL document mutations, and queries already saved, are not affected.', 'wpgraphql-smart-cache' ),
 						'type'              => 'radio',
 						'default'           => Document::LITERAL_ARGUMENTS_DEFAULT_MODE,
 						'options'           => [
-							Document::LITERAL_ARGUMENTS_OFF    => __( 'Off: save them as usual', 'wp-graphql-smart-cache' ),
-							Document::LITERAL_ARGUMENTS_WARN   => __( 'Warn: save them, and add a debug message naming the arguments', 'wp-graphql-smart-cache' ),
-							Document::LITERAL_ARGUMENTS_REJECT => __( 'Reject: don\'t run or save them, and return an error asking for variables', 'wp-graphql-smart-cache' ),
+							Document::LITERAL_ARGUMENTS_OFF    => __( 'Off: save them as usual', 'wpgraphql-smart-cache' ),
+							Document::LITERAL_ARGUMENTS_WARN   => __( 'Warn: save them, and add a debug message naming the arguments', 'wpgraphql-smart-cache' ),
+							Document::LITERAL_ARGUMENTS_REJECT => __( 'Reject: don\'t run or save them, and return an error asking for variables', 'wpgraphql-smart-cache' ),
 						],
 						'sanitize_callback' => static function ( $value ) {
 							$modes = [ Document::LITERAL_ARGUMENTS_OFF, Document::LITERAL_ARGUMENTS_WARN, Document::LITERAL_ARGUMENTS_REJECT ];
@@ -175,8 +175,8 @@ class Settings {
 					'graphql_persisted_queries_section',
 					[
 						'name'              => 'apq_automatic_document_limit',
-						'label'             => __( 'Limit on automatically saved queries', 'wp-graphql-smart-cache' ),
-						'desc'              => __( 'The most automatically saved queries to keep. Past this, the oldest are removed as new ones arrive, so the table cannot grow without limit. Clients re-send the full query when an ID is no longer known, so removing one is safe. Queries you have granted, denied, or placed in a Group are never removed by this limit.', 'wp-graphql-smart-cache' ),
+						'label'             => __( 'Limit on automatically saved queries', 'wpgraphql-smart-cache' ),
+						'desc'              => __( 'The most automatically saved queries to keep. Past this, the oldest are removed as new ones arrive, so the table cannot grow without limit. Clients re-send the full query when an ID is no longer known, so removing one is safe. Queries you have granted, denied, or placed in a Group are never removed by this limit.', 'wpgraphql-smart-cache' ),
 						'type'              => 'number',
 						'default'           => (string) Document::AUTO_PERSIST_DEFAULT_LIMIT,
 						'sanitize_callback' => function ( $value ) {
@@ -192,8 +192,8 @@ class Settings {
 					'graphql_persisted_queries_section',
 					[
 						'name'    => 'editor_display',
-						'label'   => __( 'Display saved query documents in admin editor', 'wp-graphql-smart-cache' ),
-						'desc'    => __( 'Toggle to show saved query documents in the wp-admin left side menu', 'wp-graphql-smart-cache' ),
+						'label'   => __( 'Display saved query documents in admin editor', 'wpgraphql-smart-cache' ),
+						'desc'    => __( 'Toggle to show saved query documents in the wp-admin left side menu', 'wpgraphql-smart-cache' ),
 						'type'    => 'checkbox',
 						'default' => 'off',
 					]
@@ -203,8 +203,8 @@ class Settings {
 					'graphql_persisted_queries_section',
 					[
 						'name'              => 'query_garbage_collect',
-						'label'             => __( 'Delete Old Queries', 'wp-graphql-smart-cache' ),
-						'desc'              => __( 'Toggle on to enable garbage collection (delete) of saved queries older than number of days specified below. Queries that are tagged in a "Group" will be excluded from garbage collection.', 'wp-graphql-smart-cache' ),
+						'label'             => __( 'Delete Old Queries', 'wpgraphql-smart-cache' ),
+						'desc'              => __( 'Toggle on to enable garbage collection (delete) of saved queries older than number of days specified below. Queries that are tagged in a "Group" will be excluded from garbage collection.', 'wpgraphql-smart-cache' ),
 						'type'              => 'checkbox',
 						'default'           => 'off',
 						'sanitize_callback' => function ( $value ) {
@@ -231,7 +231,7 @@ class Settings {
 					'graphql_persisted_queries_section',
 					[
 						'name'              => 'query_garbage_collect_age',
-						'desc'              => __( 'Age, in number of days, of saved query when it will be removed', 'wp-graphql-smart-cache' ),
+						'desc'              => __( 'Age, in number of days, of saved query when it will be removed', 'wpgraphql-smart-cache' ),
 						'type'              => 'number',
 						'default'           => '30',
 						'sanitize_callback' => function ( $value ) {
@@ -247,7 +247,7 @@ class Settings {
 				register_graphql_settings_section(
 					'graphql_cache_section',
 					[
-						'title' => __( 'Cache', 'wp-graphql-smart-cache' ),
+						'title' => __( 'Cache', 'wpgraphql-smart-cache' ),
 					]
 				);
 
@@ -258,9 +258,9 @@ class Settings {
 						'type'     => 'custom',
 						'callback' => static function ( array $args ) {
 							echo '
-							<h2>' . esc_html( __( 'Network Cache Settings', 'wp-graphql-smart-cache' ) ) . '</h2>
-							<p>' . esc_html( __( 'Below are settings that will modify behavior of the headers used by network cache clients such as varnish.', 'wp-graphql-smart-cache' ) ) . '</p>
-							<p>' . esc_html( __( 'Our recommendation is to use HTTP GET requests for queries and take advantage of the network cache (varnish, etc) and only enable and use Object Cache if GET requests are, for some reason, not an option.', 'wp-graphql-smart-cache' ) ) . '</p>
+							<h2>' . esc_html( __( 'Network Cache Settings', 'wpgraphql-smart-cache' ) ) . '</h2>
+							<p>' . esc_html( __( 'Below are settings that will modify behavior of the headers used by network cache clients such as varnish.', 'wpgraphql-smart-cache' ) ) . '</p>
+							<p>' . esc_html( __( 'Our recommendation is to use HTTP GET requests for queries and take advantage of the network cache (varnish, etc) and only enable and use Object Cache if GET requests are, for some reason, not an option.', 'wpgraphql-smart-cache' ) ) . '</p>
 
 							';
 						},
@@ -271,8 +271,8 @@ class Settings {
 					'graphql_cache_section',
 					[
 						'name'              => 'global_max_age',
-						'label'             => __( 'Cache-Control max-age', 'wp-graphql-smart-cache' ),
-						'desc'              => __( 'Value, in seconds. (i.e. 600 = 10 minutes) If set, a Cache-Control header with max-age directive will be added to the responses GraphQL queries made by via non-authenticated HTTP GET request. Value should be an integer, greater or equal to zero. A value of 0 indicates that requests should not be cached (use with caution).', 'wp-graphql-smart-cache' ),
+						'label'             => __( 'Cache-Control max-age', 'wpgraphql-smart-cache' ),
+						'desc'              => __( 'Value, in seconds. (i.e. 600 = 10 minutes) If set, a Cache-Control header with max-age directive will be added to the responses GraphQL queries made by via non-authenticated HTTP GET request. Value should be an integer, greater or equal to zero. A value of 0 indicates that requests should not be cached (use with caution).', 'wpgraphql-smart-cache' ),
 						'type'              => 'number',
 						'sanitize_callback' => function ( $value ) {
 							if ( ! is_numeric( $value ) ) {
@@ -296,9 +296,9 @@ class Settings {
 						'callback' => static function ( array $args ) {
 							echo '
 							<hr>
-							<h2>' . esc_html( __( 'Object Cache Settings', 'wp-graphql-smart-cache' ) ) . '</h2>
-							<p>' . esc_html( __( 'Below are settings that will impact object cache behavior.', 'wp-graphql-smart-cache' ) ) . '</p>
-							<p><strong>' . esc_html( __( 'NOTE', 'wp-graphql-smart-cache' ) ) . ':</strong> ' . esc_html( __( 'GraphQL Object Cache is only recommended if network cache cannot be used. When possible, we recommend using HTTP GET requests and network caching layers such as varnish.', 'wp-graphql-smart-cache' ) ) . '</p>
+							<h2>' . esc_html( __( 'Object Cache Settings', 'wpgraphql-smart-cache' ) ) . '</h2>
+							<p>' . esc_html( __( 'Below are settings that will impact object cache behavior.', 'wpgraphql-smart-cache' ) ) . '</p>
+							<p><strong>' . esc_html( __( 'NOTE', 'wpgraphql-smart-cache' ) ) . ':</strong> ' . esc_html( __( 'GraphQL Object Cache is only recommended if network cache cannot be used. When possible, we recommend using HTTP GET requests and network caching layers such as varnish.', 'wpgraphql-smart-cache' ) ) . '</p>
 
 							';
 						},
@@ -309,8 +309,8 @@ class Settings {
 					'graphql_cache_section',
 					[
 						'name'    => 'cache_toggle',
-						'label'   => __( 'Use Object Cache', 'wp-graphql-smart-cache' ),
-						'desc'    => __( 'Use local object or transient cache to save entire GraphQL query results, for improved speed and performance. Store and return results of GraphQL Queries in the Object cache until they have expired (see below) or a related action has evicted the cached response.', 'wp-graphql-smart-cache' ),
+						'label'   => __( 'Use Object Cache', 'wpgraphql-smart-cache' ),
+						'desc'    => __( 'Use local object or transient cache to save entire GraphQL query results, for improved speed and performance. Store and return results of GraphQL Queries in the Object cache until they have expired (see below) or a related action has evicted the cached response.', 'wpgraphql-smart-cache' ),
 						'type'    => 'checkbox',
 						'default' => 'off',
 					]
@@ -320,9 +320,9 @@ class Settings {
 					'graphql_cache_section',
 					[
 						'name'              => 'global_ttl',
-						'label'             => __( 'Object Cache Expiration', 'wp-graphql-smart-cache' ),
+						'label'             => __( 'Object Cache Expiration', 'wpgraphql-smart-cache' ),
 						// translators: the global cache ttl default value
-						'desc'              => sprintf( __( 'Time, in seconds, to store the result in cache for an individual GraphQL request. Cached results will be evicted after this amount of time, if not before by a related data eviction. Value should be an integer, greater or equal to zero. Default %1$s (%2$s minutes).', 'wp-graphql-smart-cache' ), Results::GLOBAL_DEFAULT_TTL, ( Results::GLOBAL_DEFAULT_TTL / 60 ) ),
+						'desc'              => sprintf( __( 'Time, in seconds, to store the result in cache for an individual GraphQL request. Cached results will be evicted after this amount of time, if not before by a related data eviction. Value should be an integer, greater or equal to zero. Default %1$s (%2$s minutes).', 'wpgraphql-smart-cache' ), Results::GLOBAL_DEFAULT_TTL, ( Results::GLOBAL_DEFAULT_TTL / 60 ) ),
 						'type'              => 'number',
 						'sanitize_callback' => function ( $value ) {
 							if ( $value < 0 || ! is_numeric( $value ) ) {
@@ -341,8 +341,8 @@ class Settings {
 						'callback' => static function ( array $args ) {
 							echo '
 							<hr>
-							<h2>' . esc_html( __( 'Debugging', 'wp-graphql-smart-cache' ) ) . '</h2>
-							<p>' . esc_html( __( 'Below are settings you can use to help debug', 'wp-graphql-smart-cache' ) ) . '</p>
+							<h2>' . esc_html( __( 'Debugging', 'wpgraphql-smart-cache' ) ) . '</h2>
+							<p>' . esc_html( __( 'Below are settings you can use to help debug', 'wpgraphql-smart-cache' ) ) . '</p>
 
 							';
 						},
@@ -353,8 +353,8 @@ class Settings {
 					'graphql_cache_section',
 					[
 						'name'    => 'log_purge_events',
-						'label'   => __( 'Log Purge Events', 'wp-graphql-smart-cache' ),
-						'desc'    => __( 'Enabling this option will log purge events to the error log. This can be helpful when debugging what events are leading to specific purge events.', 'wp-graphql-smart-cache' ),
+						'label'   => __( 'Log Purge Events', 'wpgraphql-smart-cache' ),
+						'desc'    => __( 'Enabling this option will log purge events to the error log. This can be helpful when debugging what events are leading to specific purge events.', 'wpgraphql-smart-cache' ),
 						'type'    => 'checkbox',
 						'default' => 'off',
 					]
@@ -364,8 +364,8 @@ class Settings {
 					'graphql_cache_section',
 					[
 						'name'              => 'purge_all',
-						'label'             => __( 'Purge Now!', 'wp-graphql-smart-cache' ),
-						'desc'              => __( 'Purge GraphQL Cache. Select this box and click the save button to purge all responses stored in the GraphQL Cache. This should purge network caches and object caches (if enabled) for GraphQL Queries.', 'wp-graphql-smart-cache' ),
+						'label'             => __( 'Purge Now!', 'wpgraphql-smart-cache' ),
+						'desc'              => __( 'Purge GraphQL Cache. Select this box and click the save button to purge all responses stored in the GraphQL Cache. This should purge network caches and object caches (if enabled) for GraphQL Queries.', 'wpgraphql-smart-cache' ),
 						'type'              => 'checkbox',
 						'default'           => 'off',
 						'sanitize_callback' => function ( $value ) {
@@ -378,8 +378,8 @@ class Settings {
 					'graphql_cache_section',
 					[
 						'name'              => 'purge_all_timestamp',
-						'label'             => __( 'Did you purge the cache?', 'wp-graphql-smart-cache' ),
-						'desc'              => __( 'This field displays the last time the purge all was invoked on this page.', 'wp-graphql-smart-cache' ),
+						'label'             => __( 'Did you purge the cache?', 'wpgraphql-smart-cache' ),
+						'desc'              => __( 'This field displays the last time the purge all was invoked on this page.', 'wpgraphql-smart-cache' ),
 						'type'              => 'text',
 						'sanitize_callback' => function ( $value ) {
 							$existing_purge_all_time = self::caching_purge_timestamp();
@@ -427,7 +427,7 @@ class Settings {
 		$field_config['default']  = 'on';
 
 		if ( ! \WPGraphQL::debug() ) {
-			$field_config['desc'] = $field_config['desc'] . ' (<strong>' . __( 'Force enabled by WPGraphQL Smart Cache to properly support cache tagging and invalidation.', 'wp-graphql-smart-cache' ) . '</strong>)';
+			$field_config['desc'] = $field_config['desc'] . ' (<strong>' . __( 'Force enabled by WPGraphQL Smart Cache to properly support cache tagging and invalidation.', 'wpgraphql-smart-cache' ) . '</strong>)';
 		}
 
 		return $field_config;

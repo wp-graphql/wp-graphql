@@ -25,7 +25,6 @@ bin
 .circleci/config.yml
 codeception.dist.yml
 codeception.yml
-composer.json
 composer.lock
 c3.php
 CHANGELOG.md

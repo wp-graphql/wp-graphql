@@ -22,10 +22,10 @@ class Group {
 			self::TAXONOMY_NAME,
 			Document::TYPE_NAME,
 			[
-				'description'         => __( 'Tag the saved query document with other queries as a "group".', 'wp-graphql-smart-cache' ),
+				'description'         => __( 'Tag the saved query document with other queries as a "group".', 'wpgraphql-smart-cache' ),
 				'labels'              => [
-					'name'          => __( 'Groups', 'wp-graphql-smart-cache' ),
-					'singular_name' => __( 'Group', 'wp-graphql-smart-cache' ),
+					'name'          => __( 'Groups', 'wpgraphql-smart-cache' ),
+					'singular_name' => __( 'Group', 'wpgraphql-smart-cache' ),
 				],
 				'hierarchical'        => false,
 				'public'              => false,

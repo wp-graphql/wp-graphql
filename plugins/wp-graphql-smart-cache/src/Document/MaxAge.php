@@ -53,9 +53,9 @@ class MaxAge {
 			self::TAXONOMY_NAME,
 			Document::TYPE_NAME,
 			[
-				'description'        => __( 'HTTP Cache-Control max-age directive for a saved GraphQL document', 'wp-graphql-smart-cache' ),
+				'description'        => __( 'HTTP Cache-Control max-age directive for a saved GraphQL document', 'wpgraphql-smart-cache' ),
 				'labels'             => [
-					'name' => __( 'Max-Age Header', 'wp-graphql-smart-cache' ),
+					'name' => __( 'Max-Age Header', 'wpgraphql-smart-cache' ),
 				],
 				'hierarchical'       => false,
 				'public'             => false,
@@ -79,7 +79,7 @@ class MaxAge {
 				$register_type_name = ucfirst( Document::GRAPHQL_NAME );
 				$config             = [
 					'type'        => 'Int',
-					'description' => __( 'HTTP Cache-Control max-age directive for a saved GraphQL document', 'wp-graphql-smart-cache' ),
+					'description' => __( 'HTTP Cache-Control max-age directive for a saved GraphQL document', 'wpgraphql-smart-cache' ),
 				];
 
 				register_graphql_field( 'Create' . $register_type_name . 'Input', 'max_age_header', $config );
@@ -213,7 +213,7 @@ class MaxAge {
 	public function save( $post_id, $value ) {
 		if ( ! $this->valid( $value ) ) {
 			// Translators: The placeholder is the max-age-header input value
-			throw new RequestError( sprintf( __( 'Invalid max age header value "%s". Must be greater than or equal to zero', 'wp-graphql-smart-cache' ), $value ) );
+			throw new RequestError( sprintf( esc_html__( 'Invalid max age header value “%s”. Must be greater than or equal to zero', 'wpgraphql-smart-cache' ), esc_html( $value ) ) );
 		}
 
 		// Pass the term as an array. wp_set_post_terms() treats a scalar "0" as

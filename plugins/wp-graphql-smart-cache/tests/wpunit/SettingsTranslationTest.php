@@ -20,7 +20,7 @@ class SettingsTranslationTest extends \Codeception\TestCase\WPTestCase {
 		add_filter(
 			'gettext',
 			static function ( $translation, $text, $domain ) {
-				return 'wp-graphql-smart-cache' === $domain ? '[translated] ' . $text : $translation;
+				return 'wpgraphql-smart-cache' === $domain ? '[translated] ' . $text : $translation;
 			},
 			10,
 			3

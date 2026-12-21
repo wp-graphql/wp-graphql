@@ -26,7 +26,7 @@ class Loader {
 
 		if ( ! isset( $query ) ) {
 			// Translators: The placeholder is the persisted query id hash
-			throw new RequestError( __( 'PersistedQueryNotFound', 'wp-graphql-smart-cache' ) );
+			throw new RequestError( esc_html__( 'PersistedQueryNotFound', 'wpgraphql-smart-cache' ) );
 		}
 
 		return $query;
