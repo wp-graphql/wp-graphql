@@ -74,7 +74,7 @@
 		"@wordpress/hooks": "^5.3.0",
 		"@wordpress/i18n": "^7.3.0",
 		"@wordpress/icons": "^18.0.0",
-		"@wordpress/keycodes": "^4.57.0",
+		"@wordpress/keycodes": "^5.2.0",
 		"@wpgraphql-ide/help-panel": "file:plugins/help-panel",
 		"@wpgraphql-ide/query-composer-panel": "file:plugins/query-composer-panel",
 		"@wpgraphql-ide/smart-cache-panel": "file:plugins/smart-cache-panel",
