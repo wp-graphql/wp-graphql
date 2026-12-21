@@ -317,7 +317,7 @@ class Editor {
 	 * @param String $string The string for the __() or _e() translation
 	 * @return String  The translated or original string
 	 */
-	public function translate_excerpt_text_cb( $string ) {
+	public function translate_excerpt_text_cb( $string ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.stringFound -- renaming a public method's parameter breaks callers that pass it by name.
 		$post = get_post();
 		if ( $post && Document::TYPE_NAME === $post->post_type ) {
 			if ( 'Excerpt' === $string ) {
