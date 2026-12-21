@@ -114,7 +114,7 @@
 		"jest": "^30.5.2",
 		"jest-environment-jsdom": "^30.5.2",
 		"lint-staged": "^17.7.0",
-		"rimraf": "^6.1.4",
+		"rimraf": "^6.1.5",
 		"sort-package-json": "^4.1.0"
 	},
 	"engines": {
