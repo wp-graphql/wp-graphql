@@ -82,15 +82,14 @@
 			page-render context. The IDE is a wp-admin tool used by
 			individual authenticated administrators (capability:
 			`manage_graphql_ide`) — caching nuance on a couple of
-			get_posts/term_exists/tax_query calls per click doesn't
+			get_posts/tax_query calls per click doesn't
 			move the needle on any real workload, and `post__not_in`
 			(directly or via `exclude`) is the natural way to dedupe in a small
 			user-scoped set. Suppress the sniffs here so reviewers
 			aren't drowning in irrelevant warnings on every PR.
 		-->
 		<exclude name="WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude" />
-		<exclude name="WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn" />
-		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.term_exists_term_exists" />
+		<exclude name="WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in" />
 		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.get_posts_get_posts" />
 		<exclude name="WordPress.DB.SlowDBQuery.slow_db_query_tax_query" />
 	</rule>
@@ -98,10 +97,17 @@
 	<!-- Load WordPress Coding standards -->
 	<rule ref="WordPress">
 		<!-- Definitely should not be added back -->
-		<exclude name="Generic.Arrays.DisallowShortArraySyntax"/>
-		<exclude name="WordPress.PHP.DisallowShortTernary.Found"/>
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+		<exclude name="Universal.Operators.DisallowShortTernary.Found"/>
 		<exclude name="WordPress.Files.FileName"/>
 		<exclude name="WordPress.NamingConventions.ValidVariableName"/>
+		<!--
+			The IDE's capabilities are resolved at runtime through filterable
+			helpers (`wpgraphql_ide_get_capability()`, the per-field
+			`capability` in the Document Settings registry), so the sniff
+			can never determine them statically.
+		-->
+		<exclude name="WordPress.WP.Capabilities.Undetermined" />
 
 		<!-- This would be a breaking change to fix-->
 		<exclude name="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid" />
