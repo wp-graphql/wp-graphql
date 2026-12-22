@@ -10,6 +10,7 @@
 
 import { getStorageJSON, setStorageJSON } from '../../utils/storage';
 import { isTempId } from '../../utils/document-id';
+import { shouldPersistHeaders } from '../../utils/persist-headers';
 
 /**
  * Per-user, per-context storage key. The same browser can hold an
@@ -36,7 +37,25 @@ function readAll() {
 }
 
 function writeAll(tabs) {
-	setStorageJSON(storageKey(), tabs);
+	// Headers often carry credentials, so they only reach storage when the
+	// user opted in.
+	setStorageJSON(
+		storageKey(),
+		shouldPersistHeaders()
+			? tabs
+			: tabs.map((t) => ({ ...t, headers: '', lastSavedHeaders: '' }))
+	);
+}
+
+/**
+ * Remove headers already stored in the current bucket. Call on boot and
+ * when the preference is switched off. No-op for an empty bucket.
+ */
+export function scrubUnsavedTabHeaders() {
+	const tabs = readAll();
+	if (tabs.length > 0) {
+		writeAll(tabs);
+	}
 }
 
 /**
