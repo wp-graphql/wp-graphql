@@ -825,8 +825,7 @@ export function IDELayout({ fetcher, onClose }) {
 		{
 			key: 'Mod-Shift-p',
 			run: () => {
-				const q = wpSelect('wpgraphql-ide/app').getQuery();
-				wpDispatch('wpgraphql-ide/app').prettifyQuery(q);
+				wpDispatch('wpgraphql-ide/app').prettifyDocument();
 				return true;
 			},
 		},
