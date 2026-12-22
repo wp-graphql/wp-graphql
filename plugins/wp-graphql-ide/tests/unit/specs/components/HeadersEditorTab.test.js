@@ -2,27 +2,28 @@ import '@testing-library/jest-dom';
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 
-// `@wordpress/components` probes matchMedia at render time; jsdom lacks it.
-if (typeof window.matchMedia !== 'function') {
-	window.matchMedia = () => ({
-		matches: false,
-		media: '',
-		onchange: null,
-		addListener: () => {},
-		removeListener: () => {},
-		addEventListener: () => {},
-		removeEventListener: () => {},
-		dispatchEvent: () => false,
-	});
-}
-
 global.__het = { saveUserPreference: jest.fn() };
 
+// No requireActual: the real package loops back into itself through
+// `@wordpress/components`, which is stubbed below for the same reason.
 jest.mock('@wordpress/data', () => ({
-	...jest.requireActual('@wordpress/data'),
 	useDispatch: () => ({
 		saveUserPreference: global.__het.saveUserPreference,
 	}),
+}));
+// The tab only uses ToggleControl; a plain checkbox keeps the same contract.
+jest.mock('@wordpress/components', () => ({
+	// eslint-disable-next-line react/prop-types
+	ToggleControl: ({ label, checked, onChange }) => (
+		<label>
+			<input
+				type="checkbox"
+				checked={checked}
+				onChange={(e) => onChange(e.target.checked)}
+			/>
+			{label}
+		</label>
+	),
 }));
 // CodeMirror is irrelevant here; the toggle is what is under test.
 jest.mock('../../../../src/components/editors/JSONEditor', () => ({
