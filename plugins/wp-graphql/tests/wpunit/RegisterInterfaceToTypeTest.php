@@ -182,4 +182,68 @@ class RegisterInterfaceToTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 			]
 		);
 	}
+
+	/**
+	 * Regression test for #4870: a type that implements no interfaces only runs
+	 * the `graphql_type_interfaces` filter once, not on every getInterfaces()
+	 * call. Plugins can add many callbacks to that filter, so running it
+	 * repeatedly is slow.
+	 *
+	 * @dataProvider typesWithoutInterfacesProvider
+	 *
+	 * @param string $kind The kind of type to register: 'object' or 'interface'.
+	 *
+	 * @throws \Exception
+	 */
+	public function testGetInterfacesRunsFilterOnceForTypeWithoutInterfaces( string $kind ): void {
+		$type_name = 'TypeWithoutInterfaces';
+
+		register_graphql_type(
+			$type_name,
+			[
+				'kind'   => $kind,
+				'fields' => [
+					'a' => [
+						'type' => 'String',
+					],
+				],
+			]
+		);
+
+		$filter_calls = 0;
+		add_filter(
+			'graphql_type_interfaces',
+			static function ( $interfaces, $config ) use ( $type_name, &$filter_calls ) {
+				if ( isset( $config['name'] ) && $type_name === $config['name'] ) {
+					++$filter_calls;
+				}
+				return $interfaces;
+			},
+			10,
+			2
+		);
+
+		\WPGraphQL::get_schema();
+		$type = \WPGraphQL::get_type_registry()->get_type( $type_name );
+
+		$this->assertInstanceOf( \GraphQL\Type\Definition\ImplementingType::class, $type );
+
+		$this->assertSame( [], $type->getInterfaces() );
+		$this->assertSame( [], $type->getInterfaces() );
+
+		// Once when the type was constructed, and never again.
+		$this->assertSame( 1, $filter_calls );
+	}
+
+	/**
+	 * Data provider for type kinds that can implement interfaces.
+	 *
+	 * @return array<string, array{0: string}>
+	 */
+	public function typesWithoutInterfacesProvider(): array {
+		return [
+			'object type'    => [ 'object' ],
+			'interface type' => [ 'interface' ],
+		];
+	}
 }
