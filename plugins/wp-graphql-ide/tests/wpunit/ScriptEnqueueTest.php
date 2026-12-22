@@ -151,6 +151,7 @@ class ScriptEnqueueTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// Check that localized data exists
 		$this->assertNotEmpty( $script, 'Script should have localized data' );
 		$this->assertStringContainsString( 'WPGRAPHQL_IDE_DATA', $script, 'Localized data should contain WPGRAPHQL_IDE_DATA' );
+		$this->assertStringContainsString( '"persistHeaders"', $script, 'Localized data should carry the persist-headers preference' );
 	}
 
 	/**

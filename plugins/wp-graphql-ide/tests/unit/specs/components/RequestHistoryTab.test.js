@@ -147,4 +147,41 @@ describe('RequestHistoryTab', () => {
 		expect(__rht.setVariables).toHaveBeenCalledWith('{"first":3}');
 		expect(__rht.setHeaders).toHaveBeenCalledWith('{"X-Foo":"bar"}');
 	});
+
+	describe('header persistence preference', () => {
+		const restoreEntryWithoutHeaders = () => {
+			const slug = 'd'.repeat(64);
+			__rht.activeDocument = { id: 9, slug, status: 'publish' };
+			__rht.history.push({
+				id: 8,
+				query: '{ d }',
+				variables: '{"first":1}',
+				headers: '',
+				duration_ms: 8,
+				status: 'success',
+				http_method: 'POST',
+				timestamp: 1700000008,
+				operationHash: slug,
+			});
+			render(<RequestHistoryTab />);
+			fireEvent.click(screen.getByRole('button'));
+		};
+
+		afterEach(() => {
+			delete window.WPGRAPHQL_IDE_DATA;
+		});
+
+		it('keeps the headers being typed when a run has none and persistence is off', () => {
+			window.WPGRAPHQL_IDE_DATA = { persistHeaders: false };
+			restoreEntryWithoutHeaders();
+			expect(__rht.setVariables).toHaveBeenCalledWith('{"first":1}');
+			expect(__rht.setHeaders).not.toHaveBeenCalled();
+		});
+
+		it('clears the headers for a run with none when persistence is on', () => {
+			window.WPGRAPHQL_IDE_DATA = { persistHeaders: true };
+			restoreEntryWithoutHeaders();
+			expect(__rht.setHeaders).toHaveBeenCalledWith('');
+		});
+	});
 });
