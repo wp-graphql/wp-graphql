@@ -567,10 +567,14 @@ class QueryAnalyzer {
 							$type_map[] = 'list:' . strtolower( $field_type );
 						}
 
-						// Post types registered as an interface or union are purged by their
-						// graphql_single_name, and their object types are often not in the schema.
+						// Post types and taxonomies registered as an interface or union are purged by
+						// their graphql_single_name, and their object types are often not in the schema.
 						if ( $field_type instanceof InterfaceType || $field_type instanceof UnionType ) {
-							$type_map = array_merge( $type_map, self::get_abstract_post_type_list_keys( $schema, $field_type ) );
+							$type_map = array_merge(
+								$type_map,
+								self::get_abstract_post_type_list_keys( $schema, $field_type ),
+								self::get_abstract_taxonomy_list_keys( $schema, $field_type )
+							);
 						}
 					},
 					'leave' => static function ( $node ) use ( $type_info ): void {
@@ -816,21 +820,54 @@ class QueryAnalyzer {
 	 * @return string[]
 	 */
 	protected static function get_abstract_post_type_list_keys( Schema $schema, Type $field_type ): array {
+		return self::get_abstract_type_list_keys( $schema, $field_type, WPGraphQL::get_allowed_post_types( 'objects' ) );
+	}
+
+	/**
+	 * Returns the list keys for taxonomies registered as a GraphQL interface or union
+	 * whose terms a list of the given type can return.
+	 *
+	 * The keys use the taxonomy's graphql_single_name, which is what Smart Cache
+	 * purges when a term is created. The taxonomy's object types are picked by
+	 * graphql_resolve_type, so on a normal request they are often not in the schema.
+	 *
+	 * @since x-release-please-version
+	 *
+	 * @param \GraphQL\Type\Schema                                                      $schema     The WPGraphQL Schema.
+	 * @param \GraphQL\Type\Definition\InterfaceType|\GraphQL\Type\Definition\UnionType $field_type The interface or union type the list returns.
+	 *
+	 * @return string[]
+	 */
+	protected static function get_abstract_taxonomy_list_keys( Schema $schema, Type $field_type ): array {
+		return self::get_abstract_type_list_keys( $schema, $field_type, WPGraphQL::get_allowed_taxonomies( 'objects' ) );
+	}
+
+	/**
+	 * Returns the list keys for the post types or taxonomies registered as a GraphQL
+	 * interface or union whose entries a list of the given type can return.
+	 *
+	 * @param \GraphQL\Type\Schema                                                      $schema     The WPGraphQL Schema.
+	 * @param \GraphQL\Type\Definition\InterfaceType|\GraphQL\Type\Definition\UnionType $field_type The interface or union type the list returns.
+	 * @param array<\WP_Post_Type|\WP_Taxonomy>                                         $objects    The post type or taxonomy objects to check.
+	 *
+	 * @return string[]
+	 */
+	private static function get_abstract_type_list_keys( Schema $schema, Type $field_type, array $objects ): array {
 		$keys = [];
 
-		foreach ( WPGraphQL::get_allowed_post_types( 'objects' ) as $post_type_object ) {
-			if ( ! in_array( $post_type_object->graphql_kind ?? null, [ 'interface', 'union' ], true ) || empty( $post_type_object->graphql_single_name ) ) {
+		foreach ( $objects as $object ) {
+			if ( ! in_array( $object->graphql_kind ?? null, [ 'interface', 'union' ], true ) || empty( $object->graphql_single_name ) ) {
 				continue;
 			}
 
-			$post_type_type = $schema->getType( ucfirst( $post_type_object->graphql_single_name ) );
+			$object_type = $schema->getType( ucfirst( $object->graphql_single_name ) );
 
-			if ( null === $post_type_type ) {
+			if ( null === $object_type ) {
 				continue;
 			}
 
-			if ( $post_type_type->name === $field_type->name || ( $field_type instanceof InterfaceType && self::abstract_type_implements_interface( $post_type_type, $field_type ) ) ) {
-				$keys[] = 'list:' . strtolower( $post_type_object->graphql_single_name );
+			if ( $object_type->name === $field_type->name || ( $field_type instanceof InterfaceType && self::abstract_type_implements_interface( $object_type, $field_type ) ) ) {
+				$keys[] = 'list:' . strtolower( $object->graphql_single_name );
 			}
 		}
 
