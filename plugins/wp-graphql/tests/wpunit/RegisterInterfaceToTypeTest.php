@@ -236,6 +236,57 @@ class RegisterInterfaceToTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 	}
 
 	/**
+	 * A type's interfaces are resolved when the type is loaded, so a
+	 * `graphql_type_interfaces` filter added after that doesn't change them.
+	 *
+	 * @throws \Exception
+	 */
+	public function testInterfacesFilterAddedAfterTypeIsLoadedDoesNotChangeInterfaces(): void {
+		$type_name = 'TypeWithoutInterfaces';
+
+		register_graphql_interface_type(
+			'LateInterface',
+			[
+				'fields' => [
+					'b' => [
+						'type' => 'String',
+					],
+				],
+			]
+		);
+
+		register_graphql_object_type(
+			$type_name,
+			[
+				'fields' => [
+					'a' => [
+						'type' => 'String',
+					],
+				],
+			]
+		);
+
+		\WPGraphQL::get_schema();
+		$type = \WPGraphQL::get_type_registry()->get_type( $type_name );
+
+		$this->assertInstanceOf( \WPGraphQL\Type\WPObjectType::class, $type );
+
+		add_filter(
+			'graphql_type_interfaces',
+			static function ( $interfaces, $config ) use ( $type_name ) {
+				if ( isset( $config['name'] ) && $type_name === $config['name'] ) {
+					$interfaces[] = 'LateInterface';
+				}
+				return $interfaces;
+			},
+			10,
+			2
+		);
+
+		$this->assertSame( [], $type->getInterfaces() );
+	}
+
+	/**
 	 * Data provider for type kinds that can implement interfaces.
 	 *
 	 * @return array<string, array{0: string}>
