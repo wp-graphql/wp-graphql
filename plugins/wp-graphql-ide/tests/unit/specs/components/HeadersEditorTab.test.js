@@ -19,6 +19,7 @@ if (typeof window.matchMedia !== 'function') {
 global.__het = { saveUserPreference: jest.fn() };
 
 jest.mock('@wordpress/data', () => ({
+	...jest.requireActual('@wordpress/data'),
 	useDispatch: () => ({
 		saveUserPreference: global.__het.saveUserPreference,
 	}),
@@ -84,6 +85,14 @@ describe('HeadersEditorTab persist-headers toggle', () => {
 		expect(window.WPGRAPHQL_IDE_DATA.persistHeaders).toBe(false);
 		expect(scrubHistoryHeaders).toHaveBeenCalledTimes(1);
 		expect(scrubUnsavedTabHeaders).toHaveBeenCalledTimes(1);
+	});
+
+	it('hides the toggle for users without IDE access in endpoint mode', () => {
+		setData({ isUserLoggedIn: true, endpointMode: true });
+		render(<HeadersEditorTab headers="" onHeadersChange={() => {}} />);
+
+		expect(screen.queryByRole('checkbox')).toBeNull();
+		expect(screen.getByTestId('json-editor')).toBeInTheDocument();
 	});
 
 	it('hides the toggle from anonymous visitors', () => {

@@ -29,7 +29,10 @@ export function HeadersEditorTab({
 }) {
 	const { saveUserPreference } = useDispatch('wpgraphql-ide/app');
 	const [persist, setPersist] = useState(shouldPersistHeaders);
-	const isLoggedIn = !!window.WPGRAPHQL_IDE_DATA?.isUserLoggedIn;
+	// endpointMode = user lacks manage_graphql_ide, so the meta write would 403.
+	const canPersist =
+		!!window.WPGRAPHQL_IDE_DATA?.isUserLoggedIn &&
+		!window.WPGRAPHQL_IDE_DATA?.endpointMode;
 
 	const onToggle = (next) => {
 		setPersist(next);
@@ -44,7 +47,7 @@ export function HeadersEditorTab({
 
 	return (
 		<div className="wpgraphql-ide-headers-tab">
-			{isLoggedIn && (
+			{canPersist && (
 				<ToggleControl
 					className="wpgraphql-ide-headers-persist-toggle"
 					label={__('Save headers in this browser', 'wpgraphql-ide')}
