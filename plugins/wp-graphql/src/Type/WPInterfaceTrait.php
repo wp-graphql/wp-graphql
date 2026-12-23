@@ -31,9 +31,11 @@ trait WPInterfaceTrait {
 	 * Kept apart from graphql-php's own $interfaces property, which it fills
 	 * from the type's config.
 	 *
-	 * @var array<string, \GraphQL\Type\Definition\InterfaceType>
+	 * Null until then, so that an empty list counts as resolved.
+	 *
+	 * @var array<string, \GraphQL\Type\Definition\InterfaceType>|null
 	 */
-	private $resolved_interfaces = [];
+	private $resolved_interfaces = null;
 
 	/**
 	 * Given an array of interfaces, this gets the Interfaces the Type should implement including inherited interfaces.
