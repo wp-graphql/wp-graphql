@@ -1,3 +1,4 @@
+import { parse } from 'graphql';
 import { format } from 'prettier/standalone';
 import * as graphqlPlugin from 'prettier/plugins/graphql';
 
@@ -11,6 +12,10 @@ const INDENT = '  ';
  * @return {Promise<string>} The formatted source. Rejects if it doesn't parse.
  */
 export async function formatGraphQL(query) {
+	// Prettier accepts an empty selection set (`{ posts {} }`), which is not
+	// valid GraphQL. The editor closes brackets while typing, so unfinished
+	// queries often look like that. Let graphql-js reject them first.
+	parse(query);
 	const formatted = await format(query, {
 		parser: 'graphql',
 		plugins: [graphqlPlugin],

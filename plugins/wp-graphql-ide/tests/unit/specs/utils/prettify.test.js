@@ -28,8 +28,8 @@ describe('formatGraphQL', () => {
 		expect(await formatGraphQL(once)).toBe(once);
 	});
 
-	it('rejects a document that does not parse', async () => {
-		await expect(formatGraphQL('{ posts { ')).rejects.toThrow();
+	it.each(['{ posts { ', '{ posts { }}'])('rejects %j', async (query) => {
+		await expect(formatGraphQL(query)).rejects.toThrow();
 	});
 });
 
