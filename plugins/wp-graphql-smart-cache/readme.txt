@@ -4,7 +4,7 @@ Tags: WPGraphQL, Cache, API, Persisted Queries, Performance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.1
+Stable tag: 2.6.2
 Requires WPGraphQL: 2.0.0
 WPGraphQL Tested Up To: 2.0.0
 License: GPL-3
@@ -108,6 +108,13 @@ This release removes a lot of code that has since been released as part of WPGra
 In order to use v0.2.0+ of WPGraphQL Smart Cache, you will need WPGraphQL v1.12.0 or newer.
 
 == Changelog ==
+
+= 2.6.2 =
+
+**Bug Fixes**
+
+* purge Smart Cache responses for taxonomies registered as an interface or union ([#4868](https://github.com/wp-graphql/wp-graphql/issues/4868))
+* **smart-cache:** resolve the Plugin Check findings ([#4859](https://github.com/wp-graphql/wp-graphql/issues/4859))
 
 = 2.6.1 =
 
