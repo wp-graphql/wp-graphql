@@ -18,6 +18,7 @@
  */
 
 import { getStorageJSON, setStorageJSON } from '../utils/storage';
+import { shouldPersistHeaders } from '../utils/persist-headers';
 
 const STORAGE_VERSION = 'v1';
 // Raised in 5.x as part of the operation-history rework: the activity-
@@ -46,7 +47,27 @@ function readAll() {
 }
 
 function writeAll(entries) {
-	setStorageJSON(storageKey(), entries);
+	// Headers often carry credentials, so they only reach storage when the
+	// user opted in. The caller's in-memory entries are left untouched.
+	setStorageJSON(
+		storageKey(),
+		shouldPersistHeaders()
+			? entries
+			: entries.map((e) => ({ ...e, headers: '' }))
+	);
+}
+
+/**
+ * Remove headers already stored in the current bucket. Call on boot and
+ * when the preference is switched off. No-op for an empty bucket.
+ *
+ * @return {void}
+ */
+export function scrubHistoryHeaders() {
+	const entries = readAll();
+	if (entries.length > 0) {
+		writeAll(entries);
+	}
 }
 
 /**

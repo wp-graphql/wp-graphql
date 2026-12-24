@@ -3,6 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { Icon, backup } from '@wordpress/icons';
 import { RequestHistoryEntry } from '../RequestHistoryEntry';
+import { shouldPersistHeaders } from '../../utils/persist-headers';
 
 /**
  * Per-document execution log for a published `graphql_document`.
@@ -47,7 +48,11 @@ export function RequestHistoryTab() {
 
 	const restore = (entry) => {
 		setVariables(entry.variables || '');
-		setHeaders(entry.headers || '');
+		// Runs recorded while persistence is off carry no headers; keep
+		// what the user is typing instead of blanking it.
+		if (entry.headers || shouldPersistHeaders()) {
+			setHeaders(entry.headers || '');
+		}
 	};
 
 	if (runs.length === 0) {

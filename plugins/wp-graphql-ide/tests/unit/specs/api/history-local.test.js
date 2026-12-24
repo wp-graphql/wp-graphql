@@ -3,16 +3,22 @@ import {
 	createLocalHistoryEntry,
 	deleteLocalHistoryEntry,
 	clearLocalHistory,
+	scrubHistoryHeaders,
 } from '../../../../src/api/history-local';
 
 function keyFor(userId, ctx) {
 	return `wpgraphql-ide:local-history:v1:user-${userId}:ctx-${ctx}`;
 }
 
-function setData({ currentUserId = 0, endpointMode = false } = {}) {
+function setData({
+	currentUserId = 0,
+	endpointMode = false,
+	persistHeaders = false,
+} = {}) {
 	window.WPGRAPHQL_IDE_DATA = {
 		context: { currentUserId },
 		endpointMode,
+		persistHeaders,
 	};
 }
 
@@ -226,6 +232,61 @@ describe('history-local', () => {
 			);
 			expect(result).toEqual({ deletedId: 'local-does-not-exist' });
 			expect(readBucket(0, 'endpoint')).toHaveLength(1);
+		});
+	});
+
+	describe('header persistence preference', () => {
+		const withHeaders = {
+			query: '{ a }',
+			variables: '{"v":1}',
+			headers: '{"Authorization":"Bearer x"}',
+		};
+
+		it('stores an empty headers string when persistHeaders is off', async () => {
+			setData({ currentUserId: 0, endpointMode: true });
+			await createLocalHistoryEntry(withHeaders);
+			const [stored] = readBucket(0, 'endpoint');
+			expect(stored.headers).toBe('');
+			expect(stored.query).toBe('{ a }');
+			expect(stored.variables).toBe('{"v":1}');
+		});
+
+		it('keeps the in-memory entry headers when persistHeaders is off', async () => {
+			setData({ currentUserId: 0, endpointMode: true });
+			const adapted = await createLocalHistoryEntry(withHeaders);
+			expect(adapted.headers).toBe('{"Authorization":"Bearer x"}');
+		});
+
+		it('stores headers unchanged when persistHeaders is on', async () => {
+			setData({
+				currentUserId: 0,
+				endpointMode: true,
+				persistHeaders: true,
+			});
+			await createLocalHistoryEntry(withHeaders);
+			expect(readBucket(0, 'endpoint')[0].headers).toBe(
+				'{"Authorization":"Bearer x"}'
+			);
+		});
+
+		it('scrubHistoryHeaders removes headers that were stored earlier', async () => {
+			setData({ currentUserId: 0, endpointMode: true });
+			window.localStorage.setItem(
+				keyFor(0, 'endpoint'),
+				JSON.stringify([
+					{ id: 'a', query: '{ a }', headers: '{"x":1}' },
+				])
+			);
+			scrubHistoryHeaders();
+			expect(readBucket(0, 'endpoint')).toEqual([
+				{ id: 'a', query: '{ a }', headers: '' },
+			]);
+		});
+
+		it('scrubHistoryHeaders does not create a bucket when none exists', () => {
+			setData({ currentUserId: 0, endpointMode: true });
+			scrubHistoryHeaders();
+			expect(readBucket(0, 'endpoint')).toBeNull();
 		});
 	});
 

@@ -117,6 +117,9 @@ Learn more about how [Appsero collects and uses this data](https://appsero.com/p
 
 == Upgrade Notice ==
 
+= 5.12.0 =
+**Request headers are no longer saved in the browser** unless you turn on **Save headers in this browser** in the Headers tab. Headers already saved with unsaved tabs and query history are removed the next time the IDE loads, so copy any you still need before updating.
+
 = 5.11.0 =
 **WPGraphQL IDE now requires WordPress 6.6.** It has needed 6.6 since 4.1.0, because it uses parts of WordPress's JavaScript packages that older versions don't include, so on WordPress 6.5 and earlier the IDE page stays blank. The plugin's stated minimum now matches, and WordPress won't install or update it below 6.6. If you're on an older WordPress, update WordPress, or deactivate the IDE and use the GraphiQL IDE bundled with WPGraphQL or an external GraphQL client. Your GraphQL API keeps working either way.
 

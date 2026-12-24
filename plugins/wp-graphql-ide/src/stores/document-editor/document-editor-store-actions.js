@@ -10,7 +10,9 @@ import {
 	getUnsavedTabs,
 	saveUnsavedTab,
 	removeUnsavedTab,
+	scrubUnsavedTabHeaders,
 } from './unsaved-tabs-storage';
+import { scrubHistoryHeaders } from '../../api/history-local';
 import { migrateLegacyTabs } from './legacy-graphiql-tabs-migration';
 import { isTempId } from '../../utils/document-id';
 import { WELCOME_QUERY } from './welcome-query';
@@ -182,6 +184,11 @@ const actions = {
 			// own flag) and on fresh installs (no legacy key present).
 			await migrateLegacyTabs();
 
+			// Headers saved before the user turned persistence off (or
+			// by the migration above) must not linger in storage.
+			scrubHistoryHeaders();
+			scrubUnsavedTabHeaders();
+
 			// Deep-link share payload (`?wpgraphql_ide=`), if any. Read
 			// (and stripped from the URL) once up front so the branches
 			// below can decide whether to suppress the welcome tab, and
@@ -218,10 +225,16 @@ const actions = {
 				// Hydrate any unsaved drafts the user had open before
 				// the page reloaded. They live alongside saved docs in
 				// the documents store but keep their `temp-*` IDs.
+				const openDocs = select.getDocuments();
 				const unsaved = getUnsavedTabs().map((t) => {
 					const query = t.query || '';
 					const variables = t.variables || '';
-					const headers = t.headers || '';
+					// Storage holds no headers when persistence is off, so a
+					// re-run keeps the ones typed this session.
+					const live = openDocs.find(
+						(d) => String(d.id) === String(t.id)
+					);
+					const headers = live?.headers ?? (t.headers || '');
 					return {
 						id: t.id,
 						title: t.title || 'Untitled',
@@ -232,7 +245,10 @@ const actions = {
 						// (hydrate as clean — best we can do).
 						lastSavedQuery: t.lastSavedQuery ?? query,
 						lastSavedVariables: t.lastSavedVariables ?? variables,
-						lastSavedHeaders: t.lastSavedHeaders ?? headers,
+						lastSavedHeaders:
+							live?.lastSavedHeaders ??
+							t.lastSavedHeaders ??
+							headers,
 						status: 'draft',
 						collections: [],
 					};

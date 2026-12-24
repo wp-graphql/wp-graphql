@@ -127,6 +127,7 @@ class AssetEnqueue {
 			'sharedCollections'     => $shared_collections,
 			'seenSharedCollections' => is_array( $seen_shared_collections ) ? $seen_shared_collections : [],
 			'sectionStates'         => empty( $section_states ) ? new \stdClass() : $section_states,
+			'persistHeaders'        => (bool) get_user_meta( $user_id, 'wpgraphql_ide_persist_headers', true ),
 			// `manage_graphql_ide` is the gate for using the IDE at all, but
 			// the share dialog needs to search and resolve other users — that
 			// requires `list_users`, which is a strict subset of editor and

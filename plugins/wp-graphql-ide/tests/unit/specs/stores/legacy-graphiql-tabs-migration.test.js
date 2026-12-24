@@ -6,6 +6,8 @@ const FLAG_KEY = 'wpgraphql-ide:graphiql-tabstate-migrated:v1';
 function setUserContext({ userId = 7 } = {}) {
 	window.WPGRAPHQL_IDE_DATA = {
 		context: { currentUserId: userId },
+		// These cases assert that migrated headers reach storage.
+		persistHeaders: true,
 	};
 }
 

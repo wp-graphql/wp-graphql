@@ -55,6 +55,7 @@ const BUILT_IN_SCOPES = Object.freeze({
 	seen_shared_collections: 'user',
 	collapsed_notices: 'user',
 	section_states: 'user',
+	persist_headers: 'user',
 });
 
 /**
@@ -89,6 +90,7 @@ export const PREFERENCE_KEYS = Object.freeze({
 	SEEN_SHARED_COLLECTIONS: 'seen_shared_collections',
 	COLLAPSED_NOTICES: 'collapsed_notices',
 	SECTION_STATES: 'section_states',
+	PERSIST_HEADERS: 'persist_headers',
 });
 
 // Mutable runtime registry — seeded with the built-ins, extended by

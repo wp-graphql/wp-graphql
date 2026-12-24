@@ -2761,6 +2761,26 @@ input.wpgraphql-ide-tab-input:focus {
 	flex: 0 0 auto;
 }
 
+/* Headers tab: the persist toggle sits above the editor, which keeps
+   the full remaining height. */
+.wpgraphql-ide-headers-tab {
+	flex: 1;
+	min-height: 0;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+.wpgraphql-ide-headers-persist-toggle {
+	flex: 0 0 auto;
+	padding: 4px 8px;
+}
+.wpgraphql-ide-headers-tab-editor {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+
 /* Editor / response-viewer wrapper used when the bottom strip is
    collapsed. ResizableBox is skipped, so this plain div flex-fills
    the parent column. Doubled-class selectors beat the single-class
