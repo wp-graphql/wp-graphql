@@ -118,7 +118,7 @@ class WPObjectType extends ObjectType {
 	 * @return \GraphQL\Type\Definition\InterfaceType[]
 	 */
 	public function getInterfaces(): array {
-		if ( ! empty( $this->resolved_interfaces ) ) {
+		if ( null !== $this->resolved_interfaces ) {
 			return $this->resolved_interfaces;
 		}
 		$this->resolved_interfaces = $this->get_implemented_interfaces();

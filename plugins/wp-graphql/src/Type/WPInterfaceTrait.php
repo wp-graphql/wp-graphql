@@ -31,9 +31,11 @@ trait WPInterfaceTrait {
 	 * Kept apart from graphql-php's own $interfaces property, which it fills
 	 * from the type's config.
 	 *
-	 * @var array<string, \GraphQL\Type\Definition\InterfaceType>
+	 * Null until then, so that an empty list counts as resolved.
+	 *
+	 * @var array<string, \GraphQL\Type\Definition\InterfaceType>|null
 	 */
-	private $resolved_interfaces = [];
+	private $resolved_interfaces = null;
 
 	/**
 	 * Given an array of interfaces, this gets the Interfaces the Type should implement including inherited interfaces.
@@ -49,10 +51,14 @@ trait WPInterfaceTrait {
 		}
 
 		/**
-		 * Filters the interfaces applied to an object type
+		 * Filters the interfaces an object type or interface type implements.
 		 *
-		 * @param array<string|object|callable():\GraphQL\Type\Definition\InterfaceType> $interfaces List of interfaces applied to the Object Type. Each entry may be an interface name, an InterfaceType instance, or a callable that returns one.
-		 * @param array<string,mixed>        $config         The config for the Object Type
+		 * Runs once for each type, when the type is built, and the result is kept for the rest of
+		 * the request. Add callbacks on `graphql_register_types` or earlier: one added after a type
+		 * is built doesn't change that type's interfaces.
+		 *
+		 * @param array<string|object|callable():\GraphQL\Type\Definition\InterfaceType> $interfaces List of interfaces applied to the type. Each entry may be an interface name, an InterfaceType instance, or a callable that returns one.
+		 * @param array<string,mixed>        $config         The config for the type
 		 * @param mixed|\WPGraphQL\Type\WPInterfaceType|\WPGraphQL\Type\WPObjectType $type The Type instance
 		 *
 		 * @hookGroup schema-registration
