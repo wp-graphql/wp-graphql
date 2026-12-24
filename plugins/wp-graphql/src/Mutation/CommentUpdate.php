@@ -163,7 +163,7 @@ class CommentUpdate {
 			/**
 			 * Map all of the args from GraphQL to WordPress friendly args array
 			 */
-			CommentMutation::prepare_comment_object( $input, $comment_args, 'update', true, $context );
+			CommentMutation::prepare_comment_object( $input, $comment_args, 'updateComment', true, $context );
 
 			// Keep the stored byline. prepare_comment_object() back-fills `author`,
 			// `authorEmail` and `authorUrl` from the caller's own account when they are

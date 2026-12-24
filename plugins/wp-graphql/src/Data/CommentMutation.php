@@ -122,7 +122,7 @@ class CommentMutation {
 		 *
 		 * @param array<string,mixed> $output_args   The array of $input_post_args that will be passed to wp_new_comment
 		 * @param array<string,mixed> $input         The data that was entered as input for the mutation
-		 * @param string              $mutation_name The type of mutation being performed ( create, edit, etc )
+		 * @param string              $mutation_name The name of the mutation (createComment or updateComment)
 		 *
 		 * @hookGroup models
 		 * @since 0.0.5
