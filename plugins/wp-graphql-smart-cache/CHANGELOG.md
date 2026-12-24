@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.6.2](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-smart-cache/v2.6.1...wp-graphql-smart-cache/v2.6.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* purge Smart Cache responses for taxonomies registered as an interface or union ([#4868](https://github.com/wp-graphql/wp-graphql/issues/4868)) ([247a102](https://github.com/wp-graphql/wp-graphql/commit/247a1023502b0fc04de1e3c7d697d0c56a756f81))
+* **smart-cache:** resolve the Plugin Check findings ([#4859](https://github.com/wp-graphql/wp-graphql/issues/4859)) ([f337ab5](https://github.com/wp-graphql/wp-graphql/commit/f337ab5a5b91f470de6ac4439e8b578aca9fe6f8))
+
 ## [2.6.1](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-smart-cache/v2.6.0...wp-graphql-smart-cache/v2.6.1) (2026-12-18)
 
 
