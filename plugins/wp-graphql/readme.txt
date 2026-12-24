@@ -84,6 +84,10 @@ Learn more about how [Appsero collects and uses this data](https://appsero.com/p
 
 == Upgrade Notice ==
 
+= 2.33.0 =
+
+**The `graphql_comment_insert_post_args` filter now receives `updateComment` as the mutation name for `updateComment`.** It used to receive `update`. If you have a callback on this filter that checks `$mutation_name` for `update`, check for `updateComment` instead. `createComment` is unchanged.
+
 = 2.32.0 =
 
 **For extensions that extend WPGraphQL's type classes: `$fields`, `$interfaces` and `WPSchema::$config` changed.** WPGraphQL now ships graphql-php 15.52, whose type and schema classes declare their own typed `$fields`, `$interfaces` and `$config` properties. To stay compatible, `WPObjectType` and `WPInterfaceType` no longer have public `$fields` and `$interfaces` properties. Read a type's fields with `getFields()` or `getField()`, which return field definitions rather than the field config arrays `$fields` held, and its interfaces with `getInterfaces()`. `WPSchema::$config` is now typed `SchemaConfig`, and holds the config after the `graphql_schema_config` filter has run. A class that extends a graphql-php class directly and declares a property with the same name as one graphql-php now declares, such as `$fields` or `$values`, has to declare it exactly as graphql-php does or use another name, or PHP stops with a fatal error. The schema itself is unchanged.
