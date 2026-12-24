@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-18T19:23:36+00:00\n"
-"Project-Id-Version: WPGraphQL 2.32.0\n"
+"POT-Creation-Date: 2026-12-24T03:50:43+00:00\n"
+"Project-Id-Version: WPGraphQL 2.33.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-graphql\n"
 "X-Domain: wp-graphql\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -6039,31 +6039,31 @@ msgid "%1$s fields must be an array, an iterable, or an InputObjectField instanc
 msgstr ""
 
 #. translators: %s is the name of the interface.
-#: src/Type/WPInterfaceTrait.php:106
+#: src/Type/WPInterfaceTrait.php:112
 #, php-format
 msgid "The \"%s\" Interface attempted to implement itself, which is not allowed"
 msgstr ""
 
 #. translators: %s is the name of the GraphQL type.
-#: src/Type/WPInterfaceTrait.php:123
+#: src/Type/WPInterfaceTrait.php:129
 #, php-format
 msgid "Invalid Interface registered to the \"%s\" Type. Interfaces can only be registered with an interface name or a valid instance of an InterfaceType"
 msgstr ""
 
 #. translators: %1$s is the name of the interface, %2$s is the name of the type.
-#: src/Type/WPInterfaceTrait.php:139
+#: src/Type/WPInterfaceTrait.php:145
 #, php-format
 msgid "\"%1$s\" is not a valid Interface Type and cannot be implemented as an Interface on the \"%2$s\" Type"
 msgstr ""
 
 #. translators: %1$s is the field name, %2$s is the type name.
-#: src/Type/WPInterfaceTrait.php:310
+#: src/Type/WPInterfaceTrait.php:316
 #, php-format
 msgid "Invalid Interface field %1$s registered to the \"%2$s\" Type. Fields must be registered a valid GraphQL `type`."
 msgstr ""
 
 #. translators: 1: Object type name, 2: Field name, 3: Argument name, 4: Expected argument type, 5: Actual argument type.
-#: src/Type/WPInterfaceTrait.php:366
+#: src/Type/WPInterfaceTrait.php:372
 #, php-format
 msgid "Interface field argument \"%1$s.%2$s(%3$s:)\" expected to be of type \"%4$s\" but got \"%5$s\". Please ensure the field arguments match the interface field arguments or rename the argument."
 msgstr ""
