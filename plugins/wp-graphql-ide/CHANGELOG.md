@@ -170,6 +170,23 @@ responses (mirroring `@wordpress/api-fetch`'s middleware) so long IDE
 sessions that outlive the bootstrap nonce don't start silently
 failing.
 
+## [5.12.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-ide/v5.11.0...wp-graphql-ide/v5.12.0) (2026-12-24)
+
+
+### New Features
+
+* **deps:** bump @wordpress/keycodes from 4.57.0 to 5.2.0 ([#4855](https://github.com/wp-graphql/wp-graphql/issues/4855)) ([a5bbd2e](https://github.com/wp-graphql/wp-graphql/commit/a5bbd2e7087ec76bdfd08101feff81b71527aa86))
+* **deps:** bump the npm-prod-minor-patch group with 4 updates ([#4853](https://github.com/wp-graphql/wp-graphql/issues/4853)) ([d95042c](https://github.com/wp-graphql/wp-graphql/commit/d95042c44ee0d7ec891b68d2114d627512e54a75))
+
+
+### Bug Fixes
+
+* **deps-dev:** bump @wordpress/prettier-config from 4.57.0 to 5.2.0 ([#4856](https://github.com/wp-graphql/wp-graphql/issues/4856)) ([e5b470d](https://github.com/wp-graphql/wp-graphql/commit/e5b470d729a4c9bae5a87852340708f5cc36e74e))
+* **deps-dev:** bump rimraf from 6.1.4 to 6.1.5 in the npm-dev-minor-patch group ([#4852](https://github.com/wp-graphql/wp-graphql/issues/4852)) ([07fb6db](https://github.com/wp-graphql/wp-graphql/commit/07fb6db1decaf66080722bb5f85244e904ce5e3d))
+* **ide:** keep comments when prettifying, and format variables and headers ([#4867](https://github.com/wp-graphql/wp-graphql/issues/4867)) ([ec07d16](https://github.com/wp-graphql/wp-graphql/commit/ec07d166666a1ebaf20e4b8575de11efd9846161))
+* **ide:** keep request headers out of browser storage unless enabled ([#4831](https://github.com/wp-graphql/wp-graphql/issues/4831)) ([#4869](https://github.com/wp-graphql/wp-graphql/issues/4869)) ([898008c](https://github.com/wp-graphql/wp-graphql/commit/898008cc37a3d629f885412b8924f18d2ec2386c))
+* **ide:** recognize Smart Cache's duplicate query errors when they use curly quotes ([#4858](https://github.com/wp-graphql/wp-graphql/issues/4858)) ([5c4bd6b](https://github.com/wp-graphql/wp-graphql/commit/5c4bd6b81587d02e25ca07a677ee186a7badd8a0))
+
 ## [5.11.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql-ide/v5.10.0...wp-graphql-ide/v5.11.0) (2026-12-18)
 
 
