@@ -258,7 +258,11 @@ describe('history-local', () => {
 		});
 
 		it('stores headers unchanged when persistHeaders is on', async () => {
-			setData({ currentUserId: 0, endpointMode: true, persistHeaders: true });
+			setData({
+				currentUserId: 0,
+				endpointMode: true,
+				persistHeaders: true,
+			});
 			await createLocalHistoryEntry(withHeaders);
 			expect(readBucket(0, 'endpoint')[0].headers).toBe(
 				'{"Authorization":"Bearer x"}'
@@ -269,7 +273,9 @@ describe('history-local', () => {
 			setData({ currentUserId: 0, endpointMode: true });
 			window.localStorage.setItem(
 				keyFor(0, 'endpoint'),
-				JSON.stringify([{ id: 'a', query: '{ a }', headers: '{"x":1}' }])
+				JSON.stringify([
+					{ id: 'a', query: '{ a }', headers: '{"x":1}' },
+				])
 			);
 			scrubHistoryHeaders();
 			expect(readBucket(0, 'endpoint')).toEqual([

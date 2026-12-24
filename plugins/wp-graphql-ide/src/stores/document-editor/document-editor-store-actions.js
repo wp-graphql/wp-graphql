@@ -246,7 +246,9 @@ const actions = {
 						lastSavedQuery: t.lastSavedQuery ?? query,
 						lastSavedVariables: t.lastSavedVariables ?? variables,
 						lastSavedHeaders:
-							live?.lastSavedHeaders ?? t.lastSavedHeaders ?? headers,
+							live?.lastSavedHeaders ??
+							t.lastSavedHeaders ??
+							headers,
 						status: 'draft',
 						collections: [],
 					};

@@ -15,14 +15,12 @@ jest.mock('@wordpress/data', () => ({
 jest.mock('@wordpress/components', () => ({
 	// eslint-disable-next-line react/prop-types
 	ToggleControl: ({ label, checked, onChange }) => (
-		<label>
-			<input
-				type="checkbox"
-				checked={checked}
-				onChange={(e) => onChange(e.target.checked)}
-			/>
-			{label}
-		</label>
+		<input
+			type="checkbox"
+			aria-label={label}
+			checked={checked}
+			onChange={(e) => onChange(e.target.checked)}
+		/>
 	),
 }));
 // CodeMirror is irrelevant here; the toggle is what is under test.
@@ -32,9 +30,12 @@ jest.mock('../../../../src/components/editors/JSONEditor', () => ({
 jest.mock('../../../../src/api/history-local', () => ({
 	scrubHistoryHeaders: jest.fn(),
 }));
-jest.mock('../../../../src/stores/document-editor/unsaved-tabs-storage', () => ({
-	scrubUnsavedTabHeaders: jest.fn(),
-}));
+jest.mock(
+	'../../../../src/stores/document-editor/unsaved-tabs-storage',
+	() => ({
+		scrubUnsavedTabHeaders: jest.fn(),
+	})
+);
 
 const { __het } = global;
 
