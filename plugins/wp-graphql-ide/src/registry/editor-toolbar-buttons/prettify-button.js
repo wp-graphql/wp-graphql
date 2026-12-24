@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { select, dispatch } from '@wordpress/data';
+import { dispatch } from '@wordpress/data';
 import { PRETTIFY_LABEL } from '../../utils/shortcut-labels';
 
 export const prettifyButton = () => {
@@ -9,8 +9,7 @@ export const prettifyButton = () => {
 		shortcut: PRETTIFY_LABEL,
 		mutates: true,
 		onClick: () => {
-			const query = select('wpgraphql-ide/app').getQuery();
-			dispatch('wpgraphql-ide/app').prettifyQuery(query);
+			dispatch('wpgraphql-ide/app').prettifyDocument();
 		},
 	};
 };

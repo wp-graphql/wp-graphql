@@ -80,17 +80,28 @@ test.describe('Keyboard shortcuts', () => {
 		await typeQuery(page, '{posts{nodes{id title}}}');
 		await pressMod(page, 'Shift+P');
 
-		// `print()` formats on multiple lines with indentation. We don't
-		// pin the exact whitespace (that's a `graphql-js` concern) — we
-		// just require it stop being a single dense line.
-		const value = await readQuery(page);
-		expect(value.split('\n').length).toBeGreaterThan(1);
-		expect(value).toMatch(/posts/);
+		// Prettier formats on multiple lines with indentation. We don't
+		// pin the exact whitespace (that's a Prettier concern) — we just
+		// require it stop being a single dense line.
+		await expect
+			.poll(async () => (await readQuery(page)).split('\n').length)
+			.toBeGreaterThan(1);
+		expect(await readQuery(page)).toMatch(/posts/);
+	});
+
+	test('Mod+Shift+P keeps comments', async ({ page }) => {
+		await typeQuery(page, '{posts{nodes{id title}}} # latest posts');
+		await pressMod(page, 'Shift+P');
+
+		await expect
+			.poll(async () => (await readQuery(page)).split('\n').length)
+			.toBeGreaterThan(1);
+		expect(await readQuery(page)).toContain('# latest posts');
 	});
 
 	test('Mod+Shift+P is a no-op on unparseable input', async ({ page }) => {
-		// The store action wraps `print(parse())` in try/catch and passes
-		// the input through unchanged on parse failure (warns to console).
+		// The store action wraps the formatter in try/catch and passes the
+		// input through unchanged on parse failure (warns to console).
 		const broken = '{ posts { ';
 		await typeQuery(page, broken);
 		await pressMod(page, 'Shift+P');

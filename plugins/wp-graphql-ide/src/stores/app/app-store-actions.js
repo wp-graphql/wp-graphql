@@ -16,6 +16,7 @@ import {
 } from '../../api/documents';
 import { getPreferences, setPreference } from '../../api/preferences';
 import { computeOperationHash } from '../../utils/operation-hash';
+import { formatGraphQL, formatJson } from '../../utils/prettify';
 
 const VALID_SORT_MODES = ['manual', 'title_asc', 'modified_desc', 'status'];
 
@@ -64,25 +65,69 @@ const actions = {
 			schema,
 		};
 	},
-	prettifyQuery: (query) => {
-		let editedQuery = query;
-		try {
-			editedQuery = print(parse(editedQuery));
-		} catch (error) {
-			// Unparseable input — pass the original through unchanged so
-			// the user keeps what they typed and the editor's lint
-			// surfaces the real error.
-			console.warn(
-				'prettifyQuery: input is not parseable GraphQL',
-				error
-			);
-		}
+	/**
+	 * Format a query, comments included, and put it in the query editor.
+	 *
+	 * @param {string} query GraphQL source.
+	 */
+	prettifyQuery:
+		(query) =>
+		async ({ dispatch, select: sel }) => {
+			const before = sel.getQuery();
+			let editedQuery = query;
+			try {
+				editedQuery = await formatGraphQL(query);
+			} catch (error) {
+				// Unparseable input — pass the original through unchanged so
+				// the user keeps what they typed and the editor's lint
+				// surfaces the real error.
+				console.warn(
+					'prettifyQuery: input is not parseable GraphQL',
+					error
+				);
+			}
 
-		return {
-			type: 'SET_QUERY',
-			query: editedQuery,
-		};
-	},
+			// Formatting is async. If the editor changed in the meantime
+			// (more typing, another tab), keep what is there now.
+			if (sel.getQuery() !== before) {
+				return;
+			}
+			dispatch.setQuery(editedQuery);
+		},
+
+	/**
+	 * Format the query, variables and headers of the active document. A
+	 * pane that doesn't parse is left as it is.
+	 */
+	prettifyDocument:
+		() =>
+		async ({ dispatch, select: sel, registry }) => {
+			const documentEditor = 'wpgraphql-ide/document-editor';
+			const doc = registry.select(documentEditor).getActiveDocument();
+			// Published documents are read-only.
+			if (doc?.status === 'publish') {
+				return;
+			}
+
+			const variables = sel.getVariables() || '';
+			const headers = sel.getHeaders() || '';
+			const changes = {};
+			if (formatJson(variables) !== variables) {
+				changes.variables = formatJson(variables);
+				dispatch.setVariables(changes.variables);
+			}
+			if (formatJson(headers) !== headers) {
+				changes.headers = formatJson(headers);
+				dispatch.setHeaders(changes.headers);
+			}
+			// IDELayout autosaves the query whenever it changes. The other
+			// two are only saved from their editors' change handlers.
+			if (doc && Object.keys(changes).length > 0) {
+				registry.dispatch(documentEditor).saveDocument(doc.id, changes);
+			}
+
+			await dispatch.prettifyQuery(sel.getQuery() || '');
+		},
 	mergeQuery: (query) => {
 		const documentAst = parse(query);
 		const schema = select('wpgraphql-ide/app').schema();
