@@ -389,6 +389,78 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( [ 'createComment', 'updateComment' ], $mutation_names );
 	}
 
+	/**
+	 * Regression test for #4673: each comment mutation passes its own name to
+	 * graphql_comment_insert_post_args.
+	 */
+	public function testInsertPostArgsFilterReceivesTheMutationName() {
+		add_filter( 'duplicate_comment_id', '__return_false' );
+		add_filter( 'comment_flood_filter', '__return_false' );
+
+		$mutation_names = [];
+		add_filter(
+			'graphql_comment_insert_post_args',
+			static function ( $output_args, $input, $mutation_name ) use ( &$mutation_names ) {
+				$mutation_names[] = $mutation_name;
+
+				return $output_args;
+			},
+			10,
+			3
+		);
+
+		$post_id = $this->factory()->post->create(
+			[
+				'post_type'   => 'post',
+				'post_status' => 'publish',
+				'post_author' => $this->admin,
+			]
+		);
+
+		wp_set_current_user( $this->admin );
+
+		$create = $this->graphql(
+			[
+				'query'     => '
+				mutation createComment( $commentOn: Int!, $content: String! ) {
+					createComment( input: { commentOn: $commentOn, content: $content } ) {
+						comment {
+							databaseId
+						}
+					}
+				}
+				',
+				'variables' => [
+					'commentOn' => $post_id,
+					'content'   => 'Created comment',
+				],
+			]
+		);
+
+		$this->assertArrayNotHasKey( 'errors', $create );
+
+		$update = $this->graphql(
+			[
+				'query'     => '
+				mutation updateComment( $id: ID!, $content: String! ) {
+					updateComment( input: { id: $id, content: $content } ) {
+						success
+					}
+				}
+				',
+				'variables' => [
+					'id'      => $create['data']['createComment']['comment']['databaseId'],
+					'content' => 'Updated comment',
+				],
+			]
+		);
+
+		$this->assertArrayNotHasKey( 'errors', $update );
+		$this->assertTrue( $update['data']['updateComment']['success'] );
+
+		$this->assertSame( [ 'createComment', 'updateComment' ], $mutation_names );
+	}
+
 	public function testUpdateCommentWithStatus() {
 		$this->createComment( $post_id, $comment_id, $this->author, $this->subscriber );
 
