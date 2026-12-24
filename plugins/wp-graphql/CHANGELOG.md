@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.33.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql/v2.32.0...wp-graphql/v2.33.0) (2026-12-24)
+
+
+### New Features
+
+* **deps:** bump the npm-prod-minor-patch group with 4 updates ([#4853](https://github.com/wp-graphql/wp-graphql/issues/4853)) ([d95042c](https://github.com/wp-graphql/wp-graphql/commit/d95042c44ee0d7ec891b68d2114d627512e54a75))
+
+
+### Bug Fixes
+
+* purge Smart Cache responses for taxonomies registered as an interface or union ([#4868](https://github.com/wp-graphql/wp-graphql/issues/4868)) ([247a102](https://github.com/wp-graphql/wp-graphql/commit/247a1023502b0fc04de1e3c7d697d0c56a756f81))
+
+
+### Performance Improvements
+
+* cache empty interface lists in getInterfaces() ([#4871](https://github.com/wp-graphql/wp-graphql/issues/4871)) ([e1f4c1c](https://github.com/wp-graphql/wp-graphql/commit/e1f4c1c32925b6e9b358e180b89b90fd998814f0))
+
 ## [2.32.0](https://github.com/wp-graphql/wp-graphql/compare/wp-graphql/v2.31.0...wp-graphql/v2.32.0) (2026-12-18)
 
 

@@ -1,6 +1,6 @@
 {
   "plugin": "wp-graphql",
-  "generatedAt": "2026-12-18T19:23:35.857Z",
+  "generatedAt": "2026-12-24T03:50:42.696Z",
   "stats": {
     "totalHooks": 291,
     "actions": 64,
@@ -2248,7 +2248,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "QueryAnalyzer::set_list_types()",
       "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-      "line": 595,
+      "line": 599,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filters list type cache keys derived by QueryAnalyzer.",
@@ -2293,7 +2293,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-          "line": 595,
+          "line": 599,
           "symbol": "QueryAnalyzer::set_list_types()",
           "emitter": "apply_filters"
         }
@@ -2311,7 +2311,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "QueryAnalyzer::set_query_models()",
       "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-      "line": 800,
+      "line": 804,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filters query model cache keys derived by QueryAnalyzer.",
@@ -2356,7 +2356,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-          "line": 800,
+          "line": 804,
           "symbol": "QueryAnalyzer::set_query_models()",
           "emitter": "apply_filters"
         }
@@ -2374,7 +2374,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "QueryAnalyzer::set_query_types()",
       "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-      "line": 692,
+      "line": 696,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filters query type cache keys derived by QueryAnalyzer.",
@@ -2419,7 +2419,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-          "line": 692,
+          "line": 696,
           "symbol": "QueryAnalyzer::set_query_types()",
           "emitter": "apply_filters"
         }
@@ -9571,7 +9571,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "QueryAnalyzer::set_query_models()",
       "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-      "line": 717,
+      "line": 721,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filters model identifiers before QueryAnalyzer derives them from the AST.",
@@ -9611,7 +9611,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-          "line": 717,
+          "line": 721,
           "symbol": "QueryAnalyzer::set_query_models()",
           "emitter": "apply_filters"
         }
@@ -9629,7 +9629,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "QueryAnalyzer::set_query_types()",
       "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-      "line": 620,
+      "line": 624,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filters query types before QueryAnalyzer derives them from the AST.",
@@ -9669,7 +9669,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-          "line": 620,
+          "line": 624,
           "symbol": "QueryAnalyzer::set_query_types()",
           "emitter": "apply_filters"
         }
@@ -10691,7 +10691,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "QueryAnalyzer::get_headers()",
       "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-      "line": 1035,
+      "line": 1072,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filters GraphQL response headers after query analyzer headers are appended.",
@@ -10726,7 +10726,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-          "line": 1035,
+          "line": 1072,
           "symbol": "QueryAnalyzer::get_headers()",
           "emitter": "apply_filters"
         }
@@ -10792,7 +10792,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "QueryAnalyzer::get_graphql_keys()",
       "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-      "line": 992,
+      "line": 1029,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filters the assembled query analyzer keys before they are returned.",
@@ -10842,7 +10842,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-          "line": 992,
+          "line": 1029,
           "symbol": "QueryAnalyzer::get_graphql_keys()",
           "emitter": "apply_filters"
         }
@@ -10908,7 +10908,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "QueryAnalyzer::track_nodes()",
       "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-      "line": 888,
+      "line": 925,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filter the node ID before returning to the list of resolved nodes",
@@ -10948,7 +10948,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-          "line": 888,
+          "line": 925,
           "symbol": "QueryAnalyzer::track_nodes()",
           "emitter": "apply_filters"
         }
@@ -13744,7 +13744,7 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "QueryAnalyzer::show_query_analyzer_in_extensions()",
       "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-      "line": 1064,
+      "line": 1101,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
       "description": "Filters whether query analyzer details should be included in response extensions.",
@@ -13799,7 +13799,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Utils/QueryAnalyzer.php",
-          "line": 1064,
+          "line": 1101,
           "symbol": "QueryAnalyzer::show_query_analyzer_in_extensions()",
           "emitter": "apply_filters"
         }
@@ -14317,20 +14317,20 @@
       "emitter": "apply_filters",
       "enclosingSymbol": "WPInterfaceTrait::get_implemented_interfaces()",
       "file": "plugins/wp-graphql/src/Type/WPInterfaceTrait.php",
-      "line": 61,
+      "line": 67,
       "repositoryUrl": "https://github.com/wp-graphql/wp-graphql",
       "repositoryRef": "main",
-      "description": "Filters the interfaces applied to an object type",
+      "description": "Filters the interfaces an object type or interface type implements. Runs once for each type, when the type is built, and the result is kept for the rest of the request. Add callbacks on `graphql_register_types` or earlier: one added after a type is built doesn't change that type's interfaces.",
       "params": [
         {
           "type": "array<string|object|callable():\\GraphQL\\Type\\Definition\\InterfaceType>",
           "name": "$interfaces",
-          "description": "List of interfaces applied to the Object Type. Each entry may be an interface name, an InterfaceType instance, or a callable that returns one."
+          "description": "List of interfaces applied to the type. Each entry may be an interface name, an InterfaceType instance, or a callable that returns one."
         },
         {
           "type": "array<string,mixed>",
           "name": "$config",
-          "description": "The config for the Object Type"
+          "description": "The config for the type"
         },
         {
           "type": "mixed|\\WPGraphQL\\Type\\WPInterfaceType|\\WPGraphQL\\Type\\WPObjectType",
@@ -14357,7 +14357,7 @@
       "relatedReferences": [
         {
           "file": "plugins/wp-graphql/src/Type/WPInterfaceTrait.php",
-          "line": 61,
+          "line": 67,
           "symbol": "WPInterfaceTrait::get_implemented_interfaces()",
           "emitter": "apply_filters"
         }

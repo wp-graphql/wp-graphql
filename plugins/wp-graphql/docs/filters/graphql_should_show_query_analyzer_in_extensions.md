@@ -33,7 +33,7 @@ Filters whether query analyzer details should be included in response extensions
 
 ## Source
 
-- [`plugins/wp-graphql/src/Utils/QueryAnalyzer.php:1064`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Utils/QueryAnalyzer.php#L1064)
+- [`plugins/wp-graphql/src/Utils/QueryAnalyzer.php:1101`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Utils/QueryAnalyzer.php#L1101)
 
 ```php
 apply_filters( 'graphql_should_show_query_analyzer_in_extensions', $should, $response, $schema, $operation_name, $request, $variables );
@@ -41,4 +41,4 @@ apply_filters( 'graphql_should_show_query_analyzer_in_extensions', $should, $res
 
 ## Related
 
-- `QueryAnalyzer::show_query_analyzer_in_extensions()` in [`plugins/wp-graphql/src/Utils/QueryAnalyzer.php:1064`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Utils/QueryAnalyzer.php#L1064)
+- `QueryAnalyzer::show_query_analyzer_in_extensions()` in [`plugins/wp-graphql/src/Utils/QueryAnalyzer.php:1101`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Utils/QueryAnalyzer.php#L1101)
