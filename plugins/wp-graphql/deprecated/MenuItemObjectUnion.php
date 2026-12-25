@@ -18,8 +18,6 @@ class MenuItemObjectUnion {
 	/**
 	 * Registers the Type
 	 *
-	 * @param ?\WPGraphQL\Registry\TypeRegistry $type_registry
-	 *
 	 * @return void
 	 * @throws \Exception
 	 */

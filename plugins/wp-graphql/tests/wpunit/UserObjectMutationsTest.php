@@ -67,11 +67,6 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * This filters the capabilities so that our test user can create/edit/delete users in
 	 * multisite.
 	 *
-	 * @param $caps
-	 * @param $cap
-	 * @param $user_id
-	 * @param $args
-	 *
 	 * @return mixed
 	 */
 	function filter_multisite_edit_user_capabilities( $caps, $cap, $user_id, $args ) {

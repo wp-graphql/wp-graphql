@@ -6,10 +6,6 @@ class GroupFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		parent::setUp();
 	}
 
-	/**
-	 * @param array $acf_field
-	 * @param array $acf_field_group
-	 */
 	public function register_acf_field( array $acf_field = [], array $acf_field_group = [] ): string {
 
 		// set defaults on the acf field

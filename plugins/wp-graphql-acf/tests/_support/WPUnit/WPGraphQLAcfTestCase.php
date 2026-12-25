@@ -216,9 +216,6 @@ class WPGraphQLAcfTestCase extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		return uniqid( 'group_', true );
 	}
 
-	/**
-	 * @param string $key
-	 */
 	public function get_acf_clone_field_group_key( string $key = '' ): string {
 
 		if ( empty( $key ) ) {
@@ -277,8 +274,6 @@ class WPGraphQLAcfTestCase extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	/**
-	 * @param array $acf_field_group
-	 *
 	 * @return mixed|string|null
 	 */
 	public function register_acf_field_group( array $acf_field_group = [] ) {
