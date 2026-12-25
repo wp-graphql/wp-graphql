@@ -42,7 +42,7 @@ function register_rest_field(): void {
  *
  * @return array<string,mixed>
  */
-function rest_read( $object ): array {
+function rest_read( $object ): array { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.objectFound -- Renaming the parameter of this public function would break callers that pass it by name.
 	$post_id = isset( $object['id'] ) ? (int) $object['id'] : 0;
 	$values  = [];
 
