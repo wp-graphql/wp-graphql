@@ -213,6 +213,66 @@ function fieldPath(row) {
 	return `${type.textContent}.${field.textContent}`;
 }
 
+// Regression coverage for #4836.
+describe('DocsExplorerPanel — schema reference', () => {
+	beforeEach(() => {
+		__dep.schema = buildSchema(`
+			enum Status { LIVE OLD @deprecated(reason: "Use LIVE") }
+			scalar JSON
+			input Filter {
+				enabled: Boolean = false
+				label: String = ""
+				limit: Int = 0
+				options: JSON = { sort: "asc" }
+			}
+			type Orphan { id: ID }
+			type Query {
+				posts(status: Status = LIVE, filter: Filter, tag: String = null): String
+				legacy: String @deprecated(reason: "Use &quot;posts&quot;")
+			}
+		`);
+		__dep.docsNavTarget = null;
+		render(<DocsExplorerPanel />);
+	});
+
+	it('links even unreachable types without exposing introspection types', () => {
+		const types = section('All Types');
+		expect(types.queryByText('__Schema')).not.toBeInTheDocument();
+		fireEvent.click(types.getByRole('button', { name: 'Orphan, Object' }));
+		expect(section('Fields').getByText('id')).toBeVisible();
+	});
+
+	it('keeps deprecated fields searchable and separate from current fields', () => {
+		searchSchema('legacy');
+		fireEvent.click(within(searchGroup('Fields')).getByRole('button'));
+		expect(section('Fields').queryByText('legacy')).toBeNull();
+		const deprecated = section('Deprecated Fields');
+		expect(deprecated.getByText('legacy')).toBeVisible();
+		expect(deprecated.getByText('Use "posts"')).toBeVisible();
+	});
+
+	it('lists deprecated enum values with their reasons', () => {
+		openType('Status');
+		expect(section('Values').queryByText('OLD')).toBeNull();
+		const deprecated = section('Deprecated Values');
+		expect(deprecated.getByText('OLD')).toBeVisible();
+		expect(deprecated.getByText('Use LIVE')).toBeVisible();
+	});
+
+	it('prints GraphQL defaults including explicit null and falsy inputs', () => {
+		openType('Query');
+		fireEvent.click(screen.getByRole('button', { name: /3 arguments/ }));
+		expect(screen.getByText('= LIVE')).toBeVisible();
+		expect(screen.getByText('= null')).toBeVisible();
+		expect(screen.getAllByText(/^= /)).toHaveLength(2);
+		fireEvent.click(screen.getByRole('button', { name: 'Filter' }));
+		expect(screen.getByText('= false')).toBeVisible();
+		expect(screen.getByText('= ""')).toBeVisible();
+		expect(screen.getByText('= 0')).toBeVisible();
+		expect(screen.getByText('options')).toBeVisible();
+	});
+});
+
 describe('DocsExplorerPanel — search ranking', () => {
 	beforeEach(() => {
 		__dep.schema = buildSchema(SEARCH_SDL);

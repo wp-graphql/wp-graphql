@@ -10,6 +10,8 @@ import {
 } from '@wordpress/icons';
 import { useDispatch, useSelect } from '@wordpress/data';
 import {
+	astFromValue,
+	print,
 	isObjectType,
 	isInputObjectType,
 	isEnumType,
@@ -304,7 +306,8 @@ export function DocsExplorerPanel() {
 					className="wpgraphql-ide-docs-search"
 				/>
 			</div>
-			<div className="wpgraphql-ide-docs-body">
+			{/* Don't carry a long type list's scroll offset into a type page. */}
+			<div className="wpgraphql-ide-docs-body" key={current?.name}>
 				{renderBody({
 					trimmed,
 					typeMatches,
@@ -485,24 +488,23 @@ function BackButton({ onClick }) {
 }
 
 /**
- * Root schema view — shows the Query / Mutation / Subscription entry
- * points. The schema-wide search input now lives at the panel level
- * (see `DocsExplorerPanel`), so this view is just the entry points.
+ * Root schema view — operation entry points followed by the other schema types.
  *
  * @param {Object}   props
  * @param {Object}   props.schema       GraphQL schema.
- * @param {Function} props.onSelectType Called with a type object when an entry point is clicked.
+ * @param {Function} props.onSelectType Called with the selected type.
  */
 function RootView({ schema, onSelectType }) {
 	const queryType = schema.getQueryType();
 	const mutationType = schema.getMutationType();
 	const subscriptionType = schema.getSubscriptionType();
+	const roots = [queryType, mutationType, subscriptionType];
+	const types = Object.values(schema.getTypeMap())
+		.filter((type) => !type.name.startsWith('__') && !roots.includes(type))
+		.sort((a, b) => a.name.localeCompare(b.name));
 
 	return (
 		<div className="wpgraphql-ide-docs-section">
-			{/* A plain heading, not a `DocsSection`: the root view has no
-				sticky type header to offset against, and its single group
-				of entry points has nothing worth collapsing. */}
 			<div className="wpgraphql-ide-docs-root-title">
 				{__('Root Types', 'wpgraphql-ide')}
 			</div>
@@ -527,6 +529,17 @@ function RootView({ schema, onSelectType }) {
 					onClick={() => onSelectType(subscriptionType)}
 				/>
 			)}
+			<div className="wpgraphql-ide-docs-root-title">
+				{__('All Types', 'wpgraphql-ide')}
+			</div>
+			{types.map((type) => (
+				<TypeLink
+					key={type.name}
+					type={type}
+					kind={getTypeKind(type)}
+					onClick={() => onSelectType(type)}
+				/>
+			))}
 		</div>
 	);
 }
@@ -673,11 +686,21 @@ function TypeView({ type, schema, focusField, onSelectType, onBack }) {
 			{(isObjectType(type) ||
 				isInputObjectType(type) ||
 				isInterfaceType(type)) && (
-				<FieldsList
-					fields={Object.values(type.getFields())}
+				<MemberSections
+					members={Object.values(type.getFields())}
+					title={__('Fields', 'wpgraphql-ide')}
+					deprecatedTitle={__('Deprecated Fields', 'wpgraphql-ide')}
 					focusField={focusField}
-					onSelectType={onSelectType}
-				/>
+				>
+					{(field) => (
+						<FieldItem
+							key={field.name}
+							field={field}
+							isFocused={focusField === field.name}
+							onSelectType={onSelectType}
+						/>
+					)}
+				</MemberSections>
 			)}
 
 			{implementations.length > 0 && (
@@ -697,11 +720,12 @@ function TypeView({ type, schema, focusField, onSelectType, onBack }) {
 			)}
 
 			{isEnumType(type) && (
-				<DocsSection
+				<MemberSections
 					title={__('Values', 'wpgraphql-ide')}
-					count={type.getValues().length}
+					members={type.getValues()}
+					deprecatedTitle={__('Deprecated Values', 'wpgraphql-ide')}
 				>
-					{type.getValues().map((val) => (
+					{(val) => (
 						<div
 							key={val.name}
 							className="wpgraphql-ide-docs-enum-value"
@@ -712,9 +736,10 @@ function TypeView({ type, schema, focusField, onSelectType, onBack }) {
 									{decodeEntities(val.description)}
 								</span>
 							)}
+							<DeprecationReason member={val} />
 						</div>
-					))}
-				</DocsSection>
+					)}
+				</MemberSections>
 			)}
 
 			{isUnionType(type) && (
@@ -736,34 +761,85 @@ function TypeView({ type, schema, focusField, onSelectType, onBack }) {
 }
 
 /**
- * Renders a list of fields with their types and arguments.
+ * Group fields or enum values, keeping each section independently collapsible.
  *
- * @param {Object}      props
- * @param {Array}       props.fields       Array of GraphQL field objects.
- * @param {string|null} props.focusField   Optional field name to scroll to / highlight.
- * @param {Function}    props.onSelectType Callback when a type is clicked.
+ * @param {Object}                              props
+ * @param {Array}                               props.members         Fields or enum values.
+ * @param {string}                              props.title           Current members heading.
+ * @param {string}                              props.deprecatedTitle Deprecated members heading.
+ * @param {string|null}                         [props.focusField]    Field to reveal.
+ * @param {(member: Object) => React.ReactNode} props.children        Renders one member.
  */
-function FieldsList({ fields, focusField, onSelectType }) {
-	return (
-		<DocsSection
-			title={__('Fields', 'wpgraphql-ide')}
-			count={fields.length}
-			// The field name itself, not a boolean: `TypeView` is keyed by
-			// type, so moving between two fields of the same type doesn't
-			// remount it, and a boolean would stay `true` across the move
-			// and never re-trigger the re-open.
-			forceOpen={focusField}
-		>
-			{fields.map((field) => (
-				<FieldItem
-					key={field.name}
-					field={field}
-					isFocused={focusField === field.name}
-					onSelectType={onSelectType}
-				/>
-			))}
-		</DocsSection>
+function MemberSections({
+	members,
+	title,
+	deprecatedTitle,
+	focusField,
+	children,
+}) {
+	const current = [];
+	const deprecated = [];
+	let focusedGroup;
+	for (const member of members) {
+		const group =
+			typeof member.deprecationReason === 'string' ? deprecated : current;
+		group.push(member);
+		if (member.name === focusField) {
+			focusedGroup = group;
+		}
+	}
+	return [current, deprecated].map((group) =>
+		group.length ? (
+			<DocsSection
+				key={group === current ? 'current' : 'deprecated'}
+				title={group === current ? title : deprecatedTitle}
+				count={group.length}
+				forceOpen={group === focusedGroup && focusField}
+			>
+				{group.map(children)}
+			</DocsSection>
+		) : null
 	);
+}
+
+/**
+ * Show schema-provided guidance separately from the description.
+ *
+ * @param {Object} props
+ * @param {Object} props.member Field or enum value.
+ */
+function DeprecationReason({ member }) {
+	return member.deprecationReason ? (
+		<div className="wpgraphql-ide-docs-field-desc">
+			{decodeEntities(member.deprecationReason)}
+		</div>
+	) : null;
+}
+
+/**
+ * Print a default in GraphQL syntax, distinguishing explicit null from absence.
+ *
+ * @param {Object} props
+ * @param {Object} props.input Argument or field definition.
+ */
+function DefaultValue({ input }) {
+	if (input.defaultValue === undefined) {
+		return null;
+	}
+	let value;
+	try {
+		value = astFromValue(input.defaultValue, input.type);
+	} catch (error) {
+		// Object-valued custom scalars have no client-side scalar serializer.
+		// Keep the rest of the type readable when GraphQL can't print one.
+		if (error instanceof TypeError) {
+			return null;
+		}
+		throw error;
+	}
+	return value ? (
+		<code className="wpgraphql-ide-docs-default">= {print(value)}</code>
+	) : null;
 }
 
 /**
@@ -813,7 +889,9 @@ function FieldItem({ field, isFocused, onSelectType }) {
 				>
 					{formatType(field.type)}
 				</button>
+				<DefaultValue input={field} />
 			</div>
+			<DeprecationReason member={field} />
 			{field.description && (
 				<div className="wpgraphql-ide-docs-field-desc">
 					{decodeEntities(field.description)}
@@ -859,6 +937,7 @@ function FieldItem({ field, isFocused, onSelectType }) {
 							>
 								{formatType(arg.type)}
 							</button>
+							<DefaultValue input={arg} />
 						</div>
 					))}
 				</div>
