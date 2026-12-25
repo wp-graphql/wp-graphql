@@ -12,9 +12,6 @@ class TextFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 	 */
 	public $post_id;
 
-	/**
-	 * @return void
-	 */
 	public function setUp(): void {
 		parent::setUp();
 		$this->clearSchema();
@@ -33,17 +30,12 @@ class TextFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		parent::tearDown();
 	}
 
-	/**
-	 * @return string
-	 */
 	public function get_field_type():string {
 		return 'text';
 	}
 
 	/**
 	 * The "text" field is expected to be a "String" in the Schema
-	 *
-	 * @return string|null
 	 */
 	public function get_expected_field_resolve_type(): ?string {
 		return 'String';

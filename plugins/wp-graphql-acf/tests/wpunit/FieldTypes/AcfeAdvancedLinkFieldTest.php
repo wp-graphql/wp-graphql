@@ -2,17 +2,11 @@
 
 class AcfeAdvancedLinkFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTestCase {
 
-	/**
-	 * @return void
-	 */
 	public function setUp(): void {
 		parent::setUp();
 	}
 
 
-	/**
-	 * @return void
-	 */
 	public function tearDown(): void {
 		parent::tearDown();
 	}
@@ -66,9 +60,6 @@ class AcfeAdvancedLinkFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTes
 		];
 	}
 
-	/**
-	 * @return string
-	 */
 	public function get_acf_clone_fragment():string {
 		return '
 			fragment AcfTestGroupFragment on AcfTestGroup {
@@ -94,9 +85,6 @@ class AcfeAdvancedLinkFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTes
 		';
 	}
 
-	/**
-	 * @return array
-	 */
 	public function get_clone_value_to_save(): array {
 		return [
 			'type'   => 'url',
@@ -106,9 +94,6 @@ class AcfeAdvancedLinkFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTes
 		];
 	}
 
-	/**
-	 * @return array
-	 */
 	public function get_expected_clone_value(): array {
 		return [
 			"__typename"            => "ACFE_AdvancedLink_Url",

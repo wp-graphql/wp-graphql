@@ -48,8 +48,6 @@ abstract class AcfFieldCest {
 	 * Do they validate as expected?
 	 *
 	 * @param \FunctionalTester $I
-	 *
-	 * @return void
 	 */
 	public function _before( FunctionalTester $I ): void {
 		// Import the JSON file to test (only once per test class)
@@ -251,9 +249,6 @@ abstract class AcfFieldCest {
 	 */
 	protected static $cleanup_done = [];
 
-	/**
-	 * @return void
-	 */
 	public function _after( FunctionalTester $I ): void {
 		// Delete imported field group (only once per test class, at the end)
 		// Skip cleanup if already done for this class
@@ -291,8 +286,6 @@ abstract class AcfFieldCest {
 
 	/**
 	 * Get the field type the Cest is testing
-	 *
-	 * @return string
 	 */
 	abstract public function _getAcfFieldType(): string;
 
@@ -315,8 +308,6 @@ abstract class AcfFieldCest {
 
 	/**
 	 * Define a JSON file to import for the Cest
-	 *
-	 * @return string
 	 */
 	public function _getJsonToImport(): string {
 		return 'acf-export-2023-01-26.json';
@@ -362,8 +353,6 @@ abstract class AcfFieldCest {
 
 	/**
 	 * This is the field key we're testing against.
-	 *
-	 * @return string
 	 */
 	public function _getTestFieldKey(): string {
 		return 'field_63d2bb765f5af';
@@ -371,8 +360,6 @@ abstract class AcfFieldCest {
 
 	/**
 	 * @param \FunctionalTester $I
-	 *
-	 * @return void
 	 */
 	public function seeShowInGraphqlField( FunctionalTester $I ): void {
 		// Verify that we see the "Show in GraphQL" field.
@@ -395,8 +382,6 @@ abstract class AcfFieldCest {
 
 	/**
 	 * @param \FunctionalTester $I
-	 *
-	 * @return void
 	 */
 	public function testSavingShowInGraphqlField( FunctionalTester $I ): void {
 
@@ -440,8 +425,6 @@ abstract class AcfFieldCest {
 
 	/**
 	 * @param \FunctionalTester $I
-	 *
-	 * @return void
 	 */
 	public function seeGraphqlDescriptionField( FunctionalTester  $I ): void {
 
@@ -477,8 +460,6 @@ abstract class AcfFieldCest {
 
 	/**
 	 * @param \FunctionalTester $I
-	 *
-	 * @return void
 	 */
 	public function seeGraphqlFieldNameField( FunctionalTester  $I ): void {
 

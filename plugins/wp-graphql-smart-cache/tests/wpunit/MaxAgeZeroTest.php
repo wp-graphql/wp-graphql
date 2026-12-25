@@ -46,8 +46,6 @@ class MaxAgeZeroTest extends \Codeception\TestCase\WPTestCase {
 	 * Save a persisted query and return its post id.
 	 *
 	 * @param string $alias The alias / query id to save the document under.
-	 *
-	 * @return int
 	 */
 	private function save_document( string $alias ): int {
 		$document = new Document();

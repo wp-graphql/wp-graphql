@@ -2,17 +2,11 @@
 
 class RepeaterFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 
-	/**
-	 * @return void
-	 */
 	public function setUp(): void {
 		parent::setUp();
 	}
 
 
-	/**
-	 * @return void
-	 */
 	public function tearDown(): void {
 		parent::tearDown();
 	}
@@ -24,8 +18,6 @@ class RepeaterFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 	/**
 	 * @param array $acf_field
 	 * @param array $acf_field_group
-	 *
-	 * @return string
 	 */
 	public function register_acf_field( array $acf_field = [], array $acf_field_group = [] ): string {
 
