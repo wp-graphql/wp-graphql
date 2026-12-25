@@ -58,5 +58,4 @@ class WpCache {
 	public function delete( $key ) {
 		return wp_cache_delete( $key, $this->group_name );
 	}
-
 }

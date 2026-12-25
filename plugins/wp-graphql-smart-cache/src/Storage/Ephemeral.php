@@ -67,5 +67,4 @@ class Ephemeral {
 		unset( $this->data[ $key ] );
 		return $ret;
 	}
-
 }

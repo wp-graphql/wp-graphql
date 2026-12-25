@@ -107,5 +107,4 @@ class AllowDenyQueryDocument extends ValidationRule {
 	public static function notFoundDocumentMessage() {
 		return __( 'Not Found. Only pre-defined queries are allowed.', 'wpgraphql-smart-cache' );
 	}
-
 }
