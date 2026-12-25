@@ -183,7 +183,7 @@ class ConnectionInvalidIdFilterTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 	}
 
 	public function testCommentInOrderWithRejectedIdReturnsNothing(): void {
-		$response = $this->graphql( [ 'query' => '{ comments( where: { commentIn: ["garbage"], orderby: [ { field: COMMENT_IN, order: ASC } ] } ) { nodes { id } } }' ] );
+		$response = $this->graphql( [ 'query' => '{ comments( where: { commentIn: ["garbage"], orderby: COMMENT_IN } ) { nodes { id } } }' ] );
 		$this->assertArrayNotHasKey( 'errors', $response );
 		$this->assertSame( [], $response['data']['comments']['nodes'] );
 	}
