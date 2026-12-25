@@ -10,8 +10,6 @@ namespace WPGraphQL\Connection;
 class TermObjects extends \WPGraphQL\Type\Connection\TermObjects {
 	/**
 	 * Message that this class will be removed in 3.0.0.
-	 *
-	 * @param string $function_name
 	 */
 	private static function doing_it_wrong( string $function_name ): void {
 		_doing_it_wrong(

@@ -43,8 +43,6 @@ class NestedConnectionFieldsTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAc
 
 	/**
 	 * @param string $fragment The selection of fields on the AcfTestGroup type
-	 *
-	 * @return array
 	 */
 	protected function query_post( string $fragment ): array {
 		return $this->graphql(

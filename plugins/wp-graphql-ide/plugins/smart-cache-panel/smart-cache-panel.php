@@ -22,8 +22,6 @@ define( 'WPGRAPHQL_IDE_SMART_CACHE_PANEL_URL', plugin_dir_url( __FILE__ ) );
 
 /**
  * Enqueues the script for the Smart Cache Panel.
- *
- * @return void
  */
 function enqueue_assets(): void {
 	$asset_file = null;
@@ -64,8 +62,6 @@ add_action( 'wpgraphql_ide_enqueue_script', __NAMESPACE__ . '\enqueue_assets' );
  * Runs at priority 11 so smart-cache (priority 10) has already populated
  * `graphqlObjectCache`. Hooked off `do_graphql_request` to register the
  * filter only inside a GraphQL request lifecycle.
- *
- * @return void
  */
 function register_diagnostics_filter(): void {
 	add_filter(

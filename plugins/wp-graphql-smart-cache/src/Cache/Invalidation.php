@@ -36,7 +36,6 @@ class Invalidation {
 	/**
 	 * Instantiate the Cache Invalidation class
 	 *
-	 * @param Collection $collection
 	 * @return void
 	 */
 	public function __construct( Collection $collection ) {
@@ -804,7 +803,6 @@ class Invalidation {
 	 *
 	 * @param int $menu_id ID of the menu
 	 *
-	 * @return bool
 	 * @throws Exception
 	 */
 	public function is_menu_public( int $menu_id ): bool {
@@ -856,7 +854,6 @@ class Invalidation {
 	 *
 	 * @param int $menu_id The ID of the menu being updated
 	 *
-	 * @return void
 	 * @throws Exception
 	 */
 	public function on_update_nav_menu_cb( int $menu_id ): void {
@@ -929,7 +926,6 @@ class Invalidation {
 	 * @param int    $tt_id     The Term Taxonomy ID of the term
 	 * @param string $taxonomy  The name of the taxonomy the term belongs to
 	 *
-	 * @return void
 	 * @throws Exception
 	 */
 	public function on_menu_item_added_to_menu_cb( int $object_id, int $tt_id, string $taxonomy ): void {
@@ -956,7 +952,6 @@ class Invalidation {
 	 * @param int   $menu_item_db_id ID of the updated menu item.
 	 * @param array $args            An array of arguments used to update a menu item.
 	 *
-	 * @return void
 	 * @throws Exception
 	 */
 	public function on_menu_item_updated_cb( int $menu_id, int $menu_item_db_id, array $args ): void {
@@ -977,8 +972,6 @@ class Invalidation {
 	 *
 	 * @param int     $post_id The ID of the post being deleted
 	 * @param WP_Post $post The Post object that is being deleted
-	 *
-	 * @return void
 	 */
 	public function on_menu_item_deleted_cb( int $post_id, WP_Post $post ): void {
 
@@ -1301,8 +1294,6 @@ class Invalidation {
 
 	/**
 	 * The class that provides core's normalized settings map.
-	 *
-	 * @return string
 	 */
 	protected function get_settings_map_source(): string {
 		return \WPGraphQL\Data\DataSource::class;
@@ -1315,8 +1306,6 @@ class Invalidation {
 	 * optional; earlier releases require it.
 	 *
 	 * @param string $source Fully qualified class name.
-	 *
-	 * @return bool
 	 */
 	public static function can_read_settings_map_without_schema( string $source ): bool {
 		if ( ! class_exists( $source ) || ! method_exists( $source, 'get_allowed_settings_by_group' ) ) {

@@ -515,8 +515,6 @@ class Document {
 	 * its ID afterwards, which means the write path is reachable by whoever can
 	 * reach the endpoint. That is how the protocol is meant to work, and it stays
 	 * the default, but a site can narrow it.
-	 *
-	 * @return bool
 	 */
 	public static function can_auto_persist_document(): bool {
 		$mode = function_exists( 'get_graphql_setting' )

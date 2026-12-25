@@ -143,8 +143,6 @@ class GraphqlCapabilityTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 	 * @param \WP_User|null $user      The user to execute the query as. Null for an anonymous request.
 	 * @param string        $query     The query.
 	 * @param array         $variables The variables.
-	 *
-	 * @return array
 	 */
 	protected function query_as( ?\WP_User $user, string $query, array $variables = [] ): array {
 		remove_all_actions( 'graphql_get_debug_log' );
@@ -176,8 +174,6 @@ class GraphqlCapabilityTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 	 * The RESTRICTED_FIELD debug entries in a response.
 	 *
 	 * @param array $response The GraphQL response.
-	 *
-	 * @return array
 	 */
 	protected function restricted_debug_entries( array $response ): array {
 		$debug = $response['extensions']['debug'] ?? [];
@@ -873,8 +869,6 @@ class GraphqlCapabilityTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 
 	/**
 	 * A field group on posts with a top-level text field and a group field with two sub-fields.
-	 *
-	 * @return array
 	 */
 	protected function nested_field_group_config(): array {
 		return [

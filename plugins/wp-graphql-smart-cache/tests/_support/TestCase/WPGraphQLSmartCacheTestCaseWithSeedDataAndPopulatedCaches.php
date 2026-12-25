@@ -532,8 +532,6 @@ class WPGraphQLSmartCacheTestCaseWithSeedDataAndPopulatedCaches extends WPGraphQ
 
 	/**
 	 * @param string $query_name The name of the query to get
-	 *
-	 * @return string|null
 	 */
 	public function getQuery( string $query_name ): ?string {
 		$queries = $this->getQueries();

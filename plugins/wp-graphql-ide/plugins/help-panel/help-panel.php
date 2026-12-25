@@ -15,8 +15,6 @@ define( 'WPGRAPHQL_IDE_HELP_PANEL_URL', plugin_dir_url( __FILE__ ) );
 
 /**
  * Enqueues the scripts and styles for the Query Composer panel.
- *
- * @return void
  */
 function enqueue_assets(): void {
 	$asset_file = null;

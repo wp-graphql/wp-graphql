@@ -278,8 +278,6 @@ class SettingsCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedD
 	 * An Invalidation instance that reads the settings map from the given class.
 	 *
 	 * @param string $source Fully qualified class name.
-	 *
-	 * @return Invalidation
 	 */
 	private function invalidation_with_settings_source( string $source ): Invalidation {
 		return new class( $this->collection, $source ) extends Invalidation {

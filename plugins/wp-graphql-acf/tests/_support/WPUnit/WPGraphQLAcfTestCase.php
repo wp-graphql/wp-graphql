@@ -97,9 +97,6 @@ class WPGraphQLAcfTestCase extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 */
 	public $fileId;
 
-	/**
-	 * @return void
-	 */
 	public function setUp(): void {
 
 		// ACF adds the filters that serve block field values when its local meta class is first
@@ -219,10 +216,6 @@ class WPGraphQLAcfTestCase extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		return uniqid( 'group_', true );
 	}
 
-	/**
-	 * @param string $key
-	 * @return string
-	 */
 	public function get_acf_clone_field_group_key( string $key = '' ): string {
 
 		if ( empty( $key ) ) {
@@ -232,9 +225,6 @@ class WPGraphQLAcfTestCase extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		return uniqid( 'group_clone_' . $key , false );
 	}
 
-	/**
-	 * @return void
-	 */
 	public function tearDown(): void {
 
 		// delete terms
@@ -268,9 +258,6 @@ class WPGraphQLAcfTestCase extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 	}
 
-	/**
-	 * @return void
-	 */
 	public function remove_acf_field_groups(): void {
 
 		// @phpstan-ignore-next-line
@@ -287,8 +274,6 @@ class WPGraphQLAcfTestCase extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	/**
-	 * @param array $acf_field_group
-	 *
 	 * @return mixed|string|null
 	 */
 	public function register_acf_field_group( array $acf_field_group = [] ) {
@@ -330,8 +315,6 @@ class WPGraphQLAcfTestCase extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @param array $acf_field Config array to override the defaults
 	 * @param array $acf_field_group Config array to override the defaults of the field group the field will be registered to
-	 *
-	 * @return string
 	 */
 	public function register_acf_field( array $acf_field = [], array $acf_field_group = [] ): string {
 		$field_group_key = $this->register_acf_field_group( $acf_field_group );
@@ -375,8 +358,6 @@ class WPGraphQLAcfTestCase extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @param array $acf_field Config array to override the defaults
 	 * @param array $acf_field_group Config array to override the defaults of the field group the field will be registered to
-	 *
-	 * @return string
 	 */
 	public function register_cloned_acf_field( array $acf_field = [], array $acf_field_group = [] ): string {
 

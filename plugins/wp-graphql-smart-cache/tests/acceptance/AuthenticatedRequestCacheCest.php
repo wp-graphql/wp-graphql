@@ -44,7 +44,6 @@ class AuthenticatedRequestCacheCest {
 	 *
 	 * Note: The user must be logged in before calling this method.
 	 *
-	 * @param AcceptanceTester $I
 	 * @return string The nonce value
 	 */
 	private function getValidNonce( AcceptanceTester $I ): string {

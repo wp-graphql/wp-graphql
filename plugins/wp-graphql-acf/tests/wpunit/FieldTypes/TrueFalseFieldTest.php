@@ -3,17 +3,11 @@
 class TrueFalseFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 
 
-	/**
-	 * @return void
-	 */
 	public function setUp(): void {
 		parent::setUp();
 	}
 
 
-	/**
-	 * @return void
-	 */
 	public function tearDown(): void {
 		parent::tearDown();
 	}
