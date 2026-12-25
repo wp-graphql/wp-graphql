@@ -85,4 +85,46 @@ test.describe('Query Composer "Extract to fragment"', () => {
 			);
 		await expect(row).toBeFocused();
 	});
+
+	// Typing leaves the editor cursor at the end of the query, which is where
+	// the new fragment lands.
+	test('keeps focus on the row after a longer query is typed', async ({
+		page,
+	}) => {
+		await typeQuery(
+			page,
+			'query MyQuery { posts { nodes { id title date slug author { node { id name slug } } } } }'
+		);
+		const row = composerPanel(page).locator(
+			'[data-field-path="query:MyQuery|posts|nodes"]'
+		);
+		await extractButton(page, 'nodes').click();
+
+		await expect
+			.poll(() => queryOnOneLine(page))
+			.toContain('...PostFields');
+		await expect(row).toBeFocused();
+		await page.keyboard.press('Tab');
+		await expect(row).toBeVisible();
+	});
+
+	test('moves the fields of an inline fragment', async ({ page }) => {
+		await typeQuery(
+			page,
+			'query MyQuery { contentNodes { nodes { id ... on Post { title date slug } } } }'
+		);
+		await extractButton(page, 'Post').click();
+
+		await expect
+			.poll(() => queryOnOneLine(page))
+			.toBe(
+				'query MyQuery { contentNodes { nodes { id ... on Post { ...PostFields } } } } fragment PostFields on Post { title date slug }'
+			);
+		await expect(extractButton(page, 'Post')).toHaveCount(0);
+		await expect(
+			composerPanel(page).locator(
+				'.graphiql-explorer-Post > [role="button"]'
+			)
+		).toBeFocused();
+	});
 });

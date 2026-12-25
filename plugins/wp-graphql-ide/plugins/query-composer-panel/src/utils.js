@@ -10,7 +10,6 @@ import {
 	parse,
 	visit,
 } from 'graphql';
-import { parseFragmentName } from '../../../src/api/external-fragments';
 
 export const defaultColors = {
 	keyword: '#B11A04',
@@ -33,8 +32,7 @@ export function capitalize(string) {
 /**
  * Names of the fragments the server provides through the
  * `wpgraphql_ide_external_fragments` filter, which the IDE adds to a query
- * that spreads them. Entries that aren't a fragment definition are skipped,
- * as they are when a query runs.
+ * that spreads them. Entries that don't parse are skipped.
  *
  * @since x-release-please-version
  *
@@ -42,9 +40,15 @@ export function capitalize(string) {
  */
 export function externalFragmentNames() {
 	const fragments = window.WPGRAPHQL_IDE_DATA?.context?.externalFragments;
-	return (Array.isArray(fragments) ? fragments : [])
-		.map(parseFragmentName)
-		.filter(Boolean);
+	return (Array.isArray(fragments) ? fragments : []).flatMap((sdl) => {
+		try {
+			return parse(sdl)
+				.definitions.filter(({ kind }) => kind === 'FragmentDefinition')
+				.map(({ name }) => name.value);
+		} catch {
+			return [];
+		}
+	});
 }
 
 /**

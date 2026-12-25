@@ -1,6 +1,5 @@
 import React from 'react';
-import { __, sprintf } from '@wordpress/i18n';
-import { defaultArgs, uniqueFragmentName, unwrapOutputType } from '../utils';
+import { defaultArgs, unwrapOutputType } from '../utils';
 import {
 	getNamedType,
 	isCompositeType,
@@ -13,6 +12,7 @@ import ArgView from './ArgView';
 import FragmentView from './FragmentView';
 import AbstractView from './AbstractView';
 import ArgHoverTooltip from './ArgHoverTooltip';
+import ExtractFragmentButton from './ExtractFragmentButton';
 
 class FieldView extends React.PureComponent {
 	_rowRef = React.createRef();
@@ -167,65 +167,6 @@ class FieldView extends React.PureComponent {
 		);
 	};
 
-	// Move this field's selection into a new fragment and spread it in place.
-	// Both changes go into one commit, so the document is never left with a
-	// spread that has no definition.
-	_extractFragment = () => {
-		const selection = this._getSelection();
-		const typeName = unwrapOutputType(this.props.field.type).name;
-
-		const typeNameNode = { kind: 'Name', value: typeName };
-
-		// Unmodified: only read, to find a name that isn't used yet.
-		const currentDocument = this.props.modifySelections(
-			this.props.selections,
-			{ commit: false }
-		);
-		const fragmentNameNode = {
-			kind: 'Name',
-			value: uniqueFragmentName(`${typeName}Fields`, currentDocument),
-		};
-
-		const nextDocument = this.props.modifySelections(
-			this.props.selections.map((s) =>
-				s === selection
-					? {
-							...s,
-							selectionSet: {
-								kind: 'SelectionSet',
-								selections: [
-									{
-										kind: 'FragmentSpread',
-										name: fragmentNameNode,
-										directives: [],
-									},
-								],
-							},
-						}
-					: s
-			),
-			{ commit: false }
-		);
-
-		// The button goes away once its selection is extracted, so hand focus
-		// to the row rather than letting it fall back to the page.
-		this._rowRef.current?.focus();
-
-		this.props.onCommit({
-			...nextDocument,
-			definitions: [
-				...nextDocument.definitions,
-				{
-					kind: 'FragmentDefinition',
-					name: fragmentNameNode,
-					typeCondition: { kind: 'NamedType', name: typeNameNode },
-					directives: [],
-					selectionSet: selection.selectionSet,
-				},
-			],
-		});
-	};
-
 	render() {
 		const { field, schema, getDefaultFieldNames } = this.props;
 		const selection = this._getSelection();
@@ -250,13 +191,6 @@ class FieldView extends React.PureComponent {
 				? this.props.availableFragments &&
 					this.props.availableFragments[type.name]
 				: null;
-
-		// There is nothing to extract once the selection is only fragments.
-		const canExtractFragment =
-			isCompositeType(type) &&
-			!!selection?.selectionSet?.selections.some(
-				(subSelection) => subSelection.kind !== 'FragmentSpread'
-			);
 
 		const node = (
 			<div className={className}>
@@ -300,23 +234,16 @@ class FieldView extends React.PureComponent {
 						</span>
 					</span>
 				</ArgHoverTooltip>
-				{canExtractFragment ? (
-					<button
-						type="button"
-						className="graphiql-explorer-extract"
-						title={__(
-							'Move the fields selected here into a new fragment, and use that fragment in their place',
-							'wpgraphql-ide'
-						)}
-						aria-label={sprintf(
-							/* translators: %s: name of the field whose selected fields are moved into a fragment. */
-							__('Extract to fragment: %s', 'wpgraphql-ide'),
-							field.name
-						)}
-						onClick={this._extractFragment}
-					>
-						{__('Extract to fragment', 'wpgraphql-ide')}
-					</button>
+				{isCompositeType(type) ? (
+					<ExtractFragmentButton
+						label={field.name}
+						typeName={type.name}
+						selection={selection}
+						selections={this.props.selections}
+						modifySelections={this.props.modifySelections}
+						onCommit={this.props.onCommit}
+						rowRef={this._rowRef}
+					/>
 				) : null}
 				{selection && args.length ? (
 					<div

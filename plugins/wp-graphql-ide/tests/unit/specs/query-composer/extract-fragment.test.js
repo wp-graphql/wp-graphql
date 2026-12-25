@@ -15,22 +15,34 @@ const format = (query) => print(parse(query));
 
 /**
  * Render the composer around a document it can edit, the way QueryComposer
- * does, and record every edit it makes.
+ * does, and record every edit it makes. Like the real editor, it reports the
+ * old cursor offset with the new text first, and then moves the cursor to the
+ * start.
  *
- * @param {string} initialQuery
+ * @param {string}      initialQuery
+ * @param {number|null} initialCursor
  */
-function renderComposer(initialQuery) {
+function renderComposer(initialQuery, initialCursor = null) {
 	const container = document.createElement('div');
 	document.body.appendChild(container);
 	const root = createRoot(container);
 	const edits = [];
+	let moveCursor;
 
 	const Composer = () => {
 		const [query, setQuery] = React.useState(initialQuery);
+		const [cursor, setCursor] = React.useState(initialCursor);
+		moveCursor = (offset) => act(() => setCursor(offset));
+		React.useEffect(() => {
+			if (query !== initialQuery) {
+				setCursor(0);
+			}
+		}, [query]);
 		return (
 			<ExplorerView
 				schema={schema}
 				query={query}
+				cursorOffset={cursor}
 				onEdit={(nextQuery) => {
 					edits.push(nextQuery);
 					setQuery(nextQuery);
@@ -53,6 +65,7 @@ function renderComposer(initialQuery) {
 	return {
 		container,
 		edits,
+		moveCursor: (offset) => moveCursor(offset),
 		getButton,
 		extract: (fieldName) => act(() => getButton(fieldName).click()),
 		unmount: () => {
@@ -108,6 +121,18 @@ describe('Query Composer "Extract to fragment"', () => {
 			'query Q { node { ... on Post { author { name } } } }',
 			'author',
 			'query Q { node { ... on Post { author { ...AuthorFields } } } } fragment AuthorFields on Author { name }',
+		],
+		[
+			'the type row of an inline fragment',
+			'query Q { node { id ... on Post @include(if: true) { id title } } }',
+			'Post',
+			'query Q { node { id ... on Post @include(if: true) { ...PostFields } } } fragment PostFields on Post { id title }',
+		],
+		[
+			'a type row under a union field',
+			'query Q { result { ... on Author { name } ... on Post { id } } }',
+			'Author',
+			'query Q { result { ... on Author { ...AuthorFields } ... on Post { id } } } fragment AuthorFields on Author { name }',
 		],
 		[
 			'a field inside another fragment',
@@ -209,7 +234,7 @@ describe('Query Composer "Extract to fragment"', () => {
 			context: {
 				externalFragments: [
 					'fragment Summary on Post { author { ...AuthorFields } }',
-					'fragment AuthorFields on Author { name }',
+					'fragment Other on Post { id } fragment AuthorFields on Author { name }',
 					'not a fragment',
 				],
 			},
@@ -232,12 +257,18 @@ describe('Query Composer "Extract to fragment"', () => {
 			'a selection that is only fragments',
 			'query Q { post { ...P } author { id } } fragment P on Post { id }',
 		],
+		[
+			'type rows that are not selected or have only fragments',
+			'query Q { author { id } node { ... on Author { ...A } } } fragment A on Author { id }',
+		],
 	])('is not offered on %s', (_name, query) => {
 		composer = renderComposer(query);
 
 		expect(composer.getButton('author')).toBeDefined();
 		expect(composer.getButton('post')).toBeUndefined();
 		expect(composer.getButton('id')).toBeUndefined();
+		expect(composer.getButton('Post')).toBeUndefined();
+		expect(composer.getButton('Author')).toBeUndefined();
 	});
 
 	it('is a labeled button outside the row it sits next to', () => {
@@ -291,6 +322,82 @@ describe('Query Composer "Extract to fragment"', () => {
 		expect(composer.edits[1]).toBe(
 			format('query Q { author { id } post { id } }')
 		);
+	});
+
+	// The offset the composer knows belongs to the old text, so in the new one
+	// it can point into any definition, and the row must survive that.
+	it.each([
+		[
+			'a field row',
+			'query Q { post { id title author { id name posts { title } } } }',
+			'post',
+		],
+		[
+			'a type row',
+			'query Q { node { id ... on Post { id title author { id name } } } }',
+			'Post',
+		],
+		[
+			'a row in the second operation',
+			'query A { author { id name } }\nquery B { post { id title } }',
+			'post',
+		],
+		[
+			'a row in a fragment',
+			'query A { post { ...P } }\nfragment P on Post { id author { id name } }',
+			'author',
+		],
+	])(
+		'keeps focus on %s wherever the editor cursor is',
+		(_name, query, label) => {
+			for (let cursor = 0; cursor <= query.length; cursor++) {
+				composer?.unmount();
+				composer = renderComposer(query, cursor);
+				if (!composer.getButton(label)) {
+					const toggles = composer.container.querySelectorAll(
+						'.graphiql-operation-toggle'
+					);
+					act(() => toggles[1].click());
+				}
+				const button = composer.getButton(label);
+				const row =
+					button.parentElement.querySelector('[role="button"]');
+				button.focus();
+				composer.extract(label);
+
+				expect(row.isConnected).toBe(true);
+				expect(document.activeElement).toBe(row);
+			}
+		}
+	);
+
+	it('follows the editor cursor again once it moves', () => {
+		const query = 'query Q { post { id title } }';
+		composer = renderComposer(query, query.length);
+		composer.extract('post');
+		const expanded = () =>
+			[
+				...composer.container.querySelectorAll(
+					'.graphiql-operation-toggle'
+				),
+			].map((toggle) => toggle.getAttribute('aria-expanded'));
+
+		expect(expanded()).toEqual(['true', 'false']);
+		composer.moveCursor(composer.edits[0].indexOf('fragment'));
+		expect(expanded()).toEqual(['false', 'true']);
+		composer.moveCursor(0);
+		expect(expanded()).toEqual(['true', 'false']);
+	});
+
+	it('shows a new fragment as selected on a type row', () => {
+		composer = renderComposer('query Q { node { ... on Post { id } } }');
+		composer.extract('Post');
+
+		const checkbox = composer.container.querySelector(
+			'.graphiql-explorer-Post .graphiql-explorer-PostFields [role="button"]'
+		);
+		act(() => checkbox.click());
+		expect(composer.edits[1]).not.toContain('...PostFields');
 	});
 
 	it('shows a new fragment as selected inside an inline fragment', () => {

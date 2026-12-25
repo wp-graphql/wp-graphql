@@ -1,8 +1,11 @@
 import React from 'react';
 import Checkbox from './Checkbox';
 import FieldView from './FieldView';
+import FragmentView from './FragmentView';
+import ExtractFragmentButton from './ExtractFragmentButton';
 
 class AbstractView extends React.PureComponent {
+	_rowRef = React.createRef();
 	_previousSelection;
 	_addFragment = () => {
 		this.props.modifySelections([
@@ -88,10 +91,13 @@ class AbstractView extends React.PureComponent {
 		if (selection && selection.selectionSet) {
 			childSelections = selection.selectionSet.selections;
 		}
+		const applicableFragments =
+			this.props.availableFragments?.[implementingType.name] || [];
 
 		return (
 			<div className={`graphiql-explorer-${implementingType.name}`}>
 				<span
+					ref={this._rowRef}
 					role="button"
 					tabIndex="0"
 					style={{ cursor: 'pointer' }}
@@ -117,8 +123,28 @@ class AbstractView extends React.PureComponent {
 						{this.props.implementingType.name}
 					</span>
 				</span>
+				<ExtractFragmentButton
+					label={implementingType.name}
+					typeName={implementingType.name}
+					selection={selection}
+					selections={this.props.selections}
+					modifySelections={this.props.modifySelections}
+					onCommit={this.props.onCommit}
+					rowRef={this._rowRef}
+				/>
 				{selection ? (
 					<div style={{ marginLeft: 16 }}>
+						{applicableFragments.map((fragment) => (
+							<FragmentView
+								key={fragment.name.value}
+								fragment={fragment}
+								selections={childSelections}
+								modifySelections={this._modifyChildSelections}
+								schema={schema}
+								styleConfig={this.props.styleConfig}
+								onCommit={this.props.onCommit}
+							/>
+						))}
 						{Object.keys(fields)
 							.sort()
 							.map((fieldName) => (
