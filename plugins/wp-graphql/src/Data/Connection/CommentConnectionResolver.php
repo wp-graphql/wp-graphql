@@ -3,9 +3,9 @@
 namespace WPGraphQL\Data\Connection;
 
 use GraphQL\Error\UserError;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Model\Comment;
 use WPGraphQL\Model\Post;
-use WPGraphQL\Data\DataSource;
 use WPGraphQL\Utils\Utils;
 
 /**

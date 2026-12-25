@@ -387,7 +387,7 @@ abstract class AbstractConnectionResolver {
 	 * unusable IDs are dropped. An exclusion drops its unusable IDs, so it excludes nothing for them.
 	 * Empty values are left as they are.
 	 *
-	 * @param array<string,mixed> $where_args The where args.
+	 * @param array<string,mixed>   $where_args The where args.
 	 * @param array<string,?string> $filters    Where arg key => loader key, for args that narrow the results. A null loader key accepts a global ID of any type.
 	 * @param array<string,?string> $exclusions Where arg key => loader key, for args that exclude from the results.
 	 *
@@ -410,7 +410,7 @@ abstract class AbstractConnectionResolver {
 			$ids = array_values( array_filter( array_map( $decode, (array) $value ), static fn ( $id ) => false !== $id ) );
 
 			if ( $is_filter && empty( $ids ) ) {
-				// 0 and [ 0 ] match nothing, and unlike false or an empty list they don't trip `orderby` on `commentIn`.
+				// The connection doesn't execute. 0 and [ 0 ] are placeholders that, unlike false or an empty list, don't trip `orderby` on `commentIn`.
 				$this->should_execute = false;
 				$ids                  = [ 0 ];
 			}
