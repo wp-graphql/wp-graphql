@@ -36,7 +36,6 @@ class Invalidation {
 	/**
 	 * Instantiate the Cache Invalidation class
 	 *
-	 * @param Collection $collection
 	 * @return void
 	 */
 	public function __construct( Collection $collection ) {

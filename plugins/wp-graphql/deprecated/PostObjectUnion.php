@@ -14,8 +14,6 @@ class PostObjectUnion {
 	/**
 	 * Registers the Type
 	 *
-	 * @param ?\WPGraphQL\Registry\TypeRegistry $type_registry
-	 *
 	 * @throws \Exception
 	 */
 	public static function register_type( ?TypeRegistry $type_registry = null ): void {

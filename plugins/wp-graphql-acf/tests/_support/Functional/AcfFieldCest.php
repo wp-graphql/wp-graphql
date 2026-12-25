@@ -46,8 +46,6 @@ abstract class AcfFieldCest {
 	 * Do they have the default values we expect?
 	 * Do they save as expected?
 	 * Do they validate as expected?
-	 *
-	 * @param \FunctionalTester $I
 	 */
 	public function _before( FunctionalTester $I ): void {
 		// Import the JSON file to test (only once per test class)
@@ -290,8 +288,6 @@ abstract class AcfFieldCest {
 	abstract public function _getAcfFieldType(): string;
 
 	/**
-	 * @param \FunctionalTester $I
-	 *
 	 * @return void
 	 */
 	public function _submitForm( FunctionalTester $I ) {
@@ -358,9 +354,6 @@ abstract class AcfFieldCest {
 		return 'field_63d2bb765f5af';
 	}
 
-	/**
-	 * @param \FunctionalTester $I
-	 */
 	public function seeShowInGraphqlField( FunctionalTester $I ): void {
 		// Verify that we see the "Show in GraphQL" field.
 		// we specify this xpath because we don't want false positives of the "Graphql Field Name" being seen anywhere in the DOM (i.e. on the Field Group or another field)
@@ -368,8 +361,6 @@ abstract class AcfFieldCest {
 	}
 
 	/**
-	 * @param \FunctionalTester $I
-	 *
 	 * @return void
 	 */
 	public function seeShowInGraphqlWarnsAboutPossibleBreakingChange( FunctionalTester $I ) {
@@ -380,9 +371,6 @@ abstract class AcfFieldCest {
 
 	}
 
-	/**
-	 * @param \FunctionalTester $I
-	 */
 	public function testSavingShowInGraphqlField( FunctionalTester $I ): void {
 
 		$version = $_ENV['ACF_VERSION'] ?? getenv('ACF_VERSION') ?? 'latest';
@@ -423,9 +411,6 @@ abstract class AcfFieldCest {
 
 	}
 
-	/**
-	 * @param \FunctionalTester $I
-	 */
 	public function seeGraphqlDescriptionField( FunctionalTester  $I ): void {
 
 		// we specify this xpath because we don't want false positives of the "Graphql Description" being seen anywhere in the DOM (i.e. on the Field Group or another field)
@@ -433,8 +418,6 @@ abstract class AcfFieldCest {
 	}
 
 	/**
-	 * @param \FunctionalTester $I
-	 *
 	 * @return void
 	 */
 	public function testSavingGraphqlDescriptionField( FunctionalTester $I ) {
@@ -458,9 +441,6 @@ abstract class AcfFieldCest {
 
 	}
 
-	/**
-	 * @param \FunctionalTester $I
-	 */
 	public function seeGraphqlFieldNameField( FunctionalTester  $I ): void {
 
 		// we specify this xpath because we don't want false positives of the "Graphql Field Name" being seen anywhere in the DOM (i.e. on the Field Group or another field)
@@ -469,8 +449,6 @@ abstract class AcfFieldCest {
 	}
 
 	/**
-	 * @param \FunctionalTester $I
-	 *
 	 * @return void
 	 */
 	public function testSavingGraphqlFieldNameField( FunctionalTester $I ) {

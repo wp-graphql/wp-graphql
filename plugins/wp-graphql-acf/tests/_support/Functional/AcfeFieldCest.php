@@ -6,9 +6,6 @@ use FunctionalTester;
 
 abstract class AcfeFieldCest extends AcfFieldCest {
 
-	/**
-	 * @param FunctionalTester $I
-	 */
 	public function _before( FunctionalTester $I ): void {
 		$I->loginAsAdmin();
 		$I->amOnPluginsPage();

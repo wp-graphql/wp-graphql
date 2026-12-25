@@ -146,8 +146,6 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Query a page by it's ID and get enqueued assets
 	 *
-	 * @param $page_id
-	 *
 	 * @return array
 	 * @throws \Exception
 	 */
@@ -180,8 +178,6 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 
 	/**
 	 * Query a post by it's ID and get enqueued assets
-	 *
-	 * @param $post_id
 	 *
 	 * @return array
 	 * @throws \Exception
@@ -216,8 +212,6 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Query a post by it's ID and get enqueued assets
 	 *
-	 * @param $custom_id
-	 *
 	 * @return array
 	 * @throws \Exception
 	 */
@@ -250,8 +244,6 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 
 	/**
 	 * Query a tag by it's ID and get enqueued assets
-	 *
-	 * @param $tag_id
 	 *
 	 * @return array
 	 * @throws \Exception
@@ -286,8 +278,6 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Query a category by it's database ID and get enqueued assets
 	 *
-	 * @param $cat_id
-	 *
 	 * @return array
 	 * @throws \Exception
 	 */
@@ -320,8 +310,6 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 
 	/**
 	 * Query a custom taxonomy by it's database ID and get enqueued assets
-	 *
-	 * @param $cat_id
 	 *
 	 * @return array
 	 * @throws \Exception
@@ -356,8 +344,6 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Query a User by it's database ID and get enqueued assets
 	 *
-	 * @param $user_id
-	 *
 	 * @return array
 	 * @throws \Exception
 	 */
@@ -390,8 +376,6 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 
 	/**
 	 * Query a MediaItem by it's database ID and get enqueued assets
-	 *
-	 * @param $media_id
 	 *
 	 * @return array
 	 * @throws \Exception

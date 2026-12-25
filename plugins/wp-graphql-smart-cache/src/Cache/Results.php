@@ -135,7 +135,6 @@ class Results extends Query {
 	 *
 	 * @param mixed|array|object $result   The response from execution. Array for batch requests,
 	 *                                     single object for individual requests
-	 * @param \WPGraphQL\Request            $request
 	 *
 	 * @return mixed|array|object|null  The response or null if not found in cache
 	 */

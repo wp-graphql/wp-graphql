@@ -25,8 +25,6 @@ class CookieAuthenticationCest {
 
 	/**
 	 * Set up test fixtures before each test
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function _before( AcceptanceTester $I ) {
 		// Clear any existing session state to prevent pollution between tests
@@ -65,8 +63,6 @@ class CookieAuthenticationCest {
 
 	/**
 	 * Clean up after each test
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function _after( AcceptanceTester $I ) {
 		// Clear session state to prevent pollution to next test
@@ -84,7 +80,6 @@ class CookieAuthenticationCest {
 	 * This works by logging in and visiting the GraphiQL IDE page, which outputs
 	 * the nonce in a JavaScript variable (wpGraphiQLSettings.nonce).
 	 *
-	 * @param AcceptanceTester $I
 	 * @return string The nonce value
 	 */
 	private function getValidNonce( AcceptanceTester $I ): string {
@@ -113,8 +108,6 @@ class CookieAuthenticationCest {
 
 	/**
 	 * Test: Unauthenticated request returns only public data
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function unauthenticatedRequestReturnsPublicData( AcceptanceTester $I ) {
 		$I->wantTo( 'verify unauthenticated request returns only public data' );
@@ -161,8 +154,6 @@ class CookieAuthenticationCest {
 
 	/**
 	 * Test: Request with valid nonce header authenticates user
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function requestWithValidNonceHeaderAuthenticates( AcceptanceTester $I ) {
 		$I->wantTo( 'verify request with valid X-WP-Nonce header authenticates user' );
@@ -200,8 +191,6 @@ class CookieAuthenticationCest {
 	 * Test: Request with wp_rest nonce works (backward compatibility)
 	 *
 	 * The GraphiQL IDE uses wp_rest nonce, so this tests backward compatibility.
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function requestWithWpRestNonceWorks( AcceptanceTester $I ) {
 		$I->wantTo( 'verify request with wp_rest nonce works for backward compatibility' );
@@ -239,8 +228,6 @@ class CookieAuthenticationCest {
 	 * Test: Logged-in user without nonce is treated as guest
 	 *
 	 * This is the key CSRF protection behavior.
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function loggedInUserWithoutNonceIsTreatedAsGuest( AcceptanceTester $I ) {
 		$I->wantTo( 'verify logged-in user without nonce is treated as guest' );
@@ -277,8 +264,6 @@ class CookieAuthenticationCest {
 	 * Test: Logged-in user without nonce cannot see draft posts
 	 *
 	 * This verifies auth check happens BEFORE execution.
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function loggedInUserWithoutNonceCannotSeeDraftPosts( AcceptanceTester $I ) {
 		$I->wantTo( 'verify logged-in user without nonce cannot see draft posts' );
@@ -313,8 +298,6 @@ class CookieAuthenticationCest {
 
 	/**
 	 * Test: Logged-in user WITH nonce CAN see draft posts
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function loggedInUserWithNonceCanSeeDraftPosts( AcceptanceTester $I ) {
 		$I->wantTo( 'verify logged-in user with nonce CAN see draft posts' );
@@ -353,8 +336,6 @@ class CookieAuthenticationCest {
 
 	/**
 	 * Test: Invalid nonce returns error
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function invalidNonceReturnsError( AcceptanceTester $I ) {
 		$I->wantTo( 'verify invalid nonce returns error' );
@@ -391,8 +372,6 @@ class CookieAuthenticationCest {
 	 * The status code can be filtered to 200 for legacy clients that expect 200 with a GraphQL
 	 * error response body. Use the 'graphql_authentication_error_status_code' filter in your
 	 * plugin or theme to customize this behavior.
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function authErrorStatusCodeIs403ByDefault( AcceptanceTester $I ) {
 		$I->wantTo( 'verify auth error returns 403 by default (filterable via graphql_authentication_error_status_code)' );

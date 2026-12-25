@@ -13,8 +13,6 @@ class NodeByUriRestApiCest {
 
 	/**
 	 * Set up test fixtures before each test
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function _before( AcceptanceTester $I ) {
 		// Clear authentication/session cookies to ensure deterministic unauthenticated baseline
@@ -57,7 +55,6 @@ class NodeByUriRestApiCest {
 	 * to reproduce the bug. The bug occurs when WordPress's REST API processes the request
 	 * during the parse_request action, which only happens in full HTTP request contexts.
 	 *
-	 * @param AcceptanceTester $I
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/3513
 	 */
 	public function nodeByUriWithRestApiEndpointReturnsGraphQLResponse( AcceptanceTester $I ) {
@@ -145,8 +142,6 @@ class NodeByUriRestApiCest {
 
 	/**
 	 * Test that nodeByUri with REST API endpoint returns null (not REST API JSON) - using absolute URL
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function nodeByUriWithRestApiAbsoluteUrlReturnsGraphQLResponse( AcceptanceTester $I ) {
 		$I->wantTo( 'verify nodeByUri with absolute REST API URL returns GraphQL response, not REST API JSON' );

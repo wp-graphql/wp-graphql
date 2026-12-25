@@ -167,10 +167,6 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 		return null;
 	}
 
-	/**
-	 * @param array $acf_field
-	 * @param array $acf_field_group
-	 */
 	public function register_acf_field( array $acf_field = [], array $acf_field_group = [] ): string {
 
 		// set defaults on the acf field
