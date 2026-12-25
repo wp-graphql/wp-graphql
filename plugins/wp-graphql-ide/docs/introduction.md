@@ -11,7 +11,7 @@ It depends on the WPGraphQL core plugin and integrates with WPGraphQL Smart Cach
 
 - **Tabbed document editor** with auto-save and per-document state.
 - **CodeMirror 6** with GraphQL syntax highlighting, autocomplete, and linting.
-- **Schema-aware** autocomplete and a docs explorer.
+- **Schema-aware** autocomplete and a docs explorer. Browse root operations and other schema types, see deprecated fields and enum values with their reasons, and inspect defaults on arguments and input fields.
 - **Response viewer** with JSON, Table, and Raw modes.
 - **Response extension tabs** for Errors, Debug, Tracing, Query Log, and any plugin's `extensions` data.
 - **Execution history** persisted to localStorage per (WordPress user, IDE context) — works for anonymous public-endpoint visitors too.

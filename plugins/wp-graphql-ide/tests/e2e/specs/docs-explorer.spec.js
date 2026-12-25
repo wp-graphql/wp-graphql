@@ -25,8 +25,8 @@ const docsSection = (page, title) =>
 	docsPanel(page)
 		.locator('.wpgraphql-ide-docs-section')
 		.filter({
-			has: page.locator('.wpgraphql-ide-docs-section-title', {
-				hasText: title,
+			has: page.locator('.wpgraphql-ide-docs-section-label', {
+				hasText: new RegExp(`^${title}$`),
 			}),
 		});
 
@@ -70,6 +70,25 @@ test.describe('Docs explorer interface relationships', () => {
 		await visitDedicatedIde(page);
 		await ensureDocumentOpen(page);
 		await openDocsPanel(page);
+	});
+
+	test('opens a type from the schema list without searching', async ({
+		page,
+	}) => {
+		const docs = docsPanel(page);
+		await expect(
+			docs.getByText('All Types', { exact: true })
+		).toBeVisible();
+		await docs
+			.getByRole('button', { name: 'Post, Object', exact: true })
+			.click();
+		await expect(docs.locator('.wpgraphql-ide-docs-type-name')).toHaveText(
+			'Post'
+		);
+		await expect(docs.locator('.wpgraphql-ide-docs-body')).toHaveJSProperty(
+			'scrollTop',
+			0
+		);
 	});
 
 	test('search ranks an exact type match first', async ({ page }) => {

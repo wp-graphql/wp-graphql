@@ -4722,8 +4722,7 @@ button.wpgraphql-ide-docs-section-title:focus-visible {
 	color: #757575;
 }
 
-/* Root view heading ("Root Types") — a static label rather than a section
-   toggle, so it keeps the older muted-caps treatment and never sticks. */
+/* Root view headings are static labels rather than sticky section toggles. */
 .wpgraphql-ide-docs-root-title {
 	font-size: var(--wpgraphql-ide-text-11, 11px);
 	font-weight: var(--wpgraphql-ide-weight-medium, 500);
@@ -4995,9 +4994,16 @@ input.wpgraphql-ide-docs-search[type="text"]:focus {
 
 .wpgraphql-ide-docs-arg {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: baseline;
 	gap: var(--wpgraphql-ide-space-6, 6px);
 	padding: 2px 0;
+}
+
+.wpgraphql-ide-docs-default {
+	font-size: var(--wpgraphql-ide-text-12, 12px);
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
 }
 
 .wpgraphql-ide-docs-arg-name {
