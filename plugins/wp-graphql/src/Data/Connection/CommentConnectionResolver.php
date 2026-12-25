@@ -3,6 +3,7 @@
 namespace WPGraphQL\Data\Connection;
 
 use GraphQL\Error\UserError;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Model\Comment;
 use WPGraphQL\Model\Post;
 use WPGraphQL\Utils\Utils;
@@ -182,52 +183,37 @@ class CommentConnectionResolver extends AbstractConnectionResolver {
 	protected function prepare_args( array $args ): array {
 		if ( ! empty( $args['where'] ) ) {
 			// Ensure all IDs are converted to database IDs.
-			foreach ( $args['where'] as $input_key => $input_value ) {
-				if ( empty( $input_value ) ) {
-					continue;
-				}
+			$args['where'] = $this->prepare_id_args(
+				$args['where'],
+				[
+					'authorIn'        => 'user',
+					'commentIn'       => 'comment',
+					'parentIn'        => 'comment',
+					'contentAuthor'   => 'user',
+					'contentAuthorIn' => 'user',
+					'contentId'       => 'post',
+					'contentIdIn'     => 'post',
+					'userId'          => 'user',
+				],
+				[
+					'authorNotIn'        => 'user',
+					'commentNotIn'       => 'comment',
+					'parentNotIn'        => 'comment',
+					'contentAuthorNotIn' => 'user',
+					'contentIdNotIn'     => 'post',
+				]
+			);
 
-				switch ( $input_key ) {
-					case 'authorIn':
-					case 'authorNotIn':
-					case 'commentIn':
-					case 'commentNotIn':
-					case 'parentIn':
-					case 'parentNotIn':
-					case 'contentAuthorIn':
-					case 'contentAuthorNotIn':
-					case 'contentId':
-					case 'contentIdIn':
-					case 'contentIdNotIn':
-					case 'contentAuthor':
-					case 'userId':
-						if ( is_array( $input_value ) ) {
-							$args['where'][ $input_key ] = array_map(
-								static function ( $id ) {
-									return Utils::get_database_id_from_id( $id );
-								},
-								$input_value
-							);
-							break;
-						}
-						$args['where'][ $input_key ] = Utils::get_database_id_from_id( $input_value );
-						break;
-					case 'includeUnapproved':
-						if ( is_string( $input_value ) ) {
-							$input_value = [ $input_value ];
-						}
-						$args['where'][ $input_key ] = array_map(
-							static function ( $id ) {
-								if ( is_email( $id ) ) {
-									return $id;
-								}
-
-								return Utils::get_database_id_from_id( $id );
-							},
-							$input_value
-						);
-						break;
+			// Emails stay as they are; a user ID that is unusable is dropped, so it never stops the query.
+			if ( ! empty( $args['where']['includeUnapproved'] ) ) {
+				$unapproved = [];
+				foreach ( (array) $args['where']['includeUnapproved'] as $id ) {
+					$id = is_email( $id ) ? $id : DataSource::get_database_id_from_id( $id, $this->context, 'user' );
+					if ( false !== $id ) {
+						$unapproved[] = $id;
+					}
 				}
+				$args['where']['includeUnapproved'] = $unapproved;
 			}
 		}
 

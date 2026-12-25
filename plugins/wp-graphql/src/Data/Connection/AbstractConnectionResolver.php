@@ -7,8 +7,10 @@ use GraphQL\Error\InvariantViolation;
 use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
+use WPGraphQL\Data\DataSource;
 use WPGraphQL\Model\NodeContext;
 use WPGraphQL\Model\Post;
+use WPGraphQL\Utils\Utils;
 
 /**
  * Class AbstractConnectionResolver
@@ -375,6 +377,48 @@ abstract class AbstractConnectionResolver {
 	 */
 	protected function prepare_args( array $args ): array {
 		return $args;
+	}
+
+	/**
+	 * Converts the ID inputs in the where args to database IDs, without letting an unusable ID widen the results.
+	 *
+	 * An ID is unusable if it is malformed or, when a loader key is given, loads another kind of object.
+	 * A filter with only unusable IDs matches nothing: the connection doesn't execute. In a list, the
+	 * unusable IDs are dropped. An exclusion drops its unusable IDs, so it excludes nothing for them.
+	 * Empty values are left as they are.
+	 *
+	 * @param array<string,mixed>   $where_args The where args.
+	 * @param array<string,?string> $filters    Where arg key => loader key, for args that narrow the results. A null loader key accepts a global ID of any type.
+	 * @param array<string,?string> $exclusions Where arg key => loader key, for args that exclude from the results.
+	 *
+	 * @return array<string,mixed> The where args.
+	 * @since x-release-please-version
+	 */
+	protected function prepare_id_args( array $where_args, array $filters, array $exclusions = [] ): array {
+		foreach ( $where_args as $key => $value ) {
+			$is_filter = array_key_exists( $key, $filters );
+
+			if ( empty( $value ) || ! ( $is_filter || array_key_exists( $key, $exclusions ) ) ) {
+				continue;
+			}
+
+			$loader_key = $is_filter ? $filters[ $key ] : $exclusions[ $key ];
+			$decode     = function ( $id ) use ( $loader_key ) {
+				return null === $loader_key ? Utils::get_database_id_from_id( $id ) : DataSource::get_database_id_from_id( $id, $this->context, $loader_key );
+			};
+
+			$ids = array_values( array_filter( array_map( $decode, (array) $value ), static fn ( $id ) => false !== $id ) );
+
+			if ( $is_filter && empty( $ids ) ) {
+				// The connection doesn't execute. 0 and [ 0 ] are placeholders that, unlike false or an empty list, don't trip `orderby` on `commentIn`.
+				$this->should_execute = false;
+				$ids                  = [ 0 ];
+			}
+
+			$where_args[ $key ] = is_array( $value ) ? $ids : ( $ids[0] ?? 0 );
+		}
+
+		return $where_args;
 	}
 
 	/**

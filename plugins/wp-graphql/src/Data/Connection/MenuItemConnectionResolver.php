@@ -3,7 +3,6 @@ namespace WPGraphQL\Data\Connection;
 
 use GraphQL\Type\Definition\ResolveInfo;
 use WPGraphQL\AppContext;
-use WPGraphQL\Utils\Utils;
 
 /**
  * Class MenuItemConnectionResolver
@@ -108,17 +107,7 @@ class MenuItemConnectionResolver extends PostObjectConnectionResolver {
 	protected function prepare_args( array $args ): array {
 		if ( ! empty( $args['where'] ) ) {
 			// Ensure all IDs are converted to database IDs.
-			foreach ( $args['where'] as $input_key => $input_value ) {
-				if ( empty( $input_value ) ) {
-					continue;
-				}
-
-				switch ( $input_key ) {
-					case 'parentId':
-						$args['where'][ $input_key ] = Utils::get_database_id_from_id( $input_value );
-						break;
-				}
-			}
+			$args['where'] = $this->prepare_id_args( $args['where'], [ 'parentId' => 'post' ] );
 		}
 
 		/**
