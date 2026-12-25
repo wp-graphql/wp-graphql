@@ -244,32 +244,19 @@ class TermObjectConnectionResolver extends AbstractConnectionResolver {
 	protected function prepare_args( array $args ): array {
 		if ( ! empty( $args['where'] ) ) {
 			// Ensure all IDs are converted to database IDs.
-			foreach ( $args['where'] as $input_key => $input_value ) {
-				if ( empty( $input_value ) ) {
-					continue;
-				}
-
-				switch ( $input_key ) {
-					case 'exclude':
-					case 'excludeTree':
-					case 'include':
-					case 'objectIds':
-					case 'termTaxonomId':
-					case 'termTaxonomyId':
-						if ( is_array( $input_value ) ) {
-							$args['where'][ $input_key ] = array_map(
-								static function ( $id ) {
-									return Utils::get_database_id_from_id( $id );
-								},
-								$input_value
-							);
-							break;
-						}
-
-						$args['where'][ $input_key ] = Utils::get_database_id_from_id( $input_value );
-						break;
-				}
-			}
+			$args['where'] = $this->prepare_id_args(
+				$args['where'],
+				[
+					'include'        => 'term',
+					'objectIds'      => null, // Objects can be posts or users.
+					'termTaxonomId'  => 'term',
+					'termTaxonomyId' => 'term',
+				],
+				[
+					'exclude'     => 'term',
+					'excludeTree' => 'term',
+				]
+			);
 		}
 
 		/**
