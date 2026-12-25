@@ -107,6 +107,11 @@ class AbstractView extends React.PureComponent {
 					onKeyDown={(e) => {
 						if (e.key === 'Enter' || e.key === ' ') {
 							e.preventDefault();
+							// A key held down on the extract button repeats
+							// here once the button hands over its focus.
+							if (e.repeat) {
+								return;
+							}
 							if (selection) {
 								this._removeFragment();
 							} else {

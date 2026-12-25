@@ -1,7 +1,7 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { buildSchema, parse, print, validate } from 'graphql';
-import ExplorerView from '../../../../plugins/query-composer-panel/src/components/ExplorerView';
+import ExplorerWrapper from '../../../../plugins/query-composer-panel/src/components/ExplorerWrapper';
 
 const schema = buildSchema(`
 	interface Node { id: ID }
@@ -28,18 +28,20 @@ function renderComposer(initialQuery, initialCursor = null) {
 	const root = createRoot(container);
 	const edits = [];
 	let moveCursor;
+	let type;
 
 	const Composer = () => {
 		const [query, setQuery] = React.useState(initialQuery);
 		const [cursor, setCursor] = React.useState(initialCursor);
 		moveCursor = (offset) => act(() => setCursor(offset));
+		type = (text) => act(() => setQuery(text));
 		React.useEffect(() => {
 			if (query !== initialQuery) {
 				setCursor(0);
 			}
 		}, [query]);
 		return (
-			<ExplorerView
+			<ExplorerWrapper
 				schema={schema}
 				query={query}
 				cursorOffset={cursor}
@@ -66,6 +68,7 @@ function renderComposer(initialQuery, initialCursor = null) {
 		container,
 		edits,
 		moveCursor: (offset) => moveCursor(offset),
+		type: (text) => type(text),
 		getButton,
 		extract: (fieldName) => act(() => getButton(fieldName).click()),
 		unmount: () => {
@@ -393,12 +396,86 @@ describe('Query Composer "Extract to fragment"', () => {
 		composer = renderComposer('query Q { node { ... on Post { id } } }');
 		composer.extract('Post');
 
-		const checkbox = composer.container.querySelector(
-			'.graphiql-explorer-Post .graphiql-explorer-PostFields [role="button"]'
+		const clickRow = (name) =>
+			act(() =>
+				composer.container
+					.querySelector(
+						`.graphiql-explorer-Post .graphiql-explorer-${name} [role="button"]`
+					)
+					.click()
+			);
+		clickRow('title');
+		clickRow('PostFields');
+		expect(format(composer.edits[2])).toBe(
+			format(
+				'query Q { node { ... on Post { title } } } fragment PostFields on Post { id }'
+			)
 		);
-		act(() => checkbox.click());
-		expect(composer.edits[1]).not.toContain('...PostFields');
 	});
+
+	it.each([
+		['a field row', 'query Q { post { id } }', 'post'],
+		['a type row', 'query Q { node { ... on Post { id } } }', 'Post'],
+	])(
+		'does not overwrite text that does not parse from %s',
+		(_, query, name) => {
+			composer = renderComposer(query);
+			composer.type(`${query} query Unfinished { author(`);
+
+			expect(composer.getButton(name).disabled).toBe(true);
+			composer.extract(name);
+			expect(composer.edits).toEqual([]);
+
+			composer.type(`${query} query Finished { author { name } }`);
+			expect(composer.getButton(name).disabled).toBe(false);
+			composer.extract(name);
+			expect(composer.edits).toHaveLength(1);
+			expect(composer.edits[0]).toContain('query Finished');
+			expect(composer.edits[0]).toContain('...PostFields');
+		}
+	);
+
+	it('is disabled while it shows an earlier document', () => {
+		composer = renderComposer('query Q { post { id } }');
+		composer.unmount();
+		composer = renderComposer('query Q { post { id } } }');
+
+		expect(composer.getButton('post').disabled).toBe(true);
+	});
+
+	it.each([
+		['a field row', 'query Q { post { id } }', 'post', 'Enter'],
+		['a field row', 'query Q { post { id } }', 'post', ' '],
+		[
+			'a type row',
+			'query Q { node { ... on Post { id } } }',
+			'Post',
+			'Enter',
+		],
+		['a type row', 'query Q { node { ... on Post { id } } }', 'Post', ' '],
+	])(
+		'leaves %s selected while the key is still held (%#)',
+		(_, query, name, key) => {
+			composer = renderComposer(query);
+			composer.extract(name);
+
+			const press = (repeat) => {
+				const event = new window.KeyboardEvent('keydown', {
+					key,
+					repeat,
+					bubbles: true,
+					cancelable: true,
+				});
+				act(() => document.activeElement.dispatchEvent(event));
+				return event;
+			};
+			// Still handled, so that Space doesn't scroll the panel.
+			expect(press(true).defaultPrevented).toBe(true);
+			expect(composer.edits).toHaveLength(1);
+			press(false);
+			expect(composer.edits).toHaveLength(2);
+		}
+	);
 
 	it('shows a new fragment as selected inside an inline fragment', () => {
 		composer = renderComposer(

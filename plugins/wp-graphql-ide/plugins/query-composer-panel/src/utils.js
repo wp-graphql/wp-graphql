@@ -492,6 +492,18 @@ export function memoizeParseQuery(query) {
 	return result;
 }
 
+/**
+ * Whether the document `memoizeParseQuery()` returns for a query is that
+ * query's own. While the text doesn't parse, it is an earlier one.
+ *
+ * @param {string} query
+ * @return {boolean} False when writing the document back would lose text.
+ */
+export function isParsedQueryCurrent(query) {
+	memoizeParseQuery(query);
+	return !!parseQueryMemoize && parseQueryMemoize[0] === query;
+}
+
 export const defaultStyles = {
 	buttonStyle: {
 		fontSize: '1.2em',

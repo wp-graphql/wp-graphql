@@ -212,6 +212,11 @@ class FieldView extends React.PureComponent {
 						onKeyDown={(e) => {
 							if (e.key === 'Enter' || e.key === ' ') {
 								e.preventDefault();
+								// A key held down on the extract button repeats
+								// here once the button hands over its focus.
+								if (e.repeat) {
+									return;
+								}
 								this._handleUpdateSelections(e);
 							}
 						}}

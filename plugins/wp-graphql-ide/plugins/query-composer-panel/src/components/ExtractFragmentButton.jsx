@@ -1,12 +1,19 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { uniqueFragmentName } from '../utils';
+
+/**
+ * Whether the composer shows what is in the editor. While the editor's text
+ * doesn't parse, the composer keeps showing the last text that did, and
+ * extracting from that would overwrite what has been typed since.
+ */
+export const IsQueryCurrentContext = React.createContext(true);
 
 /**
  * Button that moves the fields selected on a composer row into a new
  * `fragment XFields on X`, and spreads that fragment in their place. Renders
  * nothing when the row has nothing to extract, which includes a selection
- * that is only fragments.
+ * that is only fragments. Disabled while the editor's text doesn't parse.
  *
  * Render it next to the row, not inside it: the row handles Enter and Space
  * itself, so a button inside it would trigger the row too.
@@ -32,6 +39,7 @@ export default function ExtractFragmentButton({
 	onCommit,
 	rowRef,
 }) {
+	const isQueryCurrent = useContext(IsQueryCurrentContext);
 	const hasFieldsToExtract = selection?.selectionSet?.selections.some(
 		(subSelection) => subSelection.kind !== 'FragmentSpread'
 	);
@@ -108,6 +116,7 @@ export default function ExtractFragmentButton({
 				__('Extract to fragment: %s', 'wpgraphql-ide'),
 				label
 			)}
+			disabled={!isQueryCurrent}
 			onClick={extract}
 		>
 			{__('Extract to fragment', 'wpgraphql-ide')}

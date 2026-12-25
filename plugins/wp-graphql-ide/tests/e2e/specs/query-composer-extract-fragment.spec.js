@@ -86,6 +86,35 @@ test.describe('Query Composer "Extract to fragment"', () => {
 		await expect(row).toBeFocused();
 	});
 
+	test('leaves the field selected when Enter is held down', async ({
+		page,
+	}) => {
+		await typeQuery(page, 'query MyQuery { posts { nodes { id } } }');
+		await extractButton(page, 'nodes').focus();
+		await page.keyboard.down('Enter');
+		await expect(extractButton(page, 'nodes')).toHaveCount(0);
+		// Each further `down` without an `up` is a repeat.
+		await page.keyboard.down('Enter');
+		await page.keyboard.down('Enter');
+		await page.keyboard.up('Enter');
+
+		await expect
+			.poll(() => queryOnOneLine(page))
+			.toBe(
+				'query MyQuery { posts { nodes { ...PostFields } } } fragment PostFields on Post { id }'
+			);
+	});
+
+	test('waits until the text in the editor parses', async ({ page }) => {
+		await typeQuery(page, 'query MyQuery { posts { nodes { id } } }');
+		await expect(extractButton(page, 'nodes')).toBeEnabled();
+
+		await page.keyboard.type(' x');
+		await expect(extractButton(page, 'nodes')).toBeDisabled();
+		await page.keyboard.press('Backspace');
+		await expect(extractButton(page, 'nodes')).toBeEnabled();
+	});
+
 	// Typing leaves the editor cursor at the end of the query, which is where
 	// the new fragment lands.
 	test('keeps focus on the row after a longer query is typed', async ({
