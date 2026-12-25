@@ -274,7 +274,7 @@ registerResponseViewMode('raw', {
 
 ## registerResponseAction
 
-Registers an item in the response toolbar's kebab dropdown ("Response options" — currently houses the data-scope toggle). Useful for "Copy as cURL", "Export to Postman", etc.
+Registers an item in the response toolbar's kebab dropdown ("Response options", alongside the data-scope toggle and Copy response). Useful for "Copy as cURL", "Export to Postman", etc.
 
 Items with the same `group` string render under a `<MenuGroup label={group}>` (Gutenberg post-editor pattern). Omit `group` to land in the unlabelled top group.
 
