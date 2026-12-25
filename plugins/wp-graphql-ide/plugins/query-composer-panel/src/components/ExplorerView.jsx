@@ -10,7 +10,7 @@ import {
 	memoizeParseQuery,
 	operationKey,
 } from '../utils';
-import { GraphQLObjectType, print } from 'graphql';
+import { isInterfaceType, isObjectType, print } from 'graphql';
 import RootView from './RootView';
 import { defaultCheckboxChecked, defaultCheckboxUnchecked } from './Checkbox';
 import ArrowOpen from './ArrowOpen';
@@ -555,7 +555,8 @@ class ExplorerView extends React.PureComponent {
 							schema.getType(operation.typeCondition.name.value);
 
 						const fragmentFields =
-							fragmentType instanceof GraphQLObjectType
+							isObjectType(fragmentType) ||
+							isInterfaceType(fragmentType)
 								? fragmentType.getFields()
 								: null;
 

@@ -1,7 +1,9 @@
 import React from 'react';
-import { defaultArgs, unwrapOutputType } from '../utils';
+import { __, sprintf } from '@wordpress/i18n';
+import { defaultArgs, uniqueFragmentName, unwrapOutputType } from '../utils';
 import {
 	getNamedType,
+	isCompositeType,
 	isInterfaceType,
 	isObjectType,
 	isUnionType,
@@ -13,8 +15,7 @@ import AbstractView from './AbstractView';
 import ArgHoverTooltip from './ArgHoverTooltip';
 
 class FieldView extends React.PureComponent {
-	state = { displayFieldActions: false };
-
+	_rowRef = React.createRef();
 	_previousSelection;
 	_addAllFieldsToSelections = (rawSubfields) => {
 		const subFields = !!rawSubfields
@@ -169,6 +170,65 @@ class FieldView extends React.PureComponent {
 		);
 	};
 
+	// Move this field's selection into a new fragment and spread it in place.
+	// Both changes go into one commit, so the document is never left with a
+	// spread that has no definition, and one undo reverts them.
+	_extractFragment = () => {
+		const selection = this._getSelection();
+		const typeName = unwrapOutputType(this.props.field.type).name;
+
+		const typeNameNode = { kind: 'Name', value: typeName };
+
+		// Unmodified: only read, to find a name that isn't used yet.
+		const currentDocument = this.props.modifySelections(
+			this.props.selections,
+			{ commit: false }
+		);
+		const fragmentNameNode = {
+			kind: 'Name',
+			value: uniqueFragmentName(`${typeName}Fields`, currentDocument),
+		};
+
+		const nextDocument = this.props.modifySelections(
+			this.props.selections.map((s) =>
+				s === selection
+					? {
+							...s,
+							selectionSet: {
+								kind: 'SelectionSet',
+								selections: [
+									{
+										kind: 'FragmentSpread',
+										name: fragmentNameNode,
+										directives: [],
+									},
+								],
+							},
+						}
+					: s
+			),
+			{ commit: false }
+		);
+
+		// The button goes away once its selection is extracted, so hand focus
+		// to the row rather than letting it fall back to the page.
+		this._rowRef.current?.focus();
+
+		this.props.onCommit({
+			...nextDocument,
+			definitions: [
+				...nextDocument.definitions,
+				{
+					kind: 'FragmentDefinition',
+					name: fragmentNameNode,
+					typeCondition: { kind: 'NamedType', name: typeNameNode },
+					directives: [],
+					selectionSet: selection.selectionSet,
+				},
+			],
+		});
+	};
+
 	render() {
 		const { field, schema, getDefaultFieldNames } = this.props;
 		const selection = this._getSelection();
@@ -194,6 +254,13 @@ class FieldView extends React.PureComponent {
 					this.props.availableFragments[type.name]
 				: null;
 
+		// There is nothing to extract once the selection is only fragments.
+		const canExtractFragment =
+			isCompositeType(type) &&
+			!!selection?.selectionSet?.selections.some(
+				(subSelection) => subSelection.kind !== 'FragmentSpread'
+			);
+
 		const node = (
 			<div className={className}>
 				<ArgHoverTooltip
@@ -203,6 +270,7 @@ class FieldView extends React.PureComponent {
 					description={field.description}
 				>
 					<span
+						ref={this._rowRef}
 						role="button"
 						tabIndex="0"
 						className="graphiql-explorer-row"
@@ -216,23 +284,6 @@ class FieldView extends React.PureComponent {
 								this._handleUpdateSelections();
 							}
 						}}
-						onMouseEnter={() => {
-							const containsMeaningfulSubselection =
-								isObjectType(type) &&
-								selection &&
-								selection.selectionSet &&
-								selection.selectionSet.selections.filter(
-									(subSelection) =>
-										subSelection.kind !== 'FragmentSpread'
-								).length > 0;
-
-							if (containsMeaningfulSubselection) {
-								this.setState({ displayFieldActions: true });
-							}
-						}}
-						onMouseLeave={() =>
-							this.setState({ displayFieldActions: false })
-						}
 					>
 						{isObjectType(type) ? (
 							<span>
@@ -250,94 +301,26 @@ class FieldView extends React.PureComponent {
 						<span className="graphiql-explorer-field-view">
 							{field.name}
 						</span>
-						{!this.state.displayFieldActions ? null : (
-							<button
-								type="button"
-								className="graphiql-explorer-extract"
-								title="Extract selections into a new reusable fragment"
-								onClick={(event) => {
-									event.preventDefault();
-									event.stopPropagation();
-									const typeName = type.name;
-									let newFragmentName = `${typeName}Fragment`;
-
-									const conflictingNameCount = (
-										applicableFragments || []
-									).filter((fragment) => {
-										return fragment.name.value.startsWith(
-											newFragmentName
-										);
-									}).length;
-
-									if (conflictingNameCount > 0) {
-										newFragmentName = `${newFragmentName}${conflictingNameCount}`;
-									}
-
-									let childSelections = [];
-									if (selection && selection.selectionSet) {
-										childSelections =
-											selection.selectionSet.selections;
-									}
-
-									const nextSelections = [
-										{
-											kind: 'FragmentSpread',
-											name: {
-												kind: 'Name',
-												value: newFragmentName,
-											},
-											directives: [],
-										},
-									];
-
-									const newFragmentDefinition = {
-										kind: 'FragmentDefinition',
-										name: {
-											kind: 'Name',
-											value: newFragmentName,
-										},
-										typeCondition: {
-											kind: 'NamedType',
-											name: {
-												kind: 'Name',
-												value: type.name,
-											},
-										},
-										directives: [],
-										selectionSet: {
-											kind: 'SelectionSet',
-											selections: childSelections,
-										},
-									};
-
-									const newDoc = this._modifyChildSelections(
-										nextSelections,
-										false
-									);
-
-									if (newDoc) {
-										const newDocWithFragment = {
-											...newDoc,
-											definitions: [
-												...newDoc.definitions,
-												newFragmentDefinition,
-											],
-										};
-
-										this.props.onCommit(newDocWithFragment);
-									} else {
-										// eslint-disable-next-line no-console
-										console.warn(
-											'Unable to complete extractFragment operation'
-										);
-									}
-								}}
-							>
-								<span>{'…'}</span>
-							</button>
-						)}
 					</span>
 				</ArgHoverTooltip>
+				{canExtractFragment ? (
+					<button
+						type="button"
+						className="graphiql-explorer-extract"
+						title={__(
+							'Move the fields selected here into a new fragment, and use that fragment in their place',
+							'wpgraphql-ide'
+						)}
+						aria-label={sprintf(
+							/* translators: %s: name of the field whose selected fields are moved into a fragment. */
+							__('Extract to fragment: %s', 'wpgraphql-ide'),
+							field.name
+						)}
+						onClick={this._extractFragment}
+					>
+						{__('Extract to fragment', 'wpgraphql-ide')}
+					</button>
+				) : null}
 				{selection && args.length ? (
 					<div
 						style={{ marginLeft: 16 }}
@@ -459,6 +442,9 @@ class FieldView extends React.PureComponent {
 											styleConfig={this.props.styleConfig}
 											onCommit={this.props.onCommit}
 											definition={this.props.definition}
+											availableFragments={
+												this.props.availableFragments
+											}
 										/>
 									))
 							: null}

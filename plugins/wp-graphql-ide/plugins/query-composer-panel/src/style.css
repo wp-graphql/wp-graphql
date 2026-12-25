@@ -290,7 +290,8 @@
    arg has a value (the button is only rendered in that case), since
    the user explicitly opted into the row by checking it; the hover and
    focus states just brighten background/border for click affordance. */
-#wpgraphql-ide-app .wpgraphql-ide-query-composer-inline .graphiql-explorer-variablize {
+#wpgraphql-ide-app .wpgraphql-ide-query-composer-inline .graphiql-explorer-variablize,
+#wpgraphql-ide-app .wpgraphql-ide-query-composer-inline .graphiql-explorer-extract {
 	margin-left: auto;
 	padding: 1px 7px;
 	background: #fff;
@@ -306,7 +307,13 @@
 		color 0.12s ease;
 }
 
-#wpgraphql-ide-app .wpgraphql-ide-query-composer-inline .graphiql-explorer-variablize:hover {
+/* Follows its field's row directly instead of sitting at the right edge. */
+#wpgraphql-ide-app .wpgraphql-ide-query-composer-inline .graphiql-explorer-extract {
+	margin-left: 6px;
+}
+
+#wpgraphql-ide-app .wpgraphql-ide-query-composer-inline .graphiql-explorer-variablize:hover,
+#wpgraphql-ide-app .wpgraphql-ide-query-composer-inline .graphiql-explorer-extract:hover {
 	background: #f0f0f1;
 	border-color: #c3c4c7;
 	color: #1d2327;
@@ -318,7 +325,8 @@
 	color: var(--wp-admin-theme-color, #3858e9);
 }
 
-#wpgraphql-ide-app .wpgraphql-ide-query-composer-inline .graphiql-explorer-variablize:focus-visible {
+#wpgraphql-ide-app .wpgraphql-ide-query-composer-inline .graphiql-explorer-variablize:focus-visible,
+#wpgraphql-ide-app .wpgraphql-ide-query-composer-inline .graphiql-explorer-extract:focus-visible {
 	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
 	outline-offset: 1px;
 }

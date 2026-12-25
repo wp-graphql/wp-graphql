@@ -8,6 +8,7 @@ import {
 	isScalarType,
 	isWrappingType,
 	parse,
+	visit,
 } from 'graphql';
 
 export const defaultColors = {
@@ -26,6 +27,38 @@ export const defaultColors = {
 
 export function capitalize(string) {
 	return string.charAt(0).toUpperCase() + string.slice(1);
+}
+
+/**
+ * Find a fragment name the document doesn't use yet, by adding a number to
+ * `baseName` when it is taken (`PostFields`, `PostFields2`, `PostFields3`).
+ *
+ * Fragment names are unique per document whatever type they are on. Names that
+ * are only spread count as taken too: the fragment may be one the server
+ * provides (see `src/api/external-fragments.js`), and defining it here would
+ * change what those spreads mean.
+ *
+ * @since x-release-please-version
+ *
+ * @param {string} baseName
+ * @param {Object} documentNode - Parsed GraphQL document.
+ * @return {string} An unused fragment name.
+ */
+export function uniqueFragmentName(baseName, documentNode) {
+	const usedNames = new Set();
+	const addName = (node) => {
+		usedNames.add(node.name.value);
+	};
+	visit(documentNode, {
+		FragmentDefinition: addName,
+		FragmentSpread: addName,
+	});
+
+	let name = baseName;
+	for (let suffix = 2; usedNames.has(name); suffix++) {
+		name = `${baseName}${suffix}`;
+	}
+	return name;
 }
 
 export function defaultValue(argType) {
