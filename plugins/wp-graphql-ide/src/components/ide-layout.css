@@ -4316,6 +4316,17 @@ input.wpgraphql-ide-tab-input:focus {
 	padding: 12px 14px;
 }
 
+.wpgraphql-ide-image-preview {
+	text-align: center;
+}
+
+.wpgraphql-ide-image-preview img {
+	display: block;
+	max-width: min(300px, 60vw);
+	max-height: 30vh;
+	margin: 0 auto 4px;
+}
+
 .cm-tooltip code {
 	background: var(--wp-components-color-gray-100, #f0f0f1);
 	padding: 1px 5px;

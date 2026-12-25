@@ -12,7 +12,7 @@ It depends on the WPGraphQL core plugin and integrates with WPGraphQL Smart Cach
 - **Tabbed document editor** with auto-save and per-document state.
 - **CodeMirror 6** with GraphQL syntax highlighting, autocomplete, and linting.
 - **Schema-aware** autocomplete and a docs explorer.
-- **Response viewer** with JSON, Table, and Raw modes.
+- **Response viewer** with JSON and Table modes. **Response options → Copy response** copies JSON for the selected scope (data only or full response). In JSON mode, hover an image URL to preview it and see its dimensions. The browser requests the image from its host on hover, without sending a referrer.
 - **Response extension tabs** for Errors, Debug, Tracing, Query Log, and any plugin's `extensions` data.
 - **Execution history** persisted to localStorage per (WordPress user, IDE context) — works for anonymous public-endpoint visitors too.
 - **Query composer** for visual query building.
