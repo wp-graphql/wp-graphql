@@ -16,8 +16,6 @@ use WPGraphQL\Registry\TypeRegistry;
 class WPSchema extends Schema {
 	/**
 	 * {@inheritDoc}
-	 *
-	 * @var \GraphQL\Type\SchemaConfig
 	 */
 	public SchemaConfig $config;
 
