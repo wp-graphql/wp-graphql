@@ -143,15 +143,12 @@ class FieldView extends React.PureComponent {
 	};
 
 	_modifyChildSelections = (selections, options) => {
+		// The same field can be selected again under another alias. Only the
+		// selection this row shows may change.
+		const thisSelection = this._getSelection();
 		return this.props.modifySelections(
 			this.props.selections.map((selection) => {
-				if (
-					selection.kind === 'Field' &&
-					this.props.field.name === selection.name.value
-				) {
-					if (selection.kind !== 'Field') {
-						throw new Error('invalid selection');
-					}
+				if (selection === thisSelection) {
 					return {
 						alias: selection.alias,
 						arguments: selection.arguments,
@@ -172,7 +169,7 @@ class FieldView extends React.PureComponent {
 
 	// Move this field's selection into a new fragment and spread it in place.
 	// Both changes go into one commit, so the document is never left with a
-	// spread that has no definition, and one undo reverts them.
+	// spread that has no definition.
 	_extractFragment = () => {
 		const selection = this._getSelection();
 		const typeName = unwrapOutputType(this.props.field.type).name;
@@ -281,7 +278,7 @@ class FieldView extends React.PureComponent {
 						onKeyDown={(e) => {
 							if (e.key === 'Enter' || e.key === ' ') {
 								e.preventDefault();
-								this._handleUpdateSelections();
+								this._handleUpdateSelections(e);
 							}
 						}}
 					>

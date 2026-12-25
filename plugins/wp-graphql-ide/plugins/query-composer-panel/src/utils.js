@@ -10,6 +10,7 @@ import {
 	parse,
 	visit,
 } from 'graphql';
+import { parseFragmentName } from '../../../src/api/external-fragments';
 
 export const defaultColors = {
 	keyword: '#B11A04',
@@ -30,13 +31,30 @@ export function capitalize(string) {
 }
 
 /**
+ * Names of the fragments the server provides through the
+ * `wpgraphql_ide_external_fragments` filter, which the IDE adds to a query
+ * that spreads them. Entries that aren't a fragment definition are skipped,
+ * as they are when a query runs.
+ *
+ * @since x-release-please-version
+ *
+ * @return {string[]} Fragment names.
+ */
+export function externalFragmentNames() {
+	const fragments = window.WPGRAPHQL_IDE_DATA?.context?.externalFragments;
+	return (Array.isArray(fragments) ? fragments : [])
+		.map(parseFragmentName)
+		.filter(Boolean);
+}
+
+/**
  * Find a fragment name the document doesn't use yet, by adding a number to
  * `baseName` when it is taken (`PostFields`, `PostFields2`, `PostFields3`).
  *
  * Fragment names are unique per document whatever type they are on. Names that
- * are only spread count as taken too: the fragment may be one the server
- * provides (see `src/api/external-fragments.js`), and defining it here would
- * change what those spreads mean.
+ * are only spread count as taken, and so do all the server's own fragments,
+ * which can spread each other: a definition in the document wins over the
+ * server's, so reusing a name would change what those spreads mean.
  *
  * @since x-release-please-version
  *
@@ -45,7 +63,7 @@ export function capitalize(string) {
  * @return {string} An unused fragment name.
  */
 export function uniqueFragmentName(baseName, documentNode) {
-	const usedNames = new Set();
+	const usedNames = new Set(externalFragmentNames());
 	const addName = (node) => {
 		usedNames.add(node.name.value);
 	};

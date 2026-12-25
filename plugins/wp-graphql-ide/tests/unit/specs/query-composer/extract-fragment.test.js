@@ -71,6 +71,7 @@ describe('Query Composer "Extract to fragment"', () => {
 
 	afterEach(() => {
 		composer.unmount();
+		delete window.WPGRAPHQL_IDE_DATA;
 	});
 
 	afterAll(() => {
@@ -136,6 +137,19 @@ describe('Query Composer "Extract to fragment"', () => {
 		expect(validate(schema, parse(composer.edits[0]))).toEqual([]);
 	});
 
+	it('leaves another alias of a parent field alone', () => {
+		composer = renderComposer(
+			'query Q { a: post { author { id } } b: post { title } }'
+		);
+		composer.extract('author');
+
+		expect(composer.edits).toEqual([
+			format(
+				'query Q { a: post { author { ...AuthorFields } } b: post { title } } fragment AuthorFields on Author { id }'
+			),
+		]);
+	});
+
 	it('leaves other selections of the same field alone', () => {
 		composer = renderComposer(
 			'query Q { a: post { id } b: post { title } }'
@@ -188,6 +202,26 @@ describe('Query Composer "Extract to fragment"', () => {
 		expect(composer.edits[0]).toContain('fragment PostFields2 on Post');
 	});
 
+	// Server fragments can spread each other, so a name can be in use without
+	// appearing in the document at all.
+	it('does not take the name of any fragment the server provides', () => {
+		window.WPGRAPHQL_IDE_DATA = {
+			context: {
+				externalFragments: [
+					'fragment Summary on Post { author { ...AuthorFields } }',
+					'fragment AuthorFields on Author { name }',
+					'not a fragment',
+				],
+			},
+		};
+		composer = renderComposer(
+			'query Q { post { ...Summary } author { id } }'
+		);
+		composer.extract('author');
+
+		expect(composer.edits[0]).toContain('fragment AuthorFields2 on Author');
+	});
+
 	it.each([
 		['a field that is not selected', 'query Q { author { id } }'],
 		[
@@ -211,7 +245,8 @@ describe('Query Composer "Extract to fragment"', () => {
 		const button = composer.getButton('post');
 
 		expect(button.textContent).toBe('Extract to fragment');
-		// A button inside the row would toggle the field on Enter or Space.
+		// The row handles Enter and Space itself, so a button inside it would
+		// also trigger the row.
 		expect(button.closest('[role="button"]')).toBeNull();
 	});
 
@@ -237,6 +272,25 @@ describe('Query Composer "Extract to fragment"', () => {
 			'[id="fragment-NodeFields"]'
 		);
 		expect(fragment.querySelector('[data-field-name="id"]')).not.toBeNull();
+	});
+
+	// Focus lands on the row after extracting, so the row has to work there.
+	it.each(['Enter', ' '])('the row can be toggled with "%s"', (key) => {
+		composer = renderComposer('query Q { post { id } author { id } }');
+		const press = () =>
+			act(() => {
+				composer.container
+					.querySelector('[data-field-path="query:Q|post"]')
+					.dispatchEvent(
+						new KeyboardEvent('keydown', { key, bubbles: true })
+					);
+			});
+		press();
+		expect(composer.edits).toEqual([format('query Q { author { id } }')]);
+		press();
+		expect(composer.edits[1]).toBe(
+			format('query Q { author { id } post { id } }')
+		);
 	});
 
 	it('shows a new fragment as selected inside an inline fragment', () => {
