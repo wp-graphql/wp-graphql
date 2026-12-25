@@ -25,7 +25,6 @@ abstract class AcfeFieldTestCase extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTes
 
 	/**
 	 * Return the acf "field_type". ex. "text", "textarea", "flexible_content", etc
-	 * @return string
 	 */
 	abstract public function get_field_type(): string;
 

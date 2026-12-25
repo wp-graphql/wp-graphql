@@ -75,8 +75,6 @@ class ScriptEnqueueTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 	/**
 	 * Helper to check if build assets exist
-	 *
-	 * @return bool
 	 */
 	private function build_assets_exist(): bool {
 		$plugin_dir = WPGRAPHQL_IDE_PLUGIN_DIR_PATH;

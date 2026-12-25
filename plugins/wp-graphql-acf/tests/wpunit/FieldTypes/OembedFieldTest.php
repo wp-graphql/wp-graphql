@@ -2,9 +2,6 @@
 
 class OembedFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 
-	/**
-	 * @return void
-	 */
 	public function setUp(): void {
 		parent::setUp();
 		add_filter( 'pre_oembed_result', [ $this, 'mock_oembed_result' ], 10, 3 );
@@ -15,9 +12,6 @@ class OembedFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 	}
 
 
-	/**
-	 * @return void
-	 */
 	public function tearDown(): void {
 		remove_filter( 'pre_oembed_result', [ $this, 'mock_oembed_result' ], 10 );
 		parent::tearDown();

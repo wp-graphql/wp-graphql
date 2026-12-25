@@ -114,7 +114,6 @@ class Utils extends \Codeception\Module
 	}
 	
 	/**
-	 * @return bool
 	 * @throws \Codeception\Exception\ModuleException
 	 */
 	public function haveAcfProActive(): bool {

@@ -2,9 +2,6 @@
 
 class GroupFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 
-	/**
-	 * @return void
-	 */
 	public function setUp(): void {
 		parent::setUp();
 	}
@@ -12,8 +9,6 @@ class GroupFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 	/**
 	 * @param array $acf_field
 	 * @param array $acf_field_group
-	 *
-	 * @return string
 	 */
 	public function register_acf_field( array $acf_field = [], array $acf_field_group = [] ): string {
 
@@ -55,9 +50,6 @@ class GroupFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		return parent::register_acf_field( $acf_field, $acf_field_group );
 	}
 
-	/**
-	 * @return void
-	 */
 	public function tearDown(): void {
 		parent::tearDown();
 	}

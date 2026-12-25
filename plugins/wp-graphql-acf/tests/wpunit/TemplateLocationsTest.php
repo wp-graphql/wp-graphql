@@ -22,8 +22,6 @@ class TemplateLocationsTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 
 	/**
 	 * Set up test environment and register custom theme templates.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -34,8 +32,6 @@ class TemplateLocationsTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 
 	/**
 	 * Clean up test environment and remove custom theme template filter.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		remove_filter( 'theme_templates', [ $this, 'filter_theme_templates' ], 10 );
@@ -70,8 +66,6 @@ class TemplateLocationsTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 
 	/**
 	 * Test basic query on post template typename.
-	 *
-	 * @return void
 	 */
 	public function testBasicQuery(): void {
 		$query  = '{ posts { nodes { id template { __typename } } } }';
@@ -82,8 +76,6 @@ class TemplateLocationsTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 	/**
 	 * Test that a field group assigned to the Default Template resolves its value
 	 * via the ... on DefaultTemplate inline fragment.
-	 *
-	 * @return void
 	 */
 	public function testFieldGroupAssignedToDefaultTemplateResolvesValue(): void {
 		$this->register_acf_field(
@@ -156,8 +148,6 @@ class TemplateLocationsTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 	/**
 	 * Test that a field group assigned to a custom page template registered via
 	 * the theme_templates filter resolves its value on Template_<Name>.
-	 *
-	 * @return void
 	 */
 	public function testFieldGroupAssignedToCustomTemplateResolvesValue(): void {
 		$template_file = 'templates/custom-landing.php';
@@ -244,8 +234,6 @@ class TemplateLocationsTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 	/**
 	 * Test that a field group with the not-equals (!=) operator excludes the targeted
 	 * template from the schema while attaching to all other available templates.
-	 *
-	 * @return void
 	 */
 	public function testFieldGroupWithNotEqualsOperatorExcludesTargetTemplate(): void {
 		$excluded_template = 'templates/custom-landing.php';
@@ -393,8 +381,6 @@ class TemplateLocationsTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 	/**
 	 * Test that querying a template-specific fragment on a page with a different
 	 * template leaves the fragment unexecuted and does not return conflicting data.
-	 *
-	 * @return void
 	 */
 	public function testQueryingTemplateFieldOnNonMatchingTemplateDoesNotResolve(): void {
 		$template_file = 'templates/custom-landing.php';
