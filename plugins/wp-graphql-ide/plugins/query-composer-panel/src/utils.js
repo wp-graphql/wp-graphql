@@ -496,6 +496,8 @@ export function memoizeParseQuery(query) {
  * Whether the document `memoizeParseQuery()` returns for a query is that
  * query's own. While the text doesn't parse, it is an earlier one.
  *
+ * @since x-release-please-version
+ *
  * @param {string} query
  * @return {boolean} False when writing the document back would lose text.
  */

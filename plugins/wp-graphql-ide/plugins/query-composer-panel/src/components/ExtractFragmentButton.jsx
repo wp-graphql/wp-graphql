@@ -6,6 +6,8 @@ import { uniqueFragmentName } from '../utils';
  * Whether the composer shows what is in the editor. While the editor's text
  * doesn't parse, the composer keeps showing the last text that did, and
  * extracting from that would overwrite what has been typed since.
+ *
+ * @since x-release-please-version
  */
 export const IsQueryCurrentContext = React.createContext(true);
 
