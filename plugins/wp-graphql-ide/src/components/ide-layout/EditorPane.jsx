@@ -63,6 +63,7 @@ export function EditorPane({
 	onDuplicateAsDraft,
 	// Toolbar dialogs / menu
 	onOpenShareDialog,
+	onOpenCopyAsDialog,
 	onOpenRenameDialog,
 	addNotice,
 	isTempId,
@@ -230,6 +231,7 @@ export function EditorPane({
 							isTempId,
 							endpointMode,
 							openShareDialog: onOpenShareDialog,
+							openCopyAsDialog: onOpenCopyAsDialog,
 							openRenameDialog: onOpenRenameDialog,
 							duplicateAsDraft: onDuplicateAsDraft,
 							addNotice,

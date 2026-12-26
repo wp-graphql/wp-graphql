@@ -259,6 +259,18 @@ body {
 	margin-top: 0;
 }
 
+.wpgraphql-ide-copy-as-formats {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wpgraphql-ide-space-8, 8px);
+	margin-top: var(--wpgraphql-ide-space-16, 16px);
+}
+
+.wpgraphql-ide-copy-as-error {
+	margin: var(--wpgraphql-ide-space-12, 12px) 0 0;
+	color: var(--wpgraphql-ide-color-error, #d63638);
+}
+
 #wpgraphql-ide-app {
 	display: flex;
 	flex-direction: column;

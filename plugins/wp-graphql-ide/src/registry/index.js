@@ -62,6 +62,20 @@ export const initializeRegistry = () => {
 
 	registerEditorToolbarButtons();
 
+	// Built-in "Copy as…" action: request exporters for the current query.
+	registerEditorAction(
+		'copy-as-code',
+		{
+			label: __('Copy as…', 'wpgraphql-ide'),
+			onClick: ({ closeMenu, openCopyAsDialog }) => {
+				closeMenu();
+				openCopyAsDialog();
+			},
+			isDisabled: ({ query }) => !query?.trim(),
+		},
+		5
+	);
+
 	// The Saved Queries panel exclusively persists through Smart Cache's
 	// graphql_document post type + graphql_document_group taxonomy. With
 	// Smart Cache inactive the REST routes the panel calls don't exist,
