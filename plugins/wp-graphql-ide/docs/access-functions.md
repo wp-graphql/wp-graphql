@@ -314,10 +314,10 @@ registerResponseAction('copy-as-curl', {
 
 ## registerEditorAction
 
-Registers an item in the editor toolbar's kebab dropdown — sits below the registered editor toolbar buttons (Prettify, etc.) and above the Save / Publish buttons. The IDE's built-in **Share link…**, **Rename query**, and **Duplicate as draft** items are registered through this API. Ideal for plugins that want to add "Open in Studio", "Copy operation", "Run on staging", etc.
+Registers an item in the editor toolbar's kebab dropdown — sits below the registered editor toolbar buttons (Prettify, etc.) and above the Save / Publish buttons. The IDE's built-in **Copy as…**, **Share link…**, **Rename query**, and **Duplicate as draft** items are registered through this API. Ideal for plugins that want to add "Open in Studio", "Copy operation", "Run on staging", etc.
 
 Same shape as `registerResponseAction`. Click handlers receive an editor-scoped ctx:
-`{ query, activeDocument, isPublished, isTempId, endpointMode, openShareDialog, openRenameDialog, duplicateAsDraft, addNotice, closeMenu }`.
+`{ query, activeDocument, isPublished, isTempId, endpointMode, openShareDialog, openCopyAsDialog, openRenameDialog, duplicateAsDraft, addNotice, closeMenu }`.
 
 **Parameters:**
 
