@@ -498,6 +498,7 @@ export function GraphQLEditor({
 		});
 
 		viewRef.current = view;
+		onCursorChangeRef.current?.(view.state.selection.main.head);
 
 		return () => {
 			view.destroy();

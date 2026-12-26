@@ -347,7 +347,7 @@ export function registerResponseAction(name, config, priority = 10) {
 /**
  * Register an item in the editor toolbar's kebab dropdown — sits below
  * the registered editor toolbar buttons (Prettify, etc.) and above the
- * Save / Publish buttons. Used by the built-in Share / Rename /
+ * Save / Publish buttons. Used by the built-in Copy as… / Share / Rename /
  * Duplicate-as-draft items; ideal for plugins that want to add
  * "Open in Studio", "Copy operation", "Run on staging", etc.
  *
@@ -356,8 +356,8 @@ export function registerResponseAction(name, config, priority = 10) {
  *
  * The action callbacks receive a ctx object:
  *   { query, activeDocument, isPublished, isTempId, endpointMode,
- *     openShareDialog, openRenameDialog, duplicateAsDraft, addNotice,
- *     closeMenu }
+ *     openShareDialog, openCopyAsDialog, openRenameDialog,
+ *     duplicateAsDraft, addNotice, closeMenu }
  *
  * @param {string}          name                   Unique action identifier.
  * @param {Object}          config                 Action configuration.
