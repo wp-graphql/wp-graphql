@@ -8,6 +8,7 @@ import {
 	isScalarType,
 	isWrappingType,
 	parse,
+	visit,
 } from 'graphql';
 
 export const defaultColors = {
@@ -26,6 +27,60 @@ export const defaultColors = {
 
 export function capitalize(string) {
 	return string.charAt(0).toUpperCase() + string.slice(1);
+}
+
+/**
+ * Names of the fragments the server provides through the
+ * `wpgraphql_ide_external_fragments` filter, which the IDE adds to a query
+ * that spreads them. Entries that don't parse are skipped.
+ *
+ * @since x-release-please-version
+ *
+ * @return {string[]} Fragment names.
+ */
+export function externalFragmentNames() {
+	const fragments = window.WPGRAPHQL_IDE_DATA?.context?.externalFragments;
+	return (Array.isArray(fragments) ? fragments : []).flatMap((sdl) => {
+		try {
+			return parse(sdl)
+				.definitions.filter(({ kind }) => kind === 'FragmentDefinition')
+				.map(({ name }) => name.value);
+		} catch {
+			return [];
+		}
+	});
+}
+
+/**
+ * Find a fragment name the document doesn't use yet, by adding a number to
+ * `baseName` when it is taken (`PostFields`, `PostFields2`, `PostFields3`).
+ *
+ * Fragment names are unique per document whatever type they are on. Names that
+ * are only spread count as taken, and so do all the server's own fragments,
+ * which can spread each other: a definition in the document wins over the
+ * server's, so reusing a name would change what those spreads mean.
+ *
+ * @since x-release-please-version
+ *
+ * @param {string} baseName
+ * @param {Object} documentNode - Parsed GraphQL document.
+ * @return {string} An unused fragment name.
+ */
+export function uniqueFragmentName(baseName, documentNode) {
+	const usedNames = new Set(externalFragmentNames());
+	const addName = (node) => {
+		usedNames.add(node.name.value);
+	};
+	visit(documentNode, {
+		FragmentDefinition: addName,
+		FragmentSpread: addName,
+	});
+
+	let name = baseName;
+	for (let suffix = 2; usedNames.has(name); suffix++) {
+		name = `${baseName}${suffix}`;
+	}
+	return name;
 }
 
 export function defaultValue(argType) {
@@ -435,6 +490,20 @@ export function memoizeParseQuery(query) {
 	}
 	parseQueryMemoize = [query, result];
 	return result;
+}
+
+/**
+ * Whether the document `memoizeParseQuery()` returns for a query is that
+ * query's own. While the text doesn't parse, it is an earlier one.
+ *
+ * @since x-release-please-version
+ *
+ * @param {string} query
+ * @return {boolean} False when writing the document back would lose text.
+ */
+export function isParsedQueryCurrent(query) {
+	memoizeParseQuery(query);
+	return !!parseQueryMemoize && parseQueryMemoize[0] === query;
 }
 
 export const defaultStyles = {

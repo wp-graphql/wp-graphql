@@ -2,6 +2,7 @@ import React from 'react';
 import { defaultArgs, unwrapOutputType } from '../utils';
 import {
 	getNamedType,
+	isCompositeType,
 	isInterfaceType,
 	isObjectType,
 	isUnionType,
@@ -11,10 +12,10 @@ import ArgView from './ArgView';
 import FragmentView from './FragmentView';
 import AbstractView from './AbstractView';
 import ArgHoverTooltip from './ArgHoverTooltip';
+import ExtractFragmentButton from './ExtractFragmentButton';
 
 class FieldView extends React.PureComponent {
-	state = { displayFieldActions: false };
-
+	_rowRef = React.createRef();
 	_previousSelection;
 	_addAllFieldsToSelections = (rawSubfields) => {
 		const subFields = !!rawSubfields
@@ -142,15 +143,12 @@ class FieldView extends React.PureComponent {
 	};
 
 	_modifyChildSelections = (selections, options) => {
+		// The same field can be selected again under another alias. Only the
+		// selection this row shows may change.
+		const thisSelection = this._getSelection();
 		return this.props.modifySelections(
 			this.props.selections.map((selection) => {
-				if (
-					selection.kind === 'Field' &&
-					this.props.field.name === selection.name.value
-				) {
-					if (selection.kind !== 'Field') {
-						throw new Error('invalid selection');
-					}
+				if (selection === thisSelection) {
 					return {
 						alias: selection.alias,
 						arguments: selection.arguments,
@@ -203,6 +201,7 @@ class FieldView extends React.PureComponent {
 					description={field.description}
 				>
 					<span
+						ref={this._rowRef}
 						role="button"
 						tabIndex="0"
 						className="graphiql-explorer-row"
@@ -213,26 +212,14 @@ class FieldView extends React.PureComponent {
 						onKeyDown={(e) => {
 							if (e.key === 'Enter' || e.key === ' ') {
 								e.preventDefault();
-								this._handleUpdateSelections();
+								// A key held down on the extract button repeats
+								// here once the button hands over its focus.
+								if (e.repeat) {
+									return;
+								}
+								this._handleUpdateSelections(e);
 							}
 						}}
-						onMouseEnter={() => {
-							const containsMeaningfulSubselection =
-								isObjectType(type) &&
-								selection &&
-								selection.selectionSet &&
-								selection.selectionSet.selections.filter(
-									(subSelection) =>
-										subSelection.kind !== 'FragmentSpread'
-								).length > 0;
-
-							if (containsMeaningfulSubselection) {
-								this.setState({ displayFieldActions: true });
-							}
-						}}
-						onMouseLeave={() =>
-							this.setState({ displayFieldActions: false })
-						}
 					>
 						{isObjectType(type) ? (
 							<span>
@@ -250,94 +237,19 @@ class FieldView extends React.PureComponent {
 						<span className="graphiql-explorer-field-view">
 							{field.name}
 						</span>
-						{!this.state.displayFieldActions ? null : (
-							<button
-								type="button"
-								className="graphiql-explorer-extract"
-								title="Extract selections into a new reusable fragment"
-								onClick={(event) => {
-									event.preventDefault();
-									event.stopPropagation();
-									const typeName = type.name;
-									let newFragmentName = `${typeName}Fragment`;
-
-									const conflictingNameCount = (
-										applicableFragments || []
-									).filter((fragment) => {
-										return fragment.name.value.startsWith(
-											newFragmentName
-										);
-									}).length;
-
-									if (conflictingNameCount > 0) {
-										newFragmentName = `${newFragmentName}${conflictingNameCount}`;
-									}
-
-									let childSelections = [];
-									if (selection && selection.selectionSet) {
-										childSelections =
-											selection.selectionSet.selections;
-									}
-
-									const nextSelections = [
-										{
-											kind: 'FragmentSpread',
-											name: {
-												kind: 'Name',
-												value: newFragmentName,
-											},
-											directives: [],
-										},
-									];
-
-									const newFragmentDefinition = {
-										kind: 'FragmentDefinition',
-										name: {
-											kind: 'Name',
-											value: newFragmentName,
-										},
-										typeCondition: {
-											kind: 'NamedType',
-											name: {
-												kind: 'Name',
-												value: type.name,
-											},
-										},
-										directives: [],
-										selectionSet: {
-											kind: 'SelectionSet',
-											selections: childSelections,
-										},
-									};
-
-									const newDoc = this._modifyChildSelections(
-										nextSelections,
-										false
-									);
-
-									if (newDoc) {
-										const newDocWithFragment = {
-											...newDoc,
-											definitions: [
-												...newDoc.definitions,
-												newFragmentDefinition,
-											],
-										};
-
-										this.props.onCommit(newDocWithFragment);
-									} else {
-										// eslint-disable-next-line no-console
-										console.warn(
-											'Unable to complete extractFragment operation'
-										);
-									}
-								}}
-							>
-								<span>{'…'}</span>
-							</button>
-						)}
 					</span>
 				</ArgHoverTooltip>
+				{isCompositeType(type) ? (
+					<ExtractFragmentButton
+						label={field.name}
+						typeName={type.name}
+						selection={selection}
+						selections={this.props.selections}
+						modifySelections={this.props.modifySelections}
+						onCommit={this.props.onCommit}
+						rowRef={this._rowRef}
+					/>
+				) : null}
 				{selection && args.length ? (
 					<div
 						style={{ marginLeft: 16 }}
@@ -459,6 +371,9 @@ class FieldView extends React.PureComponent {
 											styleConfig={this.props.styleConfig}
 											onCommit={this.props.onCommit}
 											definition={this.props.definition}
+											availableFragments={
+												this.props.availableFragments
+											}
 										/>
 									))
 							: null}
