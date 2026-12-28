@@ -33,6 +33,8 @@ Installing plugins with [Composer](https://getcomposer.org/), a PHP dependency m
 
 WPGraphQL is available for installing with Composer from [wpackagist.org](https://wpackagist.org/search?q=wp-graphql\&type=any\&search=).
 
+> **Note:** The `wp-graphql/wp-graphql` package on packagist.org is no longer updated. Its last version is v2.6.0, so it is missing every fix released since then, including security fixes. It is marked abandoned in favor of `wpackagist-plugin/wp-graphql`. If your project requires `wp-graphql/wp-graphql`, switch to the WPackagist package below.
+
 You can add WPGraphQL as a dependency to your project with the following command: 
 
 ```bash
@@ -56,7 +58,7 @@ Below is an example of a composer.json file with WPGraphQL added as as a plugin 
         }
     ],
     "require": {
-        "wpackagist-plugin/wp-graphql":"trunk",
+        "wpackagist-plugin/wp-graphql": "^2.0"
     },
     "extra": {
         "installer-paths": {

@@ -27,6 +27,8 @@ Follow the instructions on [wpackagist.org](https://wpackagist.org/) to setup yo
 
 Then either modify your composer.json to add WPGraphQL for ACF as a requirement, or run `composer require wpackagist-plugin/wpgraphql-acf`
 
+> **Note:** The `wp-graphql/wpgraphql-acf` package on packagist.org is no longer updated. Its last version is v2.4.1, and it is marked abandoned in favor of `wpackagist-plugin/wpgraphql-acf`. If your project requires `wp-graphql/wpgraphql-acf`, switch to the WPackagist package.
+
 ## Installing a .zip from Github
 
 If you want to install the plugin using a .zip file from Github, you will need to download the .zip from the Github releases page, and NOT by downloading the main .zip from the repo.
