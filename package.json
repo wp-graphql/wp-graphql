@@ -37,13 +37,13 @@
 		"prepare": "husky install"
 	},
 	"devDependencies": {
-		"@wordpress/env": "12.3.0",
-		"@wordpress/prettier-config": "^5.2.0",
+		"@wordpress/env": "12.4.1",
+		"@wordpress/prettier-config": "^5.4.1",
 		"@wordpress/scripts": "^37.3.0",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.7.0",
+		"lint-staged": "^17.7.1",
 		"patch-package": "8.0.1",
-		"turbo": "^2.11.14",
+		"turbo": "^2.11.17",
 		"turndown": "^7.2.5"
 	}
 }
