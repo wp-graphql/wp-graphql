@@ -2,10 +2,10 @@
 
 # WPGraphQL Monorepo
 
-[![Total Downloads](https://poser.pugx.org/wp-graphql/wp-graphql/downloads)](https://packagist.org/packages/wp-graphql/wp-graphql)
-[![Monthly Downloads](https://poser.pugx.org/wp-graphql/wp-graphql/d/monthly)](https://packagist.org/packages/wp-graphql/wp-graphql)
-[![Daily Downloads](https://poser.pugx.org/wp-graphql/wp-graphql/d/daily)](https://packagist.org/packages/wp-graphql/wp-graphql)
-[![Latest Stable Version](https://poser.pugx.org/wp-graphql/wp-graphql/v/stable)](https://packagist.org/packages/wp-graphql/wp-graphql)
+[![Total Downloads](https://img.shields.io/wordpress/plugin/dt/wp-graphql)](https://wordpress.org/plugins/wp-graphql/)
+[![Monthly Downloads](https://img.shields.io/wordpress/plugin/dm/wp-graphql)](https://wordpress.org/plugins/wp-graphql/)
+[![Active Installs](https://img.shields.io/wordpress/plugin/installs/wp-graphql)](https://wordpress.org/plugins/wp-graphql/)
+[![Latest Stable Version](https://img.shields.io/wordpress/plugin/v/wp-graphql)](https://wordpress.org/plugins/wp-graphql/)
 [![Integration Tests](https://github.com/wp-graphql/wp-graphql/actions/workflows/integration-tests.yml/badge.svg)](https://github.com/wp-graphql/wp-graphql/actions/workflows/integration-tests.yml)
 [![Lint](https://github.com/wp-graphql/wp-graphql/actions/workflows/lint.yml/badge.svg)](https://github.com/wp-graphql/wp-graphql/actions/workflows/lint.yml)
 [![Schema Linter](https://github.com/wp-graphql/wp-graphql/actions/workflows/schema-linter.yml/badge.svg)](https://github.com/wp-graphql/wp-graphql/actions/workflows/schema-linter.yml)

@@ -6,11 +6,13 @@ This plugin is free!
 
 ## Is this plugin on the WordPress.org repo?
 
-This plugin is not currently on the WordPress.org repo, but we plan to make it available there in the future.
+Yes, it is available on the [WordPress.org plugin directory](https://wordpress.org/plugins/wpgraphql-smart-cache/).
 
 ## Can I install the plugin using Composer?
 
-The plugin is available on packagist: [https://packagist.org/packages/wp-graphql/wp-graphql-smart-cache](https://packagist.org/packages/wp-graphql/wp-graphql-smart-cache).
+Yes, install it from [WPackagist](https://wpackagist.org/) with `composer require wpackagist-plugin/wpgraphql-smart-cache`. See the [installation guide](./installation.md#install-with-composer).
+
+The `wp-graphql/wp-graphql-smart-cache` package on packagist.org is no longer updated and is marked abandoned, so don't use it.
 
 ## Does this plugin only work on WP Engine?
 

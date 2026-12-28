@@ -16,11 +16,28 @@ In order to use the WPGraphQL Smart Cache plugin, you will need to have a WordPr
 
 Over time we plan to support multiple versions, but currently we will only provide support if you're on the latest version of WPGraphQL and WPGraphQL Smart Cache.
 
-## Download the plugin
+## Install from the WordPress Dashboard
 
-At the moment, WPGraphQL Smart Cache is not available on the WordPress.org repository, or packagist.org, so you must download the plugin from Github.
+WPGraphQL Smart Cache is available on the [WordPress.org plugin directory](https://wordpress.org/plugins/wpgraphql-smart-cache/).
 
-You can find the latest release by visiting the [WPGraphQL monorepo releases page](https://github.com/wp-graphql/wp-graphql/releases) and looking for releases tagged with `wp-graphql-smart-cache/v*` (e.g., `wp-graphql-smart-cache/v2.0.1`).
+- Log in to your WordPress install
+- Under Plugins, click the "Add New" sub menu
+- Search for "WPGraphQL Smart Cache"
+- Click the "Install Now" button on the WPGraphQL Smart Cache plugin, then activate it
+
+## Install with Composer
+
+WPGraphQL Smart Cache is available for installing with Composer from [wpackagist.org](https://wpackagist.org/). Follow the instructions on wpackagist.org to set up your composer.json file to install WPackagist plugins, then run:
+
+```bash
+composer require wpackagist-plugin/wpgraphql-smart-cache
+```
+
+> **Note:** The `wp-graphql/wp-graphql-smart-cache` package on packagist.org is no longer updated. Its last version is v2.0.1, so it is missing every fix released since then, including security fixes. It is marked abandoned in favor of `wpackagist-plugin/wpgraphql-smart-cache`. If your project requires `wp-graphql/wp-graphql-smart-cache`, switch to the WPackagist package.
+
+## Download the plugin from GitHub
+
+You can also download the plugin from GitHub. You can find the latest release by visiting the [WPGraphQL monorepo releases page](https://github.com/wp-graphql/wp-graphql/releases) and looking for releases tagged with `wp-graphql-smart-cache/v*` (e.g., `wp-graphql-smart-cache/v2.0.1`).
 
 On the release page you will see an "Assets" panel.
 
