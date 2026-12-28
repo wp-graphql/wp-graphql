@@ -296,7 +296,7 @@ The `AbstractConnectionResolver` class provides a number of filters that can be 
 
    This is useful for modifying the nodes before they are used to generate the edges and connection data.
 
-- `apply_filters( 'graphql_connection_edge', array $edges, \WPGraphQL\Data\Connection\AbstractConnectionResolver $resolver )`
+- `apply_filters( 'graphql_connection_edge', array $edge, \WPGraphQL\Data\Connection\AbstractConnectionResolver $resolver )`
 
    Filters the data returned by the connection resolver for the individual edge.
 
