@@ -591,13 +591,13 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'childFieldOverloaded' => [
 								'type'        => 'ContentNode',
 								'description' => __( 'This will be narrowed with register_graphql_field()', 'wp-graphql' ),
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 							'childFieldFiltered'   => [
 								'type'        => 'ContentNode',
 								'description' => __( 'This will be narrowed with the filter directly', 'wp-graphql' ),
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 						],
@@ -864,7 +864,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'value' => [
 								'type'        => 'String',
 								'description' => '[Interface] The value for this choice',
-								'resolve'     => static fn () => '[Interface Default]',
+								'resolve'     => static fn (): string => '[Interface Default]',
 							],
 						],
 					]
@@ -878,7 +878,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 						'fields'     => [
 							'value' => [
 								'description' => '[Override] Override value field from ChoiceWithValue interface',
-								'resolve'     => static fn ( $source ) => '[Override Resolver] Value for ' . ( $source['text'] ?? 'unknown choice' ),
+								'resolve'     => static fn ( $source ): string => '[Override Resolver] Value for ' . ( $source['text'] ?? 'unknown choice' ),
 							],
 						],
 					]
@@ -893,7 +893,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'choices' => [
 								'type'        => [ 'list_of' => 'ChoiceWithText' ],
 								'description' => '[Interface] Default choices from TestNodeWithChoices interface',
-								'resolve'     => static fn () => [
+								'resolve'     => static fn (): array => [
 									[ 'text' => '[Interface Resolver] Default from TestNodeWithChoices' ],
 								],
 							],
@@ -1031,7 +1031,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'stringTags' => [
 								'type'        => [ 'list_of' => 'String' ],
 								'description' => '[Interface] Tag list',
-								'resolve'     => static fn () => [ 'interface-tag' ],
+								'resolve'     => static fn (): array => [ 'interface-tag' ],
 							],
 						],
 					]
@@ -1045,7 +1045,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					[
 						'type'        => [ 'list_of' => 'String' ],
 						'description' => '[Override] Post tag list',
-						'resolve'     => static fn () => [ 'post-tag-a', 'post-tag-b' ],
+						'resolve'     => static fn (): array => [ 'post-tag-a', 'post-tag-b' ],
 					]
 				);
 			}
@@ -1090,7 +1090,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'nonNullLabel' => [
 								'type'        => [ 'non_null' => 'String' ],
 								'description' => '[Interface] Required label',
-								'resolve'     => static fn () => 'interface-label',
+								'resolve'     => static fn (): string => 'interface-label',
 							],
 						],
 					]
@@ -1104,7 +1104,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					[
 						'type'        => [ 'non_null' => 'String' ],
 						'description' => '[Override] Required Post label',
-						'resolve'     => static fn () => 'post-label',
+						'resolve'     => static fn (): string => 'post-label',
 					]
 				);
 			}
@@ -1149,7 +1149,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'mismatchedField' => [
 								'type'        => [ 'list_of' => 'String' ],
 								'description' => '[Interface] List of strings',
-								'resolve'     => static fn () => [ 'interface-value' ],
+								'resolve'     => static fn (): array => [ 'interface-value' ],
 							],
 						],
 					]
@@ -1164,7 +1164,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					[
 						'type'        => [ 'non_null' => 'String' ],
 						'description' => '[Override] Incompatible wrapper',
-						'resolve'     => static fn () => 'post-value',
+						'resolve'     => static fn (): string => 'post-value',
 					]
 				);
 			}
@@ -1234,7 +1234,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'seoData' => [
 								'type'        => 'TestSeoInterface',
 								'description' => '[Interface] SEO data via interface',
-								'resolve'     => static fn ( $source ) => [ 'text' => 'interface-seo' ],
+								'resolve'     => static fn ( $source ): array => [ 'text' => 'interface-seo' ],
 							],
 						],
 					]
@@ -1249,7 +1249,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					[
 						'type'        => 'TestPostSeoData',
 						'description' => '[Override] Post-specific SEO',
-						'resolve'     => static fn () => [ 'text' => 'post-seo' ],
+						'resolve'     => static fn (): array => [ 'text' => 'post-seo' ],
 					]
 				);
 			}
@@ -1301,7 +1301,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'fieldOne' => [
 								'type'        => 'ContentNode',
 								'description' => 'Field from interface one',
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 						],
@@ -1316,7 +1316,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'fieldTwo' => [
 								'type'        => 'ContentNode',
 								'description' => 'Field from interface two',
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 						],
@@ -1475,7 +1475,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'pageField' => [
 								'type'        => 'ContentNode',
 								'description' => 'Field from interface',
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 						],
@@ -1570,7 +1570,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'cptField' => [
 								'type'        => 'ContentNode',
 								'description' => 'Field from interface',
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 						],
@@ -1653,7 +1653,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'filterField' => [
 								'type'        => 'ContentNode',
 								'description' => 'Field from interface',
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 						],
@@ -2022,7 +2022,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'notLoadedField' => [
 								'type'        => 'ContentNode',
 								'description' => 'Field from interface',
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 						],
@@ -2102,7 +2102,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'incompatibleField' => [
 								'type'        => 'ContentNode',
 								'description' => 'Field from interface',
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 						],
@@ -2238,7 +2238,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 									return \WPGraphQL::get_type_registry()->get_type( 'ContentNode' );
 								},
 								'description' => 'Field with callable type',
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 						],
@@ -2394,7 +2394,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				$fields['stringField'] = [
 					'type'        => 'TestStringInterface', // String type, not callable
 					'description' => 'Field with string type',
-					'resolve'     => static fn ( $source ) => [ 'id' => 'test' ],
+					'resolve'     => static fn ( $source ): array => [ 'id' => 'test' ],
 				];
 
 				return $fields;
@@ -2410,7 +2410,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'stringField',
 			[
 				'type'    => 'TestStringType',
-				'resolve' => static fn ( $source ) => [ 'id' => 'test' ],
+				'resolve' => static fn ( $source ): array => [ 'id' => 'test' ],
 			]
 		);
 
@@ -2716,7 +2716,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'loadedField' => [
 								'type'        => 'ContentNode',
 								'description' => 'Field from interface',
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 						],
@@ -2821,7 +2821,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'unregisteredTypeField' => [
 								'type'        => 'ContentNode',
 								'description' => 'Field from interface',
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 						],
@@ -2869,7 +2869,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'nonObjectOverrideField' => [
 								'type'        => 'ContentNode',
 								'description' => 'Field from interface',
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 						],
@@ -2932,7 +2932,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'errorField' => [
 								'type'        => 'ContentNode',
 								'description' => 'Field from interface',
-								'resolveType' => static fn ( $source ) => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
+								'resolveType' => static fn ( $source ): ?string => isset( $source->post_type ) ? graphql_format_type_name( $source->post_type ) : null,
 								'resolve'     => static fn ( $source ) => $source,
 							],
 						],
@@ -3037,7 +3037,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					'noisyA',
 					[
 						'type'    => 'String',
-						'resolve' => static fn () => 'override A',
+						'resolve' => static fn (): string => 'override A',
 					]
 				);
 
@@ -3046,7 +3046,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					'noisyB',
 					[
 						'type'    => 'String',
-						'resolve' => static fn () => 'override B',
+						'resolve' => static fn (): string => 'override B',
 					]
 				);
 			}
