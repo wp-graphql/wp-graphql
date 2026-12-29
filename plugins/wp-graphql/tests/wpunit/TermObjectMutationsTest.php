@@ -1037,7 +1037,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 
 		add_action(
 			'graphql_term_object_mutation_update_additional_data',
-			static function () use ( $calls ) {
+			static function () use ( $calls ): void {
 				$calls[] = func_get_args();
 			},
 			10,
@@ -1096,7 +1096,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$description_seen_by_hook = null;
 		add_action(
 			'graphql_term_object_mutation_update_additional_data',
-			static function ( $term_id ) use ( &$description_seen_by_hook ) {
+			static function ( $term_id ) use ( &$description_seen_by_hook ): void {
 				$description_seen_by_hook = get_term( $term_id )->description;
 			}
 		);
@@ -1132,7 +1132,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	public function testUpdateAdditionalDataActionCanSaveTermMeta() {
 		add_action(
 			'graphql_term_object_mutation_update_additional_data',
-			static function ( $term_id, $input, $taxonomy, $mutation_name ) {
+			static function ( $term_id, $input, $taxonomy, $mutation_name ): void {
 				update_term_meta( $term_id, 'graphql_test_mutation_name', $mutation_name );
 			},
 			10,

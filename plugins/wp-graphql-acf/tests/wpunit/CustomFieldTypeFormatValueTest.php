@@ -37,7 +37,7 @@ class CustomFieldTypeFormatValueTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraph
 
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_object_type(
 					'WpgraphqlAcfTestIcon',
 					[

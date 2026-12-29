@@ -134,7 +134,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 		$lookups         = 0;
 		$recording       = true;
 
-		$record = static function ( $wp_query ) use ( $normalized_hash, &$lookups, &$recording ) {
+		$record = static function ( $wp_query ) use ( $normalized_hash, &$lookups, &$recording ): void {
 			if ( ! $recording ) {
 				return;
 			}
@@ -145,7 +145,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 			}
 		};
 		// Saving the document looks the hash up too, so stop counting once the response is ready.
-		$stop = static function () use ( &$recording ) {
+		$stop = static function () use ( &$recording ): void {
 			$recording = false;
 		};
 
@@ -368,7 +368,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 
 		add_action(
 			'graphql_register_types',
-			static function () use ( $admin_id ) {
+			static function () use ( $admin_id ): void {
 				register_graphql_field(
 					'RootQuery',
 					'testLogInDuringRequest',

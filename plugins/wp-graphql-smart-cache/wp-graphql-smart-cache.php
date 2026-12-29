@@ -99,7 +99,7 @@ function can_load_plugin() {
  */
 add_action(
 	'graphql_server_config',
-	function ( \GraphQL\Server\ServerConfig $config ) {
+	function ( \GraphQL\Server\ServerConfig $config ): void {
 		// When the plugin can't load, its documents are never registered, so leave
 		// graphql-php's default in place: clients get "persisted queries are not
 		// supported" instead of a misleading "not found" for every persisted query.
@@ -119,7 +119,7 @@ add_action(
 
 add_action(
 	'init',
-	function () {
+	function (): void {
 
 		/**
 		 * If WPGraphQL is not active, or is an incompatible version, show the admin notice and bail
@@ -175,7 +175,7 @@ function show_admin_notice() {
 
 	add_action(
 		'admin_notices',
-		function () {
+		function (): void {
 			?>
 			<div class="error notice">
 				<p>
@@ -195,7 +195,7 @@ function show_admin_notice() {
 
 add_action(
 	'admin_init',
-	function () {
+	function (): void {
 		if ( false === can_load_plugin() ) {
 			return;
 		}
@@ -208,7 +208,7 @@ add_action(
 
 add_action(
 	'wp_loaded',
-	function () {
+	function (): void {
 		if ( false === can_load_plugin() ) {
 			return;
 		}
@@ -345,7 +345,7 @@ add_filter(
  */
 add_action(
 	'wpgraphql_smart_cache_query_garbage_collect',
-	function () {
+	function (): void {
 		// Check that the clean up toggle is still enabled.
 		$garbage_toggle = get_graphql_setting( 'query_garbage_collect', null, 'graphql_persisted_queries_section' );
 		if ( 'on' !== $garbage_toggle ) {
@@ -371,7 +371,7 @@ add_action(
  */
 add_action(
 	'wpgraphql_smart_cache_query_garbage_collect_deletes',
-	function () {
+	function (): void {
 		// If posts exist to remove, schedule the removal event
 		$batch_size = apply_filters( 'wpgraphql_document_garbage_collect_batch_size', 1000 );
 		$posts      = GarbageCollection::get_documents_by_age( $batch_size );

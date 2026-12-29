@@ -17,7 +17,7 @@ class Description {
 	public function init() {
 		add_action(
 			'graphql_register_types',
-			function () {
+			function (): void {
 				// We use the post type 'excerpt' field as the saved query document 'description'
 				$register_type_name = ucfirst( Document::GRAPHQL_NAME );
 				$config             = [

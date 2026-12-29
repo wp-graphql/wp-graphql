@@ -60,7 +60,7 @@ class Grant {
 
 		add_action(
 			'graphql_register_types',
-			function () {
+			function (): void {
 				$register_type_name = ucfirst( Document::GRAPHQL_NAME );
 				$config             = [
 					'type'        => 'String',

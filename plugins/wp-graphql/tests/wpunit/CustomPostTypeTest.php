@@ -1358,7 +1358,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			]
 		);
 		set_error_handler(
-			static function ( $severity, $message, $file, $line ) {
+			static function ( $severity, $message, $file, $line ): void {
 				throw new \ErrorException( $message, 0, $severity, $file, $line );
 			}
 		);

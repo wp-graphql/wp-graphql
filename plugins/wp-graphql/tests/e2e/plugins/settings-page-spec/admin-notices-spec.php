@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Register after all plugins load, since this file can load before WPGraphQL.
 add_action(
 	'plugins_loaded',
-	static function () {
+	static function (): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Test-only plugin reading a flag from the URL.
 		$count = isset( $_GET['wpgraphql_e2e_admin_notices'] ) ? min( 10, absint( $_GET['wpgraphql_e2e_admin_notices'] ) ) : 0;
 

@@ -467,7 +467,7 @@ class CookieAuthenticationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 		// and after the viewer is updated in AppContext
 		add_action(
 			'graphql_before_execute',
-			function ( $request ) use ( &$captured_viewer ) {
+			function ( $request ) use ( &$captured_viewer ): void {
 				if ( null === $captured_viewer && isset( $request->app_context ) ) {
 					$captured_viewer = $request->app_context->viewer;
 				}

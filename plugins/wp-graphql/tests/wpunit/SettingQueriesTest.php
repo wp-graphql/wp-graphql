@@ -834,7 +834,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'graphql_register_types',
-			static function () use ( $expected ) {
+			static function () use ( $expected ): void {
 				register_graphql_field(
 					'GeneralSettings',
 					'myCustomField',

@@ -445,7 +445,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 */
 	public function testRegisterSettingsRegistersSectionAndFiresAction() {
 		$fired = false;
-		add_action( 'graphql_register_settings', function () use ( &$fired ) {
+		add_action( 'graphql_register_settings', function () use ( &$fired ): void {
 			$fired = true;
 		}, 10, 0 );
 		$this->settings->register_settings();

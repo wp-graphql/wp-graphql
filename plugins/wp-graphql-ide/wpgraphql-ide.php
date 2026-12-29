@@ -51,7 +51,7 @@ define( 'WPGRAPHQL_IDE_PLUGIN_FILE', __FILE__ );
  * non-IDE class.
  */
 spl_autoload_register(
-	static function ( $class ) {
+	static function ( $class ): void {
 		$prefix = 'WPGraphQLIDE\\';
 		$len    = strlen( $prefix );
 		if ( strncmp( $prefix, $class, $len ) !== 0 ) {

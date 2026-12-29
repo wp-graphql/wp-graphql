@@ -642,7 +642,7 @@ class Invalidation {
 
 			if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
 				array_map(
-					function ( $term ) use ( $post ) {
+					function ( $term ) use ( $post ): void {
 						if ( ! $term instanceof WP_Term ) {
 							return;
 						}
@@ -666,7 +666,7 @@ class Invalidation {
 
 			if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
 				array_map(
-					function ( $term ) use ( $post ) {
+					function ( $term ) use ( $post ): void {
 						if ( ! $term instanceof WP_Term ) {
 							return;
 						}

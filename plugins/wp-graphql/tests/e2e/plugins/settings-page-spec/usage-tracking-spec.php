@@ -46,7 +46,7 @@ add_filter(
 
 add_action(
 	'admin_init',
-	static function () {
+	static function (): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Test-only plugin reading a flag from the URL.
 		$state = isset( $_GET['wpgraphql_e2e_tracking'] ) ? sanitize_key( $_GET['wpgraphql_e2e_tracking'] ) : '';
 
@@ -65,7 +65,7 @@ add_action(
 
 add_action(
 	'admin_notices',
-	static function () {
+	static function (): void {
 		printf(
 			'<div id="wpgraphql-e2e-tracking-state" hidden>%s</div>',
 			esc_html( get_option( WPGRAPHQL_E2E_TRACKING_OPTION, 'no' ) )

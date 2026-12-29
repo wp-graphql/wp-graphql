@@ -1405,7 +1405,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 
 	public function testDetermineRulesDefaultFiresMatchLocationRuleAction(): void {
 		$fired = false;
-		add_action( 'wpgraphql/acf/match_location_rule', function ( $fg_name, $param, $operator, $value, $rules_instance ) use ( &$fired ) {
+		add_action( 'wpgraphql/acf/match_location_rule', function ( $fg_name, $param, $operator, $value, $rules_instance ) use ( &$fired ): void {
 			$fired = true;
 			$this->assertSame( 'MyGroup', $fg_name );
 			$this->assertSame( 'custom_param', $param );

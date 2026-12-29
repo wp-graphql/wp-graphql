@@ -329,7 +329,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$mutation_names = [];
 		add_action(
 			'graphql_comment_object_mutation_update_additional_data',
-			static function ( $comment_id, $input, $mutation_name ) use ( &$mutation_names ) {
+			static function ( $comment_id, $input, $mutation_name ) use ( &$mutation_names ): void {
 				$mutation_names[] = $mutation_name;
 			},
 			10,

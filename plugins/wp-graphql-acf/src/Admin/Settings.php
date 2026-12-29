@@ -119,10 +119,10 @@ class Settings {
 
 			if ( ! empty( $acf_field_types ) ) {
 				array_map(
-					function ( $field_type ) {
+					function ( $field_type ): void {
 						add_action(
 							'acf/field_group/render_field_settings_tab/graphql/type=' . $field_type,
-							function ( $acf_field ) use ( $field_type ) {
+							function ( $acf_field ) use ( $field_type ): void {
 								$this->add_field_settings( $acf_field, (string) $field_type );
 							},
 							10,

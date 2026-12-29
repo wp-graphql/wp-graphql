@@ -217,7 +217,7 @@ class I18nTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// Use the 'load_textdomain' action which fires when load_plugin_textdomain is called
 		add_action(
 			'load_textdomain',
-			function( $domain, $mofile ) use ( &$called, &$called_domain, &$called_path ) {
+			function( $domain, $mofile ) use ( &$called, &$called_domain, &$called_path ): void {
 				if ( 'wp-graphql' === $domain ) {
 					$called = true;
 					$called_domain = $domain;
