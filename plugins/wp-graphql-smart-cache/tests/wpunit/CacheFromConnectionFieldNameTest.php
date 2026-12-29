@@ -27,7 +27,7 @@ class CacheFromConnectionFieldNameTest extends \Codeception\TestCase\WPTestCase 
     // Verify the collection is updated
     public function testRegisterTypeFieldName() {
 
-        add_action( 'graphql_register_types', function() {
+        add_action( 'graphql_register_types', function(): void {
             // A post connection that returns posts for specific author/user name
             register_graphql_connection([
                 'fromType' => 'RootQuery',

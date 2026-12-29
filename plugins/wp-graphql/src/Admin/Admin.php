@@ -87,7 +87,7 @@ class Admin {
 		if ( $this->graphiql_enabled ) {
 			add_action(
 				'admin_menu',
-				static function () {
+				static function (): void {
 					remove_menu_page( 'wp-graphiql/wp-graphiql.php' );
 				}
 			);

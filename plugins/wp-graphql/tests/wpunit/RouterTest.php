@@ -267,13 +267,13 @@ class RouterTest extends WPTestCase {
 	 * Some plugins hook into wp_head even during AJAX/API requests
 	 */
 	public function testWpHeadOutputDoesNotBreakGraphQLResponse() {
-		add_action( 'wp_head', function() {
+		add_action( 'wp_head', function(): void {
 			echo '<meta name="test-plugin" content="should-not-break-graphql">';
 			echo '<script>window.testPlugin = true;</script>';
 		});
 
 		// Trigger wp_head during GraphQL execution (some plugins do this)
-		add_action( 'graphql_execute', function() {
+		add_action( 'graphql_execute', function(): void {
 			ob_start();
 			do_action( 'wp_head' );
 			$output = ob_get_clean();
@@ -306,13 +306,13 @@ class RouterTest extends WPTestCase {
 	 * Test that plugins outputting HTML during wp_footer action don't break GraphQL responses
 	 */
 	public function testWpFooterOutputDoesNotBreakGraphQLResponse() {
-		add_action( 'wp_footer', function() {
+		add_action( 'wp_footer', function(): void {
 			echo '<script>console.log("Footer script that should not break GraphQL");</script>';
 			echo '<!-- Footer comment -->';
 		});
 
 		// Some plugins trigger wp_footer during API requests
-		add_action( 'graphql_execute', function() {
+		add_action( 'graphql_execute', function(): void {
 			ob_start();
 			do_action( 'wp_footer' );
 			$output = ob_get_clean();
@@ -347,12 +347,12 @@ class RouterTest extends WPTestCase {
 	 * Some plugins show admin notices even during AJAX/API requests
 	 */
 	public function testAdminNoticesOutputDoesNotBreakGraphQLResponse() {
-		add_action( 'admin_notices', function() {
+		add_action( 'admin_notices', function(): void {
 			echo '<div class="notice notice-error"><p>This admin notice should not break GraphQL!</p></div>';
 		});
 
 		// Some plugins trigger admin_notices during API requests
-		add_action( 'graphql_execute', function() {
+		add_action( 'graphql_execute', function(): void {
 			ob_start();
 			do_action( 'admin_notices' );
 			$output = ob_get_clean();
@@ -388,7 +388,7 @@ class RouterTest extends WPTestCase {
 	 * Test that plugins outputting during WordPress shutdown don't break GraphQL responses
 	 */
 	public function testShutdownOutputDoesNotBreakGraphQLResponse() {
-		add_action( 'shutdown', function() {
+		add_action( 'shutdown', function(): void {
 			echo '<!-- Shutdown output that should not break GraphQL -->';
 			echo '<script>console.log("Shutdown script");</script>';
 		});
@@ -420,19 +420,19 @@ class RouterTest extends WPTestCase {
 	 */
 	public function testMultipleOutputSourcesDoNotBreakGraphQLResponse() {
 		// Multiple sources of unwanted output
-		add_action( 'wp_enqueue_scripts', function() {
+		add_action( 'wp_enqueue_scripts', function(): void {
 			wp_print_inline_script_tag( 'window.plugin1 = true;' );
 			echo '<script>window.plugin2 = true;</script>';
 			echo '<!-- Plugin comment -->';
 		});
 
-		add_action( 'graphql_execute', function() {
+		add_action( 'graphql_execute', function(): void {
 			echo '<div>Debug output from plugin</div>';
 			wp_print_inline_script_tag( 'console.log("Debug script");' );
 		});
 
 		add_filter( 'wp_die_handler', function() {
-			return function( $message ) {
+			return function( $message ): void {
 				echo '<div class="wp-die-message">' . $message . '</div>';
 			};
 		});
@@ -470,7 +470,7 @@ class RouterTest extends WPTestCase {
 	 * Test plugins outputting HTML during graphql_init action
 	 */
 	public function testGraphqlInitOutputDoesNotBreakResponse() {
-		add_action( 'graphql_init', function() {
+		add_action( 'graphql_init', function(): void {
 			echo '<script>console.log("Plugin initializing during GraphQL init");</script>';
 			echo '<!-- Debug: GraphQL plugin loaded -->';
 		});
@@ -501,7 +501,7 @@ class RouterTest extends WPTestCase {
 	 * Test plugins outputting HTML during init_graphql_request action
 	 */
 	public function testInitGraphqlRequestOutputDoesNotBreakResponse() {
-		add_action( 'init_graphql_request', function() {
+		add_action( 'init_graphql_request', function(): void {
 			echo '<div class="graphql-debug">Initializing GraphQL request</div>';
 			wp_print_inline_script_tag( 'window.graphqlRequestInit = true;' );
 		});
@@ -532,7 +532,7 @@ class RouterTest extends WPTestCase {
 	 * Test plugins outputting HTML during graphql_before_resolve_field action
 	 */
 	public function testGraphqlBeforeResolveFieldOutputDoesNotBreakResponse() {
-		add_action( 'graphql_before_resolve_field', function( $source, $args, $context, $info ) {
+		add_action( 'graphql_before_resolve_field', function( $source, $args, $context, $info ): void {
 			// Plugin trying to debug field resolution
 			if ( 'title' === $info->fieldName ) {
 				echo '<span class="field-debug">Resolving title field</span>';
@@ -566,7 +566,7 @@ class RouterTest extends WPTestCase {
 	 * Test plugins outputting HTML during graphql_after_resolve_field action
 	 */
 	public function testGraphqlAfterResolveFieldOutputDoesNotBreakResponse() {
-		add_action( 'graphql_after_resolve_field', function( $source, $args, $context, $info, $field_resolver, $type_name, $field_key, $field, $result ) {
+		add_action( 'graphql_after_resolve_field', function( $source, $args, $context, $info, $field_resolver, $type_name, $field_key, $field, $result ): void {
 			// Plugin trying to log field resolution results
 			if ( 'title' === $field_key ) {
 				echo '<div class="field-result">Field resolved: ' . esc_html($result) . '</div>';
@@ -600,7 +600,7 @@ class RouterTest extends WPTestCase {
 	 * Test plugins outputting HTML during graphql_execute action
 	 */
 	public function testGraphqlExecuteOutputDoesNotBreakResponse() {
-		add_action( 'graphql_execute', function( $response, $schema, $operation, $query, $variables, $request ) {
+		add_action( 'graphql_execute', function( $response, $schema, $operation, $query, $variables, $request ): void {
 			// Plugin trying to log GraphQL execution
 			echo '<div class="graphql-execution-log">';
 			echo 'Operation: ' . esc_html($operation) . '<br>';
@@ -638,7 +638,7 @@ class RouterTest extends WPTestCase {
 	 * Test plugins outputting HTML during graphql_process_http_request action
 	 */
 	public function testGraphqlProcessHttpRequestOutputDoesNotBreakResponse() {
-		add_action( 'graphql_process_http_request', function() {
+		add_action( 'graphql_process_http_request', function(): void {
 			// Plugin trying to add analytics or tracking during HTTP requests
 			echo '<script async src="https://www.googletagmanager.com/gtag/js?id=GA_TRACKING_ID"></script>';
 			echo '<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "GA_TRACKING_ID");</script>';
@@ -671,7 +671,7 @@ class RouterTest extends WPTestCase {
 	 * Test plugins outputting HTML during graphql_response_set_headers action
 	 */
 	public function testGraphqlResponseSetHeadersOutputDoesNotBreakResponse() {
-		add_action( 'graphql_response_set_headers', function( $headers ) {
+		add_action( 'graphql_response_set_headers', function( $headers ): void {
 			// Plugin trying to add debugging info when headers are set
 			echo '<div class="headers-debug">Setting GraphQL response headers</div>';
 			echo '<pre>' . print_r($headers, true) . '</pre>';
@@ -808,7 +808,7 @@ class RouterTest extends WPTestCase {
 		] ) );
 
 		// Hook into post mutation hooks that plugins might use for debugging
-		add_action( 'graphql_post_object_mutation_update_additional_data', function( $post_id, $input, $post_type_object, $mutation_name ) {
+		add_action( 'graphql_post_object_mutation_update_additional_data', function( $post_id, $input, $post_type_object, $mutation_name ): void {
 			echo '<div class="mutation-debug">Post mutation: ' . $mutation_name . ' for post ' . $post_id . '</div>';
 			wp_print_inline_script_tag( 'console.log("Post mutated: ' . $post_id . '");' );
 		}, 10, 4);
@@ -859,11 +859,11 @@ class RouterTest extends WPTestCase {
 		] );
 
 		// Multiple plugins hooking into various WPGraphQL lifecycle events
-		add_action( 'init_graphql_request', function() {
+		add_action( 'init_graphql_request', function(): void {
 			echo '<script>window.debugPlugin1 = "init_request";</script>';
 		});
 
-		add_action( 'graphql_before_resolve_field', function( $source, $args, $context, $info ) {
+		add_action( 'graphql_before_resolve_field', function( $source, $args, $context, $info ): void {
 			if ( 'posts' === $info->fieldName ) {
 				echo '<div class="query-debug">Resolving posts connection</div>';
 			}
@@ -876,14 +876,14 @@ class RouterTest extends WPTestCase {
 			return $result;
 		}, 10, 3);
 
-		add_action( 'graphql_after_resolve_field', function( $source, $args, $context, $info ) {
+		add_action( 'graphql_after_resolve_field', function( $source, $args, $context, $info ): void {
 			if ( 'title' === $info->fieldName ) {
 				echo '<!-- Title field resolved -->';
 				wp_print_inline_script_tag( 'console.log("Title resolved");' );
 			}
 		}, 10, 4);
 
-		add_action( 'graphql_execute', function() {
+		add_action( 'graphql_execute', function(): void {
 			echo '<div class="execution-complete">GraphQL execution completed</div>';
 		});
 

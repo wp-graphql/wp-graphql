@@ -69,7 +69,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->author_id = self::factory()->user->create( [ 'role' => 'author' ] );
 
 		// Fields that report what WordPress considers the current object while they resolve.
-		$this->register_fields = static function () {
+		$this->register_fields = static function (): void {
 			$current_state = [
 				'type'    => 'String',
 				'resolve' => static function () {
@@ -662,7 +662,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$post_id = $this->create_post();
 
 		$main_query_parses = 0;
-		$count_parses      = static function ( $query ) use ( &$main_query_parses ) {
+		$count_parses      = static function ( $query ) use ( &$main_query_parses ): void {
 			if ( $query === $GLOBALS['wp_query'] ) {
 				++$main_query_parses;
 			}
@@ -739,7 +739,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$post_id = $this->create_post();
 		$query   = 'query ( $id: Int! ) { modelPost( id: $id ) { currentItem parts { currentItem } } currentItem }';
 
-		$set_item = static function ( $post ) {
+		$set_item = static function ( $post ): void {
 			$GLOBALS[ self::ITEM_GLOBAL ] = $post->ID;
 		};
 		$this->hook( 'the_post', $set_item );
@@ -848,9 +848,9 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$model = new \WPGraphQL\Model\Post( get_post( $post_id ) );
 		\WPGraphQL\Model\NodeContext::run_as(
 			$model,
-			static function () use ( &$bound ) {
+			static function () use ( &$bound ): void {
 				$bound = graphql_bind_node_context(
-					static function () {
+					static function (): void {
 						throw new \RuntimeException( 'callback failed' );
 					}
 				);

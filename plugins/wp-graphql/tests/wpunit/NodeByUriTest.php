@@ -2250,7 +2250,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// that comes through the filter
 		add_action(
 			'parse_request',
-			static function ( WP $wp ) use ( &$value ) {
+			static function ( WP $wp ) use ( &$value ): void {
 				if ( is_graphql_request() ) {
 					$value = $wp;
 				}

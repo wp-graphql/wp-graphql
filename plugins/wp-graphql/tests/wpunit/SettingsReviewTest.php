@@ -156,7 +156,7 @@ class SettingsReviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 	public function testSettingWithoutARegisteredStepIsShownInAStepForItsSection(): void {
 		$settings_review = $this->get_settings_review(
-			static function ( $registry ) {
+			static function ( $registry ): void {
 				$registry->register_section( 'graphql_review_test_settings', [ 'title' => 'Review Test Settings' ] );
 				$registry->register_field(
 					'graphql_review_test_settings',
@@ -184,7 +184,7 @@ class SettingsReviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// steps tie. Sorting is only stable as of PHP 8.0 and this plugin supports 7.4, so the order
 		// has to come from a tiebreak rather than from the sort.
 		$settings_review = $this->get_settings_review(
-			static function ( $registry ) {
+			static function ( $registry ): void {
 				// Registered in the order that is NOT the expected result, so a sort that merely
 				// preserves insertion order fails this test.
 				foreach ( [ 'graphql_review_test_settings', 'graphql_review_test_b_settings' ] as $section ) {
@@ -218,7 +218,7 @@ class SettingsReviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 	public function testSettingsThatDeclareTheSameOrderAreOrderedDeterministically(): void {
 		$settings_review = $this->get_settings_review(
-			static function ( $registry ) {
+			static function ( $registry ): void {
 				$registry->register_section( 'graphql_review_test_settings', [ 'title' => 'Review Test Settings' ] );
 
 				// Registered z-then-a, both claiming the same order.
@@ -267,7 +267,7 @@ class SettingsReviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 
 		$settings_review = $this->get_settings_review(
-			static function ( $registry ) {
+			static function ( $registry ): void {
 				$registry->register_section( 'graphql_review_test_settings', [ 'title' => 'Review Test Settings' ] );
 				$registry->register_field(
 					'graphql_review_test_settings',
@@ -292,7 +292,7 @@ class SettingsReviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->setExpectedIncorrectUsage( 'register_graphql_settings_field' );
 
 		$settings_review = $this->get_settings_review(
-			static function ( $registry ) {
+			static function ( $registry ): void {
 				$registry->register_section( 'graphql_review_test_settings', [ 'title' => 'Review Test Settings' ] );
 				$registry->register_field(
 					'graphql_review_test_settings',
@@ -356,7 +356,7 @@ class SettingsReviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 
 		$settings_review = $this->get_settings_review(
-			static function ( $registry ) {
+			static function ( $registry ): void {
 				$registry->register_section( 'graphql_review_test_settings', [ 'title' => 'Review Test Settings' ] );
 				$registry->register_field(
 					'graphql_review_test_settings',
@@ -433,7 +433,7 @@ class SettingsReviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		// Like debug mode, this setting declares a `value` for the settings page, computed before the review saves.
 		$settings_review = $this->get_settings_review(
-			static function ( $registry ) {
+			static function ( $registry ): void {
 				$registry->register_section( 'graphql_review_test_settings', [ 'title' => 'Review Test Settings' ] );
 				$registry->register_field(
 					'graphql_review_test_settings',
@@ -553,7 +553,7 @@ class SettingsReviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		wp_set_current_user( $this->admin );
 
 		$settings_review = $this->get_settings_review(
-			static function ( $registry ) {
+			static function ( $registry ): void {
 				$registry->register_section( 'graphql_review_test_settings', [ 'title' => 'Review Test Settings' ] );
 				$registry->register_field(
 					'graphql_review_test_settings',
@@ -588,7 +588,7 @@ class SettingsReviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		wp_set_current_user( $this->admin );
 
 		$settings_review = $this->get_settings_review(
-			static function ( $registry ) {
+			static function ( $registry ): void {
 				$registry->register_section( 'graphql_review_test_settings', [ 'title' => 'Review Test Settings' ] );
 				$registry->register_field(
 					'graphql_review_test_settings',
@@ -709,7 +709,7 @@ class SettingsReviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 	public function testTradeoffsComeFromTheSettingAndTheLabelIsNeverOverridden(): void {
 		$settings_review = $this->get_settings_review(
-			static function ( $registry ) {
+			static function ( $registry ): void {
 				$registry->register_section( 'graphql_review_test_settings', [ 'title' => 'Review Test Settings' ] );
 				$registry->register_field(
 					'graphql_review_test_settings',

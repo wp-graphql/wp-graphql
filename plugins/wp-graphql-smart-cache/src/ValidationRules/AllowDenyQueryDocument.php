@@ -43,7 +43,7 @@ class AllowDenyQueryDocument extends ValidationRule {
 	 */
 	public function getVisitor( QueryValidationContext $context ): array {
 		return [
-			NodeKind::DOCUMENT => function ( DocumentNode $node ) use ( $context ) {
+			NodeKind::DOCUMENT => function ( DocumentNode $node ) use ( $context ): void {
 				// We are here because the global graphql setting is not public. Meaning allow or deny
 				// certain queries.
 

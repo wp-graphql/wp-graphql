@@ -21,7 +21,7 @@ class HasRegisteredFieldTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		$this->type_registry = null;
 		add_action(
 			'graphql_register_types',
-			function ( $type_registry ) {
+			function ( $type_registry ): void {
 				$this->type_registry = $type_registry;
 			}
 		);
@@ -122,7 +122,7 @@ class HasRegisteredFieldTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		// Filters run in the order they're added, so a registration after a deregistration stays.
 		add_action(
 			'graphql_register_types',
-			static function ( $type_registry ) {
+			static function ( $type_registry ): void {
 				$type_registry->deregister_field( 'Post', 'testReregisteredField' );
 				$type_registry->register_field( 'Post', 'testReregisteredField', [ 'type' => 'String' ] );
 			}
@@ -188,7 +188,7 @@ class HasRegisteredFieldTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	public function testLateRegistrationIsFoundWhenInterfacesAreDecided(): void {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_field( 'Post', 'testLateField', [ 'type' => 'String' ] );
 			}
 		);

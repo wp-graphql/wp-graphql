@@ -237,7 +237,7 @@ class UpdatesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$deactivated_plugin = false;
 		add_action(
 			'deactivate_plugin',
-			static function ( $plugin ) use ( &$deactivated_plugin ) {
+			static function ( $plugin ) use ( &$deactivated_plugin ): void {
 				if ( 'plugin-incompatible-version/plugin-incompatible-version.php' === $plugin ) {
 					$deactivated_plugin = true;
 				}

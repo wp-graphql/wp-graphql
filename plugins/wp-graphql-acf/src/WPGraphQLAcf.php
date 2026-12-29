@@ -308,7 +308,7 @@ class WPGraphQLAcf {
 
 		add_action(
 			'admin_notices',
-			static function () use ( $can_load_messages ) {
+			static function () use ( $can_load_messages ): void {
 				?>
 				<div class="error notice">
 					<h3>

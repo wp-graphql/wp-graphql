@@ -210,7 +210,7 @@ class AbstractPostTypeCacheInvalidationTest extends \Codeception\TestCase\WPTest
 		// the way WooCommerce's product types are.
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_field(
 					'RootQuery',
 					'scFeaturedEvent',

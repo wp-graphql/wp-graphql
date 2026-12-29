@@ -1267,7 +1267,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 
 		$actual = null;
 		$sent   = $this->countEmailsSentBy(
-			function () use ( $query, &$actual ) {
+			function () use ( $query, &$actual ): void {
 				$actual = $this->graphql( [ 'query' => $query ] );
 			}
 		);
@@ -1323,7 +1323,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$username = get_userdata( $this->subscriber )->user_login;
 
 		$sent = $this->countEmailsSentBy(
-			function () use ( $username ) {
+			function () use ( $username ): void {
 				$this->sendPasswordResetEmailMutation( $username );
 				$this->sendPasswordResetEmailMutation( $username );
 			}
@@ -1347,7 +1347,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 
 		$sent = $this->countEmailsSentBy(
-			function () use ( $username ) {
+			function () use ( $username ): void {
 				$this->graphql(
 					[
 						'query' => '
@@ -1596,7 +1596,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 
 			$anonymous = null;
 			$sent      = $this->countEmailsSentBy(
-				function () use ( $username, &$anonymous ) {
+				function () use ( $username, &$anonymous ): void {
 					$anonymous = $this->sendPasswordResetEmailMutation( $username );
 				}
 			);
@@ -1610,7 +1610,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 
 			$entitled = null;
 			$sent     = $this->countEmailsSentBy(
-				function () use ( $username, &$entitled ) {
+				function () use ( $username, &$entitled ): void {
 					$entitled = $this->sendPasswordResetEmailMutation( $username );
 				}
 			);
@@ -1791,7 +1791,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	public function runSendPasswordResetEmailSentTest( $mutation_arg ) {
 		$email_sent = true;
 
-		$update_email_sent = static function ( $error ) use ( &$email_sent ) {
+		$update_email_sent = static function ( $error ) use ( &$email_sent ): void {
 			codecept_debug( $error );
 			$email_sent = false;
 		};

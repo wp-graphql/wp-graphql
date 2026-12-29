@@ -1309,7 +1309,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 
 				register_graphql_field(
 					'CursorTest',

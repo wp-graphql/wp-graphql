@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Register after all plugins load, since this file can load before WPGraphQL.
 add_action(
 	'plugins_loaded',
-	static function () {
+	static function (): void {
 		if ( ! class_exists( \WPGraphQL\Admin\SiteHealth\SiteHealth::class ) ) {
 			return;
 		}

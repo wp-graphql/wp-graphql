@@ -70,7 +70,7 @@ add_filter(
 
 add_action(
 	'admin_init',
-	static function () {
+	static function (): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Test-only plugin reading a flag from the URL.
 		$action = isset( $_GET['wpgraphql_e2e_email_updates'] ) ? sanitize_key( $_GET['wpgraphql_e2e_email_updates'] ) : '';
 
@@ -101,7 +101,7 @@ add_action(
 
 add_action(
 	'admin_notices',
-	static function () {
+	static function (): void {
 		printf(
 			'<div id="wpgraphql-e2e-email-updates-requests" hidden>%s</div>',
 			esc_html( (string) wp_json_encode( array_values( (array) get_option( WPGRAPHQL_E2E_EMAIL_UPDATES_LOG, [] ) ) ) )

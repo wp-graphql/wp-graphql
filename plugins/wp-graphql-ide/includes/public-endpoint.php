@@ -162,7 +162,7 @@ function render_public_ide_shell(): void {
 	// other call site — anonymous visitors at /?graphql are intended.
 	add_action(
 		'wp_enqueue_scripts',
-		static function () {
+		static function (): void {
 			AssetEnqueue::enqueue( true );
 		}
 	);

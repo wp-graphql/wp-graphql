@@ -284,7 +284,7 @@ class SettingsRegistry {
 
 			if ( isset( $section['desc'] ) && ! empty( $section['desc'] ) ) {
 				$section['desc'] = '<div class="inside">' . $section['desc'] . '</div>';
-				$callback        = static function () use ( $section ) {
+				$callback        = static function () use ( $section ): void {
 					echo wp_kses( $section['desc'], Utils::get_allowed_wp_kses_html() );
 				};
 			} elseif ( isset( $section['callback'] ) ) {
@@ -331,7 +331,7 @@ class SettingsRegistry {
 				if ( ! empty( $option['tradeoffs'] ) && is_array( $option['tradeoffs'] ) ) {
 					$render_field = $callback;
 					$tradeoffs    = $option['tradeoffs'];
-					$callback     = function ( $field_args ) use ( $render_field, $tradeoffs ) {
+					$callback     = function ( $field_args ) use ( $render_field, $tradeoffs ): void {
 						call_user_func( $render_field, $field_args );
 						$this->render_field_tradeoffs( $tradeoffs );
 					};

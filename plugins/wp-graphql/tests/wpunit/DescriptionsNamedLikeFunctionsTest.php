@@ -34,7 +34,7 @@ class DescriptionsNamedLikeFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGra
 	private function register_types( array $enum_values, array $field_config = [] ): void {
 		add_action(
 			'graphql_register_types',
-			static function () use ( $enum_values, $field_config ) {
+			static function () use ( $enum_values, $field_config ): void {
 				register_graphql_enum_type(
 					'FunctionNamedDescriptionEnum',
 					[

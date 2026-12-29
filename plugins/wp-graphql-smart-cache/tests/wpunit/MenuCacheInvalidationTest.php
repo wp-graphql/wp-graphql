@@ -326,7 +326,7 @@ class MenuCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 		$purges = [];
 
-		add_action( 'graphql_purge', function( $key, $event ) use ( &$purges ) {
+		add_action( 'graphql_purge', function( $key, $event ) use ( &$purges ): void {
 			$purges[$key][] = $event;
 		}, 10, 2 );
 

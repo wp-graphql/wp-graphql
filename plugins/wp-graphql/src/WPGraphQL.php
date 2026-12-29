@@ -190,7 +190,7 @@ final class WPGraphQL {
 		 */
 		add_action(
 			'after_setup_theme',
-			static function () {
+			static function (): void {
 				new \WPGraphQL\Data\Config();
 				$router = new Router();
 				$router->init();
@@ -251,7 +251,7 @@ final class WPGraphQL {
 
 		add_action(
 			'init_graphql_request',
-			static function () {
+			static function (): void {
 				$tracing = new \WPGraphQL\Utils\Tracing();
 				$tracing->init();
 

@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Register settings sections and fields for testing.
 add_action(
 	'graphql_register_settings',
-	static function () {
+	static function (): void {
 		register_graphql_settings_section(
 			'graphql_section_a_settings',
 			[

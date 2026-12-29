@@ -198,7 +198,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	public function testRegisterCustomConnectionWithAuth() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_type(
 					'TestCustomType',
 					[

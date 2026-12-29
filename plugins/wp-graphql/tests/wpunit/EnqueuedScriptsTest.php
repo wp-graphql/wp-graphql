@@ -440,7 +440,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				if ( is_front_page() ) {
 					wp_enqueue_script( $handle );
@@ -522,7 +522,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				if ( is_page() ) {
 					wp_enqueue_script( $handle );
@@ -583,7 +583,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				if ( is_single() ) {
 					wp_enqueue_script( $handle );
@@ -644,7 +644,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				if ( is_singular( [ 'post', 'test_script_cpt' ] ) ) {
 					wp_enqueue_script( $handle );
@@ -721,7 +721,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				if ( is_sticky() ) {
 					wp_enqueue_script( $handle );
@@ -785,7 +785,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				global $post;
 				// codecept_debug( 'GLOBALPOST....' );
 				// codecept_debug( $post );
@@ -852,7 +852,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 
 				wp_register_script( $handle, $src );
 				// codecept_debug( comments_open() );
@@ -918,7 +918,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				global $post;
 				// codecept_debug( 'PING_STATUS' );
@@ -995,7 +995,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $page_handle, $page_src, $post_handle, $post_src, $page_template, $post_template ) {
+			static function () use ( $page_handle, $page_src, $post_handle, $post_src, $page_template, $post_template ): void {
 				wp_register_script( $page_handle, $page_src );
 				wp_register_script( $post_handle, $post_src );
 				if ( is_page_template( $page_template ) ) {
@@ -1065,7 +1065,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				if ( is_category() ) {
 					wp_enqueue_script( $handle );
@@ -1139,7 +1139,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				if ( is_tag() ) {
 					wp_enqueue_script( $handle );
@@ -1213,7 +1213,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				if ( is_tax( 'post_tag' ) || is_tax( 'category' ) ) {
 					wp_enqueue_script( $handle );
@@ -1287,7 +1287,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			function () use ( $handle, $src ) {
+			function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				if ( has_term( $this->tag_id, 'post_tag' ) ) {
 					wp_enqueue_script( $handle );
@@ -1361,7 +1361,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				if ( is_author() ) {
 					// codecept_debug( 'AUTHOR, YO!!' );
@@ -1446,7 +1446,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				if ( is_attachment() ) {
 					wp_enqueue_script( $handle );
@@ -1542,7 +1542,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				if ( wp_attachment_is_image() ) {
 					wp_enqueue_script( $handle );
@@ -1636,7 +1636,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				wp_register_script( $handle, $src );
 				if ( has_excerpt() ) {
 					global $post;
@@ -1695,7 +1695,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $included_handle, $excluded_handle ) {
+			static function () use ( $included_handle, $excluded_handle ): void {
 				wp_enqueue_script( $included_handle, 'test-filtered-script.js', [], '1.0.0', false );
 				wp_enqueue_script( $excluded_handle, 'test-unfiltered-script.js', [], '1.0.0', false );
 			}
@@ -1738,7 +1738,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle ) {
+			static function () use ( $handle ): void {
 				wp_enqueue_script( $handle, 'test-empty-filter-script.js', [], '1.0.0', false );
 			}
 		);
@@ -1808,7 +1808,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'wp_enqueue_scripts',
-			static function () use ( $handle, $src ) {
+			static function () use ( $handle, $src ): void {
 				// This call to wp_print_inline_script_tag would break the JSON response
 				// before the fix, but is now handled by Router-level output buffering
 				wp_print_inline_script_tag( 'window.Whoops = 1;' );

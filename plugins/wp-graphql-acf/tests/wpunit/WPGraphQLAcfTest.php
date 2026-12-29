@@ -43,7 +43,7 @@ class WPGraphQLAcfTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase 
 	public function test_fire_wpgraphql_acf_init_fires_action(): void {
 		$plugin  = new \WPGraphQLAcf();
 		$fired   = false;
-		$closure = function () use ( &$fired ) {
+		$closure = function () use ( &$fired ): void {
 			$fired = true;
 		};
 		add_action( 'wpgraphql/acf/init', $closure, 5 );

@@ -979,7 +979,7 @@ class GraphqlCapabilityTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 
 		// The field keys that were looked up as a field group in the database.
 		$looked_up = [];
-		$record    = static function ( \WP_Query $query ) use ( $field_keys, &$looked_up ) {
+		$record    = static function ( \WP_Query $query ) use ( $field_keys, &$looked_up ): void {
 			if ( 'acf-field-group' !== $query->get( 'post_type' ) ) {
 				return;
 			}

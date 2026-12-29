@@ -177,7 +177,7 @@ class Document {
 
 		add_action(
 			'graphql_register_types',
-			function () {
+			function (): void {
 				$register_type_name = ucfirst( self::GRAPHQL_NAME );
 				$config             = [
 					'type'        => [ 'list_of' => [ 'non_null' => 'String' ] ],
@@ -855,7 +855,7 @@ class Document {
 		/** @var list<string> $arguments The argument currently being visited, as `owner.argument`. */
 		$arguments = [];
 
-		$record = static function () use ( &$found, &$arguments ) {
+		$record = static function () use ( &$found, &$arguments ): void {
 			$argument = end( $arguments );
 			if ( false !== $argument ) {
 				$found[ $argument ] = true;
@@ -869,27 +869,27 @@ class Document {
 					return Visitor::skipNode();
 				},
 				NodeKind::FIELD               => [
-					'enter' => static function ( $node ) use ( &$owners ) {
+					'enter' => static function ( $node ) use ( &$owners ): void {
 						$owners[] = $node->name->value;
 					},
-					'leave' => static function () use ( &$owners ) {
+					'leave' => static function () use ( &$owners ): void {
 						array_pop( $owners );
 					},
 				],
 				NodeKind::DIRECTIVE           => [
-					'enter' => static function ( $node ) use ( &$owners ) {
+					'enter' => static function ( $node ) use ( &$owners ): void {
 						$owners[] = '@' . $node->name->value;
 					},
-					'leave' => static function () use ( &$owners ) {
+					'leave' => static function () use ( &$owners ): void {
 						array_pop( $owners );
 					},
 				],
 				NodeKind::ARGUMENT            => [
-					'enter' => static function ( $node ) use ( &$owners, &$arguments ) {
+					'enter' => static function ( $node ) use ( &$owners, &$arguments ): void {
 						$owner       = end( $owners );
 						$arguments[] = ( false !== $owner ? $owner . '.' : '' ) . $node->name->value;
 					},
-					'leave' => static function () use ( &$arguments ) {
+					'leave' => static function () use ( &$arguments ): void {
 						array_pop( $arguments );
 					},
 				],

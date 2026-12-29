@@ -43,7 +43,7 @@ class FlexibleContentLayoutFieldsTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGrap
 
 		// Field queries that aren't scoped to a parent load every field stored in the database.
 		$unscoped_field_queries = 0;
-		$count_unscoped_queries = static function ( \WP_Query $query ) use ( &$unscoped_field_queries ) {
+		$count_unscoped_queries = static function ( \WP_Query $query ) use ( &$unscoped_field_queries ): void {
 			if ( 'acf-field' === $query->get( 'post_type' ) && '' === (string) $query->get( 'post_parent' ) && empty( $query->get( 'acf_field_key' ) ) && empty( $query->get( 'acf_field_name' ) ) ) {
 				++$unscoped_field_queries;
 			}

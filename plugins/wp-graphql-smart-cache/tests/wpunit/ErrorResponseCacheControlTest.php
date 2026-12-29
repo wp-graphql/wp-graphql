@@ -73,13 +73,13 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_field(
 					'RootQuery',
 					'fieldThatAlwaysFails',
 					[
 						'type'    => 'String',
-						'resolve' => static function () {
+						'resolve' => static function (): void {
 							throw new \RuntimeException( 'resolver blew up' );
 						},
 					]

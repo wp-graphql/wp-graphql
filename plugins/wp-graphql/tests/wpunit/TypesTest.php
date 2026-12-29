@@ -214,7 +214,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'graphql_register_types',
-			function ( \WPGraphQL\Registry\TypeRegistry $type_registry ) {
+			function ( \WPGraphQL\Registry\TypeRegistry $type_registry ): void {
 				$type = $type_registry->get_type( 'mycustomtype' );
 				$this->assertEquals( 'MyCustomType', $type->name );
 				$this->assertEquals( 'My Custom Type', $type->description );
@@ -342,7 +342,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_type(
 					'TestCustomType',
 					[
@@ -483,7 +483,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testIncompatibleInterfaceFieldOverrideStillErrors() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register an interface with a field
 				register_graphql_interface_type(
 					'TestAnotherSeoInterface',
@@ -582,7 +582,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideOnSameTypeNoRecursion() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// The graphql interface whose fields we'll narrow.
 				register_graphql_interface_type(
 					'NodeWithMyCustomContentNode',
@@ -684,7 +684,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testCompatibleInterfaceFieldOverrideWithWrappedListInterfaceType() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_interface_type(
 					'TestChoiceInterface',
 					[
@@ -841,7 +841,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testCompatibleInterfaceFieldOverrideWithListOfInterface() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register a base interface for choices with a resolver that returns a default value.
 				register_graphql_interface_type(
 					'ChoiceWithText',
@@ -1023,7 +1023,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testCompatibleInterfaceFieldOverrideWithListOfScalar() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_interface_type(
 					'TestStringListInterface',
 					[
@@ -1082,7 +1082,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testCompatibleInterfaceFieldOverrideWithNonNullScalar() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_interface_type(
 					'TestNonNullStringInterface',
 					[
@@ -1141,7 +1141,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testIncompatibleInterfaceFieldOverrideWithMismatchedWrappersStillErrors() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_interface_type(
 					'TestMismatchedWrappersInterface',
 					[
@@ -1202,7 +1202,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testCompatibleInterfaceFieldOverrideWhereInheritedFieldTypeIsInterface() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_interface_type(
 					'TestSeoInterface',
 					[
@@ -1292,7 +1292,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideWithMultipleInterfaces() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register first interface
 				register_graphql_interface_type(
 					'TestInterfaceOne',
@@ -1402,7 +1402,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testNonInterfaceFieldDuplicateStillErrors() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register a type with a direct field (not from interface)
 				register_graphql_object_type(
 					'TestTypeWithDirectField',
@@ -1466,7 +1466,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideOnPageType() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register an interface with a field that returns ContentNode
 				register_graphql_interface_type(
 					'TestNodeWithPageField',
@@ -1561,7 +1561,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register an interface with a field that returns ContentNode
 				register_graphql_interface_type(
 					'TestNodeWithCptField',
@@ -1644,7 +1644,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideWithFilterOnly() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register an interface with a field that returns ContentNode
 				register_graphql_interface_type(
 					'TestNodeWithFilterField',
@@ -1728,7 +1728,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testDuplicateConnectionFieldWithSameToTypeAndConnectionTypeNameIsAllowed() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register a custom type
 				register_graphql_object_type(
 					'TestConnectionType',
@@ -1798,7 +1798,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testDuplicateConnectionFieldWithDifferentToTypeShouldError() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register first connection to Post
 				register_graphql_connection(
 					[
@@ -1854,7 +1854,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testDuplicateConnectionFieldWithDifferentConnectionTypeNameShouldError() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register first connection with connectionTypeName
 				register_graphql_connection(
 					[
@@ -2013,7 +2013,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideWhenTypeIsRegisteredButNotLoaded() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register an interface with a field
 				register_graphql_interface_type(
 					'TestInterfaceForNotLoaded',
@@ -2093,7 +2093,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideWithIncompatibleTypeOnDifferentType() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register an interface with a field
 				register_graphql_interface_type(
 					'TestIncompatibleInterface',
@@ -2227,7 +2227,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testRegisterFieldWithCallableExistingFieldType() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register an interface with a field that has a callable type
 				register_graphql_interface_type(
 					'TestCallableInterface',
@@ -2341,7 +2341,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideWithStringExistingFieldType() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register an interface first (this must be registered before we check it)
 				register_graphql_interface_type(
 					'TestStringInterface',
@@ -2454,7 +2454,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideWithStringExistingFieldTypeWhenInterfaceIsLoaded() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_interface_type(
 					'LoadedStringInterface',
 					[
@@ -2526,7 +2526,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideWithStringExistingFieldTypeWhenInterfaceUsesLoader() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_interface_type(
 					'LoaderStringInterface',
 					[
@@ -2595,7 +2595,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideWithStringExistingFieldTypeThatResolvesToObject() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_object_type(
 					'StringExistingObjectType',
 					[
@@ -2707,7 +2707,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideWithDifferentTypeWhenLoaded() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register an interface
 				register_graphql_interface_type(
 					'TestLoadedInterface',
@@ -2766,7 +2766,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// Now override the field on Post with the loaded type
 		add_action(
 			'graphql_register_types_late',
-			static function () {
+			static function (): void {
 				register_graphql_field(
 					'Post',
 					'loadedField',
@@ -2813,7 +2813,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideWithUnregisteredNewType() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_interface_type(
 					'TestUnregisteredTypeInterface',
 					[
@@ -2861,7 +2861,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideWithRegisteredNonObjectType() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_interface_type(
 					'TestNonObjectOverrideInterface',
 					[
@@ -2923,7 +2923,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideErrorHandling() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				// Register an interface
 				register_graphql_interface_type(
 					'TestErrorInterface',
@@ -3008,7 +3008,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testCompatibleOverridesDoNotEmitDuplicateFieldDebugNoise() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_interface_type(
 					'TestNoiseInterfaceA',
 					[
@@ -3086,7 +3086,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testSameTypeOverrideOfInheritedInterfaceFieldIsAllowed() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_interface_type(
 					'TestHasSelfRefInterface',
 					[
@@ -3172,7 +3172,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testIncompatibleOverrideOfInheritedScalarFieldStillErrors() {
 		add_action(
 			'graphql_register_types',
-			static function () {
+			static function (): void {
 				register_graphql_interface_type(
 					'TestTaggableInterface',
 					[

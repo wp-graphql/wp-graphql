@@ -23,7 +23,7 @@ class FiltersTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_filter(
 			'graphql_request_results',
-			function ( $response, $schema, $operation, $query, $variables, $request ) {
+			function ( $response, $schema, $operation, $query, $variables, $request ): void {
 				$this->filter_values = [
 					'query'     => $query,
 					'variables' => $variables,

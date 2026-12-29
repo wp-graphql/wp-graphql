@@ -517,7 +517,7 @@ class QueryAnalyzer {
 			Visitor::visitWithTypeInfo(
 				$type_info,
 				[
-					'enter' => static function ( $node ) use ( $type_info, &$type_map, $schema ) {
+					'enter' => static function ( $node ) use ( $type_info, &$type_map, $schema ): void {
 						$parent_type = $type_info->getParentType();
 
 						if ( 'Field' !== $node->kind ) {

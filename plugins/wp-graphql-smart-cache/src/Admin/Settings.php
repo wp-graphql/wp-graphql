@@ -96,7 +96,7 @@ class Settings {
 		// Add to the wp-graphql admin settings page
 		add_action(
 			'graphql_register_settings',
-			function () {
+			function (): void {
 
 				// Add a tab section to the graphql admin settings page
 				register_graphql_settings_section(
@@ -256,7 +256,7 @@ class Settings {
 					[
 						'name'     => 'network_cache_notice',
 						'type'     => 'custom',
-						'callback' => static function ( array $args ) {
+						'callback' => static function ( array $args ): void {
 							echo '
 							<h2>' . esc_html( __( 'Network Cache Settings', 'wpgraphql-smart-cache' ) ) . '</h2>
 							<p>' . esc_html( __( 'Below are settings that will modify behavior of the headers used by network cache clients such as varnish.', 'wpgraphql-smart-cache' ) ) . '</p>
@@ -293,7 +293,7 @@ class Settings {
 					[
 						'name'     => 'object_cache_notice',
 						'type'     => 'custom',
-						'callback' => static function ( array $args ) {
+						'callback' => static function ( array $args ): void {
 							echo '
 							<hr>
 							<h2>' . esc_html( __( 'Object Cache Settings', 'wpgraphql-smart-cache' ) ) . '</h2>
@@ -338,7 +338,7 @@ class Settings {
 					[
 						'name'     => 'debugging_notice',
 						'type'     => 'custom',
-						'callback' => static function ( array $args ) {
+						'callback' => static function ( array $args ): void {
 							echo '
 							<hr>
 							<h2>' . esc_html( __( 'Debugging', 'wpgraphql-smart-cache' ) ) . '</h2>
