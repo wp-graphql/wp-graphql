@@ -6,7 +6,7 @@ use WPGraphQL\SmartCache\Storage\Ephemeral;
 
 class StorageEphemeralTest extends \Codeception\TestCase\WPTestCase {
 
-    public function testAddDeleteData() {
+    public function testAddDeleteData(): void {
         $key = uniqid( 'test-' );
         $data = [ 'foo-bar' ];
 
@@ -23,7 +23,7 @@ class StorageEphemeralTest extends \Codeception\TestCase\WPTestCase {
         $this->assertFalse( $cache->delete( $key ) );
     }
 
-    public function testPurgeAll() {
+    public function testPurgeAll(): void {
         // Save data
         $cache = new Ephemeral( 'wpcache-group1' );
         $cache->set( 'test-1', [ uniqid( 'foobar-' ) ], 600 );

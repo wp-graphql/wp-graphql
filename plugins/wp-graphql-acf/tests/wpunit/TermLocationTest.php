@@ -114,13 +114,13 @@ class TermLocationTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @throws Exception
 	 */
-	public function testBasicQuery() {
+	public function testBasicQuery(): void {
 		$query  = '{ tags { nodes { id } } }';
 		$actual = graphql( [ 'query' => $query ] );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 	}
 
-	public function testAcfTextField() {
+	public function testAcfTextField(): void {
 
 		$this->register_acf_field([
 			'name' => 'tag_text_field',

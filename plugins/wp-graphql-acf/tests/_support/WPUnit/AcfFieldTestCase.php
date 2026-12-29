@@ -263,7 +263,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 	 *
 	 * @return void
 	 */
-	public function testFieldOnAcfBlock() {
+	public function testFieldOnAcfBlock(): void {
 
 		// if ACF PRO is not active, skip the test
 		if ( ! defined( 'ACF_PRO' ) ) {
@@ -440,7 +440,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 	}
 
 
-	public function testFieldShowsInSchemaIfShowInGraphqlIsTrue() {
+	public function testFieldShowsInSchemaIfShowInGraphqlIsTrue(): void {
 
 		$field_key = $this->register_acf_field([
 			'show_in_graphql' => true
@@ -478,7 +478,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	}
 
-	public function testFieldShowsInSchemaWithExpectedResolveType() {
+	public function testFieldShowsInSchemaWithExpectedResolveType(): void {
 
 		// if ACF PRO is not active, skip the test
 		if ( ! defined( 'ACF_PRO' ) || ! defined( 'ACF_MAJOR_VERSION' ) ) {
@@ -542,7 +542,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	}
 
-	public function testFieldShowsInSchemaIfShowInGraphqlIsNull() {
+	public function testFieldShowsInSchemaIfShowInGraphqlIsNull(): void {
 
 		$field_key = $this->register_acf_field([
 			'show_in_graphql' => null
@@ -580,7 +580,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	}
 
-	public function testFieldDoesNotShowInSchemaIfShowInGraphqlIsZero() {
+	public function testFieldDoesNotShowInSchemaIfShowInGraphqlIsZero(): void {
 
 		$field_key = $this->register_acf_field([
 			'show_in_graphql' => 0
@@ -619,7 +619,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	}
 
-	public function testFieldDoesNotShowInSchemaIfShowInGraphqlIsFalse() {
+	public function testFieldDoesNotShowInSchemaIfShowInGraphqlIsFalse(): void {
 
 		$field_key = $this->register_acf_field([
 			'show_in_graphql' => false
@@ -776,7 +776,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	}
 
-	public function testFallbackDescriptionIsUsedIfGraphqlDescriptionAndInstructionsAreBothEmpty() {
+	public function testFallbackDescriptionIsUsedIfGraphqlDescriptionAndInstructionsAreBothEmpty(): void {
 
 		$field_key = $this->register_acf_field([
 			'instructions'      => '', // left empty intentionally
@@ -821,7 +821,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	// Test that a field with no explicitly defined "graphql_field_name" will
 	// show in the schema with a formatted version of the field's name/label
-	public function testFieldShowsInSchemaWithFormattedFieldNameIfGraphqlFieldNameIsNotPresent() {
+	public function testFieldShowsInSchemaWithFormattedFieldNameIfGraphqlFieldNameIsNotPresent(): void {
 
 		$field_key = $this->register_acf_field();
 
@@ -857,7 +857,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	}
 
-	public function testFieldShowsInSchemaWithGraphqlFieldNameIfPresent() {
+	public function testFieldShowsInSchemaWithGraphqlFieldNameIfPresent(): void {
 
 		$graphql_field_name = 'customFieldName';
 
@@ -900,7 +900,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 	/**
 	 * @return void
 	 */
-	public function testFieldShowsInSchemaWithGraphqlFieldNameHasUnderscores() {
+	public function testFieldShowsInSchemaWithGraphqlFieldNameHasUnderscores(): void {
 
 		/**
 		 * Currently, WPGraphQL core passes connection field names through `register_field` which passes
@@ -986,7 +986,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	}
 
-	public function testFieldWithNoGraphqlFieldNameAndNameThatStartsWithNumberDoesNotShowInSchema() {
+	public function testFieldWithNoGraphqlFieldNameAndNameThatStartsWithNumberDoesNotShowInSchema(): void {
 
 		$name = '123_test';
 
@@ -1024,7 +1024,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 		acf_remove_local_field( $field_key );
 	}
 
-	public function testQueryFieldOnPostReturnsExpectedValue() {
+	public function testQueryFieldOnPostReturnsExpectedValue(): void {
 		$field_key = $this->register_acf_field();
 
 		// Save data to the post
@@ -1072,7 +1072,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	}
 
-	public function testQueryFieldOnPostAsPreviewReturnsExpectedValue() {
+	public function testQueryFieldOnPostAsPreviewReturnsExpectedValue(): void {
 
 
 		$fragment = $this->get_query_fragment();
@@ -1197,7 +1197,7 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 	/**
 	 * @return void
 	 */
-	public function testClonedFieldExistsInSchema() {
+	public function testClonedFieldExistsInSchema(): void {
 
 		// if ACF PRO is not active, skip the test
 		if ( ! defined( 'ACF_PRO' ) ) {

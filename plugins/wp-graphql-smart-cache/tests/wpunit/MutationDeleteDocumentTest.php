@@ -33,7 +33,7 @@ class MutationDeleteDocumentTest extends \Codeception\TestCase\WPTestCase {
         parent::tearDown();
     }
 
-    public function testDeleteDocumentMutation() {
+    public function testDeleteDocumentMutation(): void {
 
         wp_set_current_user( $this->admin );
 

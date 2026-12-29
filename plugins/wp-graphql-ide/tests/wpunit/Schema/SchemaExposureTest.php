@@ -31,7 +31,7 @@ class SchemaExposureTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		parent::tearDown();
 	}
 
-	public function test_removed_ide_types_are_not_in_schema() {
+	public function test_removed_ide_types_are_not_in_schema(): void {
 		// Direct TypeRegistry lookups don't fire registration eagerly,
 		// so we go through introspection — which exercises the same
 		// path consumers use and is the actual contract.
@@ -46,7 +46,7 @@ class SchemaExposureTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertNotContains( 'IdeCollection', $names, 'IdeCollection was removed in 5.0; Smart Cache\'s GraphqlDocumentGroup is the canonical type.' );
 	}
 
-	public function test_removed_ide_root_fields_are_not_in_schema() {
+	public function test_removed_ide_root_fields_are_not_in_schema(): void {
 		$query    = '{ __schema { queryType { fields { name } } } }';
 		$response = $this->graphql( [ 'query' => $query ] );
 		$names    = array_column( $response['data']['__schema']['queryType']['fields'], 'name' );

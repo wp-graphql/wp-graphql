@@ -45,7 +45,7 @@ class PurgeContextTest extends \Codeception\TestCase\WPTestCase {
 		return $matches;
 	}
 
-	public function testUserMetaChangePassesMetaKeyAsContext() {
+	public function testUserMetaChangePassesMetaKeyAsContext(): void {
 		$user_id = self::factory()->user->create();
 		$this->purges = [];
 
@@ -57,7 +57,7 @@ class PurgeContextTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function testTermMetaChangePassesMetaKeyAsContext() {
+	public function testTermMetaChangePassesMetaKeyAsContext(): void {
 		$term_id = self::factory()->category->create();
 		$this->purges = [];
 
@@ -69,7 +69,7 @@ class PurgeContextTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function testPostMetaChangePassesMetaKeyAsContextAndKeepsEventLabel() {
+	public function testPostMetaChangePassesMetaKeyAsContextAndKeepsEventLabel(): void {
 		$post_id = self::factory()->post->create( [ 'post_status' => 'publish' ] );
 		$this->purges = [];
 
@@ -81,7 +81,7 @@ class PurgeContextTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function testPurgeWithoutContextPassesEmptyArray() {
+	public function testPurgeWithoutContextPassesEmptyArray(): void {
 		$post_id = self::factory()->post->create( [ 'post_status' => 'draft' ] );
 		$this->purges = [];
 

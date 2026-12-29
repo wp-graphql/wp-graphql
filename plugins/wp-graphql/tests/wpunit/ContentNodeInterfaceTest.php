@@ -36,7 +36,7 @@ class ContentNodeInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	/**
 	 * @throws \Exception
 	 */
-	public function testContentNodeExists() {
+	public function testContentNodeExists(): void {
 		$query  = '
 		{
 			__type(name: "ContentNode") {
@@ -54,7 +54,7 @@ class ContentNodeInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryContentNodesOfManyTypes() {
+	public function testQueryContentNodesOfManyTypes(): void {
 
 		$page_id = $this->factory()->post->create(
 			[
@@ -150,7 +150,7 @@ class ContentNodeInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	/**
 	 * @throws \Exception
 	 */
-	public function testContentNodeFieldByDatabaseId() {
+	public function testContentNodeFieldByDatabaseId(): void {
 
 		$page_id = $this->factory()->post->create(
 			[
@@ -216,7 +216,7 @@ class ContentNodeInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	/**
 	 * @throws \Exception
 	 */
-	public function testContentNodeFieldByUri() {
+	public function testContentNodeFieldByUri(): void {
 		$page_id = $this->factory()->post->create(
 			[
 				'post_type'   => 'page',
@@ -261,7 +261,7 @@ class ContentNodeInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	/**
 	 * @throws \Exception
 	 */
-	public function testContentNodeFieldById() {
+	public function testContentNodeFieldById(): void {
 
 		$page_id = $this->factory()->post->create(
 			[
@@ -307,7 +307,7 @@ class ContentNodeInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	/**
 	 * @throws \Exception
 	 */
-	public function testContentNodeFieldByQueryArgUri() {
+	public function testContentNodeFieldByQueryArgUri(): void {
 
 		$page_id = $this->factory()->post->create(
 			[
@@ -353,7 +353,7 @@ class ContentNodeInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	/**
 	 * @throws \Exception
 	 */
-	public function testContentNodeFieldBySlug() {
+	public function testContentNodeFieldBySlug(): void {
 
 		$post_types = [
 			'by_slug_book' => [

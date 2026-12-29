@@ -25,7 +25,7 @@ class RouterTest extends WPTestCase {
 		parent::tearDown();
 	}
 
-	public function testRouteEndpoint() {
+	public function testRouteEndpoint(): void {
 		/**
 		 * Test that the default route is set to "graphql"
 		 */
@@ -35,26 +35,26 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test to make sure that the rewrite rules properly include the graphql route
 	 */
-	public function testGraphQLRewriteRule() {
+	public function testGraphQLRewriteRule(): void {
 		global $wp_rewrite;
 		$route = apply_filters( 'graphql_endpoint', \WPGraphQL\Router::$route );
 		$this->assertArrayHasKey( $route . '/?$', $wp_rewrite->extra_rules_top );
 	}
 
-	public function testAddQueryVar() {
+	public function testAddQueryVar(): void {
 		$query_vars = [];
 		$actual     = \WPGraphQL\Router::add_query_var( $query_vars );
 		$this->assertEquals( $actual, [ apply_filters( 'graphql_endpoint', \WPGraphQL\Router::$route ) ] );
 	}
 
-	public function testGetRawData() {
+	public function testGetRawData(): void {
 		$router = new \WPGraphQL\Router();
 		global $HTTP_RAW_POST_DATA;
 		$actual = $router->get_raw_data();
 		$this->assertEquals( $actual, $HTTP_RAW_POST_DATA );
 	}
 
-	public function testGetRawDataEmptyGlobal() {
+	public function testGetRawDataEmptyGlobal(): void {
 		$router = new \WPGraphQL\Router();
 		global $HTTP_RAW_POST_DATA;
 		$HTTP_RAW_POST_DATA = null;
@@ -67,7 +67,7 @@ class RouterTest extends WPTestCase {
 	 *
 	 * @see: https://github.com/wp-graphql/wp-graphql/pull/452
 	 */
-	public function testRequestVariableIsSet() {
+	public function testRequestVariableIsSet(): void {
 		/**
 		 * Create the query string to pass to the $query
 		 */
@@ -114,7 +114,7 @@ class RouterTest extends WPTestCase {
 	 *
 	 * Replaces the former testSetHeadersNoCache which relied on xdebug_get_headers() and @runInSeparateProcess.
 	 */
-	public function testDefaultResponseHeadersIncludeExpectedKeys() {
+	public function testDefaultResponseHeadersIncludeExpectedKeys(): void {
 		$router_ref   = new \ReflectionClass( \WPGraphQL\Router::class );
 		$request_prop = $router_ref->getProperty( 'request' );
 		if ( PHP_VERSION_ID < 80100 ) {
@@ -148,7 +148,7 @@ class RouterTest extends WPTestCase {
 	 *
 	 * Replaces the former testSetHeadersWithCache which relied on xdebug_get_headers() and @runInSeparateProcess.
 	 */
-	public function testFilterGraphqlSendNocacheHeadersForcesNoCacheHeaders() {
+	public function testFilterGraphqlSendNocacheHeadersForcesNoCacheHeaders(): void {
 		add_filter( 'graphql_send_nocache_headers', '__return_true' );
 
 		$router_ref   = new \ReflectionClass( \WPGraphQL\Router::class );
@@ -176,7 +176,7 @@ class RouterTest extends WPTestCase {
 	 * responses separately, and a request carrying preview context is marked no-store,
 	 * so no cache may hold a previewed response at all.
 	 */
-	public function testPreviewContextCacheHeaders() {
+	public function testPreviewContextCacheHeaders(): void {
 		$router_ref   = new \ReflectionClass( \WPGraphQL\Router::class );
 		$request_prop = $router_ref->getProperty( 'request' );
 		if ( PHP_VERSION_ID < 80100 ) {
@@ -220,7 +220,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test that content rendering still works correctly with Router-level output buffering
 	 */
-	public function testContentRenderingWorksWithRouterOutputBuffering() {
+	public function testContentRenderingWorksWithRouterOutputBuffering(): void {
 		// Add a filter that modifies content (this should still work)
 		add_filter( 'the_content', function( $content ) {
 			return $content . '<p>This content was filtered and should appear in the response.</p>';
@@ -266,7 +266,7 @@ class RouterTest extends WPTestCase {
 	 * Test that plugins outputting HTML during wp_head action don't break GraphQL responses
 	 * Some plugins hook into wp_head even during AJAX/API requests
 	 */
-	public function testWpHeadOutputDoesNotBreakGraphQLResponse() {
+	public function testWpHeadOutputDoesNotBreakGraphQLResponse(): void {
 		add_action( 'wp_head', function(): void {
 			echo '<meta name="test-plugin" content="should-not-break-graphql">';
 			echo '<script>window.testPlugin = true;</script>';
@@ -305,7 +305,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test that plugins outputting HTML during wp_footer action don't break GraphQL responses
 	 */
-	public function testWpFooterOutputDoesNotBreakGraphQLResponse() {
+	public function testWpFooterOutputDoesNotBreakGraphQLResponse(): void {
 		add_action( 'wp_footer', function(): void {
 			echo '<script>console.log("Footer script that should not break GraphQL");</script>';
 			echo '<!-- Footer comment -->';
@@ -346,7 +346,7 @@ class RouterTest extends WPTestCase {
 	 * Test that plugins outputting HTML during admin_notices don't break GraphQL responses
 	 * Some plugins show admin notices even during AJAX/API requests
 	 */
-	public function testAdminNoticesOutputDoesNotBreakGraphQLResponse() {
+	public function testAdminNoticesOutputDoesNotBreakGraphQLResponse(): void {
 		add_action( 'admin_notices', function(): void {
 			echo '<div class="notice notice-error"><p>This admin notice should not break GraphQL!</p></div>';
 		});
@@ -387,7 +387,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test that plugins outputting during WordPress shutdown don't break GraphQL responses
 	 */
-	public function testShutdownOutputDoesNotBreakGraphQLResponse() {
+	public function testShutdownOutputDoesNotBreakGraphQLResponse(): void {
 		add_action( 'shutdown', function(): void {
 			echo '<!-- Shutdown output that should not break GraphQL -->';
 			echo '<script>console.log("Shutdown script");</script>';
@@ -418,7 +418,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test multiple simultaneous sources of HTML output don't break GraphQL responses
 	 */
-	public function testMultipleOutputSourcesDoNotBreakGraphQLResponse() {
+	public function testMultipleOutputSourcesDoNotBreakGraphQLResponse(): void {
 		// Multiple sources of unwanted output
 		add_action( 'wp_enqueue_scripts', function(): void {
 			wp_print_inline_script_tag( 'window.plugin1 = true;' );
@@ -469,7 +469,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test plugins outputting HTML during graphql_init action
 	 */
-	public function testGraphqlInitOutputDoesNotBreakResponse() {
+	public function testGraphqlInitOutputDoesNotBreakResponse(): void {
 		add_action( 'graphql_init', function(): void {
 			echo '<script>console.log("Plugin initializing during GraphQL init");</script>';
 			echo '<!-- Debug: GraphQL plugin loaded -->';
@@ -500,7 +500,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test plugins outputting HTML during init_graphql_request action
 	 */
-	public function testInitGraphqlRequestOutputDoesNotBreakResponse() {
+	public function testInitGraphqlRequestOutputDoesNotBreakResponse(): void {
 		add_action( 'init_graphql_request', function(): void {
 			echo '<div class="graphql-debug">Initializing GraphQL request</div>';
 			wp_print_inline_script_tag( 'window.graphqlRequestInit = true;' );
@@ -531,7 +531,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test plugins outputting HTML during graphql_before_resolve_field action
 	 */
-	public function testGraphqlBeforeResolveFieldOutputDoesNotBreakResponse() {
+	public function testGraphqlBeforeResolveFieldOutputDoesNotBreakResponse(): void {
 		add_action( 'graphql_before_resolve_field', function( $source, $args, $context, $info ): void {
 			// Plugin trying to debug field resolution
 			if ( 'title' === $info->fieldName ) {
@@ -565,7 +565,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test plugins outputting HTML during graphql_after_resolve_field action
 	 */
-	public function testGraphqlAfterResolveFieldOutputDoesNotBreakResponse() {
+	public function testGraphqlAfterResolveFieldOutputDoesNotBreakResponse(): void {
 		add_action( 'graphql_after_resolve_field', function( $source, $args, $context, $info, $field_resolver, $type_name, $field_key, $field, $result ): void {
 			// Plugin trying to log field resolution results
 			if ( 'title' === $field_key ) {
@@ -599,7 +599,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test plugins outputting HTML during graphql_execute action
 	 */
-	public function testGraphqlExecuteOutputDoesNotBreakResponse() {
+	public function testGraphqlExecuteOutputDoesNotBreakResponse(): void {
 		add_action( 'graphql_execute', function( $response, $schema, $operation, $query, $variables, $request ): void {
 			// Plugin trying to log GraphQL execution
 			echo '<div class="graphql-execution-log">';
@@ -637,7 +637,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test plugins outputting HTML during graphql_process_http_request action
 	 */
-	public function testGraphqlProcessHttpRequestOutputDoesNotBreakResponse() {
+	public function testGraphqlProcessHttpRequestOutputDoesNotBreakResponse(): void {
 		add_action( 'graphql_process_http_request', function(): void {
 			// Plugin trying to add analytics or tracking during HTTP requests
 			echo '<script async src="https://www.googletagmanager.com/gtag/js?id=GA_TRACKING_ID"></script>';
@@ -670,7 +670,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test plugins outputting HTML during graphql_response_set_headers action
 	 */
-	public function testGraphqlResponseSetHeadersOutputDoesNotBreakResponse() {
+	public function testGraphqlResponseSetHeadersOutputDoesNotBreakResponse(): void {
 		add_action( 'graphql_response_set_headers', function( $headers ): void {
 			// Plugin trying to add debugging info when headers are set
 			echo '<div class="headers-debug">Setting GraphQL response headers</div>';
@@ -707,7 +707,7 @@ class RouterTest extends WPTestCase {
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/3340
 	 */
-	public function testNoCacheHeadersSentWhenRequestHasAuthenticatedViewer() {
+	public function testNoCacheHeadersSentWhenRequestHasAuthenticatedViewer(): void {
 		$user_id = $this->factory()->user->create( [ 'role' => 'administrator' ] );
 		wp_set_current_user( $user_id );
 
@@ -737,7 +737,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * When no Request exists, no-cache headers fall back to is_user_logged_in().
 	 */
-	public function testNoCacheHeadersFallbackToIsUserLoggedInWhenNoRequest() {
+	public function testNoCacheHeadersFallbackToIsUserLoggedInWhenNoRequest(): void {
 		$router_ref   = new \ReflectionClass( \WPGraphQL\Router::class );
 		$request_prop = $router_ref->getProperty( 'request' );
 		if ( PHP_VERSION_ID < 80100 ) {
@@ -768,7 +768,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test plugins outputting HTML using graphql_schema filter
 	 */
-	public function testGraphqlSchemaFilterOutputDoesNotBreakResponse() {
+	public function testGraphqlSchemaFilterOutputDoesNotBreakResponse(): void {
 		add_filter( 'graphql_schema', function( $schema, $app_context ) {
 			// Plugin trying to debug schema during filtering
 			echo '<div class="schema-debug">Schema filtered for GraphQL</div>';
@@ -801,7 +801,7 @@ class RouterTest extends WPTestCase {
 	/**
 	 * Test plugins outputting HTML during mutation-specific hooks
 	 */
-	public function testGraphqlMutationHooksOutputDoesNotBreakResponse() {
+	public function testGraphqlMutationHooksOutputDoesNotBreakResponse(): void {
 		// Set up user with proper capabilities
 		wp_set_current_user( $this->factory()->user->create( [
 			'role' => 'administrator'
@@ -852,7 +852,7 @@ class RouterTest extends WPTestCase {
 	 * Test plugins outputting HTML during complex nested scenarios
 	 * This simulates real-world scenarios where multiple plugins might be outputting
 	 */
-	public function testComplexNestedWPGraphQLHooksOutputDoesNotBreakResponse() {
+	public function testComplexNestedWPGraphQLHooksOutputDoesNotBreakResponse(): void {
 		// Create some test posts to ensure we have data to query
 		$this->factory()->post->create_many( 3, [
 			'post_status' => 'publish'

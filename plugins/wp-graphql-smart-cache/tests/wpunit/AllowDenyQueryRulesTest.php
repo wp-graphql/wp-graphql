@@ -50,7 +50,7 @@ class AllowDenyQueryRulesTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertEquals( $response['errors'][0]['message'], $message, 'Response should have an error' );
 	}
 
-	public function testDeniedQueryWorksWhenNoGlobalSettingIsSet() {
+	public function testDeniedQueryWorksWhenNoGlobalSettingIsSet(): void {
 
 		$this->assertSame( 1, 1 );
 
@@ -72,7 +72,7 @@ class AllowDenyQueryRulesTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertEquals( sprintf("/?p=%d", $post_id), $result['data']['posts']['nodes'][0]['uri'] );
 	}
 
-	public function testDeniedQueryWorksWhenWhenGlobalPublicIsSet() {
+	public function testDeniedQueryWorksWhenWhenGlobalPublicIsSet(): void {
 		add_option( 'graphql_persisted_queries_section', [ 'grant_mode' => Grant::GLOBAL_PUBLIC ] );
 		$post_id = self::factory()->post->create();
 
@@ -88,7 +88,7 @@ class AllowDenyQueryRulesTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertEquals( sprintf("/?p=%d", $post_id), $result['data']['posts']['nodes'][0]['uri'] );
 	}
 
-	public function testWhenGlobalOnlyAllowedIsSet() {
+	public function testWhenGlobalOnlyAllowedIsSet(): void {
 		add_option( 'graphql_persisted_queries_section', [ 'grant_mode' => Grant::GLOBAL_ALLOWED ] );
 		$post_id = self::factory()->post->create();
 
@@ -123,7 +123,7 @@ class AllowDenyQueryRulesTest extends \Codeception\TestCase\WPTestCase {
 		$this->_assertError( $result, 'Not Found. Only pre-defined queries are allowed.' );
 	}
 
-	public function testWhenGlobalDenySomeIsSet() {
+	public function testWhenGlobalDenySomeIsSet(): void {
 		add_option( 'graphql_persisted_queries_section', [ 'grant_mode' => Grant::GLOBAL_DENIED ] );
 		$post_id = self::factory()->post->create();
 
@@ -163,7 +163,7 @@ class AllowDenyQueryRulesTest extends \Codeception\TestCase\WPTestCase {
 	 * all, including one created by open registration, could run arbitrary
 	 * queries against an endpoint the site had locked down.
 	 */
-	public function testSubscriberIsSubjectToOnlyAllowedMode() {
+	public function testSubscriberIsSubjectToOnlyAllowedMode(): void {
 		add_option( 'graphql_persisted_queries_section', [ 'grant_mode' => Grant::GLOBAL_ALLOWED ] );
 
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'subscriber' ] ) );
@@ -175,7 +175,7 @@ class AllowDenyQueryRulesTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * A Subscriber may not execute a document explicitly marked deny.
 	 */
-	public function testSubscriberCannotExecuteDeniedDocument() {
+	public function testSubscriberCannotExecuteDeniedDocument(): void {
 		add_option( 'graphql_persisted_queries_section', [ 'grant_mode' => Grant::GLOBAL_DENIED ] );
 
 		$query_string = 'query deniedForSubscriber { __typename }';
@@ -191,7 +191,7 @@ class AllowDenyQueryRulesTest extends \Codeception\TestCase\WPTestCase {
 	 * An administrator stays exempt, so ad-hoc queries in the IDE keep working.
 	 * This is the behavior the logged-in check was presumably protecting.
 	 */
-	public function testAdministratorIsExemptFromGrantRules() {
+	public function testAdministratorIsExemptFromGrantRules(): void {
 		add_option( 'graphql_persisted_queries_section', [ 'grant_mode' => Grant::GLOBAL_ALLOWED ] );
 
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
@@ -205,7 +205,7 @@ class AllowDenyQueryRulesTest extends \Codeception\TestCase\WPTestCase {
 	 * The exempting capability is filterable, so a site can widen or narrow who
 	 * bypasses the grants without having to replace the rule.
 	 */
-	public function testGrantExemptionCapabilityIsFilterable() {
+	public function testGrantExemptionCapabilityIsFilterable(): void {
 		add_option( 'graphql_persisted_queries_section', [ 'grant_mode' => Grant::GLOBAL_ALLOWED ] );
 
 		$filter = static function () {

@@ -29,7 +29,7 @@ class TaxonomyObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase 
 	 * @dataProvider dataProviderUserState
 	 * @throws \Exception
 	 */
-	public function testTaxonomyQueryForCategories( $logged_in ) {
+	public function testTaxonomyQueryForCategories( $logged_in ): void {
 
 		$category_id = $this->factory()->category->create(
 			[
@@ -181,7 +181,7 @@ class TaxonomyObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase 
 	 * @dataProvider dataProviderUserState
 	 * @throws \Exception
 	 */
-	public function testTaxonomyQueryForTags( $logged_in ) {
+	public function testTaxonomyQueryForTags( $logged_in ): void {
 
 		$tag_id = $this->factory()->tag->create(
 			[
@@ -329,7 +329,7 @@ class TaxonomyObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase 
 	 * @since 0.0.5
 	 * @throws \Exception
 	 */
-	public function testTaxonomyQueryCategoryConnections() {
+	public function testTaxonomyQueryCategoryConnections(): void {
 		$post_id       = $this->factory()->post->create();
 		$page_id       = $this->factory()->post->create( [ 'post_type' => 'page' ] );
 		$attachment_id = $this->factory()->post->create( [ 'post_type' => 'attachment' ] );
@@ -389,7 +389,7 @@ class TaxonomyObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase 
 	 * @since 0.0.5
 	 * @throws \Exception
 	 */
-	public function testTaxonomyQueryTagsConnections() {
+	public function testTaxonomyQueryTagsConnections(): void {
 		$post_id = $this->factory()->post->create();
 
 		$post_tag_id = $this->factory()->term->create( [ 'name' => 'Test' ] );
@@ -446,7 +446,7 @@ class TaxonomyObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase 
 	 * @since 0.0.10
 	 * @throws \Exception
 	 */
-	public function testTaxonomyQueryPostConnections() {
+	public function testTaxonomyQueryPostConnections(): void {
 		$post_id           = $this->factory()->post->create();
 		$unrelated_post_id = $this->factory()->post->create();
 		$term_id           = $this->factory()->term->create( [ 'name' => 'Test' ] );
@@ -513,7 +513,7 @@ class TaxonomyObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase 
 		$this->assertNotEquals( $unexpected, $actual['data'] );
 	}
 
-	public function testTaxonomyQueryByName() {
+	public function testTaxonomyQueryByName(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = '

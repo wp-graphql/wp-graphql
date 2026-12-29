@@ -42,7 +42,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 	// REST exposure filters
 	// ---------------------------------------------------------------
 
-	public function test_graphql_document_post_type_is_exposed_to_rest() {
+	public function test_graphql_document_post_type_is_exposed_to_rest(): void {
 		// Smart Cache registers it with `show_in_graphql: true` but
 		// without `show_in_rest`. The bridge's filter must flip that
 		// on, otherwise the IDE's REST client can't fetch / mutate
@@ -56,7 +56,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function test_graphql_document_supports_the_features_the_ide_needs() {
+	public function test_graphql_document_supports_the_features_the_ide_needs(): void {
 		// `page-attributes` is how the IDE reorders saved docs (menu_order).
 		// `custom-fields` surfaces post_meta to REST as a writable `meta`
 		// field. `excerpt` is the legacy description surface. All three
@@ -69,7 +69,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @dataProvider provide_ide_consumed_taxonomies
 	 */
-	public function test_each_ide_consumed_taxonomy_is_exposed_to_rest( string $taxonomy ) {
+	public function test_each_ide_consumed_taxonomy_is_exposed_to_rest( string $taxonomy ): void {
 		$tax = get_taxonomy( $taxonomy );
 		$this->assertNotFalse( $tax, sprintf( '`%s` taxonomy must be registered.', $taxonomy ) );
 		$this->assertTrue(
@@ -97,7 +97,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 	// classic-editor admin UI untouched, while keeping REST exposure.
 	// ---------------------------------------------------------------
 
-	public function test_graphql_document_stays_on_the_classic_editor() {
+	public function test_graphql_document_stays_on_the_classic_editor(): void {
 		// Both block-editor preconditions are still satisfied: the bridge
 		// added `show_in_rest`, and the post type supports `editor`. The
 		// only thing keeping Gutenberg off is the bridge's
@@ -113,7 +113,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function test_block_editor_opt_out_is_overridable_by_sites() {
+	public function test_block_editor_opt_out_is_overridable_by_sites(): void {
 		// The opt-out is hooked at priority 9 so it sets the default, not
 		// the final word. A site that genuinely wants Gutenberg here can
 		// re-enable it from a later-priority callback.
@@ -130,7 +130,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 		remove_filter( 'use_block_editor_for_post_type', $re_enable, 10 );
 	}
 
-	public function test_block_editor_opt_out_does_not_touch_other_post_types() {
+	public function test_block_editor_opt_out_does_not_touch_other_post_types(): void {
 		// The opt-out is post-type-scoped: a normal block-editor post type
 		// must be unaffected by the bridge's callback.
 		$this->assertTrue(
@@ -139,7 +139,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function test_unrelated_taxonomies_are_not_touched_by_the_bridge_filter() {
+	public function test_unrelated_taxonomies_are_not_touched_by_the_bridge_filter(): void {
 		// Smoke-check: the filter is taxonomy-scoped, so registering a
 		// fresh taxonomy without `show_in_rest` should NOT be flipped on.
 		register_taxonomy( 'bridge_test_unrelated', 'post', [
@@ -161,7 +161,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 	// `$sanitize_json` callback attached.
 	// ---------------------------------------------------------------
 
-	public function test_ide_meta_round_trips_valid_json_through_the_sanitizer() {
+	public function test_ide_meta_round_trips_valid_json_through_the_sanitizer(): void {
 		$admin   = $this->factory()->user->create( [ 'role' => 'administrator' ] );
 		$post_id = $this->factory()->post->create( [
 			'post_type'    => 'graphql_document',
@@ -175,7 +175,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( $valid, get_post_meta( $post_id, '_graphql_ide_variables', true ) );
 	}
 
-	public function test_ide_meta_sanitizer_drops_invalid_json_to_empty_string() {
+	public function test_ide_meta_sanitizer_drops_invalid_json_to_empty_string(): void {
 		// The bridge's sanitize_callback runs JSON parse + empties on
 		// failure. Without this guard a malformed payload would land
 		// in storage and break the IDE's parse on the next read.
@@ -195,7 +195,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 	// GraphQL schema fields on `GraphqlDocument`
 	// ---------------------------------------------------------------
 
-	public function test_graphql_document_type_exposes_variables_and_headers_read_fields() {
+	public function test_graphql_document_type_exposes_variables_and_headers_read_fields(): void {
 		// The schema is built lazily; force it via `get_schema()` so we
 		// can introspect the registered fields.
 		$schema = \WPGraphQL::get_schema();
@@ -210,7 +210,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @dataProvider provide_input_type_field_combinations
 	 */
-	public function test_create_and_update_inputs_accept_variables_and_headers( string $input_type, string $field ) {
+	public function test_create_and_update_inputs_accept_variables_and_headers( string $input_type, string $field ): void {
 		// The schema is built lazily and cached the first time anything
 		// (other tests, plugins) calls `graphql()`. `graphql_register_types`
 		// fires once per schema build — re-firing it here without flushing
@@ -249,7 +249,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 		];
 	}
 
-	public function test_input_type_names_match_what_the_bridge_registers_against() {
+	public function test_input_type_names_match_what_the_bridge_registers_against(): void {
 		// Sanity check: if WPGraphQL ever renames the auto-generated
 		// input types (e.g. inserts `WithId`), the bridge's
 		// `register_graphql_field( 'UpdateGraphqlDocumentInput', ... )`
@@ -274,7 +274,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 	// save_ide_inputs_after_mutation
 	// ---------------------------------------------------------------
 
-	public function test_save_ide_inputs_after_mutation_persists_variables_and_headers() {
+	public function test_save_ide_inputs_after_mutation_persists_variables_and_headers(): void {
 		// Mirrors what `graphql_mutation_response` would feed in after
 		// `createGraphqlDocument` resolves. Asserts the bridge writes
 		// both meta keys to the freshly-created post.
@@ -308,7 +308,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function test_save_ide_inputs_after_mutation_skips_unrelated_mutations() {
+	public function test_save_ide_inputs_after_mutation_skips_unrelated_mutations(): void {
 		// Bridge should only act on the two named mutations — a future
 		// Smart Cache update or third-party mutation must not get
 		// silent IDE meta writes on top of its post.
@@ -332,7 +332,7 @@ class SmartCacheBridgeTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( '', get_post_meta( $post_id, '_graphql_ide_variables', true ) );
 	}
 
-	public function test_save_ide_inputs_after_mutation_no_ops_without_a_post_id() {
+	public function test_save_ide_inputs_after_mutation_no_ops_without_a_post_id(): void {
 		// `postObjectId` can be missing on error paths. The bridge must
 		// short-circuit cleanly — no fatal, no orphaned write to
 		// post id 0. Reaching the assertion at all means we didn't

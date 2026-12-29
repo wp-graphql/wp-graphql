@@ -63,7 +63,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryCustomPostType() {
+	public function testQueryCustomPostType(): void {
 
 		codecept_debug( WPGraphQL::get_allowed_post_types() );
 
@@ -118,7 +118,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( $this->post_id, $actual['data']['bootstrapPosts']['edges'][0]['node']['bootstrapPostId'] );
 	}
 
-	public function testQueryNonPublicPostTypeThatIsPubliclyQueryable() {
+	public function testQueryNonPublicPostTypeThatIsPubliclyQueryable(): void {
 
 		register_post_type(
 			'cpt_test_private_cpt',
@@ -193,7 +193,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'cpt_test_private_cpt' );
 	}
 
-	public function testQueryPublicPostTypeThatIsNotPubliclyQueryable() {
+	public function testQueryPublicPostTypeThatIsNotPubliclyQueryable(): void {
 
 		register_post_type(
 			'cpt_test_private_cpt',
@@ -252,7 +252,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'cpt_test_private_cpt' );
 	}
 
-	public function testQueryNonPublicPostTypeThatIsNotPubliclyQueryable() {
+	public function testQueryNonPublicPostTypeThatIsNotPubliclyQueryable(): void {
 
 		register_post_type(
 			'cpt_test_private_cpt',
@@ -328,7 +328,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'cpt_test_private_cpt' );
 	}
 
-	public function testQueryCustomPostTypeByUri() {
+	public function testQueryCustomPostTypeByUri(): void {
 
 		global $wp_rewrite;
 
@@ -419,7 +419,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'test_cpt_by_uri' );
 	}
 
-	public function testQueryCustomPostTypeByDatabaseId() {
+	public function testQueryCustomPostTypeByDatabaseId(): void {
 
 		global $wp_rewrite;
 
@@ -504,7 +504,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'test_cpt_by_uri' );
 	}
 
-	public function testQueryCustomPostTypeWithSameValueForGraphqlSingleNameAndGraphqlPluralName() {
+	public function testQueryCustomPostTypeWithSameValueForGraphqlSingleNameAndGraphqlPluralName(): void {
 		register_post_type(
 			'test_cpt_by_uri',
 			[
@@ -564,7 +564,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'test_cpt_by_uri' );
 	}
 
-	public function testRegisterPostTypeWithoutRootField() {
+	public function testRegisterPostTypeWithoutRootField(): void {
 
 		register_post_type(
 			'non_root_field',
@@ -615,7 +615,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'non_root_field' );
 	}
 
-	public function testRegisterPostTypeWithoutRootConnection() {
+	public function testRegisterPostTypeWithoutRootConnection(): void {
 
 		register_post_type(
 			'non_root_connection',
@@ -667,7 +667,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testRegisterCustomPostTypeWithCustomInterfaces() {
+	public function testRegisterCustomPostTypeWithCustomInterfaces(): void {
 
 		$value = uniqid( 'testField', true );
 
@@ -822,7 +822,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'custom_interface' );
 	}
 
-	public function testRegisterCustomPostTypeWithExcludedInterfaces() {
+	public function testRegisterCustomPostTypeWithExcludedInterfaces(): void {
 		register_post_type(
 			'removed_interfaces',
 			[
@@ -949,7 +949,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'removed_interfaces' );
 	}
 
-	public function testRegisterCustomPostTypeWithConnections() {
+	public function testRegisterCustomPostTypeWithConnections(): void {
 
 		register_post_type(
 			'with_connections',
@@ -1029,7 +1029,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'with_connections' );
 	}
 
-	public function testRegisterCustomPostTypeWithExcludedConnections() {
+	public function testRegisterCustomPostTypeWithExcludedConnections(): void {
 		register_post_type(
 			'missing_connections',
 			[
@@ -1072,7 +1072,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'missing_connections' );
 	}
 
-	public function testRegisterCustomPostTypeWithGraphQLKindNoResolver() {
+	public function testRegisterCustomPostTypeWithGraphQLKindNoResolver(): void {
 		$query = '{
 			contentTypes {
 				nodes {
@@ -1141,7 +1141,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'with_union_kind_two' );
 	}
 
-	public function testRegisterCustomPostTypeWithInterfaceKind() {
+	public function testRegisterCustomPostTypeWithInterfaceKind(): void {
 		register_post_type(
 			'with_interface_kind',
 			[
@@ -1240,7 +1240,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'with_interface_kind' );
 	}
 
-	public function testRegisterCustomPostTypeWithUnionKind() {
+	public function testRegisterCustomPostTypeWithUnionKind(): void {
 		register_post_type(
 			'with_union_kind',
 			[
@@ -1349,7 +1349,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * default GraphQL args. Resolving its type name must not warn about the missing
 	 * graphql_kind property.
 	 */
-	public function testResolveTypeNameWithoutDefaultGraphqlArgs() {
+	public function testResolveTypeNameWithoutDefaultGraphqlArgs(): void {
 		$post_type = register_post_type(
 			'no_gql_args_4761',
 			[
@@ -1447,7 +1447,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @param string $field Shared-interface query field.
 	 * @param bool   $as_string Whether the callback returns a name instead of an object.
 	 */
-	public function testAbstractPostTypeThroughSharedInterfaces( $kind, $field, $as_string ) {
+	public function testAbstractPostTypeThroughSharedInterfaces( $kind, $field, $as_string ): void {
 		$permalink_structure = get_option( 'permalink_structure' );
 		try {
 			$this->set_permalink_structure( '/%year%/%monthnum%/%day%/%postname%/' );
@@ -1492,7 +1492,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Regression test for #4761: a menu item linked to an interface post type resolves
 	 * its connected node to the concrete type.
 	 */
-	public function testAbstractPostTypeThroughMenuItemLinkable() {
+	public function testAbstractPostTypeThroughMenuItemLinkable(): void {
 		$ids     = $this->registerAbstractPostType( 'interface', $this->resolve_type() );
 		$menu_id = wp_create_nav_menu( 'Kind 4761 menu' );
 		try {
@@ -1519,7 +1519,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Regression test for #4761: the Previewable interface resolves an interface post
 	 * type to the concrete type.
 	 */
-	public function testAbstractPostTypeThroughPreviewable() {
+	public function testAbstractPostTypeThroughPreviewable(): void {
 		$ids = $this->registerAbstractPostType( 'interface', $this->resolve_type() );
 		WPGraphQL::get_schema();
 		$type = WPGraphQL::get_type_registry()->get_type( 'Previewable' );
@@ -1556,7 +1556,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @param string $kind Post type kind.
 	 */
-	public function testAbstractPostTypePreviewResolvesConcreteType( $kind ) {
+	public function testAbstractPostTypePreviewResolvesConcreteType( $kind ): void {
 		$received_revision = [];
 		$ids               = $this->registerAbstractPostType(
 			$kind,
@@ -1629,7 +1629,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @param string $field Query field.
 	 * @param bool   $null_callback Whether the post type callback returns null.
 	 */
-	public function testAbstractPostTypeFiltersStillOverride( $field, $null_callback ) {
+	public function testAbstractPostTypeFiltersStillOverride( $field, $null_callback ): void {
 		$ids    = $this->registerAbstractPostType(
 			'interface',
 			static function () use ( $null_callback ) {
@@ -1677,7 +1677,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		};
 	}
 
-	public function testExcludeCreateMutation() {
+	public function testExcludeCreateMutation(): void {
 
 		register_post_type(
 			'without_create',
@@ -1720,7 +1720,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'without_create' );
 	}
 
-	public function testExcludeDeleteMutation() {
+	public function testExcludeDeleteMutation(): void {
 
 		register_post_type(
 			'without_delete',
@@ -1762,7 +1762,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'without_delete' );
 	}
 
-	public function testExcludeUpdateMutation() {
+	public function testExcludeUpdateMutation(): void {
 
 		register_post_type(
 			'without_update',
@@ -1805,7 +1805,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'without_update' );
 	}
 
-	public function testRegisterPostTypeWithGraphqlFields() {
+	public function testRegisterPostTypeWithGraphqlFields(): void {
 
 		register_post_type(
 			'graphql_fields',
@@ -1866,7 +1866,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'graphql_fields' );
 	}
 
-	public function testRegisterPostTypeWithGraphqlExcludeFields() {
+	public function testRegisterPostTypeWithGraphqlExcludeFields(): void {
 
 		register_post_type(
 			'gql_exclude_fields',
@@ -1931,7 +1931,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'gql_exclude_fields' );
 	}
 
-	public function testGraphqlSingleNameWithUnderscoresIsAllowed() {
+	public function testGraphqlSingleNameWithUnderscoresIsAllowed(): void {
 
 		register_post_type(
 			'indicator',
@@ -1988,7 +1988,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'indicator_category' );
 	}
 
-	public function testRegisterCustomPostTypeWithUnderscoresInGraphqlNameHasValidSchema() {
+	public function testRegisterCustomPostTypeWithUnderscoresInGraphqlNameHasValidSchema(): void {
 
 			$args = [
 				'public'              => true,
@@ -2024,7 +2024,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			$this->assertTrue( true );
 	}
 
-	public function testRegisterPostTypeWithoutGraphqlPluralNameIsValid() {
+	public function testRegisterPostTypeWithoutGraphqlPluralNameIsValid(): void {
 
 		register_post_type(
 			'cpt_no_plural',
@@ -2069,7 +2069,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->clearSchema();
 	}
 
-	public function testRegisterPostTypeWithoutGraphqlSingleOrPluralNameDoesntInvalidateSchema() {
+	public function testRegisterPostTypeWithoutGraphqlSingleOrPluralNameDoesntInvalidateSchema(): void {
 
 		register_post_type(
 			'cpt_no_single_plural',
@@ -2099,7 +2099,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_post_type( 'cpt_no_single_plural' );
 	}
 
-	public function testRegisterPostTypeWithUnderscoresAsGraphqlSingleName() {
+	public function testRegisterPostTypeWithUnderscoresAsGraphqlSingleName(): void {
 
 		register_post_type(
 			'test_events',
@@ -2142,7 +2142,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * A post type registered with `public => false` must report `public: false`,
 	 * not `null`.
 	 */
-	public function testNonPublicPostTypeReportsPublicFalse() {
+	public function testNonPublicPostTypeReportsPublicFalse(): void {
 		register_post_type(
 			'non_public_cpt',
 			[

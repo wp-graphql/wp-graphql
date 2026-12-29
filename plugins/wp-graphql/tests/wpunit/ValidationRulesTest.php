@@ -73,7 +73,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests DisableIntrospection should_be_enabled returns true for unauthenticated public requests when debug is off.
 	 */
-	public function testDisableIntrospectionEnabledForPublicGuestWhenDebugIsOff() {
+	public function testDisableIntrospectionEnabledForPublicGuestWhenDebugIsOff(): void {
 		wp_set_current_user( 0 );
 
 		$settings                                 = get_option( 'graphql_general_settings', [] );
@@ -90,7 +90,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests DisableIntrospection should_be_enabled returns false when an authenticated user is logged in.
 	 */
-	public function testDisableIntrospectionDisabledForAuthenticatedUser() {
+	public function testDisableIntrospectionDisabledForAuthenticatedUser(): void {
 		$user_id = $this->factory()->user->create(
 			[
 				'role' => 'subscriber',
@@ -110,7 +110,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests DisableIntrospection should_be_enabled returns false when public_introspection_enabled setting is 'on'.
 	 */
-	public function testDisableIntrospectionDisabledWhenPublicSettingIsOn() {
+	public function testDisableIntrospectionDisabledWhenPublicSettingIsOn(): void {
 		wp_set_current_user( 0 );
 
 		$settings                                 = get_option( 'graphql_general_settings', [] );
@@ -125,7 +125,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests DisableIntrospection should_be_enabled returns false when GraphQL debug mode is active.
 	 */
-	public function testDisableIntrospectionDisabledWhenDebugModeActive() {
+	public function testDisableIntrospectionDisabledWhenDebugModeActive(): void {
 		wp_set_current_user( 0 );
 
 		$settings                                 = get_option( 'graphql_general_settings', [] );
@@ -142,7 +142,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests DisableIntrospection introspectionDisabledMessage returns the expected localized message.
 	 */
-	public function testDisableIntrospectionDisabledMessage() {
+	public function testDisableIntrospectionDisabledMessage(): void {
 		$message = DisableIntrospection::introspectionDisabledMessage();
 
 		$this->assertIsString( $message );
@@ -153,7 +153,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests QueryDepth default constructor sets maxQueryDepth to default 10.
 	 */
-	public function testQueryDepthDefaultConfiguration() {
+	public function testQueryDepthDefaultConfiguration(): void {
 		delete_option( 'graphql_general_settings' );
 
 		$rule = new QueryDepth();
@@ -166,7 +166,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests QueryDepth constructor honors custom query_depth_max setting.
 	 */
-	public function testQueryDepthCustomSettingFromDatabase() {
+	public function testQueryDepthCustomSettingFromDatabase(): void {
 		$settings                    = get_option( 'graphql_general_settings', [] );
 		$settings['query_depth_max'] = 7;
 		update_option( 'graphql_general_settings', $settings );
@@ -179,7 +179,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests QueryDepth setMaxQueryDepth updates the max depth value.
 	 */
-	public function testQueryDepthSetMaxQueryDepth() {
+	public function testQueryDepthSetMaxQueryDepth(): void {
 		$rule = new QueryDepth();
 		$rule->setMaxQueryDepth( 20 );
 
@@ -192,7 +192,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests QueryDepth setMaxQueryDepth throws InvalidArgumentException for negative depth values.
 	 */
-	public function testQueryDepthThrowsExceptionForNegativeDepth() {
+	public function testQueryDepthThrowsExceptionForNegativeDepth(): void {
 		$rule = new QueryDepth();
 
 		$this->expectException( \InvalidArgumentException::class );
@@ -202,7 +202,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests QueryDepth errorMessage formats max allowed depth and actual count into a descriptive message.
 	 */
-	public function testQueryDepthErrorMessage() {
+	public function testQueryDepthErrorMessage(): void {
 		$rule    = new QueryDepth();
 		$message = $rule->errorMessage( 5, 8 );
 
@@ -218,7 +218,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests QueryDepth isEnabled conditions based on query_depth_enabled setting and maxQueryDepth value.
 	 */
-	public function testQueryDepthIsEnabledConditions() {
+	public function testQueryDepthIsEnabledConditions(): void {
 		$rule = new QueryDepth();
 
 		// Case A: query_depth_enabled is off.
@@ -244,7 +244,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests RequireAuthentication isEnabled can be overridden via graphql_pre_restrict_endpoint filter.
 	 */
-	public function testRequireAuthenticationPreRestrictFilterOverride() {
+	public function testRequireAuthenticationPreRestrictFilterOverride(): void {
 		$rule = new RequireAuthentication();
 
 		add_filter( 'graphql_pre_restrict_endpoint', '__return_true' );
@@ -259,7 +259,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests RequireAuthentication isEnabled returns false when request is not a GraphQL HTTP request.
 	 */
-	public function testRequireAuthenticationDisabledWhenNotHttpRequest() {
+	public function testRequireAuthenticationDisabledWhenNotHttpRequest(): void {
 		$_SERVER['REQUEST_URI'] = '';
 		$_SERVER['HTTP_HOST']   = 'localhost';
 
@@ -275,7 +275,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests RequireAuthentication isEnabled returns true only for unauthenticated guests when setting is 'on'.
 	 */
-	public function testRequireAuthenticationSettingsAndUserConditions() {
+	public function testRequireAuthenticationSettingsAndUserConditions(): void {
 		$_SERVER['HTTP_HOST']   = 'localhost';
 		$_SERVER['REQUEST_URI'] = '/graphql';
 
@@ -310,7 +310,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests RequireAuthentication blocks unauthenticated access to root query fields when enabled.
 	 */
-	public function testRequireAuthenticationBlocksUnauthenticatedRootFields() {
+	public function testRequireAuthenticationBlocksUnauthenticatedRootFields(): void {
 		wp_set_current_user( 0 );
 		add_filter( 'graphql_pre_restrict_endpoint', '__return_true' );
 
@@ -325,7 +325,7 @@ class ValidationRulesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests RequireAuthentication permits access to allowed root fields filtered via graphql_require_authentication_allowed_fields.
 	 */
-	public function testRequireAuthenticationAllowsWhitelistedRootFields() {
+	public function testRequireAuthenticationAllowsWhitelistedRootFields(): void {
 		wp_set_current_user( 0 );
 		add_filter( 'graphql_pre_restrict_endpoint', '__return_true' );
 

@@ -77,7 +77,7 @@ class ImportExportTest extends \Codeception\TestCase\WPTestCase {
 	// Version handling
 	// ---------------------------------------------------------------
 
-	public function test_import_rejects_unknown_schema_version() {
+	public function test_import_rejects_unknown_schema_version(): void {
 		$payload = $this->payload_with( 'v99' );
 		$payload['version'] = 99;
 
@@ -89,7 +89,7 @@ class ImportExportTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertStringContainsString( '99', $result['error'] );
 	}
 
-	public function test_import_accepts_missing_version_as_current() {
+	public function test_import_accepts_missing_version_as_current(): void {
 		$payload = $this->payload_with( 'nover' );
 		unset( $payload['version'] );
 
@@ -103,7 +103,7 @@ class ImportExportTest extends \Codeception\TestCase\WPTestCase {
 	// Author scoping
 	// ---------------------------------------------------------------
 
-	public function test_imported_documents_land_as_the_importer() {
+	public function test_imported_documents_land_as_the_importer(): void {
 		$payload = $this->payload_with( 'authorimport' );
 
 		\WPGraphQLIDE\ImportExport::import( $payload, $this->admin_a );
@@ -118,7 +118,7 @@ class ImportExportTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( $this->admin_a, (int) $posts[0]->post_author );
 	}
 
-	public function test_export_only_emits_the_requested_users_docs() {
+	public function test_export_only_emits_the_requested_users_docs(): void {
 		// One doc per admin, in separate collections so each is
 		// exportable on its own terms.
 		\WPGraphQLIDE\ImportExport::import(
@@ -141,7 +141,7 @@ class ImportExportTest extends \Codeception\TestCase\WPTestCase {
 	// Published-doc dedup
 	// ---------------------------------------------------------------
 
-	public function test_importing_the_same_published_query_twice_creates_then_skips() {
+	public function test_importing_the_same_published_query_twice_creates_then_skips(): void {
 		// Same `$tag` produces an identical normalized query — the
 		// importer's SHA-256 lookup should reuse the first post on the
 		// second pass and report it as skipped (no second wp_insert_post,
@@ -172,7 +172,7 @@ class ImportExportTest extends \Codeception\TestCase\WPTestCase {
 	// Round-trip (export → import on a clean fixture set)
 	// ---------------------------------------------------------------
 
-	public function test_round_trip_preserves_title_query_variables_headers_and_status() {
+	public function test_round_trip_preserves_title_query_variables_headers_and_status(): void {
 		$payload = $this->payload_with( 'rt', 'draft', [
 			'variables' => '{"first": 5}',
 			'headers'   => '{"X-Test": "yes"}',
@@ -205,7 +205,7 @@ class ImportExportTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'draft', $doc['status'] );
 	}
 
-	public function test_export_omits_status_for_published_docs() {
+	public function test_export_omits_status_for_published_docs(): void {
 		\WPGraphQLIDE\ImportExport::import(
 			$this->payload_with( 'omitstatus' ),
 			$this->admin_a
@@ -231,7 +231,7 @@ class ImportExportTest extends \Codeception\TestCase\WPTestCase {
 	// Edge cases
 	// ---------------------------------------------------------------
 
-	public function test_empty_query_is_treated_as_an_error_and_no_post_is_created() {
+	public function test_empty_query_is_treated_as_an_error_and_no_post_is_created(): void {
 		$payload = [
 			'version'     => \WPGraphQLIDE\ImportExport::IMPORT_SCHEMA_VERSION,
 			'collections' => [
@@ -261,7 +261,7 @@ class ImportExportTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertCount( 0, $posts );
 	}
 
-	public function test_export_drops_documents_not_attached_to_a_collection() {
+	public function test_export_drops_documents_not_attached_to_a_collection(): void {
 		// Manually create a doc without a collection term — the export
 		// should ignore it so a future re-import doesn't try to drop it
 		// into a phantom collection.
@@ -284,7 +284,7 @@ class ImportExportTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertNotContains( 'Orphan', $titles );
 	}
 
-	public function test_malformed_payload_returns_zero_counts() {
+	public function test_malformed_payload_returns_zero_counts(): void {
 		$result = \WPGraphQLIDE\ImportExport::import(
 			[ 'version' => \WPGraphQLIDE\ImportExport::IMPORT_SCHEMA_VERSION, 'collections' => 'not-an-array' ],
 			$this->admin_a
@@ -294,7 +294,7 @@ class ImportExportTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( [], $result['collections'] );
 	}
 
-	public function test_two_collections_with_the_same_name_in_one_payload_are_merged_into_one_term() {
+	public function test_two_collections_with_the_same_name_in_one_payload_are_merged_into_one_term(): void {
 		// `term_exists` short-circuits the second `wp_insert_term` call,
 		// so the two collection blocks resolve to the SAME term — their
 		// documents land in one collection rather than spawning two

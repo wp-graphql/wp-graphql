@@ -40,7 +40,7 @@ class MenuItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		parent::tearDown();
 	}
 
-	public function testMenuItemQueryWithPostObject() {
+	public function testMenuItemQueryWithPostObject(): void {
 		$post_id   = $this->factory()->post->create();
 		$permalink = get_permalink( $post_id );
 
@@ -100,7 +100,7 @@ class MenuItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( $menu_item_relay_id, $actual['data']['menuItem']['id'] );
 	}
 
-	public function testMenuItemQueryWithTermObject() {
+	public function testMenuItemQueryWithTermObject(): void {
 		$term_id   = $this->factory()->term->create( [ 'taxonomy' => 'category' ] );
 		$permalink = get_term_link( $term_id );
 
@@ -160,7 +160,7 @@ class MenuItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( $menu_item_relay_id, $actual['data']['menuItem']['id'] );
 	}
 
-	public function testMenuItemWithCustomFilters() {
+	public function testMenuItemWithCustomFilters(): void {
 		$term_id   = $this->factory()->term->create( [ 'taxonomy' => 'category' ] );
 		$post_id   = $this->factory()->post->create(); // We'll resolve to this.
 		$permalink = get_term_link( $term_id ); // The menu permalink stays the same.
@@ -224,7 +224,7 @@ class MenuItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		remove_all_filters( 'graphql_pre_resolve_menu_item_connected_node' );
 	}
 
-	public function testCustomMenuItemWithChildren() {
+	public function testCustomMenuItemWithChildren(): void {
 		$parent_args = [
 			'menu-item-title'     => 'Parent Item',
 			'menu-item-parent-id' => 0,

@@ -39,7 +39,7 @@ class SettingsCacheKeysTest extends \Codeception\TestCase\WPTestCase {
 	 * A query for a settings group should map that query's request key to the
 	 * group's node id in the Smart Cache collection.
 	 */
-	public function testSettingsGroupQueryIsTaggedWithGroupNodeKey() {
+	public function testSettingsGroupQueryIsTaggedWithGroupNodeKey(): void {
 		$query = 'query GetGeneralSettings {
 			generalSettings {
 				id
@@ -67,7 +67,7 @@ class SettingsCacheKeysTest extends \Codeception\TestCase\WPTestCase {
 	 * Distinct settings groups should be tagged with distinct node keys, so a
 	 * future change to one group can purge only the queries that touched it.
 	 */
-	public function testDistinctSettingsGroupsProduceDistinctNodeKeys() {
+	public function testDistinctSettingsGroupsProduceDistinctNodeKeys(): void {
 		graphql(
 			[
 				'query' => 'query GetGeneral {

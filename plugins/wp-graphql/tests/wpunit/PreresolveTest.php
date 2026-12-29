@@ -12,7 +12,7 @@ class PreresolveTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 		WPGraphQL::clear_schema();
 	}
 
-	public function testReplaceString() {
+	public function testReplaceString(): void {
 		$pageId = $this->factory()->post->create(
 			[
 				'post_status' => 'publish',
@@ -63,7 +63,7 @@ class PreresolveTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Null should be like any other value
 	 */
-	public function testPresolveToNull() {
+	public function testPresolveToNull(): void {
 		$pageId = $this->factory()->post->create(
 			[
 				'post_status'  => 'publish',
@@ -115,7 +115,7 @@ class PreresolveTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * False should be like any other value
 	 */
-	public function testPreresolveToFalse() {
+	public function testPreresolveToFalse(): void {
 		$pageId = $this->factory()->post->create(
 			[
 				'post_status' => 'publish',

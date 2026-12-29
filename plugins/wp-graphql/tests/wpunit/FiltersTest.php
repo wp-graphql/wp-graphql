@@ -19,7 +19,7 @@ class FiltersTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		parent::tearDown();
 	}
 
-	public function testFilterGraphqlRequestResults() {
+	public function testFilterGraphqlRequestResults(): void {
 
 		add_filter(
 			'graphql_request_results',
@@ -45,7 +45,7 @@ class FiltersTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( $this->filter_values, $request );
 	}
 
-	public function testFilterGraphqlRequestResultsForBatchQuery() {
+	public function testFilterGraphqlRequestResultsForBatchQuery(): void {
 
 		add_filter(
 			'graphql_request_results',
@@ -84,7 +84,7 @@ class FiltersTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @see: https://github.com/wp-graphql/wp-graphql/issues/2048
 	 */
-	public function testFilterConnectionQueryArgsForUserRoleQueriesDoesntReturnError() {
+	public function testFilterConnectionQueryArgsForUserRoleQueriesDoesntReturnError(): void {
 
 		$admin = $this->factory()->user->create(
 			[
@@ -146,7 +146,7 @@ class FiltersTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testFilterWPConnectionTypeConfigDoesntReturnError() {
+	public function testFilterWPConnectionTypeConfigDoesntReturnError(): void {
 		// Add a filter to the connection type config
 		// This should not throw an error because it's returning the $config untouched
 		add_filter(
@@ -192,7 +192,7 @@ class FiltersTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Test that the graphql_root_value filter has access to request params
 	 * and can modify the root value based on query context.
 	 */
-	public function testFilterGraphqlRootValueHasAccessToRequestParams() {
+	public function testFilterGraphqlRootValueHasAccessToRequestParams(): void {
 		$filter_called = false;
 		$captured_params = null;
 		$captured_request = null;
@@ -248,7 +248,7 @@ class FiltersTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		/**
 	 * Test that the graphql_root_value filter works correctly with batch requests
 	 */
-	public function testFilterGraphqlRootValueHasAccessToRequestParamsForBatchQuery() {
+	public function testFilterGraphqlRootValueHasAccessToRequestParamsForBatchQuery(): void {
 		$filter_call_count = 0;
 		$captured_requests = [];
 		$captured_params = [];

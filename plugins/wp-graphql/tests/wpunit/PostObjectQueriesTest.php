@@ -147,7 +147,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 * @since 0.0.5
 	 * @throws \Exception
 	 */
-	public function testPostQuery() {
+	public function testPostQuery(): void {
 
 		/**
 		 * Create a post
@@ -300,7 +300,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.34
 	 */
-	public function testPostQueryWherePostDoesNotExist() {
+	public function testPostQueryWherePostDoesNotExist(): void {
 		/**
 		 * Create the global ID based on the plugin_type and the created $id
 		 */
@@ -334,7 +334,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.34
 	 */
-	public function testPostQueryWithoutFeaturedImage() {
+	public function testPostQueryWithoutFeaturedImage(): void {
 		/**
 		 * Create Post
 		 */
@@ -453,7 +453,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testPostQueryWithComments() {
+	public function testPostQueryWithComments(): void {
 
 		/**
 		 * Create a post
@@ -531,7 +531,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testPageQueryWithParent() {
+	public function testPageQueryWithParent(): void {
 
 		// Parent post.
 		$parent_id = $this->createPostObject(
@@ -603,7 +603,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertEquals( $expected, $actual['data'] );
 	}
 
-	public function testPageWithChildren() {
+	public function testPageWithChildren(): void {
 
 		$parent_id = $this->factory->post->create(
 			[
@@ -666,7 +666,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testPostQueryWithTags() {
+	public function testPostQueryWithTags(): void {
 
 		/**
 		 * Create a post
@@ -745,7 +745,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testPostQueryWithCategories() {
+	public function testPostQueryWithCategories(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -823,7 +823,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	/**
 	 * Test querying a post using the postBy query
 	 */
-	public function testPostByIdQuery() {
+	public function testPostByIdQuery(): void {
 
 		/**
 		 * Create a post
@@ -872,7 +872,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	/**
 	 * Test querying a post using the postBy query and the URI arg
 	 */
-	public function testPostByUriQuery() {
+	public function testPostByUriQuery(): void {
 
 		/**
 		 * Create a post
@@ -923,7 +923,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	/**
 	 * Test querying a page using the pageBy query and the URI arg
 	 */
-	public function testPageByUri() {
+	public function testPageByUri(): void {
 
 		/**
 		 * Create a page
@@ -996,7 +996,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	/**
 	 * Test querying the same node multiple ways and ensuring we get the same response each time
 	 */
-	public function testPageByQueries() {
+	public function testPageByQueries(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -1068,7 +1068,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	/**
 	 * Query with an invalid ID, should return an error
 	 */
-	public function testPostByQueryWithInvalidId() {
+	public function testPostByQueryWithInvalidId(): void {
 
 		$query = '{
 			postBy(id: "invalid ID") {
@@ -1088,7 +1088,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	/**
 	 * Query for a post that was deleted
 	 */
-	public function testPostByQueryAfterPostWasDeleted() {
+	public function testPostByQueryAfterPostWasDeleted(): void {
 
 		/**
 		 * Create the post
@@ -1136,7 +1136,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	/**
 	 * Test querying for a post with an ID that belongs to a different type
 	 */
-	public function testPostByQueryWithIDForADifferentType() {
+	public function testPostByQueryWithIDForADifferentType(): void {
 
 		/**
 		 * Create the page
@@ -1182,7 +1182,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.18
 	 */
-	public function testPostObjectFieldRawFormat() {
+	public function testPostObjectFieldRawFormat(): void {
 		/**
 		 * Create a post that we can query via GraphQL.
 		 */
@@ -1261,7 +1261,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.18
 	 */
-	public function testPostQueryPostDataSetup() {
+	public function testPostQueryPostDataSetup(): void {
 		/**
 		 * Create a post that we can query via GraphQL.
 		 */
@@ -1317,7 +1317,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.18
 	 */
-	public function testPostQueryPostDataReset() {
+	public function testPostQueryPostDataReset(): void {
 		/**
 		 * Create a post and simulate being in the main query / loop. We want to
 		 * make sure that the query is properly reset after the GraphQL request is
@@ -1367,7 +1367,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	/**
 	 *
 	 */
-	public function testPostQueryWithShortcodeInContent() {
+	public function testPostQueryWithShortcodeInContent(): void {
 
 		/**
 		 * Create a post and simulate being in the main query / loop. We want to
@@ -1419,7 +1419,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertEquals( $main_query_post_id, $post->ID );
 	}
 
-	public function testPostQueryPageWithShortcodeInContent() {
+	public function testPostQueryPageWithShortcodeInContent(): void {
 
 		/**
 		 * Create a post and simulate being in the main query / loop. We want to
@@ -1482,7 +1482,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 * and that the global
 	 * $post is reset properly after a gql query is performed.
 	 */
-	public function testGraphQLQueryShortcodeInContent() {
+	public function testGraphQLQueryShortcodeInContent(): void {
 
 		/**
 		 * Create a post and simulate being in the main query / loop. We want to
@@ -1542,7 +1542,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	/**
 	 * Assert that no data is being leaked on private posts that are directly queried without auth.
 	 */
-	public function testPrivatePosts() {
+	public function testPrivatePosts(): void {
 
 		$post_id = $this->factory()->post->create(
 			[
@@ -1587,7 +1587,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/2819
 	 */
-	public function testPublicCustomPostStatusSingleNodeIsQueryableByAnonymousUser() {
+	public function testPublicCustomPostStatusSingleNodeIsQueryableByAnonymousUser(): void {
 		register_post_status(
 			'gqltest_public',
 			[
@@ -1631,7 +1631,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/3248
 	 */
-	public function testNonPublicCustomPostStatusSingleNodeHiddenFromAnonymousUser() {
+	public function testNonPublicCustomPostStatusSingleNodeHiddenFromAnonymousUser(): void {
 		register_post_status(
 			'gqltest_hidden',
 			[
@@ -1670,7 +1670,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @dataProvider dataProviderRestrictedPosts
 	 */
-	public function testRestrictedPosts( $status, $author, $user, $restricted ) {
+	public function testRestrictedPosts( $status, $author, $user, $restricted ): void {
 
 		if ( ! empty( $author ) ) {
 			$author = $this->{$author};
@@ -1816,7 +1816,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @throws \Exception
 	 */
-	public function testIsFrontPage() {
+	public function testIsFrontPage(): void {
 
 		/**
 		 * Make sure no page is set as the front page
@@ -1908,7 +1908,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @throws \Exception
 	 */
-	public function testIsPrivacyPage() {
+	public function testIsPrivacyPage(): void {
 
 		/**
 		 * Set up test
@@ -1978,7 +1978,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @throws \Exception
 	 */
-	public function testQueryPostUsingIDType() {
+	public function testQueryPostUsingIDType(): void {
 
 		$post_id = $this->factory()->post->create(
 			[
@@ -2071,7 +2071,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @throws \Exception
 	 */
-	public function testQueryPageUsingIDType() {
+	public function testQueryPageUsingIDType(): void {
 
 		$page_id = $this->factory()->post->create(
 			[
@@ -2146,7 +2146,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertSame( $expected, $actual['data']['pageBypageId'] );
 	}
 
-	public function testQueryPostOfAnotherPostTypeReturnsNull() {
+	public function testQueryPostOfAnotherPostTypeReturnsNull(): void {
 
 		$post_id = $this->factory()->post->create(
 			[
@@ -2202,7 +2202,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertSame( $global_page_id, $actual['data']['page']['id'] );
 	}
 
-	public function testQueryPostByPageSlugReturnsNull() {
+	public function testQueryPostByPageSlugReturnsNull(): void {
 
 		$slug = 'test-page-slug';
 
@@ -2241,7 +2241,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertSame( $post_id, $actual['data']['page']['databaseId'] );
 	}
 
-	public function testQueryCustomPostTypeByPageUriReturnsNull() {
+	public function testQueryCustomPostTypeByPageUriReturnsNull(): void {
 
 		register_post_type(
 			'block',
@@ -2304,7 +2304,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertSame( $post_id, $actual['data']['page']['databaseId'] );
 	}
 
-	public function testQueryNonPostsAsPostReturnsNull() {
+	public function testQueryNonPostsAsPostReturnsNull(): void {
 		$query = '
 		query PostByUri($uri:ID!){
 			post(id:$uri idType:URI) {
@@ -2390,7 +2390,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	}
 
 	// create a post using emoji
-	public function testQueryPostBySlugWithEmojiSlug() {
+	public function testQueryPostBySlugWithEmojiSlug(): void {
 
 		$raw_title = '🍌';
 
@@ -2448,7 +2448,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	}
 
 	// create a post using unicode
-	public function testQueryPostBySlugWithNonAsciiSlug() {
+	public function testQueryPostBySlugWithNonAsciiSlug(): void {
 
 		$raw_title = 'سلام دنیا';
 
@@ -2505,7 +2505,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		);
 	}
 
-	public function testPasswordProtectedPost() {
+	public function testPasswordProtectedPost(): void {
 		$subscriber = $this->factory()->user->create(
 			[
 				'role' => 'subscriber',
@@ -2650,7 +2650,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 * When WordPress stores post_name in percent-encoded form (non-ASCII slugs), slug and URI
 	 * lookups must still resolve. See https://github.com/wp-graphql/wp-graphql/issues/3582
 	 */
-	public function testQueryPostBySlugWhenPostNameIsPercentEncoded() {
+	public function testQueryPostBySlugWhenPostNameIsPercentEncoded(): void {
 		$raw_title  = '베트남 편의점';
 		$decoded_slug = urldecode( sanitize_title( $raw_title ) );
 		$encoded_slug = rawurlencode( $decoded_slug );
@@ -2723,7 +2723,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 * nodeByUri must resolve when the post's post_name is stored percent-encoded.
 	 * See https://github.com/wp-graphql/wp-graphql/issues/3582
 	 */
-	public function testNodeByUriWhenPostNameIsPercentEncoded() {
+	public function testNodeByUriWhenPostNameIsPercentEncoded(): void {
 		$raw_title    = '다낭 나트랑';
 		$decoded_slug = urldecode( sanitize_title( $raw_title ) );
 		$encoded_slug = rawurlencode( $decoded_slug );

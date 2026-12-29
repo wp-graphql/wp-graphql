@@ -90,7 +90,7 @@ class ConnectionAuthorScopingTest extends \Codeception\TestCase\WPTestCase {
 		return array_column( $result['data']['contentNodes']['nodes'], 'databaseId' );
 	}
 
-	public function test_authenticated_content_nodes_query_includes_other_authors_posts() {
+	public function test_authenticated_content_nodes_query_includes_other_authors_posts(): void {
 		wp_set_current_user( $this->other_user_id );
 
 		$this->assertContains(
@@ -100,7 +100,7 @@ class ConnectionAuthorScopingTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function test_public_content_nodes_query_includes_the_post() {
+	public function test_public_content_nodes_query_includes_the_post(): void {
 		wp_set_current_user( 0 );
 
 		$this->assertContains(
@@ -110,7 +110,7 @@ class ConnectionAuthorScopingTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function test_other_users_documents_stay_private_at_the_model_layer() {
+	public function test_other_users_documents_stay_private_at_the_model_layer(): void {
 		// Deleting the connection-level author scoping must not reopen the
 		// hole it was added for: another user's saved document has to stay
 		// unreadable. The model-layer filter

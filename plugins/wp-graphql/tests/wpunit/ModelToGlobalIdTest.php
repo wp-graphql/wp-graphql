@@ -10,7 +10,7 @@ class ModelToGlobalIdTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Each model encodes the type its `id` field uses.
 	 */
-	public function testToGlobalIdEncodesTheModelType() {
+	public function testToGlobalIdEncodesTheModelType(): void {
 		$this->assertSame( \GraphQLRelay\Relay::toGlobalId( 'post', '1' ), \WPGraphQL\Model\Post::to_global_id( 1 ) );
 		$this->assertSame( \GraphQLRelay\Relay::toGlobalId( 'term', '2' ), \WPGraphQL\Model\Term::to_global_id( 2 ) );
 		$this->assertSame( \GraphQLRelay\Relay::toGlobalId( 'term', '3' ), \WPGraphQL\Model\Menu::to_global_id( 3 ) );
@@ -31,7 +31,7 @@ class ModelToGlobalIdTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testToGlobalIdMatchesTheResolvedIdField() {
+	public function testToGlobalIdMatchesTheResolvedIdField(): void {
 		$post_id = $this->factory()->post->create( [ 'post_status' => 'publish' ] );
 		$term_id = $this->factory()->term->create( [ 'taxonomy' => 'category' ] );
 		$user_id = $this->factory()->user->create( [ 'role' => 'administrator' ] );
@@ -47,7 +47,7 @@ class ModelToGlobalIdTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testSubclassWithItsOwnTypeUsesIt() {
+	public function testSubclassWithItsOwnTypeUsesIt(): void {
 		$post_id = $this->factory()->post->create( [ 'post_status' => 'publish' ] );
 		$model   = new class( get_post( $post_id ) ) extends \WPGraphQL\Model\Post {
 			/**
@@ -66,7 +66,7 @@ class ModelToGlobalIdTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Models without a global ID refuse to build one.
 	 */
-	public function testToGlobalIdThrowsForModelsWithoutAGlobalId() {
+	public function testToGlobalIdThrowsForModelsWithoutAGlobalId(): void {
 		$this->expectException( \LogicException::class );
 		\WPGraphQL\Model\Avatar::to_global_id( 1 );
 	}
@@ -102,14 +102,14 @@ class ModelToGlobalIdTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @param class-string<\WPGraphQL\Model\Model> $model The model class.
 	 * @param string                               $id    The ID to encode.
 	 */
-	public function testFromGlobalIdReturnsTheIdOfTheModelsOwnType( $model, $id ) {
+	public function testFromGlobalIdReturnsTheIdOfTheModelsOwnType( $model, $id ): void {
 		$this->assertSame( $id, $model::from_global_id( $model::to_global_id( $id ) ) );
 	}
 
 	/**
 	 * A global ID of a different type is rejected rather than read as this model's ID.
 	 */
-	public function testFromGlobalIdRejectsADifferentType() {
+	public function testFromGlobalIdRejectsADifferentType(): void {
 		$user_id = \WPGraphQL\Model\User::to_global_id( 5 );
 
 		$this->assertNull( \WPGraphQL\Model\Post::from_global_id( $user_id ) );
@@ -122,7 +122,7 @@ class ModelToGlobalIdTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Models that share a type accept each other's global IDs, as documented, since the
 	 * global ID alone can't tell them apart.
 	 */
-	public function testFromGlobalIdAcceptsModelsThatShareAType() {
+	public function testFromGlobalIdAcceptsModelsThatShareAType(): void {
 		$this->assertSame( '4', \WPGraphQL\Model\MenuItem::from_global_id( \WPGraphQL\Model\Post::to_global_id( 4 ) ) );
 		$this->assertSame( '3', \WPGraphQL\Model\Menu::from_global_id( \WPGraphQL\Model\Term::to_global_id( 3 ) ) );
 	}
@@ -150,14 +150,14 @@ class ModelToGlobalIdTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @param string $global_id The malformed global ID.
 	 */
-	public function testFromGlobalIdRejectsMalformedIds( $global_id ) {
+	public function testFromGlobalIdRejectsMalformedIds( $global_id ): void {
 		$this->assertNull( \WPGraphQL\Model\Post::from_global_id( $global_id ) );
 	}
 
 	/**
 	 * A subclass that sets its own type decodes only global IDs of that type.
 	 */
-	public function testFromGlobalIdUsesASubclassesOwnType() {
+	public function testFromGlobalIdUsesASubclassesOwnType(): void {
 		$model = new class( get_post( $this->factory()->post->create() ) ) extends \WPGraphQL\Model\Post {
 			/**
 			 * {@inheritDoc}
@@ -174,7 +174,7 @@ class ModelToGlobalIdTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Models without a global ID refuse to decode one.
 	 */
-	public function testFromGlobalIdThrowsForModelsWithoutAGlobalId() {
+	public function testFromGlobalIdThrowsForModelsWithoutAGlobalId(): void {
 		$this->expectException( \LogicException::class );
 		\WPGraphQL\Model\Avatar::from_global_id( \WPGraphQL\Model\Post::to_global_id( 1 ) );
 	}

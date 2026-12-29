@@ -18,7 +18,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryTermNodes() {
+	public function testQueryTermNodes(): void {
 
 		$this->factory()->term->create_and_get(
 			[
@@ -68,7 +68,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryTagByGlobalId() {
+	public function testQueryTagByGlobalId(): void {
 		$tag = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'post_tag',
@@ -109,7 +109,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryTagByDatabaseId() {
+	public function testQueryTagByDatabaseId(): void {
 		$tag = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'post_tag',
@@ -150,7 +150,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryTagByName() {
+	public function testQueryTagByName(): void {
 		$tag = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'post_tag',
@@ -191,7 +191,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryTagBySlug() {
+	public function testQueryTagBySlug(): void {
 		$tag = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'post_tag',
@@ -232,7 +232,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryTagByUri() {
+	public function testQueryTagByUri(): void {
 		$tag = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'post_tag',
@@ -273,7 +273,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryCategoryByGlobalId() {
+	public function testQueryCategoryByGlobalId(): void {
 		$cat = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'category',
@@ -314,7 +314,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryCategoryByDatabaseId() {
+	public function testQueryCategoryByDatabaseId(): void {
 		$cat = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'category',
@@ -355,7 +355,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryCategoryByName() {
+	public function testQueryCategoryByName(): void {
 		$cat = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'category',
@@ -396,7 +396,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryCategoryBySlug() {
+	public function testQueryCategoryBySlug(): void {
 		$cat = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'category',
@@ -437,7 +437,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryCategoryByUri() {
+	public function testQueryCategoryByUri(): void {
 		$cat = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'category',
@@ -478,7 +478,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryTermNodeByGlobalId() {
+	public function testQueryTermNodeByGlobalId(): void {
 		$cat = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'category',
@@ -523,7 +523,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryTermNodeByDatabaseId() {
+	public function testQueryTermNodeByDatabaseId(): void {
 		$tag = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'post_tag',
@@ -568,7 +568,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryTermNodeByName() {
+	public function testQueryTermNodeByName(): void {
 		$cat = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'category',
@@ -613,7 +613,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryTermNodeBySlug() {
+	public function testQueryTermNodeBySlug(): void {
 		$cat = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'category',
@@ -658,7 +658,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryTermNodeByUri() {
+	public function testQueryTermNodeByUri(): void {
 		$cat = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'category',
@@ -708,7 +708,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryTermLinkCustomHostPortReplacement() {
+	public function testQueryTermLinkCustomHostPortReplacement(): void {
 		$cat = $this->factory()->term->create_and_get(
 			[
 				'taxonomy' => 'category',
@@ -760,7 +760,7 @@ class TermNodeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( $expected, $actual['data']['termNode'] );
 	}
 
-	public function testQueryContentNodesOnCustomTaxonomyTest() {
+	public function testQueryContentNodesOnCustomTaxonomyTest(): void {
 
 		register_taxonomy(
 			'no-posts',

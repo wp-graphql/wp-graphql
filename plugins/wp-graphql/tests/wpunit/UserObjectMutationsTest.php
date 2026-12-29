@@ -133,7 +133,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		return $this->graphql( compact( 'query', 'variables' ) );
 	}
 
-	public function testCreateUserObjectWithoutProperCapabilities() {
+	public function testCreateUserObjectWithoutProperCapabilities(): void {
 
 		/**
 		 * Set the current user as the subscriber role so we
@@ -160,7 +160,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertArrayHasKey( 'errors', $actual );
 	}
 
-	public function testCreateUserObjectWithProperCapabilities() {
+	public function testCreateUserObjectWithProperCapabilities(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -197,7 +197,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( $expected, $actual['data'] );
 	}
 
-	public function testPreventDuplicateUsernames() {
+	public function testPreventDuplicateUsernames(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -220,7 +220,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( 'Sorry, that username already exists!', $second_user['errors'][0]['message'] );
 	}
 
-	public function testPreventDuplicateEmails() {
+	public function testPreventDuplicateEmails(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -243,7 +243,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( 'Sorry, that email address is already used!', $second_user['errors'][0]['message'] );
 	}
 
-	public function testInvalidEmailAddress() {
+	public function testInvalidEmailAddress(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -257,7 +257,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( $user['errors'][0]['message'], 'The email address you are trying to use is invalid' );
 	}
 
-	public function testUpdateUser() {
+	public function testUpdateUser(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -374,7 +374,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( $updated_email, $actual['data']['updateUser']['user']['email'] );
 	}
 
-	public function testUpdateUserDoesNotChangePasswordWhenNotProvided() {
+	public function testUpdateUserDoesNotChangePasswordWhenNotProvided(): void {
 		wp_set_current_user( $this->admin );
 
 		$user_login    = 'test_user_password_update';
@@ -435,7 +435,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( $user_id, $authenticated_user_after->ID );
 	}
 
-	public function testDeleteUserWithoutCapability() {
+	public function testDeleteUserWithoutCapability(): void {
 
 		$username = 'user_to_delete_without_capability';
 
@@ -478,7 +478,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertNotEquals( false, $user_obj_after_delete );
 	}
 
-	public function testDeleteUserWithCapability() {
+	public function testDeleteUserWithCapability(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -584,7 +584,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( false, $user_obj_after_delete );
 	}
 
-	public function testDeleteUserWithReassign() {
+	public function testDeleteUserWithReassign(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -669,7 +669,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( $this->admin, $post_obj_after_delete->post_author );
 	}
 
-	public function testCreateUserWithExtraFields() {
+	public function testCreateUserWithExtraFields(): void {
 
 		$username    = 'userwithextrafields';
 		$email       = 'userWithExtraFields@test.com';
@@ -742,7 +742,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( $expected, $actual['data'] );
 	}
 
-	public function testCreateUserWithoutRoles() {
+	public function testCreateUserWithoutRoles(): void {
 
 		$query = '
 		mutation createUserWithoutRoles( $input:CreateUserInput! ) {
@@ -782,7 +782,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( $expected, $actual['data'] );
 	}
 
-	public function testUpdateUserWithInvalidRole() {
+	public function testUpdateUserWithInvalidRole(): void {
 
 		$query = '
 		mutation updateUserWithInvalidRole( $input:UpdateUserInput! ) {
@@ -831,7 +831,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * role would persist even though the mutation then reports an error. Regression for
 	 * GHSA-66rg.
 	 */
-	public function testUpdateUserCannotEscalateRoleThroughFirstRoleShortcut() {
+	public function testUpdateUserCannotEscalateRoleThroughFirstRoleShortcut(): void {
 
 		$query = '
 		mutation updateUser( $input:UpdateUserInput! ) {
@@ -886,7 +886,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * the administrator role must not be able to create an administrator by placing that role
 	 * first in the roles array. Regression for GHSA-66rg.
 	 */
-	public function testCreateUserCannotEscalateRoleThroughFirstRoleShortcut() {
+	public function testCreateUserCannotEscalateRoleThroughFirstRoleShortcut(): void {
 
 		$query = '
 		mutation createUser( $input:CreateUserInput! ) {
@@ -941,7 +941,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * previous behavior where roles[0] was written before the later roles were validated.
 	 * Regression for GHSA-66rg.
 	 */
-	public function testUpdateUserRoleValidationIsAtomicAcrossTheArray() {
+	public function testUpdateUserRoleValidationIsAtomicAcrossTheArray(): void {
 
 		$query = '
 		mutation updateUser( $input:UpdateUserInput! ) {
@@ -1017,7 +1017,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		return graphql( compact( 'query', 'variables' ) );
 	}
 
-	public function testRegisterUserWithRegistrationDisabled() {
+	public function testRegisterUserWithRegistrationDisabled(): void {
 
 		/**
 		 * Disable new user registration.
@@ -1041,7 +1041,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertNotEmpty( $actual['errors'] );
 	}
 
-	public function testRegisterUserWithRegistrationEnabled() {
+	public function testRegisterUserWithRegistrationEnabled(): void {
 
 		$username = 'userDoesNotExist';
 		$email    = 'emailDoesNotExist@test.com';
@@ -1107,7 +1107,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		return $this->graphql( compact( 'query', 'variables' ) );
 	}
 
-	public function testResetUserPasswordWithInvalidLoginAndKey() {
+	public function testResetUserPasswordWithInvalidLoginAndKey(): void {
 
 		$args = [
 			'login'    => 'invalidLogin',
@@ -1124,7 +1124,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertNotEmpty( $actual['errors'] );
 	}
 
-	public function testResetUserPasswordWithInvalidKey() {
+	public function testResetUserPasswordWithInvalidKey(): void {
 
 		$user  = get_userdata( $this->subscriber );
 		$login = $user->user_login;
@@ -1144,7 +1144,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertNotEmpty( $actual['errors'] );
 	}
 
-	public function testResetUserPasswordResponse() {
+	public function testResetUserPasswordResponse(): void {
 
 		$user         = get_userdata( $this->subscriber );
 		$key          = get_password_reset_key( $user );
@@ -1186,7 +1186,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( $expected, $actual['data'] );
 	}
 
-	public function testResetUserPassword() {
+	public function testResetUserPassword(): void {
 
 		/**
 		 * Initialize old password to ensure it's different from
@@ -1254,7 +1254,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * rather than aliases, so it cannot see them. Without a limit in the resolver,
 	 * a single unauthenticated request sends an email per alias.
 	 */
-	public function testAliasedPasswordResetsSendOneEmailPerRequest() {
+	public function testAliasedPasswordResetsSendOneEmailPerRequest(): void {
 		$username = get_userdata( $this->subscriber )->user_login;
 
 		$query = '
@@ -1282,7 +1282,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * *invoked*, the surplus aliases would error only for accounts that exist, and
 	 * the error itself would answer "does this account exist".
 	 */
-	public function testAliasLimitBehavesTheSameForAccountsThatDoNotExist() {
+	public function testAliasLimitBehavesTheSameForAccountsThatDoNotExist(): void {
 		$username = get_userdata( $this->subscriber )->user_login;
 
 		$aliased = function ( string $who ) {
@@ -1319,7 +1319,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * a reset twice, or an administrator resending one, still gets an email each
 	 * time. Only piling them into a single request is limited.
 	 */
-	public function testSeparateRequestsEachSendAnEmail() {
+	public function testSeparateRequestsEachSendAnEmail(): void {
 		$username = get_userdata( $this->subscriber )->user_login;
 
 		$sent = $this->countEmailsSentBy(
@@ -1336,7 +1336,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * The limit is filterable, so a site that genuinely wants several per request
 	 * can raise it.
 	 */
-	public function testAliasLimitIsFilterable() {
+	public function testAliasLimitIsFilterable(): void {
 		$username = get_userdata( $this->subscriber )->user_login;
 
 		add_filter(
@@ -1387,7 +1387,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		return $this->graphql( compact( 'query', 'variables' ) );
 	}
 
-	public function testSendPasswordResetEmailWithInvalidUsername() {
+	public function testSendPasswordResetEmailWithInvalidUsername(): void {
 		$username = 'userDoesNotExist';
 
 		// A caller who can list users can already enumerate accounts, so they are told the reason.
@@ -1410,7 +1410,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @see GHSA-6xw5-35v5-2886
 	 */
-	public function testSendPasswordResetEmailDebugOutputDoesNotRevealWhetherAnAccountExists() {
+	public function testSendPasswordResetEmailDebugOutputDoesNotRevealWhetherAnAccountExists(): void {
 		$subscriber = get_userdata( $this->subscriber );
 
 		$targets = [
@@ -1445,7 +1445,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @see GHSA-6xw5-35v5-2886
 	 */
-	public function testSendPasswordResetEmailDebugCapabilityIsFilterable() {
+	public function testSendPasswordResetEmailDebugCapabilityIsFilterable(): void {
 		$lower_capability = static function () {
 			return 'read';
 		};
@@ -1475,7 +1475,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @see GHSA-6xw5-35v5-2886
 	 */
-	public function testPasswordResetKeyFailureIsNotReportedToCallersWhoCannotListUsers() {
+	public function testPasswordResetKeyFailureIsNotReportedToCallersWhoCannotListUsers(): void {
 		$username = get_userdata( $this->subscriber )->user_login;
 
 		add_filter( 'allow_password_reset', '__return_false' );
@@ -1515,7 +1515,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @see GHSA-6xw5-35v5-2886
 	 */
-	public function testEmailSendFailureIsNotReportedToCallersWhoCannotListUsers() {
+	public function testEmailSendFailureIsNotReportedToCallersWhoCannotListUsers(): void {
 		$username  = get_userdata( $this->subscriber )->user_login;
 		$fail_mail = static function () {
 			return new \WP_Error( 'wp_mail_failed', 'mail() is disabled on this host' );
@@ -1556,7 +1556,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @see GHSA-6xw5-35v5-2886
 	 */
-	public function testEmailSendReturningFalseIsReportedAsAFailure() {
+	public function testEmailSendReturningFalseIsReportedAsAFailure(): void {
 		$username = get_userdata( $this->subscriber )->user_login;
 
 		add_filter( 'pre_wp_mail', '__return_false' );
@@ -1586,7 +1586,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * `retrieve_password_message` is documented, here and in core, as not sending the email when
 	 * it is filtered to an empty message. Sites use it to turn the email off.
 	 */
-	public function testEmptyPasswordResetMessageDoesNotSendAnEmail() {
+	public function testEmptyPasswordResetMessageDoesNotSendAnEmail(): void {
 		$username = get_userdata( $this->subscriber )->user_login;
 
 		add_filter( 'retrieve_password_message', '__return_empty_string' );
@@ -1623,7 +1623,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		}
 	}
 
-	public function testSendPasswordResetEmailWithUsername() {
+	public function testSendPasswordResetEmailWithUsername(): void {
 		$this->stubSuccessfulEmailSend();
 
 		$user     = get_userdata( $this->subscriber );
@@ -1649,7 +1649,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( $this->subscriber, $actual['data']['sendPasswordResetEmail']['user']['databaseId'] );
 	}
 
-	public function testSendPasswordResetEmailWithEmail() {
+	public function testSendPasswordResetEmailWithEmail(): void {
 		$this->stubSuccessfulEmailSend();
 
 		$user  = get_userdata( $this->subscriber );
@@ -1685,7 +1685,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/security/advisories
 	 */
-	public function testSendPasswordResetEmailUserFieldDoesNotLeakExistenceToPublic() {
+	public function testSendPasswordResetEmailUserFieldDoesNotLeakExistenceToPublic(): void {
 		$user     = get_userdata( $this->author );
 		$username = $user->user_login;
 		$email    = $user->user_email;
@@ -1715,7 +1715,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * Requesters who can list users retain access to the deprecated `user` field — the fix closes
 	 * the enumeration hole without removing the legitimate admin-side utility of the field.
 	 */
-	public function testSendPasswordResetEmailUserFieldVisibleToCapableUser() {
+	public function testSendPasswordResetEmailUserFieldVisibleToCapableUser(): void {
 		$this->stubSuccessfulEmailSend();
 
 		$user     = get_userdata( $this->author );
@@ -1729,7 +1729,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( $this->author, $actual['data']['sendPasswordResetEmail']['user']['databaseId'], 'A user with the list_users capability should still receive the resolved user.' );
 	}
 
-	public function testSendPasswordResetEmailActivationKeyWithUsername() {
+	public function testSendPasswordResetEmailActivationKeyWithUsername(): void {
 		$user     = get_userdata( $this->subscriber );
 		$username = $user->user_login;
 		$old_key  = $this->get_user_activation_key( $username );
@@ -1742,7 +1742,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertNotEquals( $old_key, $new_key );
 	}
 
-	public function testSendPasswordResetEmailActivationKeyWithEmail() {
+	public function testSendPasswordResetEmailActivationKeyWithEmail(): void {
 		$user     = get_userdata( $this->subscriber );
 		$username = $user->user_login;
 		$email    = $user->user_email;
@@ -1766,7 +1766,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		return $wpdb->get_var( $wpdb->prepare( 'SELECT user_activation_key FROM wp_users WHERE user_login = %s', $username ) );
 	}
 
-	public function testSendPasswordResetEmailSentWithUsername() {
+	public function testSendPasswordResetEmailSentWithUsername(): void {
 		$user     = get_userdata( $this->subscriber );
 		$username = $user->user_login;
 		// Run the mutation, passing in a valid username.
@@ -1777,7 +1777,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertTrue( $email_sent );
 	}
 
-	public function testSendPasswordResetEmailSentWithEmail() {
+	public function testSendPasswordResetEmailSentWithEmail(): void {
 		$user  = get_userdata( $this->subscriber );
 		$email = $user->user_email;
 		// Run the mutation, passing in a valid email.
@@ -1810,7 +1810,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		return $email_sent;
 	}
 
-	public function testDisablePasswordChangedEmailsOnRegistration() {
+	public function testDisablePasswordChangedEmailsOnRegistration(): void {
 		$was_password_change_email_sent = false;
 
 		// If this filter is run, we know the "Password Changed" email is being sent.
@@ -1842,7 +1842,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/security/advisories/GHSA-5292-vhjr-6cwg
 	 */
-	public function testUpdateUserDoesNotDiscloseWhichIdsExist() {
+	public function testUpdateUserDoesNotDiscloseWhichIdsExist(): void {
 		$existing = $this->factory()->user->create( [ 'role' => 'author' ] );
 
 		$query = 'mutation updateUser( $id: ID! ) { updateUser( input: { id: $id, firstName: "edited" } ) { user { databaseId } } }';
@@ -1869,7 +1869,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * The `edit_user` capability resolves from the ID alone, so moving it above the lookup must
 	 * not stop someone editing their own account.
 	 */
-	public function testUpdateUserStillLetsSomeoneEditTheirOwnAccount() {
+	public function testUpdateUserStillLetsSomeoneEditTheirOwnAccount(): void {
 		$subscriber = $this->factory()->user->create( [ 'role' => 'subscriber' ] );
 
 		wp_set_current_user( $subscriber );

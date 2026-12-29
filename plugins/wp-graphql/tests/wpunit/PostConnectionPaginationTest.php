@@ -341,14 +341,14 @@ class PostConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testForwardPaginationOrderedByDefault() {
+	public function testForwardPaginationOrderedByDefault(): void {
 		$this->forwardPagination();
 	}
-	public function testBackwardPaginationOrderedByDefault() {
+	public function testBackwardPaginationOrderedByDefault(): void {
 		$this->backwardPagination();
 	}
 
-	public function testForwardPaginationOrderedByTitle() {
+	public function testForwardPaginationOrderedByTitle(): void {
 		// Set the variables to use in the GraphQL query.
 		$graphql_args = [
 			'first' => 2,
@@ -373,7 +373,7 @@ class PostConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->forwardPagination( $graphql_args, $query_args );
 	}
 
-	public function testBackwardPaginationOrderedByTitle() {
+	public function testBackwardPaginationOrderedByTitle(): void {
 		// Set the variables to use in the GraphQL query.
 		$graphql_args = [
 			'last'  => 2,
@@ -398,7 +398,7 @@ class PostConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->backwardPagination( $graphql_args, $query_args );
 	}
 
-	public function testForwardPaginationWithSearch() {
+	public function testForwardPaginationWithSearch(): void {
 		$search_string = 'uniqueString';
 
 		// Create 6 posts all with the $search_string as the title
@@ -439,7 +439,7 @@ class PostConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		}
 	}
 
-	public function testBackwardPaginationWithSearch() {
+	public function testBackwardPaginationWithSearch(): void {
 		$search_string = 'uniqueString';
 
 		// Create 6 posts all with the $search_string as the title
@@ -481,7 +481,7 @@ class PostConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		}
 	}
 
-	public function testForwardPaginationWithPostIn() {
+	public function testForwardPaginationWithPostIn(): void {
 		$post_ids = $this->created_post_ids;
 		shuffle( $post_ids );
 
@@ -504,7 +504,7 @@ class PostConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->forwardPagination( $graphql_args, $query_args );
 	}
 
-	public function testBackwardPaginationWithPostIn() {
+	public function testBackwardPaginationWithPostIn(): void {
 		$post_ids = $this->created_post_ids;
 		shuffle( $post_ids );
 
@@ -527,7 +527,7 @@ class PostConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->backwardPagination( $graphql_args, $query_args );
 	}
 
-	public function testForwardPaginationWithDuplicateTitlesAndDates() {
+	public function testForwardPaginationWithDuplicateTitlesAndDates(): void {
 		// Cleanup old posts.
 		foreach ( $this->created_post_ids as $id ) {
 			wp_delete_post( $id, true );
@@ -561,7 +561,7 @@ class PostConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		}
 	}
 
-	public function testBackwardPaginationWithDuplicateTitlesAndDates() {
+	public function testBackwardPaginationWithDuplicateTitlesAndDates(): void {
 		// Cleanup old posts.
 		foreach ( $this->created_post_ids as $id ) {
 			wp_delete_post( $id, true );
@@ -643,7 +643,7 @@ class PostConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		return $created_posts;
 	}
 
-	public function testForwardPaginationWithSearchWhenRelevanceAndDateOrderDiffer() {
+	public function testForwardPaginationWithSearchWhenRelevanceAndDateOrderDiffer(): void {
 		$search_string = 'zebracursor';
 		$created_posts = $this->create_relevance_inversion_posts( $search_string );
 
@@ -670,7 +670,7 @@ class PostConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		}
 	}
 
-	public function testForwardPaginationWithMultiTermSearchWhenRelevanceAndDateOrderDiffer() {
+	public function testForwardPaginationWithMultiTermSearchWhenRelevanceAndDateOrderDiffer(): void {
 		$search_string = 'quagga unicorn';
 		$created_posts = $this->create_relevance_inversion_posts( $search_string );
 
@@ -694,7 +694,7 @@ class PostConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		}
 	}
 
-	public function testBackwardPaginationWithSearchWhenRelevanceAndDateOrderDiffer() {
+	public function testBackwardPaginationWithSearchWhenRelevanceAndDateOrderDiffer(): void {
 		$search_string = 'zebracursor';
 		$created_posts = $this->create_relevance_inversion_posts( $search_string );
 
@@ -759,7 +759,7 @@ class PostConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		}
 	}
 
-	public function testQueryWithFirstAndLast() {
+	public function testQueryWithFirstAndLast(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = $this->getQuery();

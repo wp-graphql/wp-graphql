@@ -56,7 +56,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that experiments are registered correctly
 	 */
-	public function testExperimentRegistration() {
+	public function testExperimentRegistration(): void {
 		$this->registry->init();
 
 		$experiments = $this->registry->get_experiments();
@@ -68,7 +68,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that experiments can be activated and deactivated
 	 */
-	public function testExperimentActivation() {
+	public function testExperimentActivation(): void {
 		// Initialize the registry
 		$this->registry->init();
 
@@ -89,7 +89,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that dependent experiments are registered correctly
 	 */
-	public function testDependentExperimentRegistration() {
+	public function testDependentExperimentRegistration(): void {
 		$this->registry->init();
 
 		$experiments = $this->registry->get_experiments();
@@ -100,7 +100,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that dependent experiments cannot be loaded without their dependencies
 	 */
-	public function testDependentExperimentRequiresDependency() {
+	public function testDependentExperimentRequiresDependency(): void {
 		// Initialize the registry
 		$this->registry->init();
 
@@ -126,7 +126,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that dependent experiments can be loaded when their dependencies are active
 	 */
-	public function testDependentExperimentLoadsWithDependency() {
+	public function testDependentExperimentLoadsWithDependency(): void {
 		// Initialize the registry
 		$this->registry->init();
 
@@ -153,7 +153,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that dependent experiments are deactivated when their dependencies are deactivated
 	 */
-	public function testDependentExperimentDeactivatedWhenDependencyDeactivated() {
+	public function testDependentExperimentDeactivatedWhenDependencyDeactivated(): void {
 		// Initialize the registry
 		$this->registry->init();
 
@@ -187,7 +187,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that experiments can specify their dependencies correctly
 	 */
-	public function testExperimentDependencies() {
+	public function testExperimentDependencies(): void {
 		$this->registry->init();
 
 		$experiments = $this->registry->get_experiments();
@@ -214,7 +214,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that optional dependency experiments work independently
 	 */
-	public function testOptionalDependencyExperimentWorksIndependently() {
+	public function testOptionalDependencyExperimentWorksIndependently(): void {
 		// Initialize the registry
 		$this->registry->init();
 
@@ -237,7 +237,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that GraphQL fields are registered when experiments are active
 	 */
-	public function testGraphQLFieldRegistration() {
+	public function testGraphQLFieldRegistration(): void {
 		// Initialize the registry
 		$this->registry->init();
 
@@ -260,7 +260,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that dependent GraphQL fields are registered when both experiments are active
 	 */
-	public function testDependentGraphQLFieldRegistration() {
+	public function testDependentGraphQLFieldRegistration(): void {
 		// Initialize the registry
 		$this->registry->init();
 
@@ -285,7 +285,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that optional dependency GraphQL fields work with and without the optional dependency
 	 */
-	public function testOptionalDependencyGraphQLFieldRegistration() {
+	public function testOptionalDependencyGraphQLFieldRegistration(): void {
 		// Initialize the registry
 		$this->registry->init();
 
@@ -326,7 +326,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that experiments can be registered programmatically
 	 */
-	public function testRegisterExperimentProgrammatically() {
+	public function testRegisterExperimentProgrammatically(): void {
 		// Initialize the registry
 		$this->registry->init();
 
@@ -350,7 +350,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that experiments can be unregistered programmatically
 	 */
-	public function testUnregisterExperimentProgrammatically() {
+	public function testUnregisterExperimentProgrammatically(): void {
 		// Initialize the registry
 		$this->registry->init();
 
@@ -373,7 +373,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that get_registered_experiment returns null for non-existent experiments
 	 */
-	public function testGetRegisteredExperimentReturnsNullForNonExistent() {
+	public function testGetRegisteredExperimentReturnsNullForNonExistent(): void {
 		$this->registry->init();
 
 		$experiment_class = $this->registry->get_registered_experiment( 'non-existent-experiment' );
@@ -383,7 +383,7 @@ class ExperimentRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that each test has an isolated registry instance
 	 */
-	public function testRegistryIsolation() {
+	public function testRegistryIsolation(): void {
 		// This test verifies that changes in one test don't affect others
 		// by checking that we start with a fresh registry
 		$this->registry->init();

@@ -12,7 +12,7 @@ class ViewerQueryTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 		parent::tearDown();
 	}
 
-	public function testViewerQuery() {
+	public function testViewerQuery(): void {
 
 		$user_id = $this->factory->user->create(
 			[

@@ -57,7 +57,7 @@ class PluginConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 		';
 	}
 
-	public function testForwardPagination() {
+	public function testForwardPagination(): void {
 		wp_set_current_user( $this->admin );
 		$query = $this->getQuery();
 
@@ -144,7 +144,7 @@ class PluginConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 		$this->assertEqualSets( $expected, $actual['data']['plugins'] );
 	}
 
-	public function testBackwardPagination() {
+	public function testBackwardPagination(): void {
 		wp_set_current_user( $this->admin );
 		$query = $this->getQuery();
 
@@ -231,7 +231,7 @@ class PluginConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 		$this->assertEqualSets( $expected, $actual['data']['plugins'] );
 	}
 
-	public function testQueryWithFirstAndLast() {
+	public function testQueryWithFirstAndLast(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = $this->getQuery();
@@ -286,7 +286,7 @@ class PluginConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 	/**
 	 * Tests querying for plugin with where args.
 	 */
-	public function testPluginsQueryWithWhereArgs() {
+	public function testPluginsQueryWithWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$active_plugin_name = 'WPGraphQL';
@@ -356,7 +356,7 @@ class PluginConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 	/**
 	 * Assert that no plugins are returned when the user does not have the `update_plugins` cap
 	 */
-	public function testPluginsQueryWithoutAuth() {
+	public function testPluginsQueryWithoutAuth(): void {
 
 		wp_logout();
 

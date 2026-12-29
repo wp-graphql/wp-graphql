@@ -87,7 +87,7 @@ class NodeBySlugTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testPostBySlug() {
+	public function testPostBySlug(): void {
 
 		$post = get_post( $this->post );
 
@@ -141,7 +141,7 @@ class NodeBySlugTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testCustomPostBySlug() {
+	public function testCustomPostBySlug(): void {
 
 		$post = get_post( $this->custom_type );
 
@@ -188,7 +188,7 @@ class NodeBySlugTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( $post->post_title, $actual['data']['customType']['title'] );
 	}
 
-	function testPageWithNameOfPostType() {
+	function testPageWithNameOfPostType(): void {
 
 		$this->custom_type = $this->factory()->post->create(
 			[

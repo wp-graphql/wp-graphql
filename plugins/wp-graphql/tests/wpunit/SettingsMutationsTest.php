@@ -266,7 +266,7 @@ class SettingsMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 * @source wp-content/plugins/wp-graphql/src/Type/Settings/Mutation/SettingsUpdate.php:51
 	 * @return void
 	 */
-	public function testUpdateSettingsAsAuthor() {
+	public function testUpdateSettingsAsAuthor(): void {
 		/**
 		 * Set the current user as the author role so we
 		 * receive an auth error back
@@ -283,7 +283,7 @@ class SettingsMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @return void
 	 */
-	public function testSettingsQueryAsEditor() {
+	public function testSettingsQueryAsEditor(): void {
 		if ( is_multisite() ) {
 			$this->markTestSkipped( 'The admin_email setting is not registered on multisite.' );
 		}
@@ -306,7 +306,7 @@ class SettingsMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 * A setting registered with `graphql_readonly` must reject updates through
 	 * the updateSettings mutation and leave the stored option untouched.
 	 */
-	public function testReadonlySettingCannotBeUpdated() {
+	public function testReadonlySettingCannotBeUpdated(): void {
 		wp_set_current_user( $this->admin );
 
 		register_setting(
@@ -357,7 +357,7 @@ class SettingsMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 * @source wp-content/plugins/wp-graphql/src/Type/Settings/Mutation/SettingsUpdate.php:63
 	 * @return void
 	 */
-	public function testUpdateSettingsSiteURLMutation() {
+	public function testUpdateSettingsSiteURLMutation(): void {
 		/**
 		 * Set the current user as the admin role so we
 		 * successfully run the mutation
@@ -377,7 +377,7 @@ class SettingsMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 * @source wp-content/plugins/wp-graphql/src/Type/Settings/Mutation/SettingsUpdate.php
 	 * @return void
 	 */
-	public function testUpdateSettingsMutation() {
+	public function testUpdateSettingsMutation(): void {
 
 		/**
 		 * Set the current user as the admin role so we
@@ -494,7 +494,7 @@ class SettingsMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 * @source wp-content/plugins/wp-graphql/src/Type/Settings/Mutation/SettingsUpdate.php:63
 	 * @return void
 	 */
-	public function testUpdateSettingsStartOfWeekMutation() {
+	public function testUpdateSettingsStartOfWeekMutation(): void {
 		/**
 		 * Set the current user as the admin role so we
 		 * successfully run the mutation
@@ -515,7 +515,7 @@ class SettingsMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertEquals( 0, $start_of_week );
 	}
 
-	public function testRegisteringSettingWithUnderscoresAllowsSettingToBeMutated() {
+	public function testRegisteringSettingWithUnderscoresAllowsSettingToBeMutated(): void {
 
 		register_setting(
 			'my_setting_group',
@@ -570,7 +570,7 @@ class SettingsMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @return void
 	 */
-	public function testReadonlyShimsAreAbsentFromMutationInput() {
+	public function testReadonlyShimsAreAbsentFromMutationInput(): void {
 		wp_set_current_user( $this->admin );
 
 		$introspection = $this->graphql(

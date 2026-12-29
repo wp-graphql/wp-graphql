@@ -198,7 +198,7 @@ class TextFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 
 	}
 
-	public function testFieldResolvesWithDefaultValueIfNoValueIsSaved() {
+	public function testFieldResolvesWithDefaultValueIfNoValueIsSaved(): void {
 
 		$default_value = uniqid( 'test default value: ', true );
 

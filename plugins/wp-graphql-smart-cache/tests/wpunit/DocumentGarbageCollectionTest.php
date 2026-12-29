@@ -36,7 +36,7 @@ class DocumentGarbageCollectionTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function testQueriesAreDeletedByJob() {
+	public function testQueriesAreDeletedByJob(): void {
 		// Enable garbage collection for queries after an age
 		$this->updateAge( 20 );
 

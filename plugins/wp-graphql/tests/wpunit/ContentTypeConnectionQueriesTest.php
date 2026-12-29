@@ -100,7 +100,7 @@ class ContentTypeConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraph
 		';
 	}
 
-	public function testForwardPagination() {
+	public function testForwardPagination(): void {
 		$query    = $this->getQuery();
 		$wp_query = WPGraphQL::get_allowed_post_types( 'names' );
 		$wp_query = array_values( $wp_query );
@@ -175,7 +175,7 @@ class ContentTypeConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraph
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testBackwardPagination() {
+	public function testBackwardPagination(): void {
 		$query    = $this->getQuery();
 		$wp_query = WPGraphQL::get_allowed_post_types( 'names' );
 		$wp_query = array_values( $wp_query );
@@ -253,7 +253,7 @@ class ContentTypeConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraph
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testQueryWithFirstAndLast() {
+	public function testQueryWithFirstAndLast(): void {
 		$query = $this->getQuery();
 
 		$variables = [

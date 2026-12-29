@@ -29,12 +29,12 @@ class UserCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
         parent::tearDown();
     }
 
-    public function testItWorks() {
+    public function testItWorks(): void {
         $this->assertTrue( true );
     }
 
     // create user (no purge, not public yet)
-    public function testCreateUserDoesNotInvalidateUserCache() {
+    public function testCreateUserDoesNotInvalidateUserCache(): void {
         // all queries should be in the cache, non should be empty
         $this->assertEmpty( $this->getEvictedCaches() );
 
@@ -50,7 +50,7 @@ class UserCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
     }
 
     // delete user with no published posts (no purge)
-    public function testDeleteUserWithNoPostsDoesNotInvalidateUserCache() {
+    public function testDeleteUserWithNoPostsDoesNotInvalidateUserCache(): void {
         // Create a user for this test
         $user_id = self::factory()->user->create( [
             'role' => 'editor',
@@ -66,7 +66,7 @@ class UserCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
     // delete user without re-assign (what should happen here?)
     // - call purge for each post the author was the author of?
-    public function testDeleteUserAndPosts() {
+    public function testDeleteUserAndPosts(): void {
 
         // delete user
         wp_delete_user( $this->editor->ID );
@@ -87,7 +87,7 @@ class UserCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
     // - purge user
     // - purge for each post (of each post type) transferred
     // - purge for the new author being assigned
-    public function testDeleteUserAndReassignPostsToUserWithNoPosts() {
+    public function testDeleteUserAndReassignPostsToUserWithNoPosts(): void {
         $user_id = self::factory()->user->create( [
             'role' => 'editor',
             'first_name' => 'foo',
@@ -129,7 +129,7 @@ class UserCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
     }
 
-	public function testDeleteUserAndReassignPostsToUserWithOtherPublishedPosts() {
+	public function testDeleteUserAndReassignPostsToUserWithOtherPublishedPosts(): void {
 
 		$user_with_one_post = self::factory()->user->create_and_get([
 			'role' => 'administrator',
@@ -179,7 +179,7 @@ class UserCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
     // update user that has published posts
-    public function testUpdateUserNameAndPurgeCache() {
+    public function testUpdateUserNameAndPurgeCache(): void {
         $fields['first_name'] = 'biz';
 
         self::factory()->user->update_object( $this->editor->ID, $fields );
@@ -201,7 +201,7 @@ class UserCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
     }
 
     // update user meta (with allowed meta key)
-    public function testUpdateAllowedUserMetaAndPurgeCache() {
+    public function testUpdateAllowedUserMetaAndPurgeCache(): void {
 
 		// assert that there are no evicted caches to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -225,7 +225,7 @@ class UserCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
 	// Logging in and out writes the user's `session_tokens` meta, which no query can read,
 	// so it shouldn't evict the cache for queries containing that user.
-	public function testLoginAndLogoutSessionTokensDoNotPurgeCache() {
+	public function testLoginAndLogoutSessionTokensDoNotPurgeCache(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -242,7 +242,7 @@ class UserCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
     // update user meta (with non-allowed meta key)
-    public function testUpdateNonAllowedUserMetaAndPurgeCache() {
+    public function testUpdateNonAllowedUserMetaAndPurgeCache(): void {
 
 	    // assert that there are no evicted caches to start
 	    $this->assertEmpty( $this->getEvictedCaches() );
@@ -256,7 +256,7 @@ class UserCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
     }
 
     // delete user meta (with allowed meta key)
-    public function testDeleteAllowedUserMetaAndPurgeCache() {
+    public function testDeleteAllowedUserMetaAndPurgeCache(): void {
 
 		// add some meta to the user to start
 		update_user_meta( $this->editor->ID, 'foo_data', uniqid( null, true ) );
@@ -283,7 +283,7 @@ class UserCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
     }
 
     // delete user meta (with non-allowed meta key)
-    public function testDeleteNonAllowedUserMetaAndPurgeCache() {
+    public function testDeleteNonAllowedUserMetaAndPurgeCache(): void {
 
 		// add some meta to the user to start
 	    update_user_meta( $this->editor->ID, '_private_meta', uniqid( null, true ) );
@@ -304,7 +304,7 @@ class UserCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
     }
 
 	// update user meta (with ignored meta key)
-	public function testUpdateIgnoredUserMetaAndPurgeCache() {
+	public function testUpdateIgnoredUserMetaAndPurgeCache(): void {
 
 		// re-populate the caches since we just ran an action that would evict caches
 		$this->_populateCaches();

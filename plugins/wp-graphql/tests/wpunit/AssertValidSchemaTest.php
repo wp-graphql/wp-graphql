@@ -19,12 +19,12 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		parent::tearDown();
 	}
 
-	public function testValidSchema() {
+	public function testValidSchema(): void {
 		$this->assertTrue( true );
 	}
 
 	// Validate schema.
-	public function testSchema() {
+	public function testSchema(): void {
 		try {
 			$request = new \WPGraphQL\Request();
 
@@ -43,7 +43,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		}
 	}
 
-	public function testIntrospectionQueriesDisabledForPublicRequests() {
+	public function testIntrospectionQueriesDisabledForPublicRequests(): void {
 
 		add_filter( 'graphql_debug_enabled', '__return_false' );
 
@@ -72,7 +72,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertSame( 'The query contained __schema or __type, however GraphQL introspection is not allowed for public requests by default. Public introspection can be enabled under the WPGraphQL Settings.', $actual['errors'][0]['message'] );
 	}
 
-	public function testIntrospectionQueriesByAdminWhenPublicIntrospectionIsDisabled() {
+	public function testIntrospectionQueriesByAdminWhenPublicIntrospectionIsDisabled(): void {
 
 		$settings                                 = get_option( 'graphql_general_settings' );
 		$settings['public_introspection_enabled'] = 'off';
@@ -104,7 +104,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertArrayNotHasKey( 'errors', $actual );
 	}
 
-	public function testIntrospectionQueriesEnabledForPublicUsers() {
+	public function testIntrospectionQueriesEnabledForPublicUsers(): void {
 
 		$settings                                 = get_option( 'graphql_general_settings' );
 		$settings['public_introspection_enabled'] = 'on';
@@ -128,7 +128,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertArrayNotHasKey( 'errors', $actual );
 	}
 
-	public function testContentTypesOfTaxonomy() {
+	public function testContentTypesOfTaxonomy(): void {
 
 		register_post_type(
 			'test_content_type',
@@ -225,7 +225,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		unregister_taxonomy( 'test_ct_tax_two' );
 	}
 
-	public function testSchemaSupportsLazyLoadingTypes() {
+	public function testSchemaSupportsLazyLoadingTypes(): void {
 		add_filter(
 			'graphql_get_type',
 			function ( $type, $type_name ) {
@@ -313,7 +313,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertArrayNotHasKey( 'errors', $actual );
 	}
 
-	public function testSchemaCallsLazyLoadingTypesWhenNeeded() {
+	public function testSchemaCallsLazyLoadingTypesWhenNeeded(): void {
 		$filter_calls = [];
 
 		add_filter(
@@ -404,7 +404,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertSame( $expected_filter_calls, $filter_calls );
 	}
 
-	public function testRegisterTypeWithNameOfExistingPhpFunctionDoesNotCauseErrors() {
+	public function testRegisterTypeWithNameOfExistingPhpFunctionDoesNotCauseErrors(): void {
 
 		register_graphql_field(
 			'RootQuery',
@@ -442,7 +442,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertArrayNotHasKey( 'errors', $actual );
 	}
 
-	public function testRegisterTypeWithNameOfExistingWordpressFunctionDoesNotCauseErrors() {
+	public function testRegisterTypeWithNameOfExistingWordpressFunctionDoesNotCauseErrors(): void {
 
 		register_graphql_field(
 			'RootQuery',
@@ -487,7 +487,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @throws \Exception
 	 */
-	public function testRegisteringFieldWithGraphQLTypeDefinitionAsTypeConfigDoesntThrowErrors() {
+	public function testRegisteringFieldWithGraphQLTypeDefinitionAsTypeConfigDoesntThrowErrors(): void {
 
 		$type = new \GraphQL\Type\Definition\ObjectType(
 			[
@@ -550,7 +550,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/3979
 	 */
-	public function testNoInterfaceImplementationDeprecationMismatch() {
+	public function testNoInterfaceImplementationDeprecationMismatch(): void {
 		// Walk the schema as rendered to an introspection query, because that is exactly
 		// what graphql-js based tooling consumes. WPGraphQL only materializes
 		// `deprecationReason` callables during an introspection request, so the deprecation

@@ -328,7 +328,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/MediaItemCreate.php:54
 	 * @return void
 	 */
-	public function testCreateMediaItemAsSubscriber() {
+	public function testCreateMediaItemAsSubscriber(): void {
 		wp_set_current_user( $this->subscriber );
 		$actual = $this->createMediaItemMutation();
 		$this->assertArrayHasKey( 'errors', $actual );
@@ -341,7 +341,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/Mutation/MediaItemCreate.php:89
 	 * @return void
 	 */
-	public function testCreateMediaItemFilePath() {
+	public function testCreateMediaItemFilePath(): void {
 		wp_set_current_user( $this->admin );
 		$this->create_variables['input']['filePath'] = 'file:///Users/hdevore/Desktop/Current/colorado_lake.jpeg';
 		$actual                                      = $this->createMediaItemMutation();
@@ -357,7 +357,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/Mutation/MediaItemCreate.php:211
 	 * @return void
 	 */
-	public function testCreateMediaItemNoInput() {
+	public function testCreateMediaItemNoInput(): void {
 
 		/**
 		 * Set up the createMediaItem mutation
@@ -387,7 +387,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/MediaItemCreate.php:61
 	 * @return void
 	 */
-	public function testCreateMediaItemOtherAuthor() {
+	public function testCreateMediaItemOtherAuthor(): void {
 
 		/**
 		 * Set up the createMediaItem mutation
@@ -474,7 +474,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/MediaItemCreate.php:89
 	 * @return void
 	 */
-	public function testCreateMediaItemWithInvalidUrl() {
+	public function testCreateMediaItemWithInvalidUrl(): void {
 		wp_set_current_user( $this->author );
 		$this->create_variables['input']['filePath'] = 'htt://vice.co.um/images/2016/09/16/bill-murray-has-a-couple-of-shifts-at-a-brooklyn-bar-this-weekend-body-image-1473999364.jpg?crop=1xw:1xh;center,center&resize=1440:*';
 		$actual                                      = $this->createMediaItemMutation();
@@ -489,7 +489,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/MediaItemCreate.php:121
 	 * @return void
 	 */
-	public function testCreateMediaItemWithNoFile() {
+	public function testCreateMediaItemWithNoFile(): void {
 		wp_set_current_user( $this->author );
 		$this->create_variables['input']['filePath'] = 'https://i-d-images.vice.com/images/2016/09/16/bill-murray-has-a-couple-of-shifts-at-a-brooklyn-bar-this-weekend-body-image-1473999364.jpg?crop=1xw:1xh;center,center&resize=1440:*';
 		$actual                                      = $this->createMediaItemMutation();
@@ -505,7 +505,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/Mutation/MediaItemCreate.php:142
 	 * @return void
 	 */
-	public function testCreateMediaItemAttachToParentAsAuthor() {
+	public function testCreateMediaItemAttachToParentAsAuthor(): void {
 		$post                                        = $this->factory()->post->create(
 			[
 				'post_author' => $this->admin,
@@ -524,7 +524,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		$this->assertArrayHasKey( 'errors', $actual );
 	}
 
-	public function testCreateMediaItemAttachToParentAsAdmin() {
+	public function testCreateMediaItemAttachToParentAsAdmin(): void {
 
 		$post                                        = $this->factory()->post->create(
 			[
@@ -619,7 +619,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/MediaItemCreate.php:151
 	 * @return void
 	 */
-	public function testCreateMediaItemEditOthersPosts() {
+	public function testCreateMediaItemEditOthersPosts(): void {
 		$post = $this->factory()->post->create(
 			[
 				'post_author' => $this->admin,
@@ -651,7 +651,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 *
 	 * @return void
 	 */
-	public function testCreateMediaItemDefaultValues() {
+	public function testCreateMediaItemDefaultValues(): void {
 		/**
 		 * Set the current user as the admin role so we
 		 * can properly test the mutation
@@ -797,7 +797,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/Mutation/MediaItemCreate.php
 	 * @return void
 	 */
-	public function testCreateMediaItemMutation() {
+	public function testCreateMediaItemMutation(): void {
 
 		/**
 		 * Set the current user as the admin role so we
@@ -923,7 +923,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/MediaItemUpdate.php:57
 	 * @return void
 	 */
-	public function testUpdateMediaItemInvalidId() {
+	public function testUpdateMediaItemInvalidId(): void {
 		$this->update_variables['input']['id'] = \GraphQLRelay\Relay::toGlobalId( 'post', 123456 );
 		$actual                                = $this->updateMediaItemMutation();
 		$this->assertArrayHasKey( 'errors', $actual );
@@ -936,7 +936,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/Mutation/MediaItemUpdate.php:67
 	 * @return void
 	 */
-	public function testUpdateMediaItemUpdatePost() {
+	public function testUpdateMediaItemUpdatePost(): void {
 		$test_post                             = $this->factory()->post->create();
 		$this->update_variables['input']['id'] = \GraphQLRelay\Relay::toGlobalId( 'post', $test_post );
 		$actual                                = $this->updateMediaItemMutation();
@@ -951,7 +951,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/MediaItemUpdate.php:74
 	 * @return void
 	 */
-	public function testUpdateMediaItemAsSubscriber() {
+	public function testUpdateMediaItemAsSubscriber(): void {
 		wp_set_current_user( $this->subscriber );
 		$actual = $this->updateMediaItemMutation();
 		$this->assertArrayHasKey( 'errors', $actual );
@@ -965,7 +965,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/MediaItemUpdate.php:91
 	 * @return void
 	 */
-	public function testUpdateMediaItemEditOthersPosts() {
+	public function testUpdateMediaItemEditOthersPosts(): void {
 		$post = $this->factory()->post->create(
 			[
 				'post_author' => $this->admin,
@@ -986,7 +986,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/MediaItemUpdate.php:91
 	 * @return void
 	 */
-	public function testUpdateMediaItemAddOtherAuthorsAsAuthor() {
+	public function testUpdateMediaItemAddOtherAuthorsAsAuthor(): void {
 		wp_set_current_user( $this->author );
 		$this->update_variables['input']['authorId'] = $this->admin;
 		$actual                                      = $this->updateMediaItemMutation();
@@ -1001,7 +1001,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/MediaItemUpdate.php:91
 	 * @return void
 	 */
-	public function testUpdateMediaItemAddOtherAuthorsAsAdmin() {
+	public function testUpdateMediaItemAddOtherAuthorsAsAdmin(): void {
 		wp_set_current_user( $this->admin );
 
 		// Test as databaseId
@@ -1025,7 +1025,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/Mutation/MediaItemUpdate.php
 	 * @return void
 	 */
-	public function testUpdateMediaItemMutation() {
+	public function testUpdateMediaItemMutation(): void {
 
 		/**
 		 * Set the current user as the admin role so we
@@ -1142,7 +1142,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * message is a state in a post existence oracle, and the connections deliberately hide the
 	 * non-public ones. @see GHSA-r7m4-3v6c-3435
 	 */
-	public function testDeleteMediaItemDoesNotDiscloseWhichIdsExist() {
+	public function testDeleteMediaItemDoesNotDiscloseWhichIdsExist(): void {
 		$targets = $this->mediaItemOracleTargets();
 
 		wp_set_current_user( 0 );
@@ -1170,7 +1170,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * @see GHSA-r7m4-3v6c-3435
 	 */
-	public function testUpdateMediaItemDoesNotDiscloseWhichIdsExist() {
+	public function testUpdateMediaItemDoesNotDiscloseWhichIdsExist(): void {
 		$targets = $this->mediaItemOracleTargets();
 
 		wp_set_current_user( 0 );
@@ -1199,7 +1199,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * A caller who can edit posts but cannot read someone else's unpublished content must not be
 	 * able to use the shape of the error to find it. @see GHSA-r7m4-3v6c-3435
 	 */
-	public function testDeleteMediaItemDoesNotDiscloseOthersContentToContributors() {
+	public function testDeleteMediaItemDoesNotDiscloseOthersContentToContributors(): void {
 		$contributor = $this->factory()->user->create( [ 'role' => 'contributor' ] );
 		$targets     = $this->mediaItemOracleTargets();
 
@@ -1237,7 +1237,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 *
 	 * @see GHSA-r7m4-3v6c-3435
 	 */
-	public function testUpdateMediaItemDoesNotDiscloseOthersContentToContributors() {
+	public function testUpdateMediaItemDoesNotDiscloseOthersContentToContributors(): void {
 		$contributor = $this->factory()->user->create( [ 'role' => 'contributor' ] );
 		$targets     = $this->mediaItemOracleTargets();
 
@@ -1270,7 +1270,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Regression guard: an administrator can still delete a mediaItem.
 	 */
-	public function testDeleteMediaItemStillWorksForAdmin() {
+	public function testDeleteMediaItemStillWorksForAdmin(): void {
 		wp_set_current_user( $this->admin );
 
 		$this->delete_variables['input']['id'] = $this->media_item_id;
@@ -1287,7 +1287,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/MediaItemDelete.php:79
 	 * @return void
 	 */
-	public function testDeleteMediaItemInvalidId() {
+	public function testDeleteMediaItemInvalidId(): void {
 		$this->delete_variables['input']['id'] = 12345;
 		$actual                                = $this->deleteMediaItemMutation();
 		$this->assertArrayHasKey( 'errors', $actual );
@@ -1301,7 +1301,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/MediaItemDelete.php:86
 	 * @return void
 	 */
-	public function testDeleteMediaItemAsSubscriber() {
+	public function testDeleteMediaItemAsSubscriber(): void {
 		wp_set_current_user( $this->subscriber );
 		$actual = $this->deleteMediaItemMutation();
 		$this->assertArrayHasKey( 'errors', $actual );
@@ -1313,7 +1313,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/Mutation/MediaItemDelete.php:92
 	 * @return array $actual
 	 */
-	public function testDeleteMediaItemAlreadyInTrash() {
+	public function testDeleteMediaItemAlreadyInTrash(): void {
 
 		$deleted_media_item = $this->factory()->attachment->create( [ 'post_status' => 'trash' ] );
 		$post               = get_post( $deleted_media_item );
@@ -1355,7 +1355,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/Mutation/MediaItemDelete.php:92
 	 * @return array $actual
 	 */
-	public function testForceDeleteMediaItemAlreadyInTrash() {
+	public function testForceDeleteMediaItemAlreadyInTrash(): void {
 
 		$deleted_media_item = $this->factory()->attachment->create( [ 'post_status' => 'trash' ] );
 
@@ -1399,7 +1399,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/Mutation/MediaItemDelete.php:103
 	 * @return void
 	 */
-	public function testDeleteMediaItemAsPost() {
+	public function testDeleteMediaItemAsPost(): void {
 
 		/**
 		 * Set the user to an admin
@@ -1440,7 +1440,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @source wp-content/plugins/wp-graphql/src/Type/MediaItem/Mutation/MediaItemDelete.php
 	 * @return void
 	 */
-	public function testDeleteMediaItemMutation() {
+	public function testDeleteMediaItemMutation(): void {
 
 		/**
 		 * Set the user to an admin and try again
@@ -1483,7 +1483,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		$this->delete_variables['input']['id'] = $this->media_item_id;
 	}
 
-	public function testUpdateMediaItemOwnedByUserUpdatingIt() {
+	public function testUpdateMediaItemOwnedByUserUpdatingIt(): void {
 
 		$media_item_1 = $this->factory()->attachment->create(
 			[
@@ -1511,7 +1511,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * must not reset them, or changing a title erases the description and exposes a private
 	 * mediaItem.
 	 */
-	public function testUpdateMediaItemKeepsFieldsOmittedFromTheInput() {
+	public function testUpdateMediaItemKeepsFieldsOmittedFromTheInput(): void {
 		$media_item_id = $this->factory()->attachment->create(
 			[
 				'post_mime_type' => 'image/gif',
@@ -1548,7 +1548,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * An explicit null is the same as omitting the field, so it leaves the stored value alone.
 	 */
-	public function testUpdateMediaItemTreatsNullAsOmitted() {
+	public function testUpdateMediaItemTreatsNullAsOmitted(): void {
 		$media_item_id = $this->factory()->attachment->create(
 			[
 				'post_mime_type' => 'image/gif',
@@ -1584,7 +1584,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * An empty string is an explicit request to clear the field.
 	 */
-	public function testUpdateMediaItemClearsFieldsGivenAnEmptyString() {
+	public function testUpdateMediaItemClearsFieldsGivenAnEmptyString(): void {
 		$media_item_id = $this->factory()->attachment->create(
 			[
 				'post_mime_type' => 'image/gif',
@@ -1620,7 +1620,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * @throws \Exception
 	 */
-	public function testCannotInputPharAsFilePath() {
+	public function testCannotInputPharAsFilePath(): void {
 
 		$query = '
 		mutation CreateMediaItem( $input: CreateMediaItemInput! ) {
@@ -1661,7 +1661,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		$this->assertQueryError( $actual, $expected );
 	}
 
-	public function testCannotInputLocalhostAsFilePath() {
+	public function testCannotInputLocalhostAsFilePath(): void {
 
 		$query = '
 		mutation CreateMediaItem( $input: CreateMediaItemInput! ) {
@@ -1708,7 +1708,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * vector previously enabled by including 'file' in the default
 	 * $allowed_protocols list.
 	 */
-	public function testFileProtocolIsRejected() {
+	public function testFileProtocolIsRejected(): void {
 		wp_set_current_user( $this->admin );
 
 		$result = graphql(
@@ -1765,7 +1765,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * (RFC 3927 link-local). An authenticated upload_files user must not be
 	 * able to coerce the server into requesting it.
 	 */
-	public function testCannotInputCloudMetadataIp() {
+	public function testCannotInputCloudMetadataIp(): void {
 		$this->assertSsrfTargetRejected(
 			'http://169.254.169.254/latest/meta-data/instance-id.jpg',
 			'Cloud metadata IP (169.254.169.254)'
@@ -1776,7 +1776,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * RFC1918 10.0.0.0/8 — private network. Must not be reachable from
 	 * the createMediaItem mutation.
 	 */
-	public function testCannotInputPrivateIpv4Class10() {
+	public function testCannotInputPrivateIpv4Class10(): void {
 		$this->assertSsrfTargetRejected(
 			'http://10.0.0.1/test.jpg',
 			'RFC1918 10/8 private range'
@@ -1786,7 +1786,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * RFC1918 172.16.0.0/12 — private network.
 	 */
-	public function testCannotInputPrivateIpv4Class172() {
+	public function testCannotInputPrivateIpv4Class172(): void {
 		$this->assertSsrfTargetRejected(
 			'http://172.16.0.1/test.jpg',
 			'RFC1918 172.16/12 private range'
@@ -1796,7 +1796,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * RFC1918 192.168.0.0/16 — private network.
 	 */
-	public function testCannotInputPrivateIpv4Class192() {
+	public function testCannotInputPrivateIpv4Class192(): void {
 		$this->assertSsrfTargetRejected(
 			'http://192.168.1.1/test.jpg',
 			'RFC1918 192.168/16 private range'
@@ -1806,7 +1806,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * IPv6 loopback [::1] must be rejected.
 	 */
-	public function testCannotInputIpv6Loopback() {
+	public function testCannotInputIpv6Loopback(): void {
 		$this->assertSsrfTargetRejected(
 			'http://[::1]/test.jpg',
 			'IPv6 loopback [::1]'
@@ -1816,7 +1816,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * IPv6 link-local [fe80::*] must be rejected.
 	 */
-	public function testCannotInputIpv6LinkLocal() {
+	public function testCannotInputIpv6LinkLocal(): void {
 		$this->assertSsrfTargetRejected(
 			'http://[fe80::1]/test.jpg',
 			'IPv6 link-local [fe80::1]'
@@ -1850,7 +1850,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @param string $url   The redirect target to check.
 	 * @param string $label What the address is, for the failure message.
 	 */
-	public function testRedirectToAnIpv6FormCarryingAnInternalAddressIsBlocked( string $url, string $label ) {
+	public function testRedirectToAnIpv6FormCarryingAnInternalAddressIsBlocked( string $url, string $label ): void {
 		if ( ! class_exists( \WpOrg\Requests\Exception::class ) ) {
 			$this->markTestSkipped( 'Redirect-chain guard requires Requests 2.x (WP 6.2+).' );
 		}
@@ -1890,7 +1890,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * the host string instead of the resolved address lets this through. The
 	 * URL must be rejected before any HTTP request is attempted.
 	 */
-	public function testCannotInputDecimalEncodedLinkLocalIp() {
+	public function testCannotInputDecimalEncodedLinkLocalIp(): void {
 		$this->assertSsrfTargetRejected(
 			'http://2852039166/latest/meta-data/instance-id.jpg',
 			'Decimal-encoded link-local (2852039166 = 169.254.169.254)'
@@ -1903,7 +1903,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * resolver normalizes it to the link-local address, so it must be rejected
 	 * before any HTTP request is attempted.
 	 */
-	public function testCannotInputOctalEncodedLinkLocalIp() {
+	public function testCannotInputOctalEncodedLinkLocalIp(): void {
 		$this->assertSsrfTargetRejected(
 			'http://0251.0376.0251.0376/latest/meta-data/instance-id.jpg',
 			'Octal-encoded link-local (0251.0376.0251.0376 = 169.254.169.254)'
@@ -1917,7 +1917,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * proxies. The guard's explicit denylist must reject it before any HTTP
 	 * request is attempted.
 	 */
-	public function testCannotInputCarrierGradeNatIp() {
+	public function testCannotInputCarrierGradeNatIp(): void {
 		$this->assertSsrfTargetRejected(
 			'http://100.64.0.1/test.jpg',
 			'Carrier-grade NAT (100.64.0.0/10)'
@@ -1929,7 +1929,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * assignments) is not publicly routable but passes FILTER_FLAG_NO_RES_RANGE.
 	 * The guard's explicit denylist must reject it.
 	 */
-	public function testCannotInputIetfProtocolAssignmentIp() {
+	public function testCannotInputIetfProtocolAssignmentIp(): void {
 		$this->assertSsrfTargetRejected(
 			'http://192.0.0.1/test.jpg',
 			'IETF protocol assignments (192.0.0.0/24)'
@@ -1941,7 +1941,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * 2544) is not publicly routable but passes FILTER_FLAG_NO_RES_RANGE. The
 	 * guard's explicit denylist must reject it.
 	 */
-	public function testCannotInputBenchmarkingIp() {
+	public function testCannotInputBenchmarkingIp(): void {
 		$this->assertSsrfTargetRejected(
 			'http://198.18.0.1/test.jpg',
 			'Benchmarking range (198.18.0.0/15)'
@@ -1954,7 +1954,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * must reject a redirect whose target resolves to a non-public address,
 	 * including the numeric-encoded forms the initial-URL guard also covers.
 	 */
-	public function testRejectUnsafeRedirectBlocksInternalTargets() {
+	public function testRejectUnsafeRedirectBlocksInternalTargets(): void {
 		if ( ! class_exists( \WpOrg\Requests\Exception::class ) ) {
 			$this->markTestSkipped( 'Redirect-chain guard requires Requests 2.x (WP 6.2+).' );
 		}
@@ -1981,7 +1981,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * The before_redirect guard must not interfere with a redirect to a public
 	 * host, and must ignore a non-string location.
 	 */
-	public function testRejectUnsafeRedirectAllowsPublicTargets() {
+	public function testRejectUnsafeRedirectAllowsPublicTargets(): void {
 		// $this->filePath is a public raw.githubusercontent.com URL.
 		$this->assertNull( \WPGraphQL\Mutation\MediaItemCreate::reject_unsafe_redirect( $this->filePath ) );
 		$this->assertNull( \WPGraphQL\Mutation\MediaItemCreate::reject_unsafe_redirect( null ) );
@@ -1994,7 +1994,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * in the hook name would silently disable the protection while the direct
 	 * unit tests still passed.
 	 */
-	public function testBeforeRedirectActionInvokesGuard() {
+	public function testBeforeRedirectActionInvokesGuard(): void {
 		if ( ! class_exists( \WpOrg\Requests\Exception::class ) ) {
 			$this->markTestSkipped( 'Redirect-chain guard requires Requests 2.x (WP 6.2+).' );
 		}
@@ -2021,7 +2021,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * is_safe_remote_url(), so this locks that an internal IPv6 literal is
 	 * rejected there rather than relying on wp_http_validate_url().
 	 */
-	public function testRejectUnsafeRedirectBlocksInternalIpv6Target() {
+	public function testRejectUnsafeRedirectBlocksInternalIpv6Target(): void {
 		if ( ! class_exists( \WpOrg\Requests\Exception::class ) ) {
 			$this->markTestSkipped( 'Redirect-chain guard requires Requests 2.x (WP 6.2+).' );
 		}
@@ -2050,7 +2050,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 *
 	 * @dataProvider dataInternalAddressesAreNotPublic
 	 */
-	public function testInternalAddressesAreNotPublic( string $address, string $why ) {
+	public function testInternalAddressesAreNotPublic( string $address, string $why ): void {
 		$method = new \ReflectionMethod( \WPGraphQL\Mutation\MediaItemCreate::class, 'is_public_ip' );
 		$method->setAccessible( true );
 
@@ -2110,7 +2110,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 *
 	 * @dataProvider dataPublicAddressesStayPublic
 	 */
-	public function testPublicAddressesStayPublic( string $address, string $why ) {
+	public function testPublicAddressesStayPublic( string $address, string $why ): void {
 		$method = new \ReflectionMethod( \WPGraphQL\Mutation\MediaItemCreate::class, 'is_public_ip' );
 		$method->setAccessible( true );
 
@@ -2148,7 +2148,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * @param string[]|null                        $expected The addresses, or null for a failure.
 	 * @param string                               $message  Why.
 	 */
-	public function testFailedAaaaLookupIsDistinguishedFromNoIpv6( $records, $expected, string $message ) {
+	public function testFailedAaaaLookupIsDistinguishedFromNoIpv6( $records, $expected, string $message ): void {
 		$method = new \ReflectionMethod( \WPGraphQL\Mutation\MediaItemCreate::class, 'aaaa_addresses_from_records' );
 		$method->setAccessible( true );
 
@@ -2185,7 +2185,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * the is_public_ip() IPv6 handling. This entire URL-fetch path is slated for
 	 * removal in favor of the Upload scalar (v3.0).
 	 */
-	public function testHostResolutionIncludesIpv6Addresses() {
+	public function testHostResolutionIncludesIpv6Addresses(): void {
 		if ( ! function_exists( 'dns_get_record' ) ) {
 			$this->markTestSkipped( 'dns_get_record() is unavailable.' );
 		}
@@ -2216,7 +2216,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * the download and removes it afterward, so it does not leak onto unrelated
 	 * HTTP requests later in the same process.
 	 */
-	public function testCreateMediaItemRemovesRedirectGuardHook() {
+	public function testCreateMediaItemRemovesRedirectGuardHook(): void {
 		wp_set_current_user( $this->admin );
 
 		$this->createMediaItemMutation();
@@ -2242,7 +2242,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * class-not-found fatal the finally exists to survive. Without the finally
 	 * the guard would leak onto the worker for the rest of the process.
 	 */
-	public function testRedirectGuardRemovedWhenDownloadThrows() {
+	public function testRedirectGuardRemovedWhenDownloadThrows(): void {
 		wp_set_current_user( $this->admin );
 
 		$hook     = 'requests-requests.before_redirect';
@@ -2279,7 +2279,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * parent. Mirrors WP_REST_Attachments_Controller::create_item(), which
 	 * rejects revision/attachment parents to prevent invalid nesting.
 	 */
-	public function testCannotUseAttachmentAsParent() {
+	public function testCannotUseAttachmentAsParent(): void {
 		wp_set_current_user( $this->admin );
 
 		// Use the existing attachment created in setUp() as the parent.
@@ -2295,7 +2295,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * REST parity: createMediaItem must reject `revision` post type as
 	 * parent.
 	 */
-	public function testCannotUseRevisionAsParent() {
+	public function testCannotUseRevisionAsParent(): void {
 		wp_set_current_user( $this->admin );
 
 		// Create a post and then a revision of it; the revision's ID is the
@@ -2318,7 +2318,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * via the wp_image_editors filter so wp_image_editor_supports() returns
 	 * false for any MIME — proving the new guard fires when triggered.
 	 */
-	public function testRejectsImageTypesTheServerCannotResize() {
+	public function testRejectsImageTypesTheServerCannotResize(): void {
 		wp_set_current_user( $this->admin );
 
 		$disable_editors = static function () {
@@ -2354,7 +2354,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * guarantee (pre_http_request still intercepts) while letting the URL
 	 * reach the code under test. See docs/testing.md.
 	 */
-	public function testCreateMediaItemSideloadFailureIsSurfaced() {
+	public function testCreateMediaItemSideloadFailureIsSurfaced(): void {
 		wp_set_current_user( $this->admin );
 
 		$bad_url   = 'http://203.0.113.42/looks-like-jpeg-but-is-text.jpg';
@@ -2406,7 +2406,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * Users who can edit their own posts can't take over another user's media item by setting
 	 * themselves as its author.
 	 */
-	public function testUpdateMediaItemCannotTakeOverAnotherUsersMediaItem() {
+	public function testUpdateMediaItemCannotTakeOverAnotherUsersMediaItem(): void {
 		$contributor = $this->factory()->user->create( [ 'role' => 'contributor' ] );
 
 		foreach ( [
@@ -2426,7 +2426,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * After a refused takeover, the media item still can't be deleted by that user.
 	 */
-	public function testDeleteMediaItemIsDeniedAfterATakeoverAttempt() {
+	public function testDeleteMediaItemIsDeniedAfterATakeoverAttempt(): void {
 		wp_set_current_user( $this->author );
 
 		$this->update_variables['input']['authorId'] = $this->author;
@@ -2442,7 +2442,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 * Moving a media item to another parent requires permission to edit that parent, the same as
 	 * when creating a media item.
 	 */
-	public function testUpdateMediaItemParentRequiresPermissionToEditTheParent() {
+	public function testUpdateMediaItemParentRequiresPermissionToEditTheParent(): void {
 		$own_attachment = $this->factory()->attachment->create(
 			[
 				'post_mime_type' => 'image/gif',

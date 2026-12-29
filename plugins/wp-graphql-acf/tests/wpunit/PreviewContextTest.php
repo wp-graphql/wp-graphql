@@ -122,7 +122,7 @@ class PreviewContextTest extends \Codeception\TestCase\WPTestCase {
 	 * Classic editor: ACF values resolve from the autosave under preview context,
 	 * with the node keeping its published identity.
 	 */
-	public function testAcfFieldResolvesFromAutosaveUnderPreviewContextClassicEditor() {
+	public function testAcfFieldResolvesFromAutosaveUnderPreviewContextClassicEditor(): void {
 		add_filter( 'use_block_editor_for_post', '__return_false' );
 		wp_set_current_user( $this->admin );
 
@@ -157,7 +157,7 @@ class PreviewContextTest extends \Codeception\TestCase\WPTestCase {
 	 * asPreview swap resolves, so migrating transports does not change what users
 	 * see in previews.
 	 */
-	public function testPreviewContextMatchesLegacyAsPreviewValue() {
+	public function testPreviewContextMatchesLegacyAsPreviewValue(): void {
 		add_filter( 'use_block_editor_for_post', '__return_false' );
 		wp_set_current_user( $this->admin );
 
@@ -198,7 +198,7 @@ class PreviewContextTest extends \Codeception\TestCase\WPTestCase {
 	 * values on autosaves, so previews resolve the published values (the
 	 * long-standing block editor limitation; title/content still preview).
 	 */
-	public function testBlockEditorWithoutDatastoreResolvesPublishedValues() {
+	public function testBlockEditorWithoutDatastoreResolvesPublishedValues(): void {
 		// The 'post' post type uses the block editor by default.
 		wp_set_current_user( $this->admin );
 
@@ -216,7 +216,7 @@ class PreviewContextTest extends \Codeception\TestCase\WPTestCase {
 	 * previews resolve them from the revision. Simulated by enabling the setting
 	 * and seeding the autosave meta the way the datastore stores it.
 	 */
-	public function testBlockEditorWithDatastoreResolvesAutosaveValues() {
+	public function testBlockEditorWithDatastoreResolvesAutosaveValues(): void {
 		if ( ! function_exists( 'acf_is_pro' ) || ! acf_is_pro() || ! is_string( acf_get_setting( 'version' ) ) || version_compare( acf_get_setting( 'version' ), '6.8.1', '<' ) ) {
 			$this->markTestSkipped( 'The ACF Block Editor Datastore requires ACF PRO 6.8.1+.' );
 		}
@@ -241,7 +241,7 @@ class PreviewContextTest extends \Codeception\TestCase\WPTestCase {
 	 * field values; the gate must stay closed and previews must resolve the
 	 * published values instead.
 	 */
-	public function testDatastoreSettingIgnoredOnAcfVersionsWithoutTheDatastore() {
+	public function testDatastoreSettingIgnoredOnAcfVersionsWithoutTheDatastore(): void {
 		wp_set_current_user( $this->admin );
 
 		// Enable the datastore setting while reporting an ACF version that predates it.
@@ -266,7 +266,7 @@ class PreviewContextTest extends \Codeception\TestCase\WPTestCase {
 	 * An unauthenticated request carrying preview context must resolve only
 	 * published ACF values, identically to a request without context.
 	 */
-	public function testUnauthenticatedPreviewContextResolvesPublishedAcfValues() {
+	public function testUnauthenticatedPreviewContextResolvesPublishedAcfValues(): void {
 		add_filter( 'use_block_editor_for_post', '__return_false' );
 		wp_set_current_user( 0 );
 

@@ -197,7 +197,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		';
 	}
 
-	public function testForwardPagination() {
+	public function testForwardPagination(): void {
 		$query    = $this->getQuery();
 		$wp_query = wp_get_nav_menu_items( 'my-menu-items-test' );
 
@@ -277,7 +277,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testBackwardPagination() {
+	public function testBackwardPagination(): void {
 		$query    = $this->getQuery();
 		$wp_query = wp_get_nav_menu_items( 'my-menu-items-test' );
 
@@ -355,7 +355,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testQueryWithFirstAndLast() {
+	public function testQueryWithFirstAndLast(): void {
 		$query = $this->getQuery();
 
 		$variables = [
@@ -404,7 +404,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertSame( $expected, $actual['data']['menuItems']['nodes'][0] );
 	}
 
-	public function testIdWhereArgs() {
+	public function testIdWhereArgs(): void {
 		$menu_item_id = intval( $this->created_menu_items['menu_item_ids'][2] );
 		$post_id      = intval( $this->created_menu_items['post_ids'][2] );
 
@@ -424,7 +424,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->compareResults( [ $menu_item_id ], [ $post_id ], $actual );
 	}
 
-	public function testLocationWhereArgs() {
+	public function testLocationWhereArgs(): void {
 		$menu_item_id = intval( $this->created_menu_items['menu_item_ids'][2] );
 		$post_id      = intval( $this->created_menu_items['post_ids'][2] );
 
@@ -474,7 +474,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->compareResults( $created['menu_item_ids'], $created['post_ids'], $actual );
 	}
 
-	public function testLocationWhereArgsWithChildItemsFlat() {
+	public function testLocationWhereArgsWithChildItemsFlat(): void {
 		$menu_location = 'my-menu-items-location';
 		register_nav_menu( $menu_location, 'My MenuItems' );
 		WPGraphQL::clear_schema();
@@ -526,7 +526,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertEquals( 3, count( $child_items_via_relay_id ) );
 	}
 
-	public function testParentIdWhereArgsNonExplicit() {
+	public function testParentIdWhereArgsNonExplicit(): void {
 		$menu_location = 'my-menu-items-location';
 		register_nav_menu( $menu_location, 'My MenuItems' );
 		WPGraphQL::clear_schema();
@@ -562,7 +562,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 	}
 
 
-	public function testParentIdWhereArgsExplicit() {
+	public function testParentIdWhereArgsExplicit(): void {
 		$menu_location = 'my-menu-items-location';
 		register_nav_menu( $menu_location, 'My MenuItems' );
 		WPGraphQL::clear_schema();
@@ -600,7 +600,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertEquals( $parent_id, $actual['data']['menuItems']['edges'][0]['node']['parentDatabaseId'] );
 	}
 
-	public function testMenuItemsQueryWithExplicitParentId() {
+	public function testMenuItemsQueryWithExplicitParentId(): void {
 		$menu_location = 'my-menu-items-location';
 		register_nav_menu( $menu_location, 'My MenuItems' );
 		WPGraphQL::clear_schema();
@@ -625,7 +625,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertEquals( 3, count( $actual['data']['menuItems']['edges'] ) );
 	}
 
-	public function testDraftPostsVisibility() {
+	public function testDraftPostsVisibility(): void {
 
 		wp_update_post(
 			[
@@ -665,7 +665,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertEquals( 'draft', $actual['data']['menuItems']['edges'][0]['node']['connectedNode']['node']['status'] );
 	}
 
-	public function testMenuItemsOrder() {
+	public function testMenuItemsOrder(): void {
 		$menu_location = 'my-menu-items-location';
 		register_nav_menu( $menu_location, 'My MenuItems' );
 		WPGraphQL::clear_schema();
@@ -709,7 +709,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 	 *
 	 * @return void
 	 */
-	public function testFilterMenuItemsByLocationDoesntBreakWhenTaxonomyNamedLocationExists() {
+	public function testFilterMenuItemsByLocationDoesntBreakWhenTaxonomyNamedLocationExists(): void {
 		// register a "location" taxonomy
 		register_taxonomy(
 			'location',
@@ -774,7 +774,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertEquals( $end_cursor, $actual['data']['menuItems']['pageInfo']['endCursor'] );
 	}
 
-	public function testQueryMenuItemsWithParentIdSetToZero() {
+	public function testQueryMenuItemsWithParentIdSetToZero(): void {
 
 		$menu_location = 'my-menu-items-location';
 		register_nav_menu( $menu_location, 'My MenuItems' );
@@ -806,7 +806,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		}
 	}
 
-	public function testQueryMenuItemsWithParentDatabaseIdSetToZero() {
+	public function testQueryMenuItemsWithParentDatabaseIdSetToZero(): void {
 
 		$menu_location = 'my-menu-items-location';
 		register_nav_menu( $menu_location, 'My MenuItems' );

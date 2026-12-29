@@ -13,7 +13,7 @@ class TracingTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		parent::tearDown();
 	}
 
-	public function testQueryWithTracingEnabledForAnyUser() {
+	public function testQueryWithTracingEnabledForAnyUser(): void {
 
 		// enable tracing for any user
 		$settings                      = get_option( 'graphql_general_settings', [] );
@@ -43,7 +43,7 @@ class TracingTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertNotEmpty( $response['extensions']['tracing'] );
 	}
 
-	public function testQueryByGraphqlIdWorksWithTracingEnabled() {
+	public function testQueryByGraphqlIdWorksWithTracingEnabled(): void {
 
 		// enable tracing for any user
 		$settings                      = get_option( 'graphql_general_settings', [] );

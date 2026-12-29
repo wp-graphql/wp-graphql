@@ -18,7 +18,7 @@ class StructuredFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 * @param string $input    The raw field value.
 	 * @param array  $expected The expected parse result.
 	 */
-	public function testValidDictionariesParse( string $input, array $expected ) {
+	public function testValidDictionariesParse( string $input, array $expected ): void {
 		$this->assertSame( $expected, StructuredFields::parse_dictionary( $input ) );
 	}
 
@@ -128,7 +128,7 @@ class StructuredFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @param string $input The raw field value.
 	 */
-	public function testParseErrorsDiscardTheEntireFieldValue( string $input ) {
+	public function testParseErrorsDiscardTheEntireFieldValue( string $input ): void {
 		$this->assertNull( StructuredFields::parse_dictionary( $input ) );
 	}
 

@@ -74,7 +74,7 @@ class PluginObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @since 0.0.5
 	 */
-	public function testPluginQuery() {
+	public function testPluginQuery(): void {
 
 		/**
 		 * Create the global ID based on the plugin_type and the created $id
@@ -142,7 +142,7 @@ class PluginObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @since 0.0.5
 	 */
-	public function testPluginQueryWherePluginDoesNotExist() {
+	public function testPluginQueryWherePluginDoesNotExist(): void {
 		/**
 		 * Create the global ID based on the plugin_type and the created $id
 		 */

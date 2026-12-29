@@ -37,7 +37,7 @@ class PostTypeObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testPostTypeQueryForPosts() {
+	public function testPostTypeQueryForPosts(): void {
 
 		$this->factory()->post->create(
 			[
@@ -223,7 +223,7 @@ class PostTypeObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testPostTypeQueryForPages() {
+	public function testPostTypeQueryForPages(): void {
 
 		$this->factory()->post->create(
 			[
@@ -340,7 +340,7 @@ class PostTypeObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testPostTypeQueryForMedia() {
+	public function testPostTypeQueryForMedia(): void {
 
 		$post_id = $this->factory()->post->create(
 			[

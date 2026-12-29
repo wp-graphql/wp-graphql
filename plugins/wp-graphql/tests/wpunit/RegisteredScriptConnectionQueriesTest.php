@@ -53,7 +53,7 @@ class RegisteredScriptConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WP
 		';
 	}
 
-	public function testForwardPagination() {
+	public function testForwardPagination(): void {
 		// Mocks the values of the ScriptLoadingGroupLocationEnum.
 		$location_enum_mock = [
 			0 => 'HEADER',
@@ -176,7 +176,7 @@ class RegisteredScriptConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WP
 		$this->assertEquals( false, $actual['data']['registeredScripts']['pageInfo']['hasNextPage'] );
 	}
 
-	public function testBackwardPagination() {
+	public function testBackwardPagination(): void {
 		wp_set_current_user( $this->admin );
 		$query = $this->getQuery();
 
@@ -275,7 +275,7 @@ class RegisteredScriptConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WP
 		$this->assertEquals( true, $actual['data']['registeredScripts']['pageInfo']['hasNextPage'] );
 	}
 
-	public function testQueryWithFirstAndLast() {
+	public function testQueryWithFirstAndLast(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = $this->getQuery();

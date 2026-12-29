@@ -53,7 +53,7 @@ class ModelFieldMemoizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * model instance via an alias, where the value collides with a PHP builtin
 	 * function name. The aliased (second) read returns the memoized string.
 	 */
-	public function testAliasedFieldReReadResolvesMemoizedValueAsData() {
+	public function testAliasedFieldReReadResolvesMemoizedValueAsData(): void {
 		$author_id = $this->create_max_time_user();
 
 		wp_set_current_user( $author_id );
@@ -82,7 +82,7 @@ class ModelFieldMemoizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * Precise surface: reading the same model property twice returns the
 	 * memoized value instead of invoking the PHP builtin it collides with.
 	 */
-	public function testModelReReadReturnsMemoizedStringValue() {
+	public function testModelReReadReturnsMemoizedStringValue(): void {
 		$author_id = $this->create_max_time_user();
 
 		wp_set_current_user( $author_id );
@@ -106,7 +106,7 @@ class ModelFieldMemoizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/4240
 	 */
-	public function testMemoizedFalseyValuesSurviveReRead() {
+	public function testMemoizedFalseyValuesSurviveReRead(): void {
 		$author_id = $this->create_max_time_user();
 
 		wp_set_current_user( $author_id );
@@ -155,7 +155,7 @@ class ModelFieldMemoizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * if wrap_fields() ever stopped wrapping already-callable definitions, this
 	 * would catch it.
 	 */
-	public function testNonClosureCallbackFieldsResolveAndMemoize() {
+	public function testNonClosureCallbackFieldsResolveAndMemoize(): void {
 		$author_id = $this->create_max_time_user();
 
 		wp_set_current_user( $author_id );
@@ -226,7 +226,7 @@ class ModelFieldMemoizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * is caught. If Model::__get() ever invokes the memoized string again, the marker
 	 * flips and this fails.
 	 */
-	public function testMemoizedCallableStringIsNeverInvokedOnReRead() {
+	public function testMemoizedCallableStringIsNeverInvokedOnReRead(): void {
 		self::$rce_marker_invoked = false;
 
 		$author_id = $this->create_max_time_user();
@@ -268,7 +268,7 @@ class ModelFieldMemoizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * definition can only be data (for example a value matching a PHP function name).
 	 * Callable arrays still resolve, see testNonClosureCallbackFieldsResolveAndMemoize.
 	 */
-	public function testCallableStringFieldDefinitionIsReturnedAsData() {
+	public function testCallableStringFieldDefinitionIsReturnedAsData(): void {
 		self::$rce_marker_invoked = false;
 
 		$author_id = $this->create_max_time_user();

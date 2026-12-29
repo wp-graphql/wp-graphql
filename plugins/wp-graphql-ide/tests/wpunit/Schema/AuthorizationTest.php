@@ -76,7 +76,7 @@ class AuthorizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	// documents from connection results
 	// ---------------------------------------------------------------
 
-	public function test_connection_returns_only_current_users_documents() {
+	public function test_connection_returns_only_current_users_documents(): void {
 		$this->create_ide_document( $this->user_a, 'A doc 1' );
 		$this->create_ide_document( $this->user_a, 'A doc 2' );
 		$this->create_ide_document( $this->user_b, 'B doc' );
@@ -91,7 +91,7 @@ class AuthorizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertNotContains( 'B doc', $titles );
 	}
 
-	public function test_connection_returns_empty_for_anonymous_user() {
+	public function test_connection_returns_empty_for_anonymous_user(): void {
 		$this->create_ide_document( $this->user_a, 'Owned by A' );
 
 		wp_set_current_user( 0 );
@@ -106,7 +106,7 @@ class AuthorizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	// Single-node visibility — restrict_post_visibility
 	// ---------------------------------------------------------------
 
-	public function test_single_node_lookup_returns_null_for_other_users_document() {
+	public function test_single_node_lookup_returns_null_for_other_users_document(): void {
 		$post_id = $this->create_ide_document( $this->user_a, 'Owned by A' );
 
 		wp_set_current_user( $this->user_b );
@@ -118,7 +118,7 @@ class AuthorizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertNull( $response['data']['graphqlDocument'] );
 	}
 
-	public function test_single_node_lookup_returns_data_for_owner() {
+	public function test_single_node_lookup_returns_data_for_owner(): void {
 		$post_id = $this->create_ide_document( $this->user_a, 'Owned by A' );
 
 		wp_set_current_user( $this->user_a );
@@ -131,7 +131,7 @@ class AuthorizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( 'Owned by A', $response['data']['graphqlDocument']['title'] );
 	}
 
-	public function test_relay_node_lookup_is_also_gated() {
+	public function test_relay_node_lookup_is_also_gated(): void {
 		$post_id   = $this->create_ide_document( $this->user_a, 'Relay node' );
 		$global_id = \GraphQLRelay\Relay::toGlobalId( 'post', (string) $post_id );
 
@@ -145,7 +145,7 @@ class AuthorizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertNull( $response['data']['node'] );
 	}
 
-	public function test_anonymous_single_node_lookup_is_gated() {
+	public function test_anonymous_single_node_lookup_is_gated(): void {
 		$post_id = $this->create_ide_document( $this->user_a, 'Anon gated' );
 
 		wp_set_current_user( 0 );
@@ -157,7 +157,7 @@ class AuthorizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertNull( $response['data']['graphqlDocument'] );
 	}
 
-	public function test_visibility_filter_does_not_affect_non_ide_post_types() {
+	public function test_visibility_filter_does_not_affect_non_ide_post_types(): void {
 		// Make sure we didn't accidentally privatize regular Posts.
 		$post_id = $this->factory()->post->create( [
 			'post_type'   => 'post',

@@ -429,7 +429,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptIs_Front_Page() {
+	public function testEnqueuedScriptIs_Front_Page(): void {
 
 		$handle = 'test-front-page';
 		$src    = 'test-front-page.js';
@@ -515,7 +515,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptIs_Page() {
+	public function testEnqueuedScriptIs_Page(): void {
 
 		$handle = 'test-is-page';
 		$src    = 'test-is-page.js';
@@ -576,7 +576,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptIs_Single() {
+	public function testEnqueuedScriptIs_Single(): void {
 
 		$handle = 'test-is-single';
 		$src    = 'test-is-single.js';
@@ -637,7 +637,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptIs_Singular() {
+	public function testEnqueuedScriptIs_Singular(): void {
 
 		$handle = 'test-is-singular';
 		$src    = 'test-is-singular.js';
@@ -714,7 +714,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptIs_Sticky() {
+	public function testEnqueuedScriptIs_Sticky(): void {
 
 		$handle = 'test-is-sticky';
 		$src    = 'test-is-sticky.js';
@@ -778,7 +778,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptIs_Post_Type_Hierarchical() {
+	public function testEnqueuedScriptIs_Post_Type_Hierarchical(): void {
 
 		$handle = 'test-is-post-type-hierarchical';
 		$src    = 'test-is-post-type-hierarchical.js';
@@ -845,7 +845,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptComments_Open() {
+	public function testEnqueuedScriptComments_Open(): void {
 
 		$handle = 'test-comments-open';
 		$src    = 'test-comments-open.js';
@@ -911,7 +911,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptPings_Open() {
+	public function testEnqueuedScriptPings_Open(): void {
 
 		$handle = 'test-pings-open';
 		$src    = 'test-pings-open.js';
@@ -977,7 +977,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptIs_Page_Template() {
+	public function testEnqueuedScriptIs_Page_Template(): void {
 
 		$page_template = 'test-page-template';
 		$page_handle   = 'test-is-page-template';
@@ -1058,7 +1058,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptIs_Category() {
+	public function testEnqueuedScriptIs_Category(): void {
 
 		$handle = 'test-is-category';
 		$src    = 'test-is-category.js';
@@ -1132,7 +1132,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptIs_Tag() {
+	public function testEnqueuedScriptIs_Tag(): void {
 
 		$handle = 'test-is-tag';
 		$src    = 'test-is-tag.js';
@@ -1206,7 +1206,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptIs_Tax() {
+	public function testEnqueuedScriptIs_Tax(): void {
 
 		$handle = 'test-is-tax';
 		$src    = 'test-is-tax.js';
@@ -1280,7 +1280,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptHas_Term() {
+	public function testEnqueuedScriptHas_Term(): void {
 
 		$handle = 'test-has-term';
 		$src    = 'test-has-term.js';
@@ -1354,7 +1354,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptIs_Author() {
+	public function testEnqueuedScriptIs_Author(): void {
 
 		$handle = 'test-is-author';
 		$src    = 'test-is-author.js';
@@ -1439,7 +1439,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptIs_Attachment() {
+	public function testEnqueuedScriptIs_Attachment(): void {
 
 		$handle = 'test-is-attachment';
 		$src    = 'test-is-attachment.js';
@@ -1535,7 +1535,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptWP_Attachment_Is_Image() {
+	public function testEnqueuedScriptWP_Attachment_Is_Image(): void {
 
 		$handle = 'test-is-wp-attachment-is-image';
 		$src    = 'test-is-wp-attachment-is-image.js';
@@ -1619,7 +1619,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptIs_Preview() {
+	public function testEnqueuedScriptIs_Preview(): void {
 		// @todo
 	}
 
@@ -1629,7 +1629,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedScriptsHas_Excerpt() {
+	public function testEnqueuedScriptsHas_Excerpt(): void {
 
 		$handle = 'test-has-excerpt';
 		$src    = 'test-has-excerpt.js';
@@ -1689,7 +1689,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that enqueued scripts can be filtered by handle.
 	 */
-	public function testEnqueuedScriptsCanBeFilteredByHandle() {
+	public function testEnqueuedScriptsCanBeFilteredByHandle(): void {
 		$included_handle = 'test-filtered-script';
 		$excluded_handle = 'test-unfiltered-script';
 
@@ -1733,7 +1733,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Test that an explicit empty handlesIn list matches no assets, while the
 	 * connection is unfiltered when the argument is omitted.
 	 */
-	public function testEnqueuedScriptsEmptyHandlesInMatchesNothing() {
+	public function testEnqueuedScriptsEmptyHandlesInMatchesNothing(): void {
 		$handle = 'test-empty-filter-script';
 
 		add_action(
@@ -1772,7 +1772,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Test that the registeredScripts connection supports the same handlesIn
 	 * filter as the enqueued asset connections.
 	 */
-	public function testRegisteredScriptsCanBeFilteredByHandle() {
+	public function testRegisteredScriptsCanBeFilteredByHandle(): void {
 		$handle = 'test-registered-only-script';
 
 		wp_register_script( $handle, 'test-registered-only-script.js', [], '1.0.0', false );
@@ -1801,7 +1801,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		 * does not break the GraphQL JSON response, due to Router-level output buffering.
 		 * See: https://github.com/wp-graphql/wp-graphql/issues/3397
 		 */
-		public function testPrintInlineScriptDoesNotBreakEnqueuedScriptsWithFix() {
+		public function testPrintInlineScriptDoesNotBreakEnqueuedScriptsWithFix(): void {
 
 		$handle = 'test-print-inline-script';
 		$src    = 'test-print-inline-script.js';

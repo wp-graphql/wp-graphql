@@ -96,7 +96,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @throws Exception
 	 */
-	public function testBasicQuery() {
+	public function testBasicQuery(): void {
 		$query = '{ posts { nodes { id } } }';
 		$actual = graphql(['query' => $query ]);
 		$this->assertArrayNotHasKey( 'errors', $actual );
@@ -105,7 +105,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @throws Exception
 	 */
-	public function testAcfTextField() {
+	public function testAcfTextField(): void {
 
 		$this->register_acf_field([
 			'name'              => 'text_field',
@@ -147,7 +147,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @throws Exception
 	 */
-	public function testQuerytTextAreaField() {
+	public function testQuerytTextAreaField(): void {
 
 		$this->register_acf_field([
 			'type' => 'textarea',
@@ -189,7 +189,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryNumberField() {
+	public function testQueryNumberField(): void {
 
 		$this->register_acf_field([
 			'type' => 'number',
@@ -229,7 +229,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryRangeField() {
+	public function testQueryRangeField(): void {
 
 		$this->register_acf_field([
 			'type' => 'range',
@@ -269,7 +269,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryEmailField() {
+	public function testQueryEmailField(): void {
 
 		$this->register_acf_field([
 			'type' => 'email',
@@ -309,7 +309,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryUrlField() {
+	public function testQueryUrlField(): void {
 
 		$this->register_acf_field([
 			'type' => 'url',
@@ -349,7 +349,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryPasswordField() {
+	public function testQueryPasswordField(): void {
 
 		$this->register_acf_field([
 			'type' => 'password',
@@ -389,7 +389,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryImageField() {
+	public function testQueryImageField(): void {
 
 		$this->register_acf_field([
 			'type' => 'image',
@@ -444,7 +444,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryFileField() {
+	public function testQueryFileField(): void {
 
 		$this->register_acf_field([
 			'type' => 'file',
@@ -493,7 +493,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryWysiwygField() {
+	public function testQueryWysiwygField(): void {
 
 		$this->register_acf_field([
 			'type' => 'wysiwyg',
@@ -537,7 +537,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryOembedField() {
+	public function testQueryOembedField(): void {
 
 		$this->register_acf_field([
 			'type' => 'oembed',
@@ -593,7 +593,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryGalleryField() {
+	public function testQueryGalleryField(): void {
 
 		$this->register_acf_field([
 			'type' => 'gallery',
@@ -657,7 +657,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQuerySelectField() {
+	public function testQuerySelectField(): void {
 
 		$this->register_acf_field([
 			'type' => 'select',
@@ -697,7 +697,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryCheckboxField() {
+	public function testQueryCheckboxField(): void {
 
 		$this->register_acf_field([
 			'type' => 'checkbox',
@@ -737,7 +737,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryRadioButtonField() {
+	public function testQueryRadioButtonField(): void {
 
 		$this->register_acf_field([
 			'type' => 'radio',
@@ -777,7 +777,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryButtonGroupField() {
+	public function testQueryButtonGroupField(): void {
 
 		$this->register_acf_field([
 			'type' => 'button_group',
@@ -817,7 +817,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryTrueFalseField() {
+	public function testQueryTrueFalseField(): void {
 
 		$this->register_acf_field([
 			'type' => 'true_false',
@@ -857,7 +857,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryLinkField() {
+	public function testQueryLinkField(): void {
 
 		$this->register_acf_field([
 			'type' => 'link',
@@ -906,7 +906,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryPostObjectField() {
+	public function testQueryPostObjectField(): void {
 
 		$this->register_acf_field([
 			'type' => 'post_object',
@@ -965,7 +965,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryPostObjectFieldWithPage() {
+	public function testQueryPostObjectFieldWithPage(): void {
 
 		$page_id = $this->factory()->post->create([
 			'post_type' => 'page',
@@ -1018,7 +1018,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryPageLinkField() {
+	public function testQueryPageLinkField(): void {
 
 		$this->register_acf_field([
 			'type' => 'page_link',
@@ -1072,7 +1072,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryPageLinkFieldWithError() {
+	public function testQueryPageLinkFieldWithError(): void {
 
 		$this->register_acf_field([
 			'name' => 'page_link_field',
@@ -1132,7 +1132,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryMultipleSelectField() {
+	public function testQueryMultipleSelectField(): void {
 
 		$this->register_acf_field([
 			'name' => 'select_field_multiple',
@@ -1184,7 +1184,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryMultipleSelectFieldWithNoValueSet() {
+	public function testQueryMultipleSelectFieldWithNoValueSet(): void {
 
 		$this->register_acf_field([
 			'name' => 'select_field_multiple',
@@ -1336,7 +1336,7 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @throws Exception
 	 */
-	public function testQueryRelationshipField() {
+	public function testQueryRelationshipField(): void {
 
 		$this->register_acf_field([
 			'type' => 'relationship',
@@ -1415,11 +1415,11 @@ class PostObjectFieldsTest extends \Codeception\TestCase\WPTestCase {
 
 	}
 
-	public function test_flex_field_preview() {
+	public function test_flex_field_preview(): void {
 		// @todo: test that previewing flex fields work
 	}
 
-	public function test_repeater_field_preview() {
+	public function test_repeater_field_preview(): void {
 		// @todo: test that previewing repeater fields work
 	}
 }

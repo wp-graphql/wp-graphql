@@ -33,7 +33,7 @@ class AvatarObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @since 0.0.5
 	 */
-	public function testAvatarQuery() {
+	public function testAvatarQuery(): void {
 		/**
 		 * Create the global ID based on the post_type and the created $id
 		 */
@@ -112,7 +112,7 @@ class AvatarObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @since 0.0.5
 	 */
-	public function testAvatarQueryWithSizeInput() {
+	public function testAvatarQueryWithSizeInput(): void {
 		/**
 		 * Create the global ID based on the post_type and the created $id
 		 */
@@ -184,7 +184,7 @@ class AvatarObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 * @since 0.0.5
 	 * @throws \Exception
 	 */
-	public function testAvatarQueryNotFound() {
+	public function testAvatarQueryNotFound(): void {
 		/**
 		 * Create the global ID based on the post_type and the created $id
 		 */

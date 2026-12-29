@@ -24,7 +24,7 @@ class PluginCompatibilityTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		parent::tearDown();
 	}
 
-	public function testAmpWpCompatibility() {
+	public function testAmpWpCompatibility(): void {
 
 		add_filter(
 			'parse_request',
@@ -64,7 +64,7 @@ class PluginCompatibilityTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testWpmlCompatibility() {
+	public function testWpmlCompatibility(): void {
 		$original_is_graphql_request = \WPGraphQL::is_graphql_request();
 
 		try {

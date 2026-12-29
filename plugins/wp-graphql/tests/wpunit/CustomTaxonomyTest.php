@@ -40,7 +40,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryCustomTaxomomy() {
+	public function testQueryCustomTaxomomy(): void {
 
 		$id = $this->factory()->term->create(
 			[
@@ -73,7 +73,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( $id, $actual['data']['bootstrapTerms']['nodes'][0]['bootstrapTermId'] );
 		$this->assertEquals( $id, $actual['data']['bootstrapTerms']['edges'][0]['node']['bootstrapTermId'] );
 	}
-	public function testQueryCustomTaxomomyChildren() {
+	public function testQueryCustomTaxomomyChildren(): void {
 
 		// Just create a post of the same cpt to expose issue #905
 		$this->factory()->post->create(
@@ -130,7 +130,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( 'child', $actual['data']['bootstrapTerms']['nodes'][0]['children']['nodes'][0]['name'] );
 	}
 
-	public function testQueryCustomTaxonomyWithSameValueForGraphqlSingleNameAndGraphqlPluralName() {
+	public function testQueryCustomTaxonomyWithSameValueForGraphqlSingleNameAndGraphqlPluralName(): void {
 		register_taxonomy(
 			'aircraft',
 			[ 'test_custom_tax_cpt' ],
@@ -185,7 +185,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'aircraft' );
 	}
 
-	public function testRegisterTaxonomyWithoutRootField() {
+	public function testRegisterTaxonomyWithoutRootField(): void {
 		register_taxonomy(
 			'non_root_field',
 			[ 'test_custom_tax_cpt' ],
@@ -234,7 +234,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'non_root_field' );
 	}
 
-	public function testRegisterTaxonomyWithoutRootConnection() {
+	public function testRegisterTaxonomyWithoutRootConnection(): void {
 		register_taxonomy(
 			'non_root_connection',
 			[ 'test_custom_tax_cpt' ],
@@ -283,7 +283,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'non_root_connection' );
 	}
 
-	public function testRegisterCustomTaxonomyWithCustomInterfaces() {
+	public function testRegisterCustomTaxonomyWithCustomInterfaces(): void {
 		$value = uniqid( 'testField', true );
 
 		register_graphql_interface_type(
@@ -437,7 +437,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'custom_interface' );
 	}
 
-	public function testRegisterCustomTaxonomyWithExcludedInterfaces() {
+	public function testRegisterCustomTaxonomyWithExcludedInterfaces(): void {
 		register_taxonomy(
 			'removed_interfaces',
 			[ 'test_custom_tax_cpt' ],
@@ -543,7 +543,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'removed_interfaces' );
 	}
 
-	public function testRegisterCustomTaxonomyWithConnections() {
+	public function testRegisterCustomTaxonomyWithConnections(): void {
 		register_taxonomy(
 			'with_connections',
 			[ 'test_custom_tax_cpt' ],
@@ -623,7 +623,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'with_connections' );
 	}
 
-	public function testRegisterTaxonomyWithExcludedConnections() {
+	public function testRegisterTaxonomyWithExcludedConnections(): void {
 		register_taxonomy(
 			'missing_connections',
 			[ 'test_custom_tax_cpt' ],
@@ -660,7 +660,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'missing_connections' );
 	}
 
-	public function testRegisterTaxonomyWithGraphQLKindNoResolver() {
+	public function testRegisterTaxonomyWithGraphQLKindNoResolver(): void {
 		$query = '{
 			taxonomies {
 				nodes {
@@ -729,7 +729,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'with_union_kind_two' );
 	}
 
-	public function testRegisterTaxonomyWithInterfaceKind() {
+	public function testRegisterTaxonomyWithInterfaceKind(): void {
 		register_taxonomy(
 			'with_interface_kind',
 			[ 'test_custom_tax_cpt' ],
@@ -829,7 +829,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * default GraphQL args. Resolving its type name must not warn about the missing
 	 * graphql_kind property.
 	 */
-	public function testTermResolveTypeNameWithoutDefaultGraphqlArgs() {
+	public function testTermResolveTypeNameWithoutDefaultGraphqlArgs(): void {
 		register_taxonomy(
 			'no_gql_args_4784',
 			[],
@@ -930,7 +930,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @param string $field Shared-interface query field.
 	 * @param bool   $as_string Whether the callback returns a name instead of an object.
 	 */
-	public function testAbstractTaxonomyThroughSharedInterfaces( $kind, $field, $as_string ) {
+	public function testAbstractTaxonomyThroughSharedInterfaces( $kind, $field, $as_string ): void {
 		$permalink_structure = get_option( 'permalink_structure' );
 		try {
 			$this->set_permalink_structure( '/%year%/%monthnum%/%day%/%postname%/' );
@@ -976,7 +976,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Regression test for #4784: a menu item linked to a term of an interface taxonomy
 	 * resolves its connected node to the concrete type.
 	 */
-	public function testAbstractTaxonomyThroughMenuItemLinkable() {
+	public function testAbstractTaxonomyThroughMenuItemLinkable(): void {
 		$ids     = $this->registerAbstractTaxonomy( 'interface', $this->resolve_type() );
 		$menu_id = wp_create_nav_menu( 'Kind 4784 menu' );
 		try {
@@ -1021,7 +1021,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @param string $field Query field.
 	 * @param bool   $null_callback Whether the taxonomy callback returns null.
 	 */
-	public function testAbstractTaxonomyFiltersStillOverride( $field, $null_callback ) {
+	public function testAbstractTaxonomyFiltersStillOverride( $field, $null_callback ): void {
 		$ids    = $this->registerAbstractTaxonomy(
 			'interface',
 			static function () use ( $null_callback ) {
@@ -1055,7 +1055,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		}
 	}
 
-	public function testRegisterTaxonomyWithUnionKind() {
+	public function testRegisterTaxonomyWithUnionKind(): void {
 		register_taxonomy(
 			'with_union_kind',
 			[ 'test_custom_tax_cpt' ],
@@ -1172,7 +1172,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		};
 	}
 
-	public function testExcludeCreateMutation() {
+	public function testExcludeCreateMutation(): void {
 
 		register_taxonomy(
 			'without_create',
@@ -1216,7 +1216,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'without_create' );
 	}
 
-	public function testExcludeDeleteMutation() {
+	public function testExcludeDeleteMutation(): void {
 
 		register_taxonomy(
 			'without_delete',
@@ -1259,7 +1259,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'without_delete' );
 	}
 
-	public function testExcludeUpdateMutation() {
+	public function testExcludeUpdateMutation(): void {
 
 		register_taxonomy(
 			'without_update',
@@ -1303,7 +1303,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'without_update' );
 	}
 
-	public function testRegisterTaxonomyWithGraphqlFields() {
+	public function testRegisterTaxonomyWithGraphqlFields(): void {
 
 		register_taxonomy(
 			'gql_fields',
@@ -1373,7 +1373,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'gql_fields' );
 	}
 
-	public function testRegisterTaxonomyWithGraphqlExcludeFields() {
+	public function testRegisterTaxonomyWithGraphqlExcludeFields(): void {
 
 		register_taxonomy(
 			'gql_exclude_fields',
@@ -1439,7 +1439,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'gql_exclude_fields' );
 	}
 
-	public function testRegisterCustomPostTypeWithUnderscoresInGraphqlNameHasValidSchema() {
+	public function testRegisterCustomPostTypeWithUnderscoresInGraphqlNameHasValidSchema(): void {
 
 		$args = [
 			'public'              => true,
@@ -1465,7 +1465,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertTrue( true );
 	}
 
-	public function testRegisterTaxonomyWithoutGraphqlPluralNameIsValid() {
+	public function testRegisterTaxonomyWithoutGraphqlPluralNameIsValid(): void {
 
 		register_taxonomy(
 			'tax_no_plural',
@@ -1523,7 +1523,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @dataProvider dataProviderPubliclyQueryable
 	 */
-	public function testTaxonomyReportsPubliclyQueryable( bool $registered, bool $expected ) {
+	public function testTaxonomyReportsPubliclyQueryable( bool $registered, bool $expected ): void {
 		register_taxonomy(
 			'pq_tax',
 			[ 'test_custom_tax_cpt' ],
@@ -1569,7 +1569,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		];
 	}
 
-	public function testRegisterTaxonomyWithoutGraphqlSingleOrPluralNameDoesntInvalidateSchema() {
+	public function testRegisterTaxonomyWithoutGraphqlSingleOrPluralNameDoesntInvalidateSchema(): void {
 
 		register_taxonomy(
 			'tax_no_single_plural',
@@ -1601,7 +1601,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * A taxonomy registered with `public => false` must report `public: false`,
 	 * not fall back to `true`.
 	 */
-	public function testNonPublicTaxonomyReportsPublicFalse() {
+	public function testNonPublicTaxonomyReportsPublicFalse(): void {
 		register_taxonomy(
 			'non_public_tax',
 			[ 'test_custom_tax_cpt' ],
@@ -1665,7 +1665,7 @@ class CustomTaxonomyTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * `public => true` taxonomy behaves. This only stops the node itself
 	 * disappearing.
 	 */
-	public function testNonPublicTaxonomyNodeResolvesForAnonymousViewers() {
+	public function testNonPublicTaxonomyNodeResolvesForAnonymousViewers(): void {
 		register_taxonomy(
 			'np_node_tax',
 			[ 'test_custom_tax_cpt' ],

@@ -33,7 +33,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testCommentConnectionImplementsConnection() {
+	public function testCommentConnectionImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'CommentConnection' );
 
@@ -51,7 +51,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testCommentConnectionEdgeImplementsConnection() {
+	public function testCommentConnectionEdgeImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'CommentConnectionEdge' );
 
@@ -69,7 +69,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testCommentToCommenterConnectionEdgeImplementsConnection() {
+	public function testCommentToCommenterConnectionEdgeImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'CommentToCommenterConnectionEdge' );
 
@@ -87,7 +87,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testContentNodeConnectionImplementsConnection() {
+	public function testContentNodeConnectionImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'ContentNodeConnection' );
 
@@ -105,7 +105,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testContentNodeConnectionEdgeImplementsConnection() {
+	public function testContentNodeConnectionEdgeImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'ContentNodeConnectionEdge' );
 
@@ -123,7 +123,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testContentTypeConnectionImplementsConnection() {
+	public function testContentTypeConnectionImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'ContentTypeConnection' );
 
@@ -141,7 +141,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testContentTypeConnectionEdgeImplementsConnection() {
+	public function testContentTypeConnectionEdgeImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'ContentTypeConnectionEdge' );
 
@@ -159,7 +159,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testMenuConnectionImplementsConnection() {
+	public function testMenuConnectionImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'MenuConnection' );
 
@@ -177,7 +177,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testMenuConnectionEdgeImplementsConnection() {
+	public function testMenuConnectionEdgeImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'MenuConnectionEdge' );
 
@@ -195,7 +195,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testMenuItemConnectionImplementsConnection() {
+	public function testMenuItemConnectionImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'MenuItemConnection' );
 
@@ -213,7 +213,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testMenuItemConnectionEdgeImplementsConnection() {
+	public function testMenuItemConnectionEdgeImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'MenuItemConnectionEdge' );
 
@@ -231,7 +231,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testMenuItemLinkableConnectionEdgeImplementsEdge() {
+	public function testMenuItemLinkableConnectionEdgeImplementsEdge(): void {
 
 		$results = $this->interfaceQuery( 'MenuItemLinkableConnectionEdge' );
 
@@ -249,7 +249,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testMenuItemLinkableConnectionEdgeImplementsConnection() {
+	public function testMenuItemLinkableConnectionEdgeImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'MenuItemLinkableConnectionEdge' );
 
@@ -267,7 +267,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testTaxonomyConnectionImplementsConnection() {
+	public function testTaxonomyConnectionImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'TaxonomyConnection' );
 
@@ -285,7 +285,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testTaxonomyEdgeConnectionImplementsConnection() {
+	public function testTaxonomyEdgeConnectionImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'TaxonomyConnectionEdge' );
 
@@ -303,7 +303,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testTermNodeConnectionEdgeImplementsConnection() {
+	public function testTermNodeConnectionEdgeImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'TermNodeConnectionEdge' );
 
@@ -321,7 +321,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testTermNodeConnectionImplementsConnection() {
+	public function testTermNodeConnectionImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'TermNodeConnection' );
 
@@ -339,7 +339,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testUserConnectionImplementsConnection() {
+	public function testUserConnectionImplementsConnection(): void {
 
 		$results = $this->interfaceQuery( 'UserConnection' );
 
@@ -357,7 +357,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testUserConnectionEdgeImplementsEdge() {
+	public function testUserConnectionEdgeImplementsEdge(): void {
 
 		$results = $this->interfaceQuery( 'UserConnectionEdge' );
 
@@ -375,7 +375,7 @@ class ConnectionInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		);
 	}
 
-	public function testPageInfoFragmentOnConnections() {
+	public function testPageInfoFragmentOnConnections(): void {
 
 		$query = '
 		{

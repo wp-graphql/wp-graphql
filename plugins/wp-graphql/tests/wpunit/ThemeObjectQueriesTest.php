@@ -43,7 +43,7 @@ class ThemeObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 *
 	 * @since 0.0.5
 	 */
-	public function testQuery() {
+	public function testQuery(): void {
 
 		/**
 		 * Create the global ID based on the theme_type and the created $id
@@ -122,7 +122,7 @@ class ThemeObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	 *
 	 * @since 0.0.5
 	 */
-	public function testThemeQueryWhereThemeDoesNotExist() {
+	public function testThemeQueryWhereThemeDoesNotExist(): void {
 		/**
 		 * Create the global ID based on the theme_type and the created $id
 		 */

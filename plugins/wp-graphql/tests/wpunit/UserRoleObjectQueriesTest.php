@@ -30,7 +30,7 @@ class UserRoleObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase 
 	 *
 	 * @throws \Exception
 	 */
-	public function testUserRoleQueryNonExistent() {
+	public function testUserRoleQueryNonExistent(): void {
 
 		wp_set_current_user( $this->admin );
 		$role_to_test = 'norole';
@@ -60,7 +60,7 @@ class UserRoleObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase 
 	 *
 	 * @throws \Exception
 	 */
-	public function testUserRoleQuery() {
+	public function testUserRoleQuery(): void {
 
 		wp_set_current_user( $this->admin );
 		$role_to_test = 'administrator';

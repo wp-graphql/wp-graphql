@@ -30,7 +30,7 @@ class RevisionTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testQueryRootRevisionsAsPublicUser() {
+	public function testQueryRootRevisionsAsPublicUser(): void {
 
 		wp_set_current_user( 0 );
 
@@ -87,7 +87,7 @@ class RevisionTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testQueryRootRevisionsAsAdmin() {
+	public function testQueryRootRevisionsAsAdmin(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -160,7 +160,7 @@ class RevisionTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testQueryRevisionsOfPost() {
+	public function testQueryRevisionsOfPost(): void {
 
 		wp_set_current_user( $this->admin );
 

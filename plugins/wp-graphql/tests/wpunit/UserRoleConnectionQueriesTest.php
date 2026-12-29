@@ -61,7 +61,7 @@ class UserRoleConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 	/**
 	 * Test that a user with no role returns no roles in the query.
 	 */
-	public function testUserWithNoRole() {
+	public function testUserWithNoRole(): void {
 		wp_set_current_user( $this->admin );
 
 		// Create a user with no role
@@ -115,7 +115,7 @@ class UserRoleConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 	 *
 	 * @throws \Exception
 	 */
-	public function testUserRoleConnectionQuery() {
+	public function testUserRoleConnectionQuery(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -164,7 +164,7 @@ class UserRoleConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertEquals( $expected, $actual['data'] );
 	}
 
-	public function testForwardPagination() {
+	public function testForwardPagination(): void {
 		wp_set_current_user( $this->admin );
 		$query = $this->getQuery();
 
@@ -258,7 +258,7 @@ class UserRoleConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testBackwardPagination() {
+	public function testBackwardPagination(): void {
 		wp_set_current_user( $this->admin );
 		$query = $this->getQuery();
 
@@ -355,7 +355,7 @@ class UserRoleConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testQueryWithFirstAndLast() {
+	public function testQueryWithFirstAndLast(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = $this->getQuery();

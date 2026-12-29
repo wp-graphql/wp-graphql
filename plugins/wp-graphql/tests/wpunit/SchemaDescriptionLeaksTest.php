@@ -38,7 +38,7 @@ class SchemaDescriptionLeaksTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	 * used to describe themselves in terms of WP_Post properties and the underlying
 	 * database table. Assert those leaks are gone.
 	 */
-	public function testContentNodeGuidAndSlugDescriptionsAreBackendAgnostic() {
+	public function testContentNodeGuidAndSlugDescriptionsAreBackendAgnostic(): void {
 		$query = '
 		{
 			__type(name: "ContentNode") {
@@ -77,7 +77,7 @@ class SchemaDescriptionLeaksTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	 * type, far broader than the two fields named in the issue, but it does not yet
 	 * check type-level or enum-value descriptions.
 	 */
-	public function testNoFieldDescriptionLeaksWordPressInternals() {
+	public function testNoFieldDescriptionLeaksWordPressInternals(): void {
 		$introspection = $this->graphql(
 			[
 				'query' => '

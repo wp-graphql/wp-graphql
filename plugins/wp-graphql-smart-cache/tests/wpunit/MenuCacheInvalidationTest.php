@@ -15,12 +15,12 @@ class MenuCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 		parent::tearDown();
 	}
 
-	public function testItWorks() {
+	public function testItWorks(): void {
 		$this->assertTrue( true );
 	}
 
 	// create nav menu (doesn't purge)
-	public function testCreateNavMenuDoesntEvictCaches() {
+	public function testCreateNavMenuDoesntEvictCaches(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -31,7 +31,7 @@ class MenuCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// assign nav menu to location (purge)
-	public function testAssignNavMenuToLocationEvictsQueriesForMenus() {
+	public function testAssignNavMenuToLocationEvictsQueriesForMenus(): void {
 
 		$location_name = 'test-location';
 
@@ -66,7 +66,7 @@ class MenuCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// update nav menu (which is assigned to location, should purge)
-	public function testUpdateMenuThatIsAssignedToALocationShouldEvictCaches() {
+	public function testUpdateMenuThatIsAssignedToALocationShouldEvictCaches(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -95,7 +95,7 @@ class MenuCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// update nav menu (not assigned to a location, no evictions)
-	public function testUpdateNavMenuNotAssignedToALocationDoesNotEvictCache() {
+	public function testUpdateNavMenuNotAssignedToALocationDoesNotEvictCache(): void {
 
 		$unassigned_menu_id = wp_create_nav_menu( 'Unassigned Menu' );
 
@@ -118,7 +118,7 @@ class MenuCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// delete menu (assigned to location, evict)
-	public function testDeleteMenuAssignedToALocationShouldEvictCache() {
+	public function testDeleteMenuAssignedToALocationShouldEvictCache(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -152,7 +152,7 @@ class MenuCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// delete menu (not assigned to location, no evictions)
-	public function testDeleteMenuNotAssignedToLocationDoesNotEvictCaches() {
+	public function testDeleteMenuNotAssignedToLocationDoesNotEvictCaches(): void {
 
 		$unassigned_menu_id = wp_create_nav_menu( 'Unassigned Menu' );
 
@@ -165,7 +165,7 @@ class MenuCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 	}
 
-	public function testUpdateTermMetaOnMenuAssignedToALocationEvictsCache() {
+	public function testUpdateTermMetaOnMenuAssignedToALocationEvictsCache(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -187,7 +187,7 @@ class MenuCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 	}
 
-	public function testDeleteTermMetaOnMenuAssignedToALocationEvictsCache() {
+	public function testDeleteTermMetaOnMenuAssignedToALocationEvictsCache(): void {
 
 		// setup some term meta to start with
 		update_term_meta( $this->public_menu->term_id, 'meta_key', uniqid( null, true ) );
@@ -216,7 +216,7 @@ class MenuCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 	}
 
-	public function testUpdateMetaOnMenuItemOfMenuAssignedToALocationEvictsCache() {
+	public function testUpdateMetaOnMenuItemOfMenuAssignedToALocationEvictsCache(): void {
 
 		// set some initial meta
 		update_post_meta( $this->menu_item_1->ID, 'some_key', uniqid( 'origin', true ) );
@@ -245,7 +245,7 @@ class MenuCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 	}
 
-	public function testDeleteMetaOnMenuItemOfMenuAssignedToALocationEvictsCache() {
+	public function testDeleteMetaOnMenuItemOfMenuAssignedToALocationEvictsCache(): void {
 
 		// set some initial meta
 		update_post_meta( $this->menu_item_1->ID, 'meta_key', uniqid( null, true ) );
@@ -276,7 +276,7 @@ class MenuCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// create nav menu (doesn't purge by default, should purge if menu model is public)
-	public function testCreateNavMenuEvictsCachesWhenMenuModelIsMadePublic() {
+	public function testCreateNavMenuEvictsCachesWhenMenuModelIsMadePublic(): void {
 
 		// set the current user so they can update a resource
 		wp_set_current_user( $this->admin->ID );
@@ -305,7 +305,7 @@ class MenuCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// create nav menu (doesn't purge by default, should purge if menu model is public)
-	public function testUpdateNavMenuEvictsCachesWhenMenuModelIsMadePublic() {
+	public function testUpdateNavMenuEvictsCachesWhenMenuModelIsMadePublic(): void {
 
 		// set the current user so they can update a resource
 		wp_set_current_user( $this->admin->ID );

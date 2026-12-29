@@ -13,7 +13,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	// Validate schema.
-	public function testSchemaIsValid() {
+	public function testSchemaIsValid(): void {
 		try {
 			$schema = WPGraphQL::get_schema();
 			$schema->assertValid();
@@ -35,7 +35,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testObjectTypeInheritsInterfaceFields() {
+	public function testObjectTypeInheritsInterfaceFields(): void {
 
 		$test = [
 			'id'                 => 'TestId',
@@ -130,7 +130,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertQuerySuccessful( $actual, $expected );
 	}
 
-	public function testInterfaceCanImplementInterface() {
+	public function testInterfaceCanImplementInterface(): void {
 
 		register_graphql_interface_type(
 			'TestInterfaceOne',
@@ -289,7 +289,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testObjectImplementingInterfaceWhichImplementsAnotherInterfaceHasBothInterfacesImplemented() {
+	public function testObjectImplementingInterfaceWhichImplementsAnotherInterfaceHasBothInterfacesImplemented(): void {
 
 		register_graphql_interface_type(
 			'TestInterfaceOne',
@@ -370,7 +370,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertTrue( in_array( 'three', $fields ) );
 	}
 
-	public function testObjectTypeThatImplementsNodeInterfaceHasIdField() {
+	public function testObjectTypeThatImplementsNodeInterfaceHasIdField(): void {
 
 		register_graphql_object_type(
 			'TestNodType',
@@ -426,7 +426,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertTrue( in_array( 'test', $fields ) );
 	}
 
-	public function testInterfaceImplementingItselfDoesNotCauseInfiniteRecursion() {
+	public function testInterfaceImplementingItselfDoesNotCauseInfiniteRecursion(): void {
 
 		// here we implement the interface on the interface itself (multiple times with different cases).
 		// this will cause infinite recursion and a failed test.
@@ -454,7 +454,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertArrayNotHasKey( 'errors', $actual );
 	}
 
-	public function testArgsOnInterfaceFieldAreAppliedToObjectField() {
+	public function testArgsOnInterfaceFieldAreAppliedToObjectField(): void {
 
 		register_graphql_interface_type(
 			'InterfaceWithArgs',
@@ -595,7 +595,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertQuerySuccessful( $actual, $expected, 'The query should be valid as the Args from the Interface fields should be merged with the args from the object field' );
 	}
 
-	public function testInvalidArgsOnInheritedObjectFieldsAreCaptured() {
+	public function testInvalidArgsOnInheritedObjectFieldsAreCaptured(): void {
 		register_graphql_interface_type(
 			'InterfaceWithArgs',
 			[
@@ -690,7 +690,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertStringStartsWith( 'Interface field argument "BadObjectTypeImplementingInterfaceWithArgs2.fieldWithArgs(interfaceArg:)" expected to be of type "String" but got "[Number]".', $actual['extensions']['debug'][1]['message'] );
 	}
 
-	public function testInterfaceWithNonNullableArg() {
+	public function testInterfaceWithNonNullableArg(): void {
 		register_graphql_interface_type(
 			'InterfaceWithNonNullableArg',
 			[
@@ -772,7 +772,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testDebugMessageNotShownIfInterfaceFieldHasArgs() {
+	public function testDebugMessageNotShownIfInterfaceFieldHasArgs(): void {
 		register_graphql_interface_type(
 			'InterfaceFieldWithArgs',
 			[
@@ -859,7 +859,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testInterfaceFieldTypeNormalization() {
+	public function testInterfaceFieldTypeNormalization(): void {
 		register_graphql_interface_type(
 			'InterfaceWithComplexTypes',
 			[
@@ -947,7 +947,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testInterfaceFieldInheritanceWithMissingFields() {
+	public function testInterfaceFieldInheritanceWithMissingFields(): void {
 		register_graphql_interface_type(
 			'ParentInterface',
 			[
@@ -1023,7 +1023,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testInterfaceFieldArgumentValidation() {
+	public function testInterfaceFieldArgumentValidation(): void {
 		register_graphql_interface_type(
 			'InterfaceWithStrictArgs',
 			[
@@ -1112,7 +1112,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testInterfaceFieldInheritanceWithConflictingTypes() {
+	public function testInterfaceFieldInheritanceWithConflictingTypes(): void {
 		register_graphql_interface_type(
 			'ParentInterface',
 			[
@@ -1171,7 +1171,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertStringContainsString( 'expected to be of type "String"', $actual['extensions']['debug'][0]['message'] );
 	}
 
-	public function testInterfaceFieldInheritanceWithMissingRequiredArgs() {
+	public function testInterfaceFieldInheritanceWithMissingRequiredArgs(): void {
 		register_graphql_interface_type(
 			'InterfaceWithRequiredArgs',
 			[
@@ -1250,7 +1250,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testInterfaceFieldInheritanceWithNestedTypes() {
+	public function testInterfaceFieldInheritanceWithNestedTypes(): void {
 		register_graphql_interface_type(
 			'InterfaceWithNestedTypes',
 			[
@@ -1329,7 +1329,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testInterfaceFieldInheritanceAndMerging() {
+	public function testInterfaceFieldInheritanceAndMerging(): void {
 		// This test verifies that arguments from parent interfaces are merged with child interfaces
 		// and then with object types that implement those interfaces.
 

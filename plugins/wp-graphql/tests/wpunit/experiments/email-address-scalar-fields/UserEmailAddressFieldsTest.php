@@ -91,7 +91,7 @@ class UserEmailAddressFieldsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	/**
 	 * Test createUser mutation with emailAddress input
 	 */
-	public function testCreateUserWithEmailAddress() {
+	public function testCreateUserWithEmailAddress(): void {
 		wp_set_current_user( $this->admin );
 
 		$mutation = '
@@ -124,7 +124,7 @@ class UserEmailAddressFieldsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	/**
 	 * Test createUser mutation with deprecated email input (should show deprecation warning)
 	 */
-	public function testCreateUserWithDeprecatedEmail() {
+	public function testCreateUserWithDeprecatedEmail(): void {
 		wp_set_current_user( $this->admin );
 
 		$mutation = '
@@ -157,7 +157,7 @@ class UserEmailAddressFieldsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	/**
 	 * Test createUser mutation with both email and emailAddress inputs (should throw error)
 	 */
-	public function testCreateUserWithBothEmailInputs() {
+	public function testCreateUserWithBothEmailInputs(): void {
 		wp_set_current_user( $this->admin );
 
 		$mutation = '
@@ -201,7 +201,7 @@ class UserEmailAddressFieldsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	/**
 	 * Test updateUser mutation with emailAddress input
 	 */
-	public function testUpdateUserWithEmailAddress() {
+	public function testUpdateUserWithEmailAddress(): void {
 		wp_set_current_user( $this->admin );
 
 		// First create a user
@@ -238,7 +238,7 @@ class UserEmailAddressFieldsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	/**
 	 * Test registerUser mutation with emailAddress input
 	 */
-	public function testRegisterUserWithEmailAddress() {
+	public function testRegisterUserWithEmailAddress(): void {
 		// Enable user registration
 		if ( is_multisite() ) {
 			update_site_option( 'registration', 'user' );
@@ -286,7 +286,7 @@ class UserEmailAddressFieldsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	/**
 	 * Test invalid email validation with emailAddress input
 	 */
-	public function testCreateUserWithInvalidEmailAddress() {
+	public function testCreateUserWithInvalidEmailAddress(): void {
 		wp_set_current_user( $this->admin );
 
 		$mutation = '
@@ -321,7 +321,7 @@ class UserEmailAddressFieldsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	/**
 	 * Test both deprecated email field and new adminEmail field on GeneralSettings
 	 */
-	public function testGeneralSettingsEmailAndAdminEmailFields() {
+	public function testGeneralSettingsEmailAndAdminEmailFields(): void {
 		wp_set_current_user( $this->admin );
 
 		// Set a test email
@@ -421,7 +421,7 @@ class UserEmailAddressFieldsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	/**
 	 * Restricted adminEmail reads return null while public siblings still resolve.
 	 */
-	public function testRestrictedAdminEmailReturnsNullWithoutAFieldError() {
+	public function testRestrictedAdminEmailReturnsNullWithoutAFieldError(): void {
 		$editor = $this->factory->user->create(
 			[
 				'role' => 'editor',

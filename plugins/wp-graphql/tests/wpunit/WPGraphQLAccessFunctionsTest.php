@@ -13,7 +13,7 @@ class WPGraphQLAccessFunctionsTest extends \lucatume\WPBrowser\TestCase\WPTestCa
 	/**
 	 * Tests the access function that is available to format strings to GraphQL friendly format
 	 */
-	public function testGraphQLFormatFieldName() {
+	public function testGraphQLFormatFieldName(): void {
 
 		$actual   = graphql_format_field_name( 'This is some field name' );
 		$expected = 'thisIsSomeFieldName';

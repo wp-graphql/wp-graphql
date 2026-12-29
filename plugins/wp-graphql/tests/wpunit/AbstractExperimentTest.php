@@ -52,7 +52,7 @@ class AbstractExperimentTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that experiment configuration is properly validated
 	 */
-	public function testExperimentConfigValidation() {
+	public function testExperimentConfigValidation(): void {
 		$this->registry->init();
 
 		$experiments = $this->registry->get_experiments();
@@ -72,7 +72,7 @@ class AbstractExperimentTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that experiment slug is properly retrieved
 	 */
-	public function testExperimentSlug() {
+	public function testExperimentSlug(): void {
 		$this->registry->init();
 
 		$experiments = $this->registry->get_experiments();
@@ -86,7 +86,7 @@ class AbstractExperimentTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that experiment deprecation methods work correctly
 	 */
-	public function testExperimentDeprecation() {
+	public function testExperimentDeprecation(): void {
 		$this->registry->init();
 
 		$experiments = $this->registry->get_experiments();
@@ -100,7 +100,7 @@ class AbstractExperimentTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that GRAPHQL_EXPERIMENTAL_FEATURES constant behavior works
 	 */
-	public function testGraphqlExperimentalFeaturesConstant() {
+	public function testGraphqlExperimentalFeaturesConstant(): void {
 		$this->registry->init();
 
 		$experiments = $this->registry->get_experiments();
@@ -130,7 +130,7 @@ class AbstractExperimentTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that GRAPHQL_EXPERIMENTAL_FEATURES array behavior works
 	 */
-	public function testGraphqlExperimentalFeaturesArray() {
+	public function testGraphqlExperimentalFeaturesArray(): void {
 		$this->registry->init();
 
 		$experiments = $this->registry->get_experiments();
@@ -154,7 +154,7 @@ class AbstractExperimentTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that the graphql_experimental_features_override filter works when constant is not defined
 	 */
-	public function testGraphqlExperimentalFeaturesOverrideFilter() {
+	public function testGraphqlExperimentalFeaturesOverrideFilter(): void {
 		$this->registry->init();
 
 		$experiments = $this->registry->get_experiments();
@@ -196,7 +196,7 @@ class AbstractExperimentTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	/**
 	 * Test that constants have final say and cannot be overridden by filters
 	 */
-	public function testConstantHasFinalSay() {
+	public function testConstantHasFinalSay(): void {
 		$this->registry->init();
 
 		$experiments = $this->registry->get_experiments();

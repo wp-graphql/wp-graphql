@@ -78,7 +78,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	 *
 	 * @since 0.0.5
 	 */
-	public function testCommentQuery() {
+	public function testCommentQuery(): void {
 
 		/**
 		 * Create a comment
@@ -208,7 +208,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	 *
 	 * @since 0.0.5
 	 */
-	public function testCommentWithCommentAuthor() {
+	public function testCommentWithCommentAuthor(): void {
 
 		/**
 		 * Create a comment
@@ -318,7 +318,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	 *
 	 * @since 0.0.5
 	 */
-	public function testCommentQueryWithChildrenAssignedPostAndParent() {
+	public function testCommentQueryWithChildrenAssignedPostAndParent(): void {
 
 		// Post object to assign comments to.
 		$post_id = $this->factory()->post->create(
@@ -457,7 +457,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	 *
 	 * @throws \Exception
 	 */
-	public function testCommentQueryHiddenFields( $user, $should_display ) {
+	public function testCommentQueryHiddenFields( $user, $should_display ): void {
 
 		$post_id = $this->factory->post->create();
 
@@ -563,7 +563,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	 * The commenter's IP address and user agent are only visible to users who can moderate comments,
 	 * including through the author edge.
 	 */
-	public function testCommentAgentAndIpAddressHiddenFromNonModerators() {
+	public function testCommentAgentAndIpAddressHiddenFromNonModerators(): void {
 		$comment_id = $this->createCommentObject(
 			[
 				'comment_author_IP' => '203.0.113.7',
@@ -614,7 +614,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	 * @param $should_display
 	 * @throws \Exception
 	 */
-	public function testUnapprovedCommentsNotQueryableWithoutAuth( $user, $should_display ) {
+	public function testUnapprovedCommentsNotQueryableWithoutAuth( $user, $should_display ): void {
 
 		$post_id = $this->factory->post->create();
 
@@ -691,7 +691,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	 *
 	 * @throws \Exception
 	 */
-	public function testPrivatePostCommentsNotQueryableWithoutAuth() {
+	public function testPrivatePostCommentsNotQueryableWithoutAuth(): void {
 
 		$post_id = $this->factory()->post->create(
 			[
@@ -770,7 +770,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryingAvatarOnUserAuthorsIsValidForPublicAndAuthenticatedRequests() {
+	public function testQueryingAvatarOnUserAuthorsIsValidForPublicAndAuthenticatedRequests(): void {
 
 		// create a comment with a guest author as the author
 		$comment_by_comment_author_id = $this->createCommentObject(
@@ -854,7 +854,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryingAvatarOnCommentAuthorsIsValid() {
+	public function testQueryingAvatarOnCommentAuthorsIsValid(): void {
 
 		// create a comment with a guest author as the author
 		$comment_id = $this->createCommentObject(
@@ -905,7 +905,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	 *
 	 * @see: https://github.com/wp-graphql/wp-graphql/pull/2319
 	 */
-	public function testFilteringCommentTextWorksProperly() {
+	public function testFilteringCommentTextWorksProperly(): void {
 
 		$content = uniqid();
 
@@ -964,7 +964,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 		$this->assertSame( apply_filters( 'comment_text', $filtered, null ), $actual['data']['comment']['content'] );
 	}
 
-	public function testDirectCommentQueries() {
+	public function testDirectCommentQueries(): void {
 
 		$post_id = $this->factory()->post->create(
 			[
@@ -1012,7 +1012,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 		
 	}
 
-	public function testCommentStatusFiltering() {
+	public function testCommentStatusFiltering(): void {
 		wp_set_current_user($this->admin); // Ensure we have permission to see all comments
 
 		$post_id = $this->factory()->post->create([
@@ -1097,7 +1097,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	}
 
 	// Pseudo test, not actually implemented. Holding for: https://github.com/wp-graphql/wp-graphql/issues/3259
-	public function testCommentDateFiltering() {
+	public function testCommentDateFiltering(): void {
 
 		$this->markTestIncomplete( 'placeholder test until https://github.com/wp-graphql/wp-graphql/issues/3259 is worked on' );
 
@@ -1150,7 +1150,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	}
 
 
-	public function testCommentCounts() {
+	public function testCommentCounts(): void {
 
 		$post_id = $this->factory()->post->create(
 			[
@@ -1207,7 +1207,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 
 	}
 
-	public function testHierarchicalComments() {
+	public function testHierarchicalComments(): void {
 
 		$post_id = $this->factory()->post->create(
 			[

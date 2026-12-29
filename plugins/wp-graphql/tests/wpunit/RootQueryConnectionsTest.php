@@ -28,7 +28,7 @@ class RootQueryConnectionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 		parent::tearDown();
 	}
 
-	public function testRootQueryToContentTypeConnection() {
+	public function testRootQueryToContentTypeConnection(): void {
 
 		$query = '
 		{
@@ -57,7 +57,7 @@ class RootQueryConnectionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 		);
 	}
 
-	public function testRootQueryToPluginsConnection() {
+	public function testRootQueryToPluginsConnection(): void {
 
 		$query = '
 		{
@@ -100,7 +100,7 @@ class RootQueryConnectionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 		);
 	}
 
-	public function testRootQueryToRegisteredScriptsConnection() {
+	public function testRootQueryToRegisteredScriptsConnection(): void {
 
 		$query = '
 		{
@@ -127,7 +127,7 @@ class RootQueryConnectionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 		);
 	}
 
-	public function testRootQueryToRegisteredStylesheetsConnection() {
+	public function testRootQueryToRegisteredStylesheetsConnection(): void {
 
 		$query = '
 		{
@@ -154,7 +154,7 @@ class RootQueryConnectionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 		);
 	}
 
-	public function testRootQueryToThemesConnection() {
+	public function testRootQueryToThemesConnection(): void {
 		// Check if themes are available in this environment
 		$themes = wp_get_themes();
 		if ( empty( $themes ) ) {
@@ -183,7 +183,7 @@ class RootQueryConnectionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 		$this->assertEquals( 'Theme', $actual['data']['themes']['nodes'][0]['__typename'] );
 	}
 
-	public function testRootQueryToUserRolesConnection() {
+	public function testRootQueryToUserRolesConnection(): void {
 
 		$query = '
 		{

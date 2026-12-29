@@ -17,7 +17,7 @@ class UtilsUnitTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * Test graphql queries match hash, even with white space differences
 	 */
-	public function test_queries_with_whitespace_differences_are_same_hash() {
+	public function test_queries_with_whitespace_differences_are_same_hash(): void {
 		$query = "{\n  contentNodes {\n    nodes {\n      uri\n    }\n  }\n}\n";
 
 		$query_compact = '{ contentNodes { nodes { uri } } }';
@@ -39,7 +39,7 @@ class UtilsUnitTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * Test graphql query with invalid string throws error
 	 */
-	public function test_query_hash_with_invalid_string() {
+	public function test_query_hash_with_invalid_string(): void {
 		$this->expectException( \GraphQL\Error\SyntaxError::class );
 		$invalid_query = "{\n  contentNodes {\n    nodes {\n      uri";
 

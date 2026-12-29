@@ -27,7 +27,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * When an empty value is submitted, it should return the default 'graphql'
 	 * and add a settings error.
 	 */
-	public function testGraphqlEndpointSanitizationHandlesEmptyValues() {
+	public function testGraphqlEndpointSanitizationHandlesEmptyValues(): void {
 		// Initialize settings to register the fields
 		$this->settings->register_settings();
 		$this->settings->settings_api->admin_init();
@@ -52,7 +52,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that graphql_endpoint sanitization preserves valid values
 	 */
-	public function testGraphqlEndpointSanitizationPreservesValidValues() {
+	public function testGraphqlEndpointSanitizationPreservesValidValues(): void {
 		// Initialize settings
 		$this->settings->register_settings();
 		$this->settings->settings_api->admin_init();
@@ -79,7 +79,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * This ensures malicious input like script tags are removed.
 	 */
-	public function testGraphqlEndpointSanitizationStripsHtml() {
+	public function testGraphqlEndpointSanitizationStripsHtml(): void {
 		// Initialize settings
 		$this->settings->register_settings();
 		$this->settings->settings_api->admin_init();
@@ -106,7 +106,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * WordPress may add slashes to input values, which should be removed.
 	 */
-	public function testGraphqlEndpointSanitizationHandlesSlashedInput() {
+	public function testGraphqlEndpointSanitizationHandlesSlashedInput(): void {
 		// Initialize settings
 		$this->settings->register_settings();
 		$this->settings->settings_api->admin_init();
@@ -123,7 +123,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that graphql_endpoint sanitization trims whitespace
 	 */
-	public function testGraphqlEndpointSanitizationTrimsWhitespace() {
+	public function testGraphqlEndpointSanitizationTrimsWhitespace(): void {
 		// Initialize settings
 		$this->settings->register_settings();
 		$this->settings->settings_api->admin_init();
@@ -140,7 +140,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that batch_limit sanitization converts to positive integer
 	 */
-	public function testBatchLimitSanitizationConvertsToPositiveInteger() {
+	public function testBatchLimitSanitizationConvertsToPositiveInteger(): void {
 		// Initialize settings
 		$this->settings->register_settings();
 		$this->settings->settings_api->admin_init();
@@ -189,7 +189,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that tracing_user_role sanitization validates against actual roles
 	 */
-	public function testTracingUserRoleSanitizationValidatesRole() {
+	public function testTracingUserRoleSanitizationValidatesRole(): void {
 		// Initialize settings
 		$this->settings->register_settings();
 		$this->settings->settings_api->admin_init();
@@ -238,7 +238,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that query_log_user_role sanitization validates against actual roles
 	 */
-	public function testQueryLogUserRoleSanitizationValidatesRole() {
+	public function testQueryLogUserRoleSanitizationValidatesRole(): void {
 		// Initialize settings
 		$this->settings->register_settings();
 		$this->settings->settings_api->admin_init();
@@ -279,7 +279,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that query_depth_max sanitization converts to positive integer
 	 */
-	public function testQueryDepthMaxSanitizationConvertsToPositiveInteger() {
+	public function testQueryDepthMaxSanitizationConvertsToPositiveInteger(): void {
 		$this->settings->register_settings();
 		$this->settings->settings_api->admin_init();
 
@@ -303,7 +303,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that field dependencies only name checkbox fields in the same section
 	 */
-	public function testFieldDependenciesOnlyNameCheckboxesInTheSameSection() {
+	public function testFieldDependenciesOnlyNameCheckboxesInTheSameSection(): void {
 		$this->settings->register_settings();
 
 		$registry = $this->settings->settings_api;
@@ -370,7 +370,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that a setting's tradeoffs render as an escaped, collapsible section
 	 */
-	public function testFieldTradeoffsRenderAsACollapsibleSection() {
+	public function testFieldTradeoffsRenderAsACollapsibleSection(): void {
 		ob_start();
 		$this->settings->settings_api->render_field_tradeoffs(
 			[
@@ -396,7 +396,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that init sets settings_api and wp_environment
 	 */
-	public function testInitSetsSettingsApiAndWpEnvironment() {
+	public function testInitSetsSettingsApiAndWpEnvironment(): void {
 		$settings = new \WPGraphQL\Admin\Settings\Settings();
 		$settings->init();
 		$this->assertInstanceOf( \WPGraphQL\Admin\Settings\SettingsRegistry::class, $settings->settings_api );
@@ -409,7 +409,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test get_wp_environment returns string (production or from wp_get_environment_type)
 	 */
-	public function testGetWpEnvironmentReturnsString() {
+	public function testGetWpEnvironmentReturnsString(): void {
 		$ref  = new \ReflectionClass( $this->settings );
 		$meth = $ref->getMethod( 'get_wp_environment' );
 		$meth->setAccessible( true );
@@ -423,7 +423,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * When GraphiQL is enabled, add_submenu_page is called. This exercises the else branch.
 	 */
-	public function testAddOptionsPageRunsWhenGraphiqlOn() {
+	public function testAddOptionsPageRunsWhenGraphiqlOn(): void {
 		$this->assertSame( 'on', get_graphql_setting( 'graphiql_enabled', 'on' ) );
 		$this->settings->add_options_page();
 		$this->assertTrue( true );
@@ -432,7 +432,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test add_options_page registers top-level menu when graphiql is off
 	 */
-	public function testAddOptionsPageRegistersMenuWhenGraphiqlOff() {
+	public function testAddOptionsPageRegistersMenuWhenGraphiqlOff(): void {
 		update_option( 'graphql_general_settings', array_merge( get_option( 'graphql_general_settings', [] ), [ 'graphiql_enabled' => 'off' ] ) );
 		global $menu;
 		$this->settings->add_options_page();
@@ -443,7 +443,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test register_settings registers section and fields and fires action
 	 */
-	public function testRegisterSettingsRegistersSectionAndFiresAction() {
+	public function testRegisterSettingsRegistersSectionAndFiresAction(): void {
 		$fired = false;
 		add_action( 'graphql_register_settings', function () use ( &$fired ): void {
 			$fired = true;
@@ -461,7 +461,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test initialize_settings_page runs without error
 	 */
-	public function testInitializeSettingsPageRunsWithoutError() {
+	public function testInitializeSettingsPageRunsWithoutError(): void {
 		$this->settings->register_settings();
 		$this->settings->initialize_settings_page();
 		$this->assertTrue( true );
@@ -470,7 +470,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test initialize_settings_page_scripts returns early when hook_suffix is null
 	 */
-	public function testInitializeSettingsPageScriptsReturnsEarlyWhenHookSuffixNull() {
+	public function testInitializeSettingsPageScriptsReturnsEarlyWhenHookSuffixNull(): void {
 		$this->settings->initialize_settings_page_scripts( null );
 		$this->assertTrue( true );
 	}
@@ -478,7 +478,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test initialize_settings_page_scripts enqueues on settings page hook
 	 */
-	public function testInitializeSettingsPageScriptsEnqueuesOnSettingsPage() {
+	public function testInitializeSettingsPageScriptsEnqueuesOnSettingsPage(): void {
 		$this->settings->initialize_settings_page_scripts( 'graphql_page_graphql-settings' );
 		$this->assertTrue( wp_style_is( 'wp-color-picker', 'enqueued' ) );
 	}
@@ -486,7 +486,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test render_settings_page outputs wrap and uses settings_api
 	 */
-	public function testRenderSettingsPageOutputsMarkup() {
+	public function testRenderSettingsPageOutputsMarkup(): void {
 		ob_start();
 		$this->settings->render_settings_page();
 		$output = ob_get_clean();
@@ -497,7 +497,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test register_settings with graphql_endpoint filter uses custom endpoint
 	 */
-	public function testRegisterSettingsRespectsGraphqlEndpointFilter() {
+	public function testRegisterSettingsRespectsGraphqlEndpointFilter(): void {
 		add_filter( 'graphql_endpoint', function () {
 			return 'custom-api';
 		}, 10, 0 );
@@ -522,7 +522,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test public_introspection_enabled field is registered with expected default for current environment
 	 */
-	public function testPublicIntrospectionEnabledFieldRegistered() {
+	public function testPublicIntrospectionEnabledFieldRegistered(): void {
 		$this->settings->register_settings();
 		$fields = $this->settings->settings_api->get_settings_fields();
 		$introspection_field = null;
@@ -540,7 +540,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test initialize_settings_page_scripts does not enqueue when hook_suffix is empty string
 	 */
-	public function testInitializeSettingsPageScriptsReturnsEarlyForEmptyHookSuffix() {
+	public function testInitializeSettingsPageScriptsReturnsEarlyForEmptyHookSuffix(): void {
 		wp_dequeue_style( 'wp-color-picker' );
 		$this->settings->initialize_settings_page_scripts( '' );
 		$this->assertFalse( wp_style_is( 'wp-color-picker', 'enqueued' ) );

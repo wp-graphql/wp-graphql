@@ -24,7 +24,7 @@ class WPGraphQLTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @covers WPGraphQL::instance()
 	 */
-	public function testInstance() {
+	public function testInstance(): void {
 		$this->assertTrue( $this->instance instanceof WPGraphQL );
 	}
 
@@ -32,7 +32,7 @@ class WPGraphQLTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @covers WPGraphQL::__wakeup()
 	 * @covers WPGraphQL::__clone()
 	 */
-	public function testCloneWPGraphQL() {
+	public function testCloneWPGraphQL(): void {
 		$rc = new ReflectionClass( $this->instance );
 		$this->assertTrue( $rc->hasMethod( '__clone' ) );
 		$this->assertTrue( $rc->hasMethod( '__wakeup' ) );
@@ -41,7 +41,7 @@ class WPGraphQLTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @covers WPGraphQL::setup_constants()
 	 */
-	public function testSetupConstants() {
+	public function testSetupConstants(): void {
 		$this->assertTrue( defined( 'WPGRAPHQL_VERSION' ) );
 		$this->assertTrue( defined( 'WPGRAPHQL_PLUGIN_DIR' ) );
 		$this->assertTrue( defined( 'WPGRAPHQL_PLUGIN_URL' ) );
@@ -51,7 +51,7 @@ class WPGraphQLTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @covers WPGraphQL::filters()
 	 */
-	public function testFilters() {
+	public function testFilters(): void {
 
 		global $wp_filter;
 		$instance = graphql_init();
@@ -70,7 +70,7 @@ class WPGraphQLTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @covers WPGraphQL::get_static_schema()
 	 */
-	public function testGetStaticSchema() {
+	public function testGetStaticSchema(): void {
 
 		/**
 		 * Set the file path for where to save the static schema
@@ -86,7 +86,7 @@ class WPGraphQLTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests WPGraphQL::get_allowed_post_types()
 	 */
-	public function testGetAllowedPostTypes() {
+	public function testGetAllowedPostTypes(): void {
 		// Test names.
 		$expected = get_post_types( [ 'show_in_graphql' => true ] );
 
@@ -161,7 +161,7 @@ class WPGraphQLTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests WPGraphQL::get_allowed_taxonomies()
 	 */
-	public function testGetAllowedTaxonomies() {
+	public function testGetAllowedTaxonomies(): void {
 		// Test names.
 		$expected = get_taxonomies( [ 'show_in_graphql' => true ] );
 

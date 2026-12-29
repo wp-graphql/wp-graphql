@@ -23,7 +23,7 @@ class MutationCreateDocumentTest extends \Codeception\TestCase\WPTestCase {
         parent::tearDown();
     }
 
-    public function testCreateDocumentMutationWithBadQueryStringFails() {
+    public function testCreateDocumentMutationWithBadQueryStringFails(): void {
 
         wp_set_current_user( $this->admin );
 
@@ -55,7 +55,7 @@ class MutationCreateDocumentTest extends \Codeception\TestCase\WPTestCase {
         $this->assertEquals( $actual['errors'][0]['message'], "Invalid graphql query string “{$query_string}”" );
     }
 
-    public function testCreateDocumentMutationWorks() {
+    public function testCreateDocumentMutationWorks(): void {
 
         wp_set_current_user( $this->admin );
 
@@ -129,7 +129,7 @@ class MutationCreateDocumentTest extends \Codeception\TestCase\WPTestCase {
 
     }
 
-    public function testCreateDocumentMutationGrantAllowWorks() {
+    public function testCreateDocumentMutationGrantAllowWorks(): void {
 
         wp_set_current_user( $this->admin );
 
@@ -206,7 +206,7 @@ class MutationCreateDocumentTest extends \Codeception\TestCase\WPTestCase {
         $this->assertEquals( $actual['errors'][0]['message'], "Invalid value for allow/deny grant: “{$query_grant}”" );
     }
 
-    public function testCreateDocumentMutationMaxAgeHeaderWorks() {
+    public function testCreateDocumentMutationMaxAgeHeaderWorks(): void {
 
         wp_set_current_user( $this->admin );
 
@@ -283,7 +283,7 @@ class MutationCreateDocumentTest extends \Codeception\TestCase\WPTestCase {
         $this->assertEquals( $actual['errors'][0]['message'], "Invalid max age header value “{$query_age}”. Must be greater than or equal to zero" );
     }
 
-    public function testCreateDocumentMutationDescriptionWorks() {
+    public function testCreateDocumentMutationDescriptionWorks(): void {
 
         wp_set_current_user( $this->admin );
 

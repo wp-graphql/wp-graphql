@@ -126,7 +126,7 @@ class AuthenticatedRequestCacheTest extends \Codeception\TestCase\WPTestCase {
 	 * This is the core of the fix - using AppContext->viewer instead of
 	 * is_user_logged_in() which can change mid-request.
 	 */
-	public function testCacheIsDisabledWhenAppContextViewerExists() {
+	public function testCacheIsDisabledWhenAppContextViewerExists(): void {
 		// Log in as admin before creating the GraphQL request
 		wp_set_current_user( $this->admin_user->ID );
 
@@ -144,7 +144,7 @@ class AuthenticatedRequestCacheTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * Test that cache IS enabled for truly unauthenticated requests.
 	 */
-	public function testCacheIsEnabledForUnauthenticatedRequests() {
+	public function testCacheIsEnabledForUnauthenticatedRequests(): void {
 		// Ensure no user is logged in
 		wp_set_current_user( 0 );
 
@@ -184,7 +184,7 @@ class AuthenticatedRequestCacheTest extends \Codeception\TestCase\WPTestCase {
 	 * WITH THE FIX: At step 5, we check AppContext->viewer which still reflects the admin
 	 * user from step 1, so we correctly block caching.
 	 */
-	public function testDraftPostsDoNotLeakFromAuthenticatedToPublicUsers() {
+	public function testDraftPostsDoNotLeakFromAuthenticatedToPublicUsers(): void {
 		// =====================================================================
 		// STEP 1: Admin user is logged in
 		// =====================================================================
@@ -275,7 +275,7 @@ class AuthenticatedRequestCacheTest extends \Codeception\TestCase\WPTestCase {
 	 * 5. Public user makes same query
 	 * 6. Verify: Public user should NOT see cached authenticated data
 	 */
-	public function testAuthenticatedQueryResultsAreNotCached() {
+	public function testAuthenticatedQueryResultsAreNotCached(): void {
 		// Log in as admin
 		wp_set_current_user( $this->admin_user->ID );
 
@@ -336,7 +336,7 @@ class AuthenticatedRequestCacheTest extends \Codeception\TestCase\WPTestCase {
 	 * Note: The graphql_response_headers_to_send filter only fires for HTTP requests,
 	 * not internal graphql() calls. So we test the method directly.
 	 */
-	public function testCacheControlHeaderSetForAuthenticatedRequests() {
+	public function testCacheControlHeaderSetForAuthenticatedRequests(): void {
 		// Log in as admin
 		wp_set_current_user( $this->admin_user->ID );
 
@@ -375,7 +375,7 @@ class AuthenticatedRequestCacheTest extends \Codeception\TestCase\WPTestCase {
 	 * Unauthenticated requests CAN be cached by network caches, so we should not set
 	 * Cache-Control: no-store for them.
 	 */
-	public function testCacheControlHeaderNotSetForUnauthenticatedRequests() {
+	public function testCacheControlHeaderNotSetForUnauthenticatedRequests(): void {
 		// Ensure no user is logged in
 		wp_set_current_user( 0 );
 
@@ -416,7 +416,7 @@ class AuthenticatedRequestCacheTest extends \Codeception\TestCase\WPTestCase {
 	 * The property is reset at the start of each new request (in get_query_results_from_cache_cb)
 	 * to ensure each request gets a fresh evaluation based on its own auth state.
 	 */
-	public function testIsObjectCacheEnabledResultIsCached() {
+	public function testIsObjectCacheEnabledResultIsCached(): void {
 		$results = new Results();
 		$results->init();
 
@@ -444,7 +444,7 @@ class AuthenticatedRequestCacheTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * This ensures the per-request reset of is_object_cache_enabled works correctly.
 	 */
-	public function testSequentialRequestsWithDifferentAuthStates() {
+	public function testSequentialRequestsWithDifferentAuthStates(): void {
 		$query = '{ __typename }';
 
 		// Request 1: Unauthenticated - should cache

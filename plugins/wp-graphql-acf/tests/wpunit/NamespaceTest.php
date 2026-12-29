@@ -6,7 +6,7 @@
 class NamespaceTest extends \Codeception\TestCase\WPTestCase {
 
 
-	public function testPublicMethodsDoNotExist() {
+	public function testPublicMethodsDoNotExist(): void {
 
 		// here we are going to assert that a method we know exists, exists (sanity check)
 		$this->assertTrue( method_exists( '\WPGraphQL\Acf\Registry', 'get_type_registry' ) );

@@ -23,7 +23,7 @@ class WPEnumTypeTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnumValuesFilterRuns() {
+	public function testEnumValuesFilterRuns(): void {
 
 		/**
 		 * Filter fields onto the Enum

@@ -60,7 +60,7 @@ class MaxAgeZeroTest extends \Codeception\TestCase\WPTestCase {
 		return $post_id;
 	}
 
-	public function testZeroMaxAgeIsPersisted() {
+	public function testZeroMaxAgeIsPersisted(): void {
 		$post_id = $this->save_document( uniqid( 'query_posts_', false ) );
 
 		$max_age = new MaxAge();
@@ -70,7 +70,7 @@ class MaxAgeZeroTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( [ '0' ], wp_list_pluck( get_the_terms( $post_id, MaxAge::TAXONOMY_NAME ), 'name' ) );
 	}
 
-	public function testZeroMaxAgeSendsNoStoreHeader() {
+	public function testZeroMaxAgeSendsNoStoreHeader(): void {
 		$alias   = uniqid( 'query_posts_', false );
 		$post_id = $this->save_document( $alias );
 
@@ -85,7 +85,7 @@ class MaxAgeZeroTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'no-store', $headers['Cache-Control'] );
 	}
 
-	public function testZeroWinsAsTheMinimumInABatch() {
+	public function testZeroWinsAsTheMinimumInABatch(): void {
 		$alias_zero = uniqid( 'query_posts_', false );
 		$alias_ten  = uniqid( 'query_posts_', false );
 
@@ -106,7 +106,7 @@ class MaxAgeZeroTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'no-store', $headers['Cache-Control'] );
 	}
 
-	public function testZeroGlobalMaxAgeSettingSendsNoStoreHeader() {
+	public function testZeroGlobalMaxAgeSettingSendsNoStoreHeader(): void {
 		// Settings are stored as strings; a global max-age of "0" must also mean no-store.
 		update_option( 'graphql_cache_section', [ 'global_max_age' => '0' ] );
 
@@ -116,7 +116,7 @@ class MaxAgeZeroTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'no-store', $headers['Cache-Control'] );
 	}
 
-	public function testNonZeroMaxAgeStillSendsMaxAgeHeader() {
+	public function testNonZeroMaxAgeStillSendsMaxAgeHeader(): void {
 		$alias   = uniqid( 'query_posts_', false );
 		$post_id = $this->save_document( $alias );
 
@@ -131,7 +131,7 @@ class MaxAgeZeroTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'max-age=600, s-maxage=600, must-revalidate', $headers['Cache-Control'] );
 	}
 
-	public function testCreateDocumentMutationWithZeroMaxAgeHeader() {
+	public function testCreateDocumentMutationWithZeroMaxAgeHeader(): void {
 		wp_set_current_user( $this->admin );
 
 		$mutation = 'mutation CreateDocument($input: CreateGraphqlDocumentInput!) {

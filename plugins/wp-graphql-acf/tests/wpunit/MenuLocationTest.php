@@ -129,13 +129,13 @@ class MenuLocationTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @throws Exception
 	 */
-	public function testBasicQuery() {
+	public function testBasicQuery(): void {
 		$query  = '{ menuItems { nodes { id } } }';
 		$actual = graphql( [ 'query' => $query ] );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 	}
 
-	public function testAcfTextField() {
+	public function testAcfTextField(): void {
 
 		$this->register_acf_field([
 			'name' => 'menu_text_test',
