@@ -710,8 +710,8 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->assertEquals( 26, count( $ids ) );
 
 		foreach ( $ids as $id ) {
-			$this->assertTrue( in_array( $id, $published_users, true ) );
-			$this->assertTrue( ! in_array( $id, $unpublished_users, true ) );
+			$this->assertContains( $id, $published_users );
+			$this->assertNotContains( $id, $unpublished_users );
 		}
 
 		$query = '
@@ -735,8 +735,8 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		// There should be 26 users. One published user for each letter of the alphabet.
 		$this->assertEquals( 26, count( $ids ) );
 		foreach ( $ids as $id ) {
-			$this->assertTrue( in_array( $id, $published_users, true ) );
-			$this->assertTrue( ! in_array( $id, $unpublished_users, true ) );
+			$this->assertContains( $id, $published_users );
+			$this->assertNotContains( $id, $unpublished_users );
 		}
 
 		$query = '
@@ -760,8 +760,8 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		// There should be 10 users.
 		$this->assertEquals( 10, count( $ids ) );
 		foreach ( $ids as $id ) {
-			$this->assertTrue( in_array( $id, $published_users, true ) );
-			$this->assertTrue( ! in_array( $id, $unpublished_users, true ) );
+			$this->assertContains( $id, $published_users );
+			$this->assertNotContains( $id, $unpublished_users );
 		}
 
 		codecept_debug( $published_users );

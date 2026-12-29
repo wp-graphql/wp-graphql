@@ -31,7 +31,7 @@ abstract class AcfeFieldTestCase extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTes
 
 	public function testFieldExists(): void {
 		$field_types = acf_get_field_types();
-		$this->assertTrue( array_key_exists( $this->get_field_type(), $field_types ) );
+		$this->assertArrayHasKey( $this->get_field_type(), $field_types );
 	}
 
 }

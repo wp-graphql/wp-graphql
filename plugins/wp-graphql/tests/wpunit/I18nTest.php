@@ -237,10 +237,7 @@ class I18nTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			method_exists( \WPGraphQL::class, 'load_textdomain' ),
 			'load_textdomain method should exist'
 		);
-		$this->assertTrue( 
-			is_callable( [ \WPGraphQL::class, 'load_textdomain' ] ),
-			'load_textdomain method should be callable'
-		);
+		$this->assertIsCallable( [ \WPGraphQL::class, 'load_textdomain' ], 'load_textdomain method should be callable' );
 
 		// If the action fired (which happens when load_plugin_textdomain is called),
 		// verify the parameters were correct

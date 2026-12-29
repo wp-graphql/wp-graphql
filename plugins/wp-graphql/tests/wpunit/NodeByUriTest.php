@@ -1091,8 +1091,8 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertArrayNotHasKey( 'errors', $actual );
 		$database_ids = wp_list_pluck( $actual['data']['testHierarchicals']['nodes'], 'databaseId' );
 
-		$this->assertTrue( in_array( $child, $database_ids, true ) );
-		$this->assertTrue( in_array( $parent, $database_ids, true ) );
+		$this->assertContains( $child, $database_ids );
+		$this->assertContains( $parent, $database_ids );
 
 		$query = $this->getQuery();
 

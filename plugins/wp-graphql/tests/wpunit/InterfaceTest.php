@@ -358,16 +358,16 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		codecept_debug( $interfaces );
 
-		$this->assertTrue( in_array( 'TestInterfaceOne', $interfaces ) );
-		$this->assertTrue( in_array( 'TestInterfaceTwo', $interfaces ) );
+		$this->assertContainsEquals( 'TestInterfaceOne', $interfaces );
+		$this->assertContainsEquals( 'TestInterfaceTwo', $interfaces );
 
 		$fields = wp_list_pluck( $actual['data']['__type']['fields'], 'name' );
 
 		codecept_debug( $fields );
 
-		$this->assertTrue( in_array( 'one', $fields ) );
-		$this->assertTrue( in_array( 'two', $fields ) );
-		$this->assertTrue( in_array( 'three', $fields ) );
+		$this->assertContainsEquals( 'one', $fields );
+		$this->assertContainsEquals( 'two', $fields );
+		$this->assertContainsEquals( 'three', $fields );
 	}
 
 	public function testObjectTypeThatImplementsNodeInterfaceHasIdField() {
@@ -416,14 +416,14 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		codecept_debug( $interfaces );
 
-		$this->assertTrue( in_array( 'Node', $interfaces ) );
+		$this->assertContainsEquals( 'Node', $interfaces );
 
 		$fields = wp_list_pluck( $actual['data']['__type']['fields'], 'name' );
 
 		codecept_debug( $fields );
 
-		$this->assertTrue( in_array( 'id', $fields ) );
-		$this->assertTrue( in_array( 'test', $fields ) );
+		$this->assertContainsEquals( 'id', $fields );
+		$this->assertContainsEquals( 'test', $fields );
 	}
 
 	public function testInterfaceImplementingItselfDoesNotCauseInfiniteRecursion() {

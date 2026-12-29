@@ -178,7 +178,7 @@ class ModelUserTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 
 		$this->assertNotEmpty( $actual['data']['users']['nodes'] );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['id'] );
-		$this->assertTrue( in_array( $actual['data']['users']['nodes'][0]['userId'], $this->userIds, true ) );
+		$this->assertContains( $actual['data']['users']['nodes'][0]['userId'], $this->userIds );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['username'] );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['firstName'] );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['lastName'] );
@@ -200,7 +200,7 @@ class ModelUserTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 		$this->assertNotEmpty( $actual['data']['users']['nodes'] );
 
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['id'] );
-		$this->assertTrue( in_array( $actual['data']['users']['nodes'][0]['userId'], $this->userIds, true ) );
+		$this->assertContains( $actual['data']['users']['nodes'][0]['userId'], $this->userIds );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['firstName'] );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['lastName'] );
 		$this->assertNull( $actual['data']['users']['nodes'][0]['email'] );
@@ -224,7 +224,7 @@ class ModelUserTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 
 		$this->assertNotEmpty( $actual['data']['users']['nodes'] );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['id'] );
-		$this->assertTrue( in_array( $actual['data']['users']['nodes'][0]['userId'], $this->userIds, true ) );
+		$this->assertContains( $actual['data']['users']['nodes'][0]['userId'], $this->userIds );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['firstName'] );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['lastName'] );
 		$this->assertNull( $actual['data']['users']['nodes'][0]['email'] );
@@ -247,7 +247,7 @@ class ModelUserTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 
 		$this->assertNotEmpty( $actual['data']['users']['nodes'] );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['id'] );
-		$this->assertTrue( in_array( $actual['data']['users']['nodes'][0]['userId'], $this->userIds, true ) );
+		$this->assertContains( $actual['data']['users']['nodes'][0]['userId'], $this->userIds );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['firstName'] );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['lastName'] );
 		$this->assertNull( $actual['data']['users']['nodes'][0]['email'] );
@@ -270,7 +270,7 @@ class ModelUserTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 
 		$this->assertNotEmpty( $actual['data']['users']['nodes'] );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['id'] );
-		$this->assertTrue( in_array( $actual['data']['users']['nodes'][0]['userId'], $this->userIds, true ) );
+		$this->assertContains( $actual['data']['users']['nodes'][0]['userId'], $this->userIds );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['firstName'] );
 		$this->assertNotEmpty( $actual['data']['users']['nodes'][0]['lastName'] );
 		$this->assertNull( $actual['data']['users']['nodes'][1]['email'] );

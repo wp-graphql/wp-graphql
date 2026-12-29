@@ -337,9 +337,9 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$writingSettings = $actual['data']['writingSettings'];
 
 		$this->assertNotEmpty( $writingSettings );
-		$this->assertTrue( is_int( $writingSettings['defaultCategory'] ) );
-		$this->assertTrue( is_string( $writingSettings['defaultPostFormat'] ) );
-		$this->assertTrue( is_bool( $writingSettings['useSmilies'] ) );
+		$this->assertIsInt( $writingSettings['defaultCategory'] );
+		$this->assertIsString( $writingSettings['defaultPostFormat'] );
+		$this->assertIsBool( $writingSettings['useSmilies'] );
 	}
 
 	/**

@@ -141,7 +141,7 @@ class ExperimentalExtensionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 
 		// Assert experiments are in extensions (debug is enabled by default in tests)
 		$this->assertTrue( property_exists( $result, 'extensions' ) );
-		$this->assertTrue( is_array( $result->extensions ) );
+		$this->assertIsArray( $result->extensions );
 		$this->assertArrayHasKey( 'experiments', $result->extensions );
 		$this->assertContains( 'test_experiment', $result->extensions['experiments'] );
 	}

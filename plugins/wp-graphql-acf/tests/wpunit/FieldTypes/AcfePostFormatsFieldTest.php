@@ -38,9 +38,9 @@ class AcfePostFormatsFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTest
 	public function testFieldExists(): void {
 		$field_types = acf_get_field_types();
 		if ( class_exists('ACFE_Pro') ) {
-			$this->assertTrue( array_key_exists( $this->get_field_type(), $field_types ) );
+			$this->assertArrayHasKey( $this->get_field_type(), $field_types );
 		} else {
-			$this->assertFalse( array_key_exists( $this->get_field_type(), $field_types ) );
+			$this->assertArrayNotHasKey( $this->get_field_type(), $field_types );
 		}
 	}
 
