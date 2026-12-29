@@ -259,6 +259,7 @@ class ImportExport {
 						],
 					],
 					'fields'         => 'ids',
+					// phpcs:ignore WordPressVIPMinimum.Performance.NoPaging.posts_per_page_posts_per_page -- An export has to include every document in the collection; a cap would silently truncate it.
 					'posts_per_page' => -1,
 					'orderby'        => 'date',
 					'order'          => 'ASC',
@@ -310,5 +311,4 @@ class ImportExport {
 			'collections' => $collections,
 		];
 	}
-
 }

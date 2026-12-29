@@ -161,5 +161,4 @@ class Rest {
 		update_user_meta( get_current_user_id(), 'wpgraphql_ide_collection_order', $ids );
 		return rest_ensure_response( [ 'ok' => true ] );
 	}
-
 }

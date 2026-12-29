@@ -24,7 +24,7 @@
 		"wp-graphql/wp-graphql-testcase": "*",
 		"squizlabs/php_codesniffer": "^3.6",
 		"phpcompatibility/phpcompatibility-wp": "*",
-		"wp-coding-standards/wpcs": "^2.3",
+		"wp-coding-standards/wpcs": "^3.0",
 		"lucatume/wp-browser": "^3.7.0",
 		"codeception/module-rest": "^2.0",
 		"phpunit/php-timer": "^5.0",
@@ -33,7 +33,8 @@
 		"phpstan/extension-installer": "^1.1",
 		"szepeviktor/phpstan-wordpress": "^2.0.1",
 		"axepress/wp-graphql-stubs": "^2.3",
-		"automattic/vipwpcs": "^2.3",
+		"automattic/vipwpcs": "^3.0",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
 		"slevomat/coding-standard": "^8.9"
 	},
 	"scripts": {
