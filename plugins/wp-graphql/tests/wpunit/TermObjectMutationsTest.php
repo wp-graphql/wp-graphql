@@ -395,7 +395,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		 */
 		add_filter(
 			'get_post_tag',
-			static function () {
+			static function (): \WP_Error {
 				return new \WP_Error( 'this is a test error' );
 			}
 		);

@@ -25,7 +25,7 @@ class Plugin {
 				'description' => static function () {
 					return __( 'An plugin object', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'id'           => [
 							'description' => static function () {

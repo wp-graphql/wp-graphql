@@ -22,7 +22,7 @@ class Previewable {
 				'description' => static function () {
 					return __( 'Content that supports a draft preview mode. Allows viewing unpublished changes before they are made publicly available. Previewing unpublished changes requires appropriate permissions.', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'isPreview'                 => [
 							'type'        => 'Boolean',

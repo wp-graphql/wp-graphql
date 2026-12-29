@@ -120,7 +120,7 @@ class AcfExtended {
 					'languages'  => [
 						'type'        => [ 'list_of' => 'ACFE_Language' ],
 						'description' => __( 'A list of languages spoken in the country', 'wpgraphql-acf' ),
-						'resolve'     => static function ( $root ) {
+						'resolve'     => static function ( $root ): ?array {
 							$value = $root['languages'] ?? null;
 							return AcfeLanguages::resolve_languages( $value );
 						},
@@ -128,7 +128,7 @@ class AcfExtended {
 					'currencies' => [
 						'type'        => [ 'list_of' => 'ACFE_Currency' ],
 						'description' => __( 'A list of currencies used in the country', 'wpgraphql-acf' ),
-						'resolve'     => static function ( $root ) {
+						'resolve'     => static function ( $root ): ?array {
 							$value = $root['currencies'] ?? null;
 							return AcfeCurrencies::resolve_currencies( $value );
 						},
@@ -164,7 +164,7 @@ class AcfExtended {
 					'countries' => [
 						'type'        => [ 'list_of' => 'ACFE_Country' ],
 						'description' => __( 'A list of countries the currency is used in', 'wpgraphql-acf' ),
-						'resolve'     => static function ( $root ) {
+						'resolve'     => static function ( $root ): ?array {
 							$value = $root['countries'] ?? null;
 							return AcfeCountries::resolve_countries( $value );
 						},
@@ -172,7 +172,7 @@ class AcfExtended {
 					'languages' => [
 						'type'        => [ 'list_of' => 'ACFE_Language' ],
 						'description' => __( 'A list of languages spoken in the country', 'wpgraphql-acf' ),
-						'resolve'     => static function ( $root ) {
+						'resolve'     => static function ( $root ): ?array {
 							$value = $root['languages'] ?? null;
 							return AcfeLanguages::resolve_languages( $value );
 						},
@@ -216,14 +216,14 @@ class AcfExtended {
 					],
 					'countries'  => [
 						'type'    => [ 'list_of' => 'ACFE_Country' ],
-						'resolve' => static function ( $root ) {
+						'resolve' => static function ( $root ): ?array {
 							$value = $root['countries'] ?? null;
 							return AcfeCountries::resolve_countries( $value );
 						},
 					],
 					'currencies' => [
 						'type'    => [ 'list_of' => 'ACFE_Currency' ],
-						'resolve' => static function ( $root ) {
+						'resolve' => static function ( $root ): ?array {
 							$value = $root['currencies'] ?? null;
 							return AcfeCurrencies::resolve_currencies( $value );
 						},
@@ -244,12 +244,12 @@ class AcfExtended {
 					],
 					'shouldOpenInNewWindow' => [
 						'type'    => 'Boolean',
-						'resolve' => static function ( $link ) {
+						'resolve' => static function ( $link ): bool {
 							return (bool) $link['target'];
 						},
 					],
 				],
-				'resolveType' => static function ( $node ) {
+				'resolveType' => static function ( $node ): string {
 					$type = 'ACFE_AdvancedLink_Url';
 
 					if ( ! isset( $node['type'] ) ) {

@@ -288,7 +288,7 @@ class FieldConfig {
 					break;
 				case 'true_false':
 					$field_config['type']    = $field_type;
-					$field_config['resolve'] = function ( $node, array $args, AppContext $context, ResolveInfo $info ) {
+					$field_config['resolve'] = function ( $node, array $args, AppContext $context, ResolveInfo $info ): bool {
 						$value = $this->resolve_field( $node, $args, $context, $info );
 						return (bool) $value;
 					};
@@ -296,7 +296,7 @@ class FieldConfig {
 				case 'checkbox':
 				case 'select':
 					$field_config['type']    = $field_type;
-					$field_config['resolve'] = function ( $node, array $args, AppContext $context, ResolveInfo $info ) {
+					$field_config['resolve'] = function ( $node, array $args, AppContext $context, ResolveInfo $info ): ?array {
 						$value = $this->resolve_field( $node, $args, $context, $info );
 
 						if ( ! is_array( $value ) && self::is_empty_value( $value ) ) {

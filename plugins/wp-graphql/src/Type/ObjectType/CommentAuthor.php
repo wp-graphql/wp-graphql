@@ -2,6 +2,7 @@
 
 namespace WPGraphQL\Type\ObjectType;
 
+use WPGraphQL\Model\Avatar;
 use WPGraphQL\Model\CommentAuthor as CommentAuthorModel;
 
 class CommentAuthor {
@@ -21,7 +22,7 @@ class CommentAuthor {
 				'interfaces'      => [ 'Node', 'Commenter' ],
 				'model'           => CommentAuthorModel::class,
 				'eagerlyLoadType' => true,
-				'fields'          => static function () {
+				'fields'          => static function (): array {
 					return [
 						'id'           => [
 							'description' => static function () {
@@ -75,7 +76,7 @@ class CommentAuthor {
 								],
 
 							],
-							'resolve' => static function ( $comment_author, $args ) {
+							'resolve' => static function ( $comment_author, $args ): ?Avatar {
 								/**
 								 * If the $comment_author is a user, the User model only returns the email address if the requesting user is authenticated.
 								 * But, to resolve the Avatar we need a valid email, even for unauthenticated requests.

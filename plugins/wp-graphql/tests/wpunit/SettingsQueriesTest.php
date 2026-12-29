@@ -280,7 +280,7 @@ class WP_GraphQL_Test_Settings_Queries extends \Tests\WPGraphQL\TestCase\WPGraph
 	}
 
 	public function testAllSettingsFieldIsHiddenWhenNoSettingsAreExposed(): void {
-		$filter = static function () {
+		$filter = static function (): array {
 			return [];
 		};
 

@@ -82,7 +82,7 @@ class User {
 						},
 					],
 				],
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'id'                           => [
 							'description' => static function () {
@@ -108,7 +108,7 @@ class User {
 							'description' => static function () {
 								return __( 'Identifies the primary key from the database.', 'wp-graphql' );
 							},
-							'resolve'     => static function ( \WPGraphQL\Model\User $user ) {
+							'resolve'     => static function ( \WPGraphQL\Model\User $user ): int {
 								return (int) $user->databaseId;
 							},
 						],

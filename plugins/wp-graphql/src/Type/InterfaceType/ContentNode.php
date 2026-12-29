@@ -101,7 +101,7 @@ class ContentNode {
 
 					return ! empty( $type ) ? $type : null;
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'contentTypeName'           => [
 							'type'        => [ 'non_null' => 'String' ],
@@ -202,7 +202,7 @@ class ContentNode {
 							// previewed featured image or post format), so a client can render a truthful preview
 							// state: "authorized but nothing to preview" resolves false, exactly
 							// like a request without preview context.
-							'previewResolve' => static function ( $source, $args, $context, $info, array $preview ) {
+							'previewResolve' => static function ( $source, $args, $context, $info, array $preview ): bool {
 								return ! empty( $preview['revisionDatabaseId'] ) || isset( $preview['featuredImageDatabaseId'] ) || isset( $preview['postFormat'] );
 							},
 						],
@@ -213,7 +213,7 @@ class ContentNode {
 							},
 							// Under preview context, expose the actual overlay source (the autosave
 							// resolved for this request) rather than the latest revision.
-							'previewResolve' => static function ( $source, $args, $context, $info, array $preview ) {
+							'previewResolve' => static function ( $source, $args, $context, $info, array $preview ): ?int {
 								return ! empty( $preview['revisionDatabaseId'] ) ? (int) $preview['revisionDatabaseId'] : null;
 							},
 						],

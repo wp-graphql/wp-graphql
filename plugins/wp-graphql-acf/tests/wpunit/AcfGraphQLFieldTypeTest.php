@@ -25,7 +25,7 @@ class AcfGraphQLFieldTypeTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTe
 	}
 
 	public function testSetConfigWithCallableInvokesAndStoresResult(): void {
-		$callable = function ( $type, $instance ) {
+		$callable = function ( $type, $instance ): array {
 			$this->assertSame( 'text', $type );
 			return [ 'graphql_type' => 'Int' ];
 		};
@@ -103,7 +103,7 @@ class AcfGraphQLFieldTypeTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTe
 
 	public function testGetAdminFieldsWithCallableInvokesAndReturns(): void {
 		$instance = new AcfGraphQLFieldType( 'text', [
-			'admin_fields' => function ( $defaults, $acf_field, $config, $settings ) {
+			'admin_fields' => function ( $defaults, $acf_field, $config, $settings ): array {
 				return array_merge( $defaults, [ 'extra' => [ 'name' => 'extra' ] ] );
 			},
 		] );
@@ -132,7 +132,7 @@ class AcfGraphQLFieldTypeTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTe
 			$registry
 		);
 		$field_type = Utils::get_graphql_field_type( 'text' );
-		add_filter( 'wpgraphql/acf/field_type_resolve_type', function () {
+		add_filter( 'wpgraphql/acf/field_type_resolve_type', function (): string {
 			return 'FilteredType';
 		}, 10, 0 );
 		$result = $field_type->get_resolve_type( $field_config );
@@ -189,7 +189,7 @@ class AcfGraphQLFieldTypeTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTe
 		$field_type = Utils::get_graphql_field_type( 'text' );
 		$context = new \WPGraphQL\AppContext( (object) [ 'viewer' => null ] );
 		$info = $this->createMock( \GraphQL\Type\Definition\ResolveInfo::class );
-		add_filter( 'wpgraphql/acf/field_type_resolver', function () {
+		add_filter( 'wpgraphql/acf/field_type_resolver', function (): string {
 			return 'filtered_resolver';
 		}, 10, 0 );
 		$result = $field_type->get_resolver( null, [], $context, $info, $field_type, $field_config );

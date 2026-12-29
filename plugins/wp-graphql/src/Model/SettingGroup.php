@@ -88,7 +88,7 @@ class SettingGroup extends Model {
 	protected function init() {
 		if ( empty( $this->fields ) ) {
 			$this->fields = [
-				'id' => function () {
+				'id' => function (): string {
 					return self::to_global_id( $this->group_key );
 				},
 			];

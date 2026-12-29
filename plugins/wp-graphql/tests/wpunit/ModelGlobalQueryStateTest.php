@@ -72,7 +72,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->register_fields = static function (): void {
 			$current_state = [
 				'type'    => 'String',
-				'resolve' => static function () {
+				'resolve' => static function (): string {
 					return self::current_state();
 				},
 			];
@@ -85,7 +85,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 			// Reports a global a plugin sets, like WooCommerce's $product.
 			$current_item = [
 				'type'    => 'String',
-				'resolve' => static function () {
+				'resolve' => static function (): string {
 					return isset( $GLOBALS[ self::ITEM_GLOBAL ] ) ? (string) $GLOBALS[ self::ITEM_GLOBAL ] : 'none';
 				},
 			];
@@ -107,7 +107,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 				'parts',
 				[
 					'type'    => [ 'list_of' => 'ModelGlobalQueryStateTestPart' ],
-					'resolve' => static function () {
+					'resolve' => static function (): array {
 						return [ [ 'part' => 1 ], [ 'part' => 2 ] ];
 					},
 				]
@@ -120,9 +120,9 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 				'deferredState',
 				[
 					'type'    => 'String',
-					'resolve' => static function () {
+					'resolve' => static function (): \GraphQL\Deferred {
 						return new \GraphQL\Deferred(
-							static function () {
+							static function (): string {
 								return self::current_state();
 							}
 						);
@@ -134,10 +134,10 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 				'boundDeferredState',
 				[
 					'type'    => 'String',
-					'resolve' => static function () {
+					'resolve' => static function (): \GraphQL\Deferred {
 						return new \GraphQL\Deferred(
 							graphql_bind_node_context(
-								static function () {
+								static function (): string {
 									return self::current_state();
 								}
 							)
@@ -167,7 +167,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 				[
 					'type'    => 'Post',
 					'args'    => [ 'id' => [ 'type' => [ 'non_null' => 'Int' ] ] ],
-					'resolve' => static function ( $root, $args ) {
+					'resolve' => static function ( $root, $args ): \WPGraphQL\Model\Post {
 						return new \WPGraphQL\Model\Post( get_post( $args['id'] ) );
 					},
 				]
@@ -232,10 +232,10 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 							 */
 							protected function init() {
 								$this->fields = [
-									'first'  => static function () {
+									'first'  => static function (): string {
 										return ModelGlobalQueryStateTest::current_state();
 									},
-									'second' => static function () {
+									'second' => static function (): string {
 										return ModelGlobalQueryStateTest::current_state();
 									},
 								];
@@ -255,7 +255,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 						'second' => [ 'type' => 'String' ],
 						'parts'  => [
 							'type'    => [ 'list_of' => 'ModelGlobalQueryStateTestPart' ],
-							'resolve' => static function () {
+							'resolve' => static function (): array {
 								return [ [ 'part' => 1 ] ];
 							},
 						],
@@ -320,7 +320,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 				[
 					'type'    => 'Post',
 					'args'    => [ 'id' => [ 'type' => [ 'non_null' => 'Int' ] ] ],
-					'resolve' => static function ( $root, $args ) {
+					'resolve' => static function ( $root, $args ): \WPGraphQL\Model\Post {
 						return new \WPGraphQL\Model\Post( get_post( $args['id'] ) );
 					},
 				]
@@ -333,7 +333,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 				'partsRoot',
 				[
 					'type'    => 'ModelGlobalQueryStateTestPart',
-					'resolve' => static function () {
+					'resolve' => static function (): array {
 						return [ 'part' => 1 ];
 					},
 				]
@@ -353,7 +353,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 				'throwingNode',
 				[
 					'type'    => 'ModelGlobalQueryStateTestThrowing',
-					'resolve' => static function () {
+					'resolve' => static function (): \WPGraphQL\Model\Model {
 						return self::throwing_model();
 					},
 				]
@@ -366,7 +366,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 				[
 					'type'    => 'String',
 					'args'    => [ 'otherId' => [ 'type' => [ 'non_null' => 'Int' ] ] ],
-					'resolve' => static function ( $post, $args ) {
+					'resolve' => static function ( $post, $args ): string {
 						graphql(
 							[
 								'query'     => 'query ( $id: ID! ) { post( id: $id, idType: DATABASE_ID ) { title currentState } }',
@@ -442,7 +442,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 			 */
 			protected function init() {
 				$this->fields = [
-					'first' => static function () {
+					'first' => static function (): string {
 						return 'first';
 					},
 				];
@@ -1277,7 +1277,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 
 		$add_field = static function ( $fields, $model_name ) {
 			if ( 'PostObject' === $model_name ) {
-				$fields['currentState'] = static function () {
+				$fields['currentState'] = static function (): string {
 					return self::current_state();
 				};
 			}

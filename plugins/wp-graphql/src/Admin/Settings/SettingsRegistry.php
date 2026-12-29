@@ -361,7 +361,7 @@ class SettingsRegistry {
 			$items = isset( $tradeoffs[ $key ] ) && is_array( $tradeoffs[ $key ] ) ? array_filter( $tradeoffs[ $key ], 'is_string' ) : [];
 			$items = array_filter(
 				$items,
-				static function ( $item ) {
+				static function ( $item ): bool {
 					return '' !== $item;
 				}
 			);

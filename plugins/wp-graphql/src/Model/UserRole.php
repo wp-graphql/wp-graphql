@@ -59,7 +59,7 @@ class UserRole extends Model {
 	protected function init() {
 		if ( empty( $this->fields ) ) {
 			$this->fields = [
-				'capabilities' => function () {
+				'capabilities' => function (): ?array {
 					if ( empty( $this->data['capabilities'] ) || ! is_array( $this->data['capabilities'] ) ) {
 						return null;
 					}
@@ -69,7 +69,7 @@ class UserRole extends Model {
 				'displayName'  => function () {
 					return ! empty( $this->data['displayName'] ) ? esc_html( $this->data['displayName'] ) : null;
 				},
-				'id'           => function () {
+				'id'           => function (): string {
 					return self::to_global_id( $this->data['id'] );
 				},
 				'name'         => function () {

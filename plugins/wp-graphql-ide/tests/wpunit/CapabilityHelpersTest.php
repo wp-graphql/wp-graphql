@@ -74,7 +74,7 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 	public function test_get_capability_returns_filter_result(): void {
 		add_filter(
 			'wpgraphql_ide_capability_required',
-			static function () {
+			static function (): string {
 				return 'use_custom_ide_cap';
 			}
 		);
@@ -85,7 +85,7 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 	public function test_get_capability_falls_back_when_filter_returns_empty_string(): void {
 		add_filter(
 			'wpgraphql_ide_capability_required',
-			static function () {
+			static function (): string {
 				return '';
 			}
 		);
@@ -132,7 +132,7 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 		// so the gate should open.
 		add_filter(
 			'wpgraphql_ide_capability_required',
-			static function () {
+			static function (): string {
 				return 'use_custom_ide_cap';
 			}
 		);
@@ -145,7 +145,7 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 		// Filter to a cap the subscriber doesn't have.
 		add_filter(
 			'wpgraphql_ide_capability_required',
-			static function () {
+			static function (): string {
 				return 'manage_options';
 			}
 		);
@@ -169,7 +169,7 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 	public function test_filter_propagates_to_rest_permission_callbacks(): void {
 		add_filter(
 			'wpgraphql_ide_capability_required',
-			static function () {
+			static function (): string {
 				return 'use_custom_ide_cap';
 			}
 		);
@@ -193,7 +193,7 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 		// just open to everyone.
 		add_filter(
 			'wpgraphql_ide_capability_required',
-			static function () {
+			static function (): string {
 				return 'manage_options';
 			}
 		);
@@ -220,7 +220,7 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 
 		add_filter(
 			'wpgraphql_ide_capability_required',
-			static function () {
+			static function (): string {
 				return 'use_custom_ide_cap';
 			}
 		);

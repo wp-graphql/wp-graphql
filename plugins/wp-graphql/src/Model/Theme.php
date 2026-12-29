@@ -74,7 +74,7 @@ class Theme extends Model {
 				'description' => function () {
 					return ! empty( $this->data->description ) ? $this->data->description : null;
 				},
-				'id'          => function () {
+				'id'          => function (): ?string {
 					return ! empty( $this->slug ) ? self::to_global_id( $this->slug ) : null;
 				},
 				'name'        => function () {
@@ -96,7 +96,7 @@ class Theme extends Model {
 				'tags'        => function () {
 					return ! empty( $this->data->tags ) ? $this->data->tags : null;
 				},
-				'version'     => function () {
+				'version'     => function (): ?string {
 					return ! empty( $this->data->version ) ? (string) $this->data->version : null;
 				},
 			];

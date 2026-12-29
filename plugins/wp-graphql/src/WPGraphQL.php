@@ -794,7 +794,7 @@ final class WPGraphQL {
 			// Filter the post type objects if the list of allowed types have changed.
 			$post_type_objects = array_filter(
 				$post_type_objects,
-				static function ( $obj ) use ( $allowed_post_type_names ) {
+				static function ( $obj ) use ( $allowed_post_type_names ): bool {
 					if ( empty( $obj->graphql_plural_name ) && ! empty( $obj->graphql_single_name ) ) {
 						$obj->graphql_plural_name = $obj->graphql_single_name;
 					}
@@ -879,7 +879,7 @@ final class WPGraphQL {
 
 			$tax_objects = array_filter(
 				$tax_objects,
-				static function ( $obj ) use ( $allowed_tax_names ) {
+				static function ( $obj ) use ( $allowed_tax_names ): bool {
 					if ( empty( $obj->graphql_plural_name ) && ! empty( $obj->graphql_single_name ) ) {
 						$obj->graphql_plural_name = $obj->graphql_single_name;
 					}

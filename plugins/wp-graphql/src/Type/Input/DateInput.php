@@ -15,7 +15,7 @@ class DateInput {
 				'description' => static function () {
 					return __( 'Date values', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'year'   => [
 							'type'        => 'Int',

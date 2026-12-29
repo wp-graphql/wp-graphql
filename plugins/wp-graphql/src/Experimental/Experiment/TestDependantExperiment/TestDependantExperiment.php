@@ -110,7 +110,7 @@ class TestDependantExperiment extends AbstractExperiment {
 			[
 				'type'        => 'String',
 				'description' => __( 'A test field that demonstrates experiment dependencies. This field uses data from the TestExperiment dependency.', 'wp-graphql' ),
-				'resolve'     => static function () {
+				'resolve'     => static function (): string {
 					// Get data from the TestExperiment dependency
 					$base_data       = 'This is a dependent experiment!';
 					$dependency_data = ' (Dependency: TestExperiment is active)';

@@ -175,7 +175,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		 */
 		add_filter(
 			'graphql_connection_max_query_amount',
-			static function () {
+			static function (): int {
 				return 20;
 			}
 		);
@@ -282,7 +282,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		 */
 		add_filter(
 			'graphql_connection_default_query_amount',
-			static function () {
+			static function (): int {
 				return 20;
 			}
 		);
@@ -293,7 +293,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 
 		add_filter(
 			'graphql_connection_default_query_amount',
-			static function () {
+			static function (): int {
 				return 5;
 			}
 		);
@@ -380,7 +380,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	public function testMalformedCursorCanBeIgnoredWithConnectionArgsFilter(): void {
 		add_filter(
 			'graphql_connection_args',
-			static function ( array $args, $resolver ) {
+			static function ( array $args, $resolver ): array {
 				foreach ( [ 'after', 'before' ] as $cursor ) {
 					if ( ! empty( $args[ $cursor ] ) && empty( $resolver->get_offset_for_cursor( $args[ $cursor ] ) ) ) {
 						unset( $args[ $cursor ] );

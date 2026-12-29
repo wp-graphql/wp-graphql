@@ -156,7 +156,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testFormatNameWithBadFilter(): void {
 		add_filter(
 			'graphql_pre_format_name',
-			static function ( $name, string $original_name, string $replacement_chars, string $regex ) {
+			static function ( $name, string $original_name, string $replacement_chars, string $regex ): int {
 				return 123;
 			},
 			10,
@@ -503,7 +503,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			[
 				'type'        => 'String',
 				'description' => 'just testing here',
-				'resolve'     => static function () {
+				'resolve'     => static function (): string {
 					return 'test';
 				},
 			]
@@ -571,14 +571,14 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'testEdgeField1' => [
 					'type'        => 'String',
 					'description' => 'just testing here',
-					'resolve'     => static function () {
+					'resolve'     => static function (): string {
 						return 'test';
 					},
 				],
 				'testEdgeField2' => [
 					'type'        => 'String',
 					'description' => 'just testing here',
-					'resolve'     => static function () {
+					'resolve'     => static function (): string {
 						return 'test2';
 					},
 				],
@@ -899,7 +899,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			[
 				'type'        => 'String',
 				'description' => __( 'Returns an MD5 hash of the schema, useful in determining if the schema has changed.', 'wp-graphql' ),
-				'resolve'     => static function () {
+				'resolve'     => static function (): string {
 					$query = '
 						{
 							posts {
@@ -950,7 +950,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			[
 				'type'        => 'String',
 				'description' => __( 'Returns an MD5 hash of the schema, useful in determining if the schema has changed.', 'wp-graphql' ),
-				'resolve'     => static function () {
+				'resolve'     => static function (): string {
 					$query = '
 						{
 							posts {
@@ -1037,7 +1037,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'testPrivateField',
 			[
 				'type'      => 'String',
-				'resolve'   => static function () {
+				'resolve'   => static function (): string {
 					return 'privateValue';
 				},
 				'isPrivate' => true,
@@ -1087,7 +1087,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'testAuthCallbackField',
 			[
 				'type'    => 'String',
-				'resolve' => static function () {
+				'resolve' => static function (): string {
 					return 'privateValue';
 				},
 				'auth'    => [
@@ -1152,7 +1152,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 						return current_user_can( 'manage_options' );
 					},
 				],
-				'mutateAndGetPayload' => static function () use ( $expected ) {
+				'mutateAndGetPayload' => static function () use ( $expected ): array {
 					return [
 						'test' => $expected,
 					];
@@ -1212,7 +1212,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					],
 				],
 				'isPrivate'           => true,
-				'mutateAndGetPayload' => static function () use ( $expected ) {
+				'mutateAndGetPayload' => static function () use ( $expected ): array {
 					return [
 						'test' => $expected,
 					];
@@ -1271,7 +1271,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_filter(
 			'graphql_endpoint',
-			static function () use ( $expected ) {
+			static function () use ( $expected ): string {
 				return $expected;
 			}
 		);
@@ -1786,7 +1786,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			[
 				'inputFields'         => [ 'test' => [ 'type' => 'String' ] ],
 				'outputFields'        => [ 'test' => [ 'type' => 'String' ] ],
-				'mutateAndGetPayload' => static function ( $input ) {
+				'mutateAndGetPayload' => static function ( $input ): array {
 					return [ 'test' => $input['test'] ];
 				},
 			]
@@ -1827,7 +1827,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'UppercaseField',
 			[
 				'type'    => 'String',
-				'resolve' => static function () use ( $expected ) {
+				'resolve' => static function () use ( $expected ): string {
 					return $expected;
 				},
 			]
@@ -1860,7 +1860,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'field_with_underscore',
 			[
 				'type'    => 'String',
-				'resolve' => static function () use ( $expected ) {
+				'resolve' => static function () use ( $expected ): string {
 					return $expected;
 				},
 			]
@@ -1894,7 +1894,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'fields' => [
 					'field_with_underscore' => [
 						'type'    => 'String',
-						'resolve' => static function () use ( $expected ) {
+						'resolve' => static function () use ( $expected ): string {
 							return $expected;
 						},
 					],
@@ -1997,7 +1997,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$config = [
 			'type'                  => 'String',
-			'resolve'               => static function () use ( $expected_value ) {
+			'resolve'               => static function () use ( $expected_value ): string {
 				return $expected_value;
 			},
 			'allowFieldUnderscores' => true,
@@ -2031,7 +2031,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$config = [
 			'type'                  => 'String',
-			'resolve'               => static function () use ( $expected_value ) {
+			'resolve'               => static function () use ( $expected_value ): string {
 				return $expected_value;
 			},
 			'allowFieldUnderscores' => true,
@@ -2080,7 +2080,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 						'type' => 'String',
 					],
 				],
-				'mutateAndGetPayload' => static function ( $input ) {
+				'mutateAndGetPayload' => static function ( $input ): array {
 					return [
 						'testValue' => $input['testInput']['test'],
 					];
@@ -2144,7 +2144,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'TestUnion',
 			[
 				'typeNames'   => [ 'Post', 'Page' ],
-				'resolveType' => static function ( $value ) {
+				'resolveType' => static function ( $value ): ?string {
 					if ( $value instanceof WP_Post ) {
 						return 'Post';
 					}
@@ -2230,7 +2230,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'fromFieldName'         => 'test_field_with_underscores',
 				'allowFieldUnderscores' => true,
 				'connectionTypeName'    => 'Test_Connection_With_Underscores',
-				'resolve'               => static function () {
+				'resolve'               => static function (): array {
 					return [
 						'nodes' => [],
 						'edges' => [],
@@ -2270,7 +2270,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 						'type' => 'String',
 					],
 				],
-				'mutateAndGetPayload'   => static function () use ( $expected ) {
+				'mutateAndGetPayload'   => static function () use ( $expected ): array {
 					return [
 						'test' => $expected,
 					];

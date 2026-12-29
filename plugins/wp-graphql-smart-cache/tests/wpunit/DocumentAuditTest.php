@@ -224,7 +224,7 @@ class DocumentAuditTest extends \Codeception\TestCase\WPTestCase {
 			$this->assertArrayNotHasKey( 'debug', $response['extensions'] ?? [] );
 		} elseif ( $debug_enabled ) {
 			$logs = $response['extensions']['debug'];
-			$failures = array_values( array_filter( $logs, static function ( $entry ) use ( $query_id ) {
+			$failures = array_values( array_filter( $logs, static function ( $entry ) use ( $query_id ): bool {
 				return $query_id === ( $entry['queryId'] ?? null );
 			} ) );
 			$this->assertCount( 1, $failures );

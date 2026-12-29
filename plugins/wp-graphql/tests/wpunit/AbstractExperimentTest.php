@@ -113,7 +113,7 @@ class AbstractExperimentTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 
 		// Use filter to simulate constant set to false (should disable all experiments)
 		// Note: This test now uses the new filter that only works when constant is not defined
-		add_filter( 'graphql_experimental_features_override', function( $value ) {
+		add_filter( 'graphql_experimental_features_override', function( $value ): bool {
 			return false; // Simulate experimental features override = false
 		} );
 
@@ -137,7 +137,7 @@ class AbstractExperimentTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		$test_experiment = $experiments['test_experiment'];
 
 		// Use filter to simulate experimental features override set to array (should enable specific experiments)
-		add_filter( 'graphql_experimental_features_override', function( $value ) {
+		add_filter( 'graphql_experimental_features_override', function( $value ): array {
 			return [ 'test_experiment' => true ]; // Simulate experimental features override = [ 'test_experiment' => true ]
 		} );
 
@@ -167,7 +167,7 @@ class AbstractExperimentTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		$this->assertFalse( $test_experiment->is_active() );
 
 		// Now add a filter to override experimental features to an array (only works when constant not defined)
-		add_filter( 'graphql_experimental_features_override', function( $value ) {
+		add_filter( 'graphql_experimental_features_override', function( $value ): array {
 			return [ 'test_experiment' => true ]; // Override to enable this specific experiment
 		} );
 
@@ -179,7 +179,7 @@ class AbstractExperimentTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 
 		// Test with filter returning false
 		remove_all_filters( 'graphql_experimental_features_override' );
-		add_filter( 'graphql_experimental_features_override', function( $value ) {
+		add_filter( 'graphql_experimental_features_override', function( $value ): bool {
 			return false; // Override to disable all experiments
 		} );
 
@@ -203,7 +203,7 @@ class AbstractExperimentTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		$test_experiment = $experiments['test_experiment'];
 
 		// First, test that filter works when constant is not defined
-		add_filter( 'graphql_experimental_features_override', function( $value ) {
+		add_filter( 'graphql_experimental_features_override', function( $value ): array {
 			return [ 'test_experiment' => true ];
 		} );
 

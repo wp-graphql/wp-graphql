@@ -105,7 +105,7 @@ class NodeWithFeaturedImage {
 						},
 					],
 				],
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'featuredImageId'         => [
 							'type'           => 'ID',
@@ -123,7 +123,7 @@ class NodeWithFeaturedImage {
 							'description'    => static function () {
 								return __( 'The database identifier for the featured image node assigned to the content node', 'wp-graphql' );
 							},
-							'previewResolve' => static function ( Post $post, $args, AppContext $context, ResolveInfo $info, array $preview ) {
+							'previewResolve' => static function ( Post $post, $args, AppContext $context, ResolveInfo $info, array $preview ): ?int {
 								return self::get_previewed_featured_image_database_id( $post, $preview );
 							},
 						],

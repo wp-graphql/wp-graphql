@@ -19,7 +19,7 @@ class NodeWithComments {
 				'description' => static function () {
 					return __( 'Content that can receive and display user-submitted comments. Provides fields for accessing comment counts and managing comment status.', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'commentCount'  => [
 							'type'        => 'Int',

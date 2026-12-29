@@ -65,7 +65,7 @@ class ResetUserPassword {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload() {
-		return static function ( $input, AppContext $context ) {
+		return static function ( $input, AppContext $context ): array {
 			if ( empty( $input['key'] ) ) {
 				throw new UserError( esc_html__( 'A password reset key is required.', 'wp-graphql' ) );
 			}

@@ -61,7 +61,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_filter(
 			'graphql_app_context_config',
-			function ( $config ) use ( $test_config ) {
+			function ( $config ) use ( $test_config ): array {
 				return array_merge( (array) $config, $test_config );
 			}
 		);

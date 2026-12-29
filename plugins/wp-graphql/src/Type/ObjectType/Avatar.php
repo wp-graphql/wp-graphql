@@ -19,7 +19,7 @@ class Avatar {
 					return __( 'Avatars are profile images for users. WordPress by default uses the Gravatar service to host and fetch avatars from.', 'wp-graphql' );
 				},
 				'model'       => AvatarModel::class,
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'size'         => [
 							'type'        => 'Int',

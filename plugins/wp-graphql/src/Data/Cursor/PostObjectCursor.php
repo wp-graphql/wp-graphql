@@ -327,7 +327,7 @@ class PostObjectCursor extends AbstractCursor {
 			$terms = is_array( $terms ) ? array_values(
 				array_filter(
 					$terms,
-					static function ( $term ) {
+					static function ( $term ): bool {
 						return is_string( $term ) && '' !== $term && '-' !== $term[0];
 					}
 				)

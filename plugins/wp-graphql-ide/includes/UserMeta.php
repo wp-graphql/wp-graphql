@@ -23,7 +23,7 @@ class UserMeta {
 	 * read and write user preferences with @wordpress/api-fetch.
 	 */
 	public static function register(): void {
-		$auth_callback = static function () {
+		$auth_callback = static function (): bool {
 			return wpgraphql_ide_user_can();
 		};
 

@@ -103,10 +103,10 @@ class Taxonomy extends Model {
 				'graphqlSingleName'   => function () {
 					return ! empty( $this->data->graphql_single_name ) ? $this->data->graphql_single_name : null;
 				},
-				'hierarchical'        => function () {
+				'hierarchical'        => function (): bool {
 					return true === $this->data->hierarchical;
 				},
-				'id'                  => function () {
+				'id'                  => function (): ?string {
 					return ! empty( $this->name ) ? self::to_global_id( $this->name ) : null;
 				},
 				'label'               => function () {
@@ -118,10 +118,10 @@ class Taxonomy extends Model {
 				'object_type'         => function () {
 					return ! empty( $this->data->object_type ) ? $this->data->object_type : null;
 				},
-				'public'              => function () {
+				'public'              => function (): bool {
 					return (bool) $this->data->public;
 				},
-				'publiclyQueryable'   => function () {
+				'publiclyQueryable'   => function (): bool {
 					return (bool) $this->data->publicly_queryable;
 				},
 				'restBase'            => function () {
@@ -130,28 +130,28 @@ class Taxonomy extends Model {
 				'restControllerClass' => function () {
 					return ! empty( $this->data->rest_controller_class ) ? $this->data->rest_controller_class : null;
 				},
-				'showCloud'           => function () {
+				'showCloud'           => function (): bool {
 					return true === $this->data->show_tagcloud;
 				},
-				'showInAdminColumn'   => function () {
+				'showInAdminColumn'   => function (): bool {
 					return true === $this->data->show_admin_column;
 				},
-				'showInGraphql'       => function () {
+				'showInGraphql'       => function (): bool {
 					return true === $this->data->show_in_graphql;
 				},
-				'showInMenu'          => function () {
+				'showInMenu'          => function (): bool {
 					return true === $this->data->show_in_menu;
 				},
-				'showInNavMenus'      => function () {
+				'showInNavMenus'      => function (): bool {
 					return true === $this->data->show_in_nav_menus;
 				},
-				'showInQuickEdit'     => function () {
+				'showInQuickEdit'     => function (): bool {
 					return true === $this->data->show_in_quick_edit;
 				},
-				'showInRest'          => function () {
+				'showInRest'          => function (): bool {
 					return true === $this->data->show_in_rest;
 				},
-				'showUi'              => function () {
+				'showUi'              => function (): bool {
 					return true === $this->data->show_ui;
 				},
 

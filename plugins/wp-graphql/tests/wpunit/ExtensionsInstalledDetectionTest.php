@@ -84,7 +84,7 @@ class ExtensionsInstalledDetectionTest extends \Tests\WPGraphQL\TestCase\WPGraph
 	 * @return array<string,mixed>
 	 */
 	private function get_populated_extension( array $extension ): array {
-		$this->filter = static function () use ( $extension ) {
+		$this->filter = static function () use ( $extension ): array {
 			return [ 'test/extension' => $extension ];
 		};
 		add_filter( 'graphql_get_extensions', $this->filter );

@@ -28,7 +28,7 @@ class PluginCompatibilityTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 
 		add_filter(
 			'parse_request',
-			static function ( \WP $wp ) {
+			static function ( \WP $wp ): \WP {
 				return $wp;
 			}
 		);

@@ -20,7 +20,7 @@ class MenuLocationEnum {
 			foreach ( $locations as $location ) {
 				$values[ WPEnumType::get_safe_name( $location ) ] = [
 					'value'       => $location,
-					'description' => static function () use ( $location ) {
+					'description' => static function () use ( $location ): string {
 						return sprintf(
 							// translators: %s is the menu location name.
 							__( 'Put the menu in the %s location', 'wp-graphql' ),

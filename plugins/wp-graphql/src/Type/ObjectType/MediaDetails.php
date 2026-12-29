@@ -16,7 +16,7 @@ class MediaDetails {
 				'description' => static function () {
 					return __( 'File details for a Media Item', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'width'    => [
 							'type'        => 'Int',
@@ -35,7 +35,7 @@ class MediaDetails {
 							'description' => static function () {
 								return __( 'The filename of the mediaItem', 'wp-graphql' );
 							},
-							'resolve'     => static function ( $media_details ) {
+							'resolve'     => static function ( $media_details ): ?string {
 								return ! empty( $media_details['file'] ) ? basename( $media_details['file'] ) : null;
 							},
 						],
@@ -77,7 +77,7 @@ class MediaDetails {
 							'description' => static function () {
 								return __( 'The available sizes of the mediaItem', 'wp-graphql' );
 							},
-							'resolve'     => static function ( $media_details, array $args ) {
+							'resolve'     => static function ( $media_details, array $args ): ?array {
 								// Bail early.
 								if ( empty( $media_details['sizes'] ) ) {
 									return null;

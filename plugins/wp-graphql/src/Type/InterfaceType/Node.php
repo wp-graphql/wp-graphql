@@ -17,7 +17,7 @@ class Node {
 				'description' => static function () {
 					return __( 'An object with a globally unique identifier. All objects that can be identified by a unique ID implement this interface.', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'id' => [
 							'type'        => [ 'non_null' => 'ID' ],

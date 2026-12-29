@@ -231,7 +231,7 @@ class HasRegisteredFieldTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 			'testSeo',
 			[
 				'type'    => 'String',
-				'resolve' => static function () {
+				'resolve' => static function (): string {
 					return 'registered field';
 				},
 			]
@@ -243,7 +243,7 @@ class HasRegisteredFieldTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 				'fields' => [
 					'testSeo' => [
 						'type'    => 'Int',
-						'resolve' => static function () {
+						'resolve' => static function (): int {
 							return 42;
 						},
 					],

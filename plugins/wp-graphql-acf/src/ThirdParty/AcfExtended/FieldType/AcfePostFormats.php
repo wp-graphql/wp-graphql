@@ -12,7 +12,7 @@ class AcfePostFormats {
 			'acfe_post_formats',
 			[
 				'graphql_type' => [ 'list_of' => 'String' ],
-				'resolve'      => static function ( $root, $args, $context, $info, $field_type, $field_config ) {
+				'resolve'      => static function ( $root, $args, $context, $info, $field_type, $field_config ): ?array {
 					$value = $field_config->resolve_field( $root, $args, $context, $info );
 
 					if ( empty( $value ) ) {

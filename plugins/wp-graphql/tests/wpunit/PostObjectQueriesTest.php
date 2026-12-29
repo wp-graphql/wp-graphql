@@ -1286,7 +1286,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		 */
 		add_filter(
 			'the_content',
-			function () use ( $graphql_query_post_id ) {
+			function () use ( $graphql_query_post_id ): string {
 				/**
 				 * Assert that post data was correctly set up.
 				 */

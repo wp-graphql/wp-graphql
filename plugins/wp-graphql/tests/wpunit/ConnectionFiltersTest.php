@@ -49,7 +49,7 @@ class ConnectionFiltersTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	public function testFilterConnectionNodes(): void {
 		[ $post_id, $nodes, $posts ] = $this->queryFilteredPosts(
 			'graphql_connection_nodes',
-			static function () {
+			static function (): array {
 				return [];
 			}
 		);
@@ -83,7 +83,7 @@ class ConnectionFiltersTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	public function testFilterConnectionEdges(): void {
 		[ $post_id, $edges, $posts ] = $this->queryFilteredPosts(
 			'graphql_connection_edges',
-			static function () {
+			static function (): array {
 				return [];
 			}
 		);

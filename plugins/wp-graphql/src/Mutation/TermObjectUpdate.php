@@ -46,7 +46,7 @@ class TermObjectUpdate {
 			[
 				'name' => [
 					'type'        => 'String',
-					'description' => static function () use ( $taxonomy ) {
+					'description' => static function () use ( $taxonomy ): string {
 						// Translators: The placeholder is the name of the taxonomy for the object being mutated
 						return sprintf( __( 'The name of the %1$s object to mutate', 'wp-graphql' ), $taxonomy->name );
 					},
@@ -55,7 +55,7 @@ class TermObjectUpdate {
 					'type'        => [
 						'non_null' => 'ID',
 					],
-					'description' => static function () use ( $taxonomy ) {
+					'description' => static function () use ( $taxonomy ): string {
 						// Translators: The placeholder is the taxonomy of the term being updated
 						return sprintf( __( 'The ID of the %1$s object to update', 'wp-graphql' ), $taxonomy->graphql_single_name );
 					},
@@ -84,7 +84,7 @@ class TermObjectUpdate {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload( WP_Taxonomy $taxonomy, $mutation_name ) {
-		return static function ( $input, AppContext $context, ResolveInfo $info ) use ( $taxonomy, $mutation_name ) {
+		return static function ( $input, AppContext $context, ResolveInfo $info ) use ( $taxonomy, $mutation_name ): array {
 			$term_id = DataSource::get_database_id_from_id( $input['id'], $context, 'term' );
 
 			/**

@@ -299,7 +299,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		if ( $order_by_meta_field ) {
 			add_filter(
 				'graphql_map_input_fields_to_wp_user_query',
-				static function ( $query_args ) use ( $wp_user_query_args ) {
+				static function ( $query_args ) use ( $wp_user_query_args ): array {
 					return array_merge( $query_args, $wp_user_query_args );
 				},
 				10,

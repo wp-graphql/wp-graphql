@@ -20,7 +20,7 @@ class NodeWithTrackbacks {
 				'description' => static function () {
 					return __( 'Content that supports cross-site notifications when linked to by other sites. Includes fields for pingback status and linked URLs.', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'toPing'     => [
 							'type'        => [ 'list_of' => 'String' ],

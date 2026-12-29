@@ -30,7 +30,7 @@ class HierarchicalTermNode {
 					'DatabaseIdentifier',
 					'HierarchicalNode',
 				],
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'parentId'         => [
 							'type'        => 'ID',

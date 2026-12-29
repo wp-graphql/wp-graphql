@@ -134,7 +134,7 @@ class WPHelperTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 
 		add_filter(
 			'graphql_request_data',
-			static function () {
+			static function (): array {
 				return [ 'query' => 'fake post' ];
 			}
 		);
@@ -153,7 +153,7 @@ class WPHelperTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 
 		add_filter(
 			'graphql_request_data',
-			static function ( $params, $context ) {
+			static function ( $params, $context ): array {
 				return [ 'query' => $context['query_params']['querything'] ];
 			},
 			10,
@@ -174,7 +174,7 @@ class WPHelperTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 
 		add_filter(
 			'graphql_request_data',
-			static function () {
+			static function (): array {
 				return [ 'query' => 'fake get' ];
 			}
 		);

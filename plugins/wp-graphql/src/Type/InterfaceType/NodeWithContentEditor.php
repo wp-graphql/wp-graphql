@@ -19,7 +19,7 @@ class NodeWithContentEditor {
 				'description' => static function () {
 					return __( 'Content that has a main body field which can contain formatted text and media. Provides access to both raw (with appropriate permissions) and rendered versions of the content.', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'content' => [
 							'type'          => 'String',

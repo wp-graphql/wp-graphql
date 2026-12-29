@@ -122,7 +122,7 @@ class WPGraphQLTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_filter(
 			'graphql_post_entities_allowed_post_types',
-			function ( $names, $objects ) use ( $expected ) {
+			function ( $names, $objects ) use ( $expected ): array {
 				$this->assertContains( $expected, $names );
 				$this->assertInstanceOf( \WP_Post_Type::class, $objects[ $expected ] );
 
@@ -197,7 +197,7 @@ class WPGraphQLTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_filter(
 			'graphql_term_entities_allowed_taxonomies',
-			function ( $names = null, $objects = null ) use ( $expected ) {
+			function ( $names = null, $objects = null ) use ( $expected ): array {
 				$this->assertContains( $expected, $names );
 				$this->assertInstanceOf( \WP_Taxonomy::class, $objects[ $expected ] );
 

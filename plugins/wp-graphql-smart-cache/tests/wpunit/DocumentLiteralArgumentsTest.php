@@ -74,7 +74,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 		return array_values(
 			array_filter(
 				$debug,
-				static function ( $entry ) {
+				static function ( $entry ): bool {
 					return 'LITERAL_ARGUMENTS' === ( $entry['type'] ?? null );
 				}
 			)

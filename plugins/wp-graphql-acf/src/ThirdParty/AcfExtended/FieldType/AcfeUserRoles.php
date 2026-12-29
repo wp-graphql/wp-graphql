@@ -33,7 +33,7 @@ class AcfeUserRoles {
 					}
 
 					return new Deferred(
-						static function () use ( $value, $loader ) {
+						static function () use ( $value, $loader ): array {
 							return array_filter(
 								array_map(
 									static function ( $user_role ) use ( $loader ) {

@@ -20,7 +20,7 @@ class Menu {
 				},
 				'interfaces'  => [ 'Node', 'DatabaseIdentifier' ],
 				'model'       => MenuModel::class,
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'id'           => [
 							'description' => static function () {

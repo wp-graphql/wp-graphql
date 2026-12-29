@@ -32,7 +32,7 @@ class UserRoleEnumTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 		 */
 		add_filter(
 			'editable_roles',
-			static function ( $roles ) {
+			static function ( $roles ): array {
 				return [
 					'foo' => [
 						'name'  => 'Foo',

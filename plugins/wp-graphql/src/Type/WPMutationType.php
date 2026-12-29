@@ -295,7 +295,7 @@ class WPMutationType {
 			$input_name,
 			[
 				// translators: %s is the name of the mutation.
-				'description'       => function () {
+				'description'       => function (): string {
 					// translators: %s is the name of the mutation.
 					return sprintf( __( 'Input for the %1$s mutation.', 'wp-graphql' ), $this->mutation_name );
 				},
@@ -319,7 +319,7 @@ class WPMutationType {
 			$object_name,
 			[
 				// translators: %s is the name of the mutation.
-				'description'       => function () {
+				'description'       => function (): string {
 					// translators: %s is the name of the mutation.
 					return sprintf( __( 'The payload for the %s mutation.', 'wp-graphql' ), $this->mutation_name );
 				},
@@ -341,7 +341,7 @@ class WPMutationType {
 				'args'        => [
 					'input' => [
 						'type'              => [ 'non_null' => $this->mutation_name . 'Input' ],
-						'description'       => function () {
+						'description'       => function (): string {
 							// translators: %s is the name of the mutation.
 							return sprintf( __( 'Input for the %s mutation', 'wp-graphql' ), $this->mutation_name );
 						},

@@ -504,7 +504,7 @@ class SettingsVisibilityTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		);
 		update_option( 'acme_plugin_secret', 'opted-in-value' );
 
-		$filter = static function ( array $settings ) {
+		$filter = static function ( array $settings ): array {
 			if ( isset( $settings['acme_plugin_secret'] ) ) {
 				unset( $settings['acme_plugin_secret']['graphql_capability'] );
 			}
@@ -567,7 +567,7 @@ class SettingsVisibilityTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		);
 		update_option( 'acme_plugin_secret', 'nulled-value' );
 
-		$filter = static function ( array $settings ) {
+		$filter = static function ( array $settings ): array {
 			if ( isset( $settings['acme_plugin_secret'] ) ) {
 				$settings['acme_plugin_secret']['graphql_capability'] = null;
 			}
@@ -655,7 +655,7 @@ class SettingsVisibilityTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	public function testNumericConnectorApiKeyIsMasked(): void {
 		$this->register_test_connector();
 
-		$filter = static function () {
+		$filter = static function (): int {
 			return 1234567890;
 		};
 		add_filter( 'pre_option_' . self::CONNECTOR_SETTING, $filter );
@@ -710,7 +710,7 @@ class SettingsVisibilityTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		$this->register_test_connector( [ 'graphql_capability' => 'read' ] );
 		update_option( self::CONNECTOR_SETTING, 'lowered-key-4321' );
 
-		$filter = static function ( array $settings ) {
+		$filter = static function ( array $settings ): array {
 			foreach ( $settings as $key => $setting ) {
 				unset( $settings[ $key ]['graphql_capability'] );
 			}
@@ -851,7 +851,7 @@ class SettingsVisibilityTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		$this->register_test_connector();
 		update_option( self::CONNECTOR_SETTING, 'sk-stored-key-9999' );
 
-		$filter = static function () {
+		$filter = static function (): int {
 			return 1234567890;
 		};
 		add_filter( 'pre_option_' . self::CONNECTOR_SETTING, $filter );
@@ -888,7 +888,7 @@ class SettingsVisibilityTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		$this->register_test_connector();
 		update_option( self::CONNECTOR_SETTING, 'sk-live-abcdefghijklmnop1234' );
 
-		$filter = static function () {
+		$filter = static function (): string {
 			return '';
 		};
 		add_filter( 'graphql_model_field_capability', $filter );

@@ -20,7 +20,7 @@ class NodeWithPageAttributes {
 				'description' => static function () {
 					return __( 'Content that supports ordering metadata. Includes a menu order field which can be used for custom sorting in navigation menus and other ordered collections.', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'menuOrder' => [
 							'type'        => 'Int',

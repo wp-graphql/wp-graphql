@@ -166,7 +166,7 @@ class RootQuery {
 						},
 					],
 				],
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					$fields = [
 						'allSettings'   => [
 							'type'        => 'Settings',
@@ -294,7 +294,7 @@ class RootQuery {
 									'description'       => static function () {
 										return __( 'Whether to return the Preview Node instead of the Published Node. When the ID of a Node is provided along with asPreview being set to true, the preview node with un-published changes will be returned instead of the published node. If no preview node exists or the requester doesn\'t have proper capabilities to preview, no node will be returned. If the ID provided is a URI and has a preview query arg, it will be used as a fallback if the "asPreview" argument is not explicitly provided as an argument.', 'wp-graphql' );
 									},
-									'deprecationReason' => static function () {
+									'deprecationReason' => static function (): string {
 										return Preview::get_as_preview_deprecation_reason();
 									},
 								],
@@ -338,7 +338,7 @@ class RootQuery {
 								$allowed_post_types[] = 'revision';
 
 								return absint( $post_id ) ? $context->get_loader( 'post' )->load_deferred( $post_id )->then(
-									static function ( $post ) use ( $allowed_post_types ) {
+									static function ( $post ) use ( $allowed_post_types ): ?Post {
 
 										// if the post isn't an instance of a Post model, return
 										if ( ! $post instanceof Post ) {
@@ -832,7 +832,7 @@ class RootQuery {
 				$post_type_object->graphql_single_name,
 				[
 					'type'        => $post_type_object->graphql_single_name,
-					'description' => static function () use ( $post_type_object ) {
+					'description' => static function () use ( $post_type_object ): string {
 						return sprintf(
 							// translators: %1$s is the post type GraphQL name, %2$s is the post type description
 							__( 'An object of the %1$s Type. %2$s', 'wp-graphql' ),
@@ -860,7 +860,7 @@ class RootQuery {
 							'description'       => static function () {
 								return __( 'Whether to return the Preview Node instead of the Published Node. When the ID of a Node is provided along with asPreview being set to true, the preview node with un-published changes will be returned instead of the published node. If no preview node exists or the requester doesn\'t have proper capabilities to preview, no node will be returned. If the ID provided is a URI and has a preview query arg, it will be used as a fallback if the "asPreview" argument is not explicitly provided as an argument.', 'wp-graphql' );
 							},
-							'deprecationReason' => static function () {
+							'deprecationReason' => static function (): string {
 								return Preview::get_as_preview_deprecation_reason();
 							},
 						],
@@ -922,7 +922,7 @@ class RootQuery {
 						}
 
 						return absint( $post_id ) ? $context->get_loader( 'post' )->load_deferred( $post_id )->then(
-							static function ( $post ) use ( $post_type_object ) {
+							static function ( $post ) use ( $post_type_object ): ?Post {
 
 								// if the post isn't an instance of a Post model, return
 								if ( ! $post instanceof Post ) {
@@ -963,7 +963,7 @@ class RootQuery {
 				$tax_object->graphql_single_name,
 				[
 					'type'        => $tax_object->graphql_single_name,
-					'description' => static function () use ( $tax_object ) {
+					'description' => static function () use ( $tax_object ): string {
 						return sprintf(
 							// translators: %s is the taxonomys' GraphQL name.
 							__( 'A % object', 'wp-graphql' ),

@@ -156,7 +156,7 @@ class TelemetryTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase {
 	 */
 	public function testTheTelemetryCopyLeavesOutTheAdminEmailAndName(): void {
 		$sent    = [];
-		$capture = static function ( $preempt, $args, $url ) use ( &$sent ) {
+		$capture = static function ( $preempt, $args, $url ) use ( &$sent ): array {
 			if ( false !== strpos( $url, 'api.appsero.com' ) || false !== strpos( $url, 'telemetry.wpgraphql.com' ) ) {
 				$sent[ $url ] = $args['body'] ?? null;
 			}

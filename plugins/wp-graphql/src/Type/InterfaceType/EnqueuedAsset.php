@@ -42,7 +42,7 @@ class EnqueuedAsset {
 
 					return ! empty( $type ) ? $type : null;
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'args'         => [
 							'type'              => 'Boolean',
@@ -58,13 +58,13 @@ class EnqueuedAsset {
 							'description' => static function () {
 								return __( 'The inline code to be run after the asset is loaded.', 'wp-graphql' );
 							},
-							'resolve'     => static function ( \_WP_Dependency $asset ) {
+							'resolve'     => static function ( \_WP_Dependency $asset ): ?array {
 								if ( empty( $asset->extra['after'] ) ) {
 									return null;
 								}
 
 								$after_scripts = array_map(
-									static function ( $after ) {
+									static function ( $after ): ?string {
 										return is_string( $after ) ? $after : null;
 									},
 									$asset->extra['after']
@@ -78,13 +78,13 @@ class EnqueuedAsset {
 							'description' => static function () {
 								return __( 'The inline code to be run before the asset is loaded.', 'wp-graphql' );
 							},
-							'resolve'     => static function ( \_WP_Dependency $asset ) {
+							'resolve'     => static function ( \_WP_Dependency $asset ): ?array {
 								if ( empty( $asset->extra['before'] ) ) {
 									return null;
 								}
 
 								$before_scripts = array_map(
-									static function ( $before ) {
+									static function ( $before ): ?string {
 										return is_string( $before ) ? $before : null;
 									},
 									$asset->extra['before']
@@ -129,7 +129,7 @@ class EnqueuedAsset {
 							'description' => static function () {
 								return __( 'The source of the asset', 'wp-graphql' );
 							},
-							'resolve'     => static function ( \_WP_Dependency $stylesheet ) {
+							'resolve'     => static function ( \_WP_Dependency $stylesheet ): ?string {
 								return ! empty( $stylesheet->src ) && is_string( $stylesheet->src ) ? $stylesheet->src : null;
 							},
 						],
@@ -156,7 +156,7 @@ class EnqueuedAsset {
 							'description' => static function () {
 								return __( 'The loading group to which this asset belongs.', 'wp-graphql' );
 							},
-							'resolve'     => static function ( $asset ) {
+							'resolve'     => static function ( $asset ): ?int {
 								return isset( $asset->extra['group'] ) ? (int) $asset->extra['group'] : null;
 							},
 						],

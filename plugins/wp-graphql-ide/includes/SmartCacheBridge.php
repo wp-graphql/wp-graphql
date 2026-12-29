@@ -190,7 +190,7 @@ class SmartCacheBridge {
 			return;
 		}
 
-		$auth_callback = static function () {
+		$auth_callback = static function (): bool {
 			return wpgraphql_ide_user_can();
 		};
 
@@ -269,7 +269,7 @@ class SmartCacheBridge {
 			array_merge(
 				$variables_config,
 				[
-					'resolve' => static function ( $post ) {
+					'resolve' => static function ( $post ): string {
 						return (string) get_post_meta( $post->databaseId, '_graphql_ide_variables', true );
 					},
 				]
@@ -282,7 +282,7 @@ class SmartCacheBridge {
 			array_merge(
 				$headers_config,
 				[
-					'resolve' => static function ( $post ) {
+					'resolve' => static function ( $post ): string {
 						return (string) get_post_meta( $post->databaseId, '_graphql_ide_headers', true );
 					},
 				]

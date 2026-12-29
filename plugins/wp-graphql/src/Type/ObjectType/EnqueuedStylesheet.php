@@ -24,7 +24,7 @@ class EnqueuedStylesheet {
 					return __( 'Stylesheet enqueued by the CMS', 'wp-graphql' );
 				},
 				'interfaces'  => [ 'Node', 'EnqueuedAsset' ],
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'id'           => [
 							'type'        => [ 'non_null' => 'ID' ],
@@ -46,7 +46,7 @@ class EnqueuedStylesheet {
 							'description' => static function () {
 								return __( 'Whether the enqueued style is RTL or not', 'wp-graphql' );
 							},
-							'resolve'     => static function ( \_WP_Dependency $stylesheet ) {
+							'resolve'     => static function ( \_WP_Dependency $stylesheet ): bool {
 								return ! empty( $stylesheet->extra['rtl'] );
 							},
 						],
@@ -73,7 +73,7 @@ class EnqueuedStylesheet {
 							'description' => static function () {
 								return __( 'The `rel` attribute to use for the link', 'wp-graphql' );
 							},
-							'resolve'     => static function ( \_WP_Dependency $stylesheet ) {
+							'resolve'     => static function ( \_WP_Dependency $stylesheet ): string {
 								return ! empty( $stylesheet->extra['alt'] ) ? 'alternate stylesheet' : 'stylesheet';
 							},
 						],

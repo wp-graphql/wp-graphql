@@ -1024,7 +1024,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	}
 
 	public function testHasPublishedContentIsOmittedWhenOnlyMediaIsExposed(): void {
-		$only_media = static function () {
+		$only_media = static function (): array {
 			return [ 'attachment' ];
 		};
 		add_filter( 'graphql_post_entities_allowed_post_types', $only_media );

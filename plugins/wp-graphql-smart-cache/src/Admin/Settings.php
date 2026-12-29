@@ -274,7 +274,7 @@ class Settings {
 						'label'             => __( 'Cache-Control max-age', 'wpgraphql-smart-cache' ),
 						'desc'              => __( 'Value, in seconds. (i.e. 600 = 10 minutes) If set, a Cache-Control header with max-age directive will be added to the responses GraphQL queries made by via non-authenticated HTTP GET request. Value should be an integer, greater or equal to zero. A value of 0 indicates that requests should not be cached (use with caution).', 'wpgraphql-smart-cache' ),
 						'type'              => 'number',
-						'sanitize_callback' => function ( $value ) {
+						'sanitize_callback' => function ( $value ): ?int {
 							if ( ! is_numeric( $value ) ) {
 								return null;
 							}
@@ -324,7 +324,7 @@ class Settings {
 						// translators: the global cache ttl default value
 						'desc'              => sprintf( __( 'Time, in seconds, to store the result in cache for an individual GraphQL request. Cached results will be evicted after this amount of time, if not before by a related data eviction. Value should be an integer, greater or equal to zero. Default %1$s (%2$s minutes).', 'wpgraphql-smart-cache' ), Results::GLOBAL_DEFAULT_TTL, ( Results::GLOBAL_DEFAULT_TTL / 60 ) ),
 						'type'              => 'number',
-						'sanitize_callback' => function ( $value ) {
+						'sanitize_callback' => function ( $value ): ?int {
 							if ( $value < 0 || ! is_numeric( $value ) ) {
 								return null;
 							}
@@ -368,7 +368,7 @@ class Settings {
 						'desc'              => __( 'Purge GraphQL Cache. Select this box and click the save button to purge all responses stored in the GraphQL Cache. This should purge network caches and object caches (if enabled) for GraphQL Queries.', 'wpgraphql-smart-cache' ),
 						'type'              => 'checkbox',
 						'default'           => 'off',
-						'sanitize_callback' => function ( $value ) {
+						'sanitize_callback' => function ( $value ): bool {
 							return false;
 						},
 					]

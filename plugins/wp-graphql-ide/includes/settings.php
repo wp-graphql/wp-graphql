@@ -171,7 +171,7 @@ function coerce_value( array $value_input, $field_config ) {
 	if ( array_key_exists( 'multicheck', $value_input ) && is_array( $value_input['multicheck'] ) ) {
 		return array_values(
 			array_map(
-				static function ( $v ) {
+				static function ( $v ): string {
 					return is_string( $v ) ? $v : (string) $v;
 				},
 				$value_input['multicheck']
@@ -540,7 +540,7 @@ add_action(
 						'description' => __( 'Optional human-readable status message.', 'wpgraphql-ide' ),
 					],
 				],
-				'mutateAndGetPayload' => static function ( $input ) {
+				'mutateAndGetPayload' => static function ( $input ): array {
 					if ( ! current_user_can_manage() ) {
 						throw new \GraphQL\Error\UserError(
 							esc_html__( 'You do not have permission to manage WPGraphQL settings.', 'wpgraphql-ide' )

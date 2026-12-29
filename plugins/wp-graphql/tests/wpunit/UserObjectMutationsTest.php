@@ -1336,7 +1336,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 
 		add_filter(
 			'graphql_allowed_password_reset_emails_per_request',
-			static function () {
+			static function (): int {
 				return 3;
 			}
 		);
@@ -1441,7 +1441,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * @see GHSA-6xw5-35v5-2886
 	 */
 	public function testSendPasswordResetEmailDebugCapabilityIsFilterable(): void {
-		$lower_capability = static function () {
+		$lower_capability = static function (): string {
 			return 'read';
 		};
 		add_filter( 'graphql_password_reset_debug_capability', $lower_capability );
@@ -1512,7 +1512,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 */
 	public function testEmailSendFailureIsNotReportedToCallersWhoCannotListUsers(): void {
 		$username  = get_userdata( $this->subscriber )->user_login;
-		$fail_mail = static function () {
+		$fail_mail = static function (): \WP_Error {
 			return new \WP_Error( 'wp_mail_failed', 'mail() is disabled on this host' );
 		};
 
@@ -1790,7 +1790,7 @@ class UserObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 			codecept_debug( $error );
 			$email_sent = false;
 		};
-		$update_email_from = static function () {
+		$update_email_from = static function (): string {
 			return 'valid-email@site.test';
 		};
 

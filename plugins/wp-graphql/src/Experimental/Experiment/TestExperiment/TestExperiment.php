@@ -91,7 +91,7 @@ class TestExperiment extends AbstractExperiment {
 			[
 				'type'        => 'String',
 				'description' => __( 'A test field for the Test Experiment.', 'wp-graphql' ),
-				'resolve'     => static function () {
+				'resolve'     => static function (): string {
 					return 'This is a test field for the Test Experiment.';
 				},
 			]

@@ -96,16 +96,16 @@ class PostType extends Model {
 	protected function init() {
 		if ( empty( $this->fields ) ) {
 			$this->fields = [
-				'canExport'           => function () {
+				'canExport'           => function (): bool {
 					return true === $this->data->can_export;
 				},
-				'deleteWithUser'      => function () {
+				'deleteWithUser'      => function (): bool {
 					return true === $this->data->delete_with_user;
 				},
 				'description'         => function () {
 					return ! empty( $this->data->description ) ? $this->data->description : '';
 				},
-				'excludeFromSearch'   => function () {
+				'excludeFromSearch'   => function (): bool {
 					return true === $this->data->exclude_from_search;
 				},
 				'graphqlPluralName'   => function () {
@@ -114,21 +114,21 @@ class PostType extends Model {
 				'graphqlSingleName'   => function () {
 					return ! empty( $this->data->graphql_single_name ) ? $this->data->graphql_single_name : null;
 				},
-				'hasArchive'          => function () {
+				'hasArchive'          => function (): bool {
 					return ! empty( $this->uri );
 				},
-				'hierarchical'        => function () {
+				'hierarchical'        => function (): bool {
 					return true === $this->data->hierarchical || ! empty( $this->data->hierarchical );
 				},
-				'id'                  => function () {
+				'id'                  => function (): ?string {
 					return ! empty( $this->name ) ? self::to_global_id( $this->name ) : null;
 				},
 				// If the homepage settings are to set to
-				'isPostsPage'         => function () {
+				'isPostsPage'         => function (): bool {
 					// the "post" ContentType is always represented as isPostsPage
 					return 'post' === $this->name;
 				},
-				'isFrontPage'         => function () {
+				'isFrontPage'         => function (): bool {
 					if (
 						'post' === $this->name &&
 						(
@@ -156,10 +156,10 @@ class PostType extends Model {
 				'name'                => function () {
 					return ! empty( $this->data->name ) ? $this->data->name : null;
 				},
-				'public'              => function () {
+				'public'              => function (): bool {
 					return (bool) $this->data->public;
 				},
-				'publiclyQueryable'   => function () {
+				'publiclyQueryable'   => function (): bool {
 					return true === $this->data->publicly_queryable;
 				},
 				'restBase'            => function () {
@@ -168,22 +168,22 @@ class PostType extends Model {
 				'restControllerClass' => function () {
 					return ! empty( $this->data->rest_controller_class ) ? $this->data->rest_controller_class : null;
 				},
-				'showInAdminBar'      => function () {
+				'showInAdminBar'      => function (): bool {
 					return true === $this->data->show_in_admin_bar;
 				},
-				'showInGraphql'       => function () {
+				'showInGraphql'       => function (): bool {
 					return true === $this->data->show_in_graphql;
 				},
-				'showInMenu'          => function () {
+				'showInMenu'          => function (): bool {
 					return true === $this->data->show_in_menu;
 				},
-				'showInNavMenus'      => function () {
+				'showInNavMenus'      => function (): bool {
 					return true === $this->data->show_in_nav_menus;
 				},
-				'showInRest'          => function () {
+				'showInRest'          => function (): bool {
 					return true === $this->data->show_in_rest;
 				},
-				'showUi'              => function () {
+				'showUi'              => function (): bool {
 					return true === $this->data->show_ui;
 				},
 				'taxonomies'          => function () {

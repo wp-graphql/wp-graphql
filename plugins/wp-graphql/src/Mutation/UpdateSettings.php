@@ -36,7 +36,7 @@ class UpdateSettings {
 			[
 				'inputFields'         => $input_fields,
 				'outputFields'        => $output_fields,
-				'mutateAndGetPayload' => static function ( $input, AppContext $context ) use ( $type_registry ) {
+				'mutateAndGetPayload' => static function ( $input, AppContext $context ) use ( $type_registry ): array {
 					$payload = self::mutate_and_get_payload( $input, $type_registry );
 
 					// Options were just written; drop any setting-group models loaded
@@ -150,7 +150,7 @@ class UpdateSettings {
 				$output_fields[ Utils::format_field_name( $setting_type_name ) ] = [
 					'type'        => $setting_type_name,
 					// translators: %s is the setting type name
-					'description' => static function () use ( $setting_type_name ) {
+					'description' => static function () use ( $setting_type_name ): string {
 						// translators: %s is the setting type name
 						return sprintf( __( 'Update the %s setting.', 'wp-graphql' ), $setting_type_name );
 					},

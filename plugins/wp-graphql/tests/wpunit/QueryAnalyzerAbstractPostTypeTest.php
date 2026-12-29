@@ -182,7 +182,7 @@ class QueryAnalyzerAbstractPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGrap
 				'fields'      => [
 					'sides' => [ 'type' => 'Int' ],
 				],
-				'resolveType' => static function () {
+				'resolveType' => static function (): string {
 					return 'QaSquare';
 				},
 			]
@@ -203,7 +203,7 @@ class QueryAnalyzerAbstractPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGrap
 			'qaShapes',
 			[
 				'type'    => [ 'list_of' => 'QaShape' ],
-				'resolve' => static function () {
+				'resolve' => static function (): array {
 					return [ [ 'sides' => 4 ] ];
 				},
 			]

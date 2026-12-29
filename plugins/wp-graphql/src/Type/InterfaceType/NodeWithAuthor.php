@@ -19,7 +19,7 @@ class NodeWithAuthor {
 				'description' => static function () {
 					return __( 'Content that can be attributed to a specific user. Provides fields for accessing the author\'s information and establishing content ownership.', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'authorId'         => [
 							'type'        => 'ID',

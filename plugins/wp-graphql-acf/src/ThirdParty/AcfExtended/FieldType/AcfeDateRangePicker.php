@@ -14,7 +14,7 @@ class AcfeDateRangePicker {
 			'acfe_date_range_picker',
 			[
 				'graphql_type' => 'ACFE_Date_Range',
-				'resolve'      => static function ( $root, $args, $context, $info, $field_type, FieldConfig $field_config ) {
+				'resolve'      => static function ( $root, $args, $context, $info, $field_type, FieldConfig $field_config ): array {
 					$value      = $field_config->resolve_field( $root, $args, $context, $info );
 					$start_date = ( is_array( $value ) && isset( $value['start'] ) ) ? $value['start'] : null;
 					$end_date   = ( is_array( $value ) && isset( $value['end'] ) ) ? $value['end'] : null;

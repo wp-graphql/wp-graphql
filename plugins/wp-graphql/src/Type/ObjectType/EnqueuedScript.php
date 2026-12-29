@@ -24,7 +24,7 @@ class EnqueuedScript {
 					return __( 'Script enqueued by the CMS', 'wp-graphql' );
 				},
 				'interfaces'  => [ 'Node', 'EnqueuedAsset' ],
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'id'            => [
 							'type'        => [ 'non_null' => 'ID' ],
@@ -72,7 +72,7 @@ class EnqueuedScript {
 							'description' => static function () {
 								return __( 'The location where this script should be loaded', 'wp-graphql' );
 							},
-							'resolve'     => static function ( \_WP_Dependency $script ) {
+							'resolve'     => static function ( \_WP_Dependency $script ): int {
 								return isset( $script->extra['group'] ) ? (int) $script->extra['group'] : 0;
 							},
 						],

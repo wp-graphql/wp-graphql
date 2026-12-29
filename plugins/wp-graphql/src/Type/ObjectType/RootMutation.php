@@ -16,7 +16,7 @@ class RootMutation {
 				'description' => static function () {
 					return __( 'The root mutation', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'increaseCount' => [
 							'type'        => 'Int',

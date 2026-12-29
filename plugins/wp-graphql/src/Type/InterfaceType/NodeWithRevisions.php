@@ -20,7 +20,7 @@ class NodeWithRevisions {
 				'description' => static function () {
 					return __( 'Content that maintains a history of changes. Provides access to previous versions of the content and the ability to restore earlier revisions.', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'isRevision' => [
 							'type'        => 'Boolean',

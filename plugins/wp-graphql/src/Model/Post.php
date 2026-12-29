@@ -527,7 +527,7 @@ class Post extends Model {
 	protected function init() {
 		if ( empty( $this->fields ) ) {
 			$this->fields = [
-				'authorDatabaseId'          => function () {
+				'authorDatabaseId'          => function (): ?int {
 					if ( true === $this->isPreview ) {
 						$parent_post = get_post( $this->data->post_parent );
 
@@ -636,13 +636,13 @@ class Post extends Model {
 				'guid'                      => function () {
 					return ! empty( $this->data->guid ) ? $this->data->guid : null;
 				},
-				'hasPassword'               => function () {
+				'hasPassword'               => function (): bool {
 					return ! empty( $this->data->post_password );
 				},
-				'id'                        => function () {
+				'id'                        => function (): ?string {
 					return ! empty( $this->data->post_type && ! empty( $this->databaseId ) ) ? self::to_global_id( (string) $this->databaseId ) : null;
 				},
-				'isFrontPage'               => function () {
+				'isFrontPage'               => function (): bool {
 					if ( 'page' !== $this->data->post_type || 'page' !== get_option( 'show_on_front' ) ) {
 						return false;
 					}
@@ -652,7 +652,7 @@ class Post extends Model {
 
 					return false;
 				},
-				'isPostsPage'               => function () {
+				'isPostsPage'               => function (): bool {
 					if ( 'page' !== $this->data->post_type ) {
 						return false;
 					}
@@ -662,7 +662,7 @@ class Post extends Model {
 
 					return false;
 				},
-				'isPreview'                 => function () {
+				'isPreview'                 => function (): bool {
 					if ( $this->isRevision ) {
 						$revisions = wp_get_post_revisions(
 							$this->data->post_parent,
@@ -684,7 +684,7 @@ class Post extends Model {
 
 					return false;
 				},
-				'isPrivacyPage'             => function () {
+				'isPrivacyPage'             => function (): bool {
 					if ( 'page' !== $this->data->post_type ) {
 						return false;
 					}
@@ -694,13 +694,13 @@ class Post extends Model {
 
 					return false;
 				},
-				'isRevision'                => function () {
+				'isRevision'                => function (): bool {
 					return 'revision' === $this->data->post_type;
 				},
 				'isSticky'                  => function () {
 					return is_sticky( $this->data->ID );
 				},
-				'link'                      => function () {
+				'link'                      => function (): ?string {
 					$link = get_permalink( $this->data->ID );
 
 					if ( $this->isPreview ) {
@@ -734,7 +734,7 @@ class Post extends Model {
 				'password'                  => function () {
 					return ! empty( $this->data->post_password ) ? $this->data->post_password : null;
 				},
-				'pinged'                    => function () {
+				'pinged'                    => function (): ?string {
 					$punged = get_pung( $this->data->ID );
 
 					return empty( $punged ) ? null : implode( ',', (array) $punged );
@@ -763,13 +763,13 @@ class Post extends Model {
 				'previewRevisionId'         => function () {
 					return ! empty( $this->previewRevisionDatabaseId ) ? Relay::toGlobalId( 'post', (string) $this->previewRevisionDatabaseId ) : null;
 				},
-				'slug'                      => function () {
+				'slug'                      => function (): ?string {
 					return ! empty( $this->data->post_name ) ? urldecode( $this->data->post_name ) : null;
 				},
 				'status'                    => function () {
 					return ! empty( $this->data->post_status ) ? $this->data->post_status : null;
 				},
-				'template'                  => function () {
+				'template'                  => function (): array {
 					$registered_templates = wp_get_theme()->get_page_templates( null, $this->data->post_type );
 
 					$template = [
@@ -843,7 +843,7 @@ class Post extends Model {
 
 					return empty( $processedTitle ) ? null : $processedTitle;
 				},
-				'toPing'                    => function () {
+				'toPing'                    => function (): ?string {
 					$to_ping = get_to_ping( $this->data->ID );
 
 					return ! empty( $to_ping ) ? implode( ',', (array) $to_ping ) : null;
@@ -917,17 +917,17 @@ class Post extends Model {
 					'mediaItemUrl'        => function () {
 						return wp_get_attachment_url( $this->data->ID ) ?: null;
 					},
-					'mediaType'           => function () {
+					'mediaType'           => function (): string {
 						return wp_attachment_is_image( $this->data->ID ) ? 'image' : 'file';
 					},
 					'mimeType'            => function () {
 						return ! empty( $this->data->post_mime_type ) ? $this->data->post_mime_type : null;
 					},
-					'sourceUrl'           => function () {
+					'sourceUrl'           => function (): ?string {
 						return $this->get_source_url_by_size( 'full' );
 					},
 					// @todo Remove in 1.30.0.
-					'sourceUrlsBySize'    => function () {
+					'sourceUrlsBySize'    => function (): array {
 						_doing_it_wrong(
 							self::class . '->sourceUrlsBySize',
 							'Use the `sourceUrlBySize` callable instead. This will be removed in the next major release.',

@@ -271,7 +271,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		register_graphql_type(
 			'TestLazyType',
 			[
-				'fields' => function () {
+				'fields' => function (): array {
 					// Should not be called since this type does not need to be loaded.
 					$this->assertTrue( false );
 
@@ -371,7 +371,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 			'example',
 			[
 				'type'    => 'TestLazyType',
-				'resolve' => static function () {
+				'resolve' => static function (): array {
 					return [
 						'foo' => 'bar',
 					];
@@ -411,7 +411,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 			'header',
 			[
 				'type'    => 'Header',
-				'resolve' => static function () {
+				'resolve' => static function (): string {
 					return 'it works!';
 				},
 			]
@@ -449,7 +449,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 			'wpSendJson',
 			[
 				'type'    => 'WP_Send_Json',
-				'resolve' => static function () {
+				'resolve' => static function (): string {
 					return 'it works!';
 				},
 			]

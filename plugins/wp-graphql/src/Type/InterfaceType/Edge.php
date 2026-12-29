@@ -19,7 +19,7 @@ class Edge {
 				'description' => static function () {
 					return __( 'Represents a connection between two objects. Contains both the related object (node) and metadata about the relationship (cursor).', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'cursor' => [
 							'type'        => 'String',

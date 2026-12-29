@@ -939,7 +939,7 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 		// test that filtering the comment text with 2 arguments works properly
 		add_filter(
 			'comment_text',
-			static function ( $text, $comment ) use ( $filtered ) {
+			static function ( $text, $comment ) use ( $filtered ): string {
 				return $filtered;
 			},
 			10,

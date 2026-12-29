@@ -29,7 +29,7 @@ class HierarchicalNode {
 					'Node',
 					'DatabaseIdentifier',
 				],
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'parentId'         => [
 							'type'        => 'ID',

@@ -27,7 +27,7 @@ class UniformResourceIdentifiable {
 				'description' => static function () {
 					return __( 'An interface for content that can be accessed via a unique URI/URL path. Implemented by content types that have their own permalinks.', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'uri'           => [
 							'type'        => 'String',
@@ -46,7 +46,7 @@ class UniformResourceIdentifiable {
 							'description' => static function () {
 								return __( 'Whether the node is a Content Node', 'wp-graphql' );
 							},
-							'resolve'     => static function ( $node ) {
+							'resolve'     => static function ( $node ): bool {
 								return $node instanceof Post;
 							},
 						],
@@ -55,7 +55,7 @@ class UniformResourceIdentifiable {
 							'description' => static function () {
 								return __( 'Whether the node is a Term', 'wp-graphql' );
 							},
-							'resolve'     => static function ( $node ) {
+							'resolve'     => static function ( $node ): bool {
 								return $node instanceof Term;
 							},
 						],
@@ -64,7 +64,7 @@ class UniformResourceIdentifiable {
 							'description' => static function () {
 								return __( 'Whether the node represents the front page.', 'wp-graphql' );
 							},
-							'resolve'     => static function ( $node, $args, $context, $info ) {
+							'resolve'     => static function ( $node, $args, $context, $info ): bool {
 								return isset( $node->isFrontPage ) && (bool) $node->isFrontPage;
 							},
 						],
@@ -73,7 +73,7 @@ class UniformResourceIdentifiable {
 							'description' => static function () {
 								return __( 'Whether  the node represents the blog page.', 'wp-graphql' );
 							},
-							'resolve'     => static function ( $node, $args, $context, $info ) {
+							'resolve'     => static function ( $node, $args, $context, $info ): bool {
 								return isset( $node->isPostsPage ) && (bool) $node->isPostsPage;
 							},
 						],
@@ -82,7 +82,7 @@ class UniformResourceIdentifiable {
 							'description' => static function () {
 								return __( 'Whether the node is a Comment', 'wp-graphql' );
 							},
-							'resolve'     => static function ( $node ) {
+							'resolve'     => static function ( $node ): bool {
 								return $node instanceof Comment;
 							},
 						],

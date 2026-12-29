@@ -152,7 +152,7 @@ class Comment extends Model {
 
 					return $this->html_entity_decode( apply_filters( 'comment_text', $content, $this->data ), 'contentRendered', false );
 				},
-				'databaseId'         => function () {
+				'databaseId'         => function (): int {
 					return ! empty( $this->data->comment_ID ) ? (int) $this->data->comment_ID : 0;
 				},
 				'date'               => function () {
@@ -161,13 +161,13 @@ class Comment extends Model {
 				'dateGmt'            => function () {
 					return ! empty( $this->data->comment_date_gmt ) ? $this->data->comment_date_gmt : null;
 				},
-				'id'                 => function () {
+				'id'                 => function (): ?string {
 					return ! empty( $this->databaseId ) ? self::to_global_id( (string) $this->databaseId ) : null;
 				},
 				'karma'              => function () {
 					return ! empty( $this->data->comment_karma ) ? $this->data->comment_karma : null;
 				},
-				'link'               => function () {
+				'link'               => function (): ?string {
 					$link = get_comment_link( $this->data );
 
 					return ! empty( $link ) ? urldecode( $link ) : null;
@@ -212,7 +212,7 @@ class Comment extends Model {
 				},
 
 				// Deprecated fields.
-				'approved'           => function () {
+				'approved'           => function (): bool {
 					_doing_it_wrong( __METHOD__, 'The approved field is deprecated in favor of `status`', '1.13.0' );
 					return ! empty( $this->data->comment_approved ) && 'hold' !== $this->data->comment_approved;
 				},

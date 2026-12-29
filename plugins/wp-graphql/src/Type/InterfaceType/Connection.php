@@ -19,7 +19,7 @@ class Connection {
 				'description' => static function () {
 					return __( 'A paginated relationship between objects. Supports cursor-based pagination with edges containing relationship metadata and nodes containing the related objects.', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'pageInfo' => [
 							'type'        => [ 'non_null' => 'PageInfo' ],

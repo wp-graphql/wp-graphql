@@ -206,7 +206,7 @@ final class Deprecated {
 		$post_by_args = [
 			'id'                                          => [
 				'type'        => 'ID',
-				'description' => static function () use ( $post_type_object ) {
+				'description' => static function () use ( $post_type_object ): string {
 					return sprintf(
 						// translators: %s is the post type's GraphQL name.
 						__( 'Get the %s object by its global ID', 'wp-graphql' ),
@@ -216,7 +216,7 @@ final class Deprecated {
 			],
 			$post_type_object->graphql_single_name . 'Id' => [
 				'type'        => 'Int',
-				'description' => static function () use ( $post_type_object ) {
+				'description' => static function () use ( $post_type_object ): string {
 					return sprintf(
 						// translators: %s is the post type's GraphQL name.
 						__( 'Get the %s by its database ID', 'wp-graphql' ),
@@ -226,7 +226,7 @@ final class Deprecated {
 			],
 			'uri'                                         => [
 				'type'        => 'String',
-				'description' => static function () use ( $post_type_object ) {
+				'description' => static function () use ( $post_type_object ): string {
 					return sprintf(
 						// translators: %s is the post type's GraphQL name.
 						__( 'Get the %s by its uri', 'wp-graphql' ),
@@ -239,7 +239,7 @@ final class Deprecated {
 		if ( false === $post_type_object->hierarchical ) {
 			$post_by_args['slug'] = [
 				'type'        => 'String',
-				'description' => static function () use ( $post_type_object ) {
+				'description' => static function () use ( $post_type_object ): string {
 					return sprintf(
 						// translators: %s is the post type's GraphQL name.
 						__( 'Get the %s by its slug (only available for non-hierarchical types)', 'wp-graphql' ),
@@ -260,7 +260,7 @@ final class Deprecated {
 				'deprecationReason' => static function () {
 					return __( 'Deprecated in favor of using the single entry point for this type with ID and IDType fields. For example, instead of postBy( id: "" ), use post(id: "" idType: "")', 'wp-graphql' );
 				},
-				'description'       => static function () use ( $post_type_object ) {
+				'description'       => static function () use ( $post_type_object ): string {
 					return sprintf(
 						// translators: %s is the post type's GraphQL name.
 						__( 'A %s object', 'wp-graphql' ),
@@ -306,7 +306,7 @@ final class Deprecated {
 					}
 
 					return $context->get_loader( 'post' )->load_deferred( $post_id )->then(
-						static function ( $post ) use ( $post_type_object ) {
+						static function ( $post ) use ( $post_type_object ): ?Post {
 
 							// if the post type object isn't an instance of WP_Post_Type, return
 							if ( ! $post_type_object instanceof \WP_Post_Type ) {

@@ -677,7 +677,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'fields' => [
 					'testField' => [
 						'type'    => 'String',
-						'resolve' => static function () use ( $value ) {
+						'resolve' => static function () use ( $value ): string {
 							return $value;
 						},
 					],
@@ -1162,7 +1162,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'fields'          => [
 					'isTypeOne' => [
 						'type'    => 'Boolean',
-						'resolve' => static function ( $post ) {
+						'resolve' => static function ( $post ): bool {
 							return 'ChildTypeOne' === get_post_meta( $post->databaseId, 'child_type', true );
 						},
 					],
@@ -1178,7 +1178,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'fields'          => [
 					'isTypeTwo' => [
 						'type'    => 'Boolean',
-						'resolve' => static function ( $post ) {
+						'resolve' => static function ( $post ): bool {
 							return 'ChildTypeTwo' === get_post_meta( $post->databaseId, 'child_type', true );
 						},
 					],
@@ -1265,7 +1265,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'fields'          => [
 					'isTypeOne' => [
 						'type'    => 'Boolean',
-						'resolve' => static function ( $post ) {
+						'resolve' => static function ( $post ): bool {
 							return 'ChildTypeOne' === get_post_meta( $post->databaseId, 'child_type', true );
 						},
 					],
@@ -1281,7 +1281,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'fields'          => [
 					'isTypeTwo' => [
 						'type'    => 'Boolean',
-						'resolve' => static function ( $post ) {
+						'resolve' => static function ( $post ): bool {
 							return 'ChildTypeTwo' === get_post_meta( $post->databaseId, 'child_type', true );
 						},
 					],
@@ -1821,7 +1821,7 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					'testField' => [
 						'type'        => 'String',
 						'description' => 'test field',
-						'resolve'     => static function () {
+						'resolve'     => static function (): string {
 							return 'test value';
 						},
 					],
@@ -1882,14 +1882,14 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					'testField'    => [
 						'type'        => 'String',
 						'description' => 'test field',
-						'resolve'     => static function () {
+						'resolve'     => static function (): string {
 							return 'test value';
 						},
 					],
 					'testFieldTwo' => [
 						'type'        => 'String',
 						'description' => 'test field',
-						'resolve'     => static function () {
+						'resolve'     => static function (): string {
 							return 'test value';
 						},
 					],

@@ -22,7 +22,7 @@ class ContentType {
 				},
 				'interfaces'  => $interfaces,
 				'model'       => PostType::class,
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'id'                  => [
 							'description' => static function () {

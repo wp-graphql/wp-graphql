@@ -61,7 +61,7 @@ class SettingGroup {
 			self::get_type_name( $group_name ),
 			[
 				// translators: %s is the name of the setting group.
-				'description' => static function () use ( $group_name ) {
+				'description' => static function () use ( $group_name ): string {
 					// translators: %s is the name of the setting group.
 					return sprintf( __( 'The %s setting type', 'wp-graphql' ), $group_name );
 				},

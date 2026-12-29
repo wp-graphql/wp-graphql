@@ -74,7 +74,7 @@ class Menu extends Model {
 				'databaseId' => function () {
 					return ! empty( $this->data->term_id ) ? absint( $this->data->term_id ) : null;
 				},
-				'id'         => function () {
+				'id'         => function (): ?string {
 					return ! empty( $this->databaseId ) ? self::to_global_id( (string) $this->databaseId ) : null;
 				},
 				'locations'  => function () {
@@ -96,7 +96,7 @@ class Menu extends Model {
 				'name'       => function () {
 					return ! empty( $this->data->name ) ? $this->data->name : null;
 				},
-				'slug'       => function () {
+				'slug'       => function (): ?string {
 					return ! empty( $this->data->slug ) ? urldecode( $this->data->slug ) : null;
 				},
 

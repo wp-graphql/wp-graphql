@@ -177,7 +177,7 @@ class TimezoneEnum {
 			// Intentionally avoid WPEnumType::get_safe_name here for specific timezone formatting
 			$enum_values[ WPEnumType::get_safe_name( $offset_name ) ] = [
 				'value'       => $offset_value,
-				'description' => static function () use ( $offset_name ) {
+				'description' => static function () use ( $offset_name ): string {
 					return sprintf(
 						// translators: %s is the UTC offset.
 						__( 'UTC offset: %s', 'wp-graphql' ),

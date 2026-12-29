@@ -799,7 +799,7 @@ class EmailUpdatesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testTheEndpointCanBeFiltered(): void {
 		$a = $this->register_test_plugin( 'email-updates-a', 'Plugin A' );
 
-		$filter = static function ( $endpoint, $hashes ) {
+		$filter = static function ( $endpoint, $hashes ): string {
 			return 'https://telemetry.test/api/v1/email/subscribe?for=' . implode( ',', $hashes );
 		};
 		add_filter( 'graphql_email_updates_endpoint', $filter, 10, 2 );

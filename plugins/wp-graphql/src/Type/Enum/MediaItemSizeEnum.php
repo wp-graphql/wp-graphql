@@ -103,7 +103,7 @@ class MediaItemSizeEnum {
 		 */
 		foreach ( $image_sizes as $image_size => $image_size_dimensions ) {
 			$values[ WPEnumType::get_safe_name( $image_size ) ] = [
-				'description' => static function () use ( $image_size, $image_size_dimensions ) {
+				'description' => static function () use ( $image_size, $image_size_dimensions ): string {
 					return self::get_value_description( $image_size, $image_size_dimensions );
 				},
 				'value'       => $image_size,

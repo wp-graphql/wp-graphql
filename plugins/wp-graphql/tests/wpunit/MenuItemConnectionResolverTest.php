@@ -96,7 +96,7 @@ class MenuItemConnectionResolverTest extends \lucatume\WPBrowser\TestCase\WPTest
 		add_filter( 'graphql_data_is_private', $model_filter, 10, 2 );
 
 		// Lift the connection's implicit location restriction for public requests.
-		$connection_filter = static function () {
+		$connection_filter = static function (): bool {
 			return false;
 		};
 		add_filter( 'graphql_menu_item_connection_restrict_to_locations', $connection_filter );

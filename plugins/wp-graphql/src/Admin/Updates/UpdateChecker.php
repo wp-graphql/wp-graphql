@@ -531,7 +531,7 @@ class UpdateChecker {
 
 		// Normalize the required plugins.
 		$required_plugins = array_map(
-			static function ( $slug ) {
+			static function ( $slug ): string {
 				return strtolower( trim( $slug ) );
 			},
 			explode( ',', $plugin_data['RequiresPlugins'] ) ?: []

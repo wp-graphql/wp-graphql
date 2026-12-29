@@ -106,7 +106,7 @@ class UtilsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( '', \WPGraphQL\Utils\Utils::format_graphql_name( '' ) );
 
 		// Filter graphql_pre_format_name can override the formatting.
-		$filter_callback = static function ( $formatted, $original ) {
+		$filter_callback = static function ( $formatted, $original ): string {
 			return 'Filtered_' . $original;
 		};
 

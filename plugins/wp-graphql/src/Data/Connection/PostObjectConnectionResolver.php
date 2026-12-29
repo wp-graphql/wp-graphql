@@ -556,7 +556,7 @@ class PostObjectConnectionResolver extends AbstractConnectionResolver {
 		$allowed_statuses = array_values(
 			array_filter(
 				$statuses,
-				function ( $status ) use ( $post_type_objects ) {
+				function ( $status ) use ( $post_type_objects ): bool {
 					foreach ( $post_type_objects as $post_type_object ) {
 						if ( ! $this->can_query_post_status( (string) $status, $post_type_object ) ) {
 							return false;

@@ -68,7 +68,7 @@ class TermNode {
 
 					return ! empty( $type ) ? $type : null;
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'databaseId'     => [
 							'type'        => [ 'non_null' => 'Int' ],

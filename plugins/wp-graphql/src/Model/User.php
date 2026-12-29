@@ -176,7 +176,7 @@ class User extends Model {
 						$capabilities = array_keys(
 							array_filter(
 								$this->data->allcaps,
-								static function ( $cap ) {
+								static function ( $cap ): bool {
 									return true === $cap;
 								}
 							)
@@ -215,13 +215,13 @@ class User extends Model {
 
 					return $queue;
 				},
-				'extraCapabilities'            => function () {
+				'extraCapabilities'            => function (): ?array {
 					return ! empty( $this->data->allcaps ) ? array_keys( $this->data->allcaps ) : null;
 				},
 				'firstName'                    => function () {
 					return ! empty( $this->data->first_name ) ? $this->data->first_name : null;
 				},
-				'id'                           => function () {
+				'id'                           => function (): ?string {
 					return ( ! empty( $this->data->ID ) ) ? self::to_global_id( (string) $this->data->ID ) : null;
 				},
 				'lastName'                     => function () {
@@ -241,14 +241,14 @@ class User extends Model {
 				'nickname'                     => function () {
 					return ! empty( $this->data->nickname ) ? $this->data->nickname : null;
 				},
-				'registeredDate'               => function () {
+				'registeredDate'               => function (): ?string {
 					$timestamp = ! empty( $this->data->user_registered ) ? strtotime( $this->data->user_registered ) : null;
 					return ! empty( $timestamp ) ? gmdate( 'c', $timestamp ) : null;
 				},
 				'roles'                        => function () {
 					return ! empty( $this->data->roles ) ? $this->data->roles : null;
 				},
-				'shouldShowAdminToolbar'       => function () {
+				'shouldShowAdminToolbar'       => function (): bool {
 					$toolbar_preference_meta = get_user_meta( $this->data->ID, 'show_admin_bar_front', true );
 
 					return 'true' === $toolbar_preference_meta;
@@ -258,7 +258,7 @@ class User extends Model {
 
 					return ! empty( $admin_color ) ? $admin_color : 'fresh';
 				},
-				'hasRichEditingEnabled'        => function () {
+				'hasRichEditingEnabled'        => function (): bool {
 					$rich_editing = get_user_option( 'rich_editing', $this->data->ID );
 
 					// WordPress defaults to 'true' when not set
@@ -270,7 +270,7 @@ class User extends Model {
 					// WordPress stores these as strings 'true' or 'false'
 					return 'true' === $rich_editing;
 				},
-				'hasSyntaxHighlightingEnabled' => function () {
+				'hasSyntaxHighlightingEnabled' => function (): bool {
 					$syntax_highlighting = get_user_option( 'syntax_highlighting', $this->data->ID );
 
 					// WordPress defaults to 'true' when not set
@@ -282,7 +282,7 @@ class User extends Model {
 					// WordPress stores these as strings 'true' or 'false'
 					return 'true' === $syntax_highlighting;
 				},
-				'hasCommentShortcutsEnabled'   => function () {
+				'hasCommentShortcutsEnabled'   => function (): bool {
 					$comment_shortcuts = get_user_option( 'comment_shortcuts', $this->data->ID );
 
 					// WordPress defaults to 'false' when not set

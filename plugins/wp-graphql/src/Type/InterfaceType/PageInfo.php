@@ -20,7 +20,7 @@ class PageInfo {
 					return __( 'Metadata for cursor-based pagination. Provides cursors for continuing pagination and boolean flags indicating if more items exist in either direction.', 'wp-graphql' );
 				},
 				'interfaces'  => [ 'PageInfo' ],
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return self::get_fields();
 				},
 			]
@@ -32,7 +32,7 @@ class PageInfo {
 				'description' => static function () {
 					return __( 'Metadata for cursor-based pagination. Provides cursors for continuing pagination and boolean flags indicating if more items exist in either direction.', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return self::get_fields();
 				},
 			]

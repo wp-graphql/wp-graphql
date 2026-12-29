@@ -51,7 +51,7 @@ class DescriptionsNamedLikeFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGra
 							'value' => [
 								'type'        => 'FunctionNamedDescriptionEnum',
 								'description' => 'Date',
-								'resolve'     => static function () {
+								'resolve'     => static function (): string {
 									return 'a';
 								},
 							],
@@ -66,7 +66,7 @@ class DescriptionsNamedLikeFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGra
 						[
 							'type'        => 'FunctionNamedDescriptionObject',
 							'description' => 'Date',
-							'resolve'     => static function () {
+							'resolve'     => static function (): array {
 								return [];
 							},
 						],
@@ -146,7 +146,7 @@ class DescriptionsNamedLikeFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGra
 		$root_field = array_values(
 			array_filter(
 				$actual['data']['rootQuery']['fields'],
-				static function ( $field ) {
+				static function ( $field ): bool {
 					return 'functionNamedDescription' === $field['name'];
 				}
 			)
@@ -184,7 +184,7 @@ class DescriptionsNamedLikeFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGra
 			[
 				'A' => [
 					'value'       => 'a',
-					'description' => static function () {
+					'description' => static function (): string {
 						return 'A description from a closure';
 					},
 				],
@@ -194,7 +194,7 @@ class DescriptionsNamedLikeFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGra
 				],
 			],
 			[
-				'description'       => static function () {
+				'description'       => static function (): string {
 					return 'A field description from a closure';
 				},
 				'deprecationReason' => [ self::class, 'lazy_description' ],
@@ -234,7 +234,7 @@ class DescriptionsNamedLikeFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGra
 		$root_field = array_values(
 			array_filter(
 				$actual['data']['rootQuery']['fields'],
-				static function ( $field ) {
+				static function ( $field ): bool {
 					return 'functionNamedDescription' === $field['name'];
 				}
 			)

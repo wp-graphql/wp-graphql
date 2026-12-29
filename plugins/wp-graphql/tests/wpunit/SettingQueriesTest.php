@@ -631,7 +631,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testFilteringGroupedSettingsDoesNotAffectFlatSettings(): void {
 		wp_set_current_user( $this->admin );
 
-		$filter = static function () {
+		$filter = static function (): array {
 			return [];
 		};
 
@@ -683,7 +683,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'group'           => 'shimmed',
 				'type'            => 'string',
 				'description'     => 'A setting seeded into the normalized map without register_setting().',
-				'graphql_resolve' => static function ( $value ) {
+				'graphql_resolve' => static function ( $value ): string {
 					return strtoupper( (string) $value );
 				},
 			];
@@ -840,7 +840,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					'myCustomField',
 					[
 						'type'    => 'String',
-						'resolve' => static function () use ( $expected ) {
+						'resolve' => static function () use ( $expected ): string {
 							return $expected;
 						},
 					]
@@ -850,7 +850,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					'rootCustomField',
 					[
 						'type'    => 'String',
-						'resolve' => static function () use ( $expected ) {
+						'resolve' => static function () use ( $expected ): string {
 							return $expected;
 						},
 					]
@@ -860,7 +860,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					'customPostField',
 					[
 						'type'    => 'String',
-						'resolve' => static function () use ( $expected ) {
+						'resolve' => static function () use ( $expected ): string {
 							return $expected;
 						},
 					]
@@ -1150,7 +1150,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @return void
 	 */
 	public function testGraphqlFieldNameOverrideIsAuthoritative(): void {
-		$filter = static function ( array $settings ) {
+		$filter = static function ( array $settings ): array {
 			$settings['my_shim_option'] = [
 				'group'              => 'general',
 				'type'               => 'string',

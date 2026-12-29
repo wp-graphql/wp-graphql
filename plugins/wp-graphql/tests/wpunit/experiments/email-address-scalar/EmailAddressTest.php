@@ -58,7 +58,7 @@ class EmailAddressTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		register_graphql_field( 'RootQuery', 'testEmailField', [
 			'type' => 'EmailAddress',
 			'description' => 'Test field that returns an email address',
-			'resolve' => static function () {
+			'resolve' => static function (): string {
 				return 'test@example.com';
 			},
 		]);
@@ -67,7 +67,7 @@ class EmailAddressTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		register_graphql_field( 'RootQuery', 'testInvalidEmailField', [
 			'type' => 'EmailAddress',
 			'description' => 'Test field that returns an invalid email address',
-			'resolve' => static function () {
+			'resolve' => static function (): string {
 				return 'not-an-email';
 			},
 		]);
@@ -84,7 +84,7 @@ class EmailAddressTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					'type' => 'EmailAddress',
 				],
 			],
-			'mutateAndGetPayload' => static function ( $input ) {
+			'mutateAndGetPayload' => static function ( $input ): array {
 				return [
 					'email' => $input['email'],
 				];
