@@ -311,7 +311,7 @@ class HasRegisteredFieldTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 
 		$duplicates = array_filter(
 			$actual['extensions']['debug'],
-			static fn ( $message ) => 'DUPLICATE_FIELD' === ( $message['type'] ?? '' ) && 'testSeo' === ( $message['field_name'] ?? '' )
+			static fn ( $message ): bool => 'DUPLICATE_FIELD' === ( $message['type'] ?? '' ) && 'testSeo' === ( $message['field_name'] ?? '' )
 		);
 		$this->assertEmpty( $duplicates, 'The registered field should not be reported as a duplicate.' );
 	}

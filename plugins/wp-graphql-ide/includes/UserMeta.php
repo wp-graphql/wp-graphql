@@ -408,7 +408,7 @@ class UserMeta {
 			$filtered = array_values(
 				array_filter(
 					$entry['document_ids'],
-					static fn( $id ) => (int) $id !== $post_id
+					static fn( $id ): bool => (int) $id !== $post_id
 				)
 			);
 			if ( count( $filtered ) !== count( $entry['document_ids'] ) ) {
