@@ -2,15 +2,6 @@
 
 class AcfeTaxonomyTermsFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTestCase {
 
-	public function setUp(): void {
-		parent::setUp();
-	}
-
-
-	public function tearDown(): void {
-		parent::tearDown();
-	}
-
 	public function get_field_type(): string {
 		return 'acfe_taxonomy_terms';
 	}

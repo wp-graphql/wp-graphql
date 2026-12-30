@@ -22,10 +22,6 @@ class ShowInGraphqlDefaultsTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcf
 		parent::setUp();
 	}
 
-	public function tearDown(): void {
-		parent::tearDown();
-	}
-
 	public function testFieldGroupWithNoShowInGraphqlIsShownByDefault(): void {
 		$this->assertTrue(
 			Utils::should_field_group_show_in_graphql(

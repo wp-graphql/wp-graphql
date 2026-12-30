@@ -14,10 +14,6 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 
 	}
 
-	public function tearDown(): void {
-		parent::tearDown();
-	}
-
 	public function testFieldGroupAssignedToPostTypeWithoutGraphqlTypesFieldShowsInSchema(): void {
 
 		$this->register_acf_field([], [
