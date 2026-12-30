@@ -37,7 +37,7 @@ class OembedFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		';
 	}
 
-	public function get_expected_clone_value() {
+	public function get_expected_clone_value(): string {
 		return '<div>mock oembed content</div>';
 	}
 

@@ -53,7 +53,7 @@ class CheckboxFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		';
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testCheckbox
@@ -61,11 +61,11 @@ class CheckboxFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		';
 	}
 
-	public function get_block_data_to_store() {
+	public function get_block_data_to_store(): array {
 		return [ 'one', 2 ];
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): array {
 		return [ 'one', '2' ];
 	}
 

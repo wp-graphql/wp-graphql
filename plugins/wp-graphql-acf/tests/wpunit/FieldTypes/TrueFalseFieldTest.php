@@ -20,11 +20,11 @@ class TrueFalseFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		return 'Boolean';
 	}
 
-	public function get_data_to_store() {
+	public function get_data_to_store(): string {
 		return 'true';
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testTrueFalse
@@ -32,11 +32,11 @@ class TrueFalseFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		';
 	}
 
-	public function get_block_data_to_store() {
+	public function get_block_data_to_store(): string {
 		return '1';
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): bool {
 		return true;
 	}
 

@@ -16,11 +16,11 @@ use WPGraphQL\SmartCache\Document\Group;
 
 class AutoPersistGateTest extends \Codeception\TestCase\WPTestCase {
 
-	public function _before() {
+	public function _before(): void {
 		delete_option( 'graphql_persisted_queries_section' );
 	}
 
-	public function _after() {
+	public function _after(): void {
 		delete_option( 'graphql_persisted_queries_section' );
 		wp_set_current_user( 0 );
 		remove_all_filters( 'graphql_smart_cache_can_auto_persist_document' );

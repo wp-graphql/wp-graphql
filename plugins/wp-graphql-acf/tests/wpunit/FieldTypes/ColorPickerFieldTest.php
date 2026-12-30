@@ -35,7 +35,7 @@ class ColorPickerFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase 
 		';
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testColorPicker
@@ -44,11 +44,11 @@ class ColorPickerFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase 
 	}
 
 	// Lowercase, because ACF Extended Pro lowercases color picker values when it loads them.
-	public function get_block_data_to_store() {
+	public function get_block_data_to_store(): string {
 		return '#cc0033';
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): string {
 		return '#cc0033';
 	}
 }

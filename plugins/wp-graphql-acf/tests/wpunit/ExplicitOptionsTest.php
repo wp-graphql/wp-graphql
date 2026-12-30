@@ -15,7 +15,7 @@ class ExplicitOptionsTest extends \Codeception\TestCase\WPTestCase {
 		parent::tearDown();
 	}
 
-	public function register_acf_field_group( $config = [] ) {
+	public function register_acf_field_group( $config = [] ): void {
 
 		$defaults = [
 			'key'                   => $this->group_key,
@@ -47,7 +47,7 @@ class ExplicitOptionsTest extends \Codeception\TestCase\WPTestCase {
 
 	}
 
-	public function register_acf_field( $config = [] ) {
+	public function register_acf_field( $config = [] ): void {
 
 		$defaults = [
 			'parent'            => 'group_key',

@@ -14,7 +14,7 @@ class NodeByUriRestApiCest {
 	/**
 	 * Set up test fixtures before each test
 	 */
-	public function _before( AcceptanceTester $I ) {
+	public function _before( AcceptanceTester $I ): void {
 		// Clear authentication/session cookies to ensure deterministic unauthenticated baseline
 		// This prevents other tests from affecting these tests if they log in earlier
 		$I->resetCookie( 'wordpress_logged_in_' );
@@ -57,7 +57,7 @@ class NodeByUriRestApiCest {
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/3513
 	 */
-	public function nodeByUriWithRestApiEndpointReturnsGraphQLResponse( AcceptanceTester $I ) {
+	public function nodeByUriWithRestApiEndpointReturnsGraphQLResponse( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify nodeByUri with REST API endpoint returns GraphQL response, not REST API JSON' );
 
 		$rest_prefix = rest_get_url_prefix();
@@ -143,7 +143,7 @@ class NodeByUriRestApiCest {
 	/**
 	 * Test that nodeByUri with REST API endpoint returns null (not REST API JSON) - using absolute URL
 	 */
-	public function nodeByUriWithRestApiAbsoluteUrlReturnsGraphQLResponse( AcceptanceTester $I ) {
+	public function nodeByUriWithRestApiAbsoluteUrlReturnsGraphQLResponse( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify nodeByUri with absolute REST API URL returns GraphQL response, not REST API JSON' );
 
 		$uri = rest_url( 'wp/v2/users' );

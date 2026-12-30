@@ -26,7 +26,7 @@ class ContentNodeInterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	/**
 	 * @param string $structure
 	 */
-	public function set_permalink_structure( $structure = '' ) {
+	public function set_permalink_structure( $structure = '' ): void {
 		global $wp_rewrite;
 		$wp_rewrite->init();
 		$wp_rewrite->set_permalink_structure( $structure );

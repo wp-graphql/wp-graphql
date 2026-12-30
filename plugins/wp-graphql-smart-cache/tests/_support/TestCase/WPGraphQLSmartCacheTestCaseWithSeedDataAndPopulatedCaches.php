@@ -255,7 +255,7 @@ class WPGraphQLSmartCacheTestCaseWithSeedDataAndPopulatedCaches extends WPGraphQ
 		parent::tearDown();
 	}
 
-	public function _createSeedData() {
+	public function _createSeedData(): void {
 
 		// setup access to the Cache Collection class
 		$this->collection = new Collection();
@@ -516,7 +516,7 @@ class WPGraphQLSmartCacheTestCaseWithSeedDataAndPopulatedCaches extends WPGraphQ
 //		$this->assertInstanceOf( \WP_Term::class, $this->private_taxonomy_term );
 	}
 
-	public function _populateCaches() {
+	public function _populateCaches(): void {
 
 		// purge all caches to clean up
 		$this->collection->purge_all();

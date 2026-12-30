@@ -16,12 +16,12 @@ use WPGraphQL\SmartCache\Document;
 
 class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 
-	public function _before() {
+	public function _before(): void {
 		delete_option( 'graphql_persisted_queries_section' );
 		add_filter( 'graphql_debug_enabled', '__return_true' );
 	}
 
-	public function _after() {
+	public function _after(): void {
 		delete_option( 'graphql_persisted_queries_section' );
 		remove_filter( 'graphql_debug_enabled', '__return_true' );
 	}

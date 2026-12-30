@@ -23,14 +23,14 @@ class PersistedQueryRegistrationCest {
 	const LITERAL_NORMALIZED_QUERY = "{\n  posts(first: 5) {\n    nodes {\n      title\n    }\n  }\n}\n";
 	const LITERAL_ARGUMENTS_REJECT_MESSAGE = 'This query cannot be saved as a persisted query because it has string or number values written into its arguments. Declare variables for those values and send them in “variables”, so one persisted query serves every value. Arguments with written values: posts.first.';
 
-	public function _before( FunctionalTester $I ) {
+	public function _before( FunctionalTester $I ): void {
 		$I->dontHavePostInDatabase( [ 'post_type' => 'graphql_document' ] );
 		$I->dontHaveTermInDatabase( [ 'taxonomy' => 'graphql_query_alias' ] );
 		$I->dontHaveOptionInDatabase( 'graphql_persisted_queries_section' );
 		$I->haveHttpHeader( 'Content-Type', 'application/json' );
 	}
 
-	public function anonymousPostWithCustomAliasIsRejectedTest( FunctionalTester $I ) {
+	public function anonymousPostWithCustomAliasIsRejectedTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Reject an anonymous POST that tries to claim a custom alias for a query' );
 
 		$I->sendPost( 'graphql', json_encode( [
@@ -48,7 +48,7 @@ class PersistedQueryRegistrationCest {
 		$I->dontSeeTermInDatabase( [ 'name' => 'homepage-posts' ] );
 	}
 
-	public function anonymousGetWithCustomAliasIsRejectedTest( FunctionalTester $I ) {
+	public function anonymousGetWithCustomAliasIsRejectedTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Reject an anonymous GET that tries to claim a custom alias for a query' );
 
 		$I->sendGet( 'graphql', [
@@ -65,7 +65,7 @@ class PersistedQueryRegistrationCest {
 		$I->dontSeeTermInDatabase( [ 'name' => 'homepage-posts' ] );
 	}
 
-	public function rawStringHashRegistersDocumentTest( FunctionalTester $I ) {
+	public function rawStringHashRegistersDocumentTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Register a document when the queryId is the hash of the raw query string, as Apollo clients send it' );
 
 		$raw_hash        = hash( 'sha256', self::RAW_QUERY );
@@ -94,7 +94,7 @@ class PersistedQueryRegistrationCest {
 		$I->seeResponseContainsJson( [ 'data' => [ 'posts' => [ 'nodes' => [] ] ] ] );
 	}
 
-	public function normalizedHashRegistersDocumentTest( FunctionalTester $I ) {
+	public function normalizedHashRegistersDocumentTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Register a document when the queryId is the hash of the normalized document' );
 
 		$normalized_hash = hash( 'sha256', self::NORMALIZED_QUERY );
@@ -108,7 +108,7 @@ class PersistedQueryRegistrationCest {
 		$I->seeTermInDatabase( [ 'name' => $normalized_hash ] );
 	}
 
-	public function apolloExtensionsHashRegistersDocumentTest( FunctionalTester $I ) {
+	public function apolloExtensionsHashRegistersDocumentTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Register a document through the Apollo persistedQuery extensions shape' );
 
 		$raw_hash = hash( 'sha256', self::RAW_QUERY );
@@ -139,7 +139,7 @@ class PersistedQueryRegistrationCest {
 		$I->dontSeeTermInDatabase( [ 'name' => 'homepage-posts' ] );
 	}
 
-	public function schemaInvalidDocumentIsNotPersistedTest( FunctionalTester $I ) {
+	public function schemaInvalidDocumentIsNotPersistedTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Skip persisting a document that fails schema validation, even with a matching hash' );
 
 		$query    = '{ notARealField }';
@@ -158,7 +158,7 @@ class PersistedQueryRegistrationCest {
 		$I->dontSeeTermInDatabase( [ 'name' => $raw_hash ] );
 	}
 
-	public function allowOnlyModeDoesNotPersistTest( FunctionalTester $I ) {
+	public function allowOnlyModeDoesNotPersistTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Skip persisting a document the "Allow only specific queries" mode refuses to execute' );
 
 		$I->haveOptionInDatabase( 'graphql_persisted_queries_section', [ 'grant_mode' => 'only_allowed' ] );
@@ -178,7 +178,7 @@ class PersistedQueryRegistrationCest {
 		$I->dontSeeTermInDatabase( [ 'name' => $raw_hash ] );
 	}
 
-	public function preRegisteredAliasWithMatchingQueryExecutesTest( FunctionalTester $I ) {
+	public function preRegisteredAliasWithMatchingQueryExecutesTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Execute by a custom alias an authorized user registered, when the query sent alongside matches, and refuse a different query' );
 
 		$normalized_hash = hash( 'sha256', self::NORMALIZED_QUERY );
@@ -227,7 +227,7 @@ class PersistedQueryRegistrationCest {
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/4355
 	 */
-	public function registrationSucceedsWhenADuplicateDocumentHoldsTheHashTest( FunctionalTester $I ) {
+	public function registrationSucceedsWhenADuplicateDocumentHoldsTheHashTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Register a query whose hash is held by a duplicate document a concurrent registration left behind' );
 
 		$normalized_hash = hash( 'sha256', self::NORMALIZED_QUERY );
@@ -276,7 +276,7 @@ class PersistedQueryRegistrationCest {
 		$I->seeResponseContainsJson( [ 'data' => [ 'posts' => [ 'nodes' => [] ] ] ] );
 	}
 
-	public function poisonedAliasCannotBeExecutedLaterTest( FunctionalTester $I ) {
+	public function poisonedAliasCannotBeExecutedLaterTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Prevent an anonymous request from storing a mutation under an alias a later request would execute' );
 
 		$mutation = 'mutation KnownFrontendQuery { createUser(input: { username: "poison", email: "poison@example.test", password: "Poisoned-Pass-9384!", roles: ["administrator"] }) { user { databaseId } } }';
@@ -294,7 +294,7 @@ class PersistedQueryRegistrationCest {
 		$I->dontSeeUserInDatabase( [ 'user_login' => 'poison' ] );
 	}
 
-	public function literalArgumentsRejectReturnsErrorTest( FunctionalTester $I ) {
+	public function literalArgumentsRejectReturnsErrorTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Refuse a new automatically saved query with a value written into an argument, with an error and no data, when the literal arguments setting is Reject' );
 
 		$I->haveOptionInDatabase( 'graphql_persisted_queries_section', [ 'apq_literal_arguments_mode' => 'reject' ] );
@@ -316,7 +316,7 @@ class PersistedQueryRegistrationCest {
 		$I->dontSeeTermInDatabase( [ 'name' => $raw_hash ] );
 	}
 
-	public function literalArgumentsRejectKeepsStoredQueryWorkingByRawHashTest( FunctionalTester $I ) {
+	public function literalArgumentsRejectKeepsStoredQueryWorkingByRawHashTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Serve a stored query with a value written into an argument under Reject, when the client sends the hash of the query text as it wrote it' );
 
 		$normalized_hash = hash( 'sha256', self::LITERAL_NORMALIZED_QUERY );

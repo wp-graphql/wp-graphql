@@ -223,7 +223,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 							/**
 							 * Counts each setup, instead of changing any globals.
 							 */
-							public function setup() {
+							public function setup(): void {
 								++ModelGlobalQueryStateTest::$custom_setups;
 							}
 
@@ -282,14 +282,14 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 							 *
 							 * @return bool
 							 */
-							public function is_node_scoped() {
+							public function is_node_scoped(): bool {
 								return true;
 							}
 
 							/**
 							 * Points the plugin global at this object.
 							 */
-							public function setup() {
+							public function setup(): void {
 								++ModelGlobalQueryStateTest::$opted_setups;
 								$GLOBALS[ ModelGlobalQueryStateTest::ITEM_GLOBAL ] = 'opted';
 							}
@@ -416,7 +416,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 			 *
 			 * @return bool
 			 */
-			public function is_node_scoped() {
+			public function is_node_scoped(): bool {
 				return true;
 			}
 
@@ -425,7 +425,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 			 *
 			 * @throws \RuntimeException Always.
 			 */
-			public function setup() {
+			public function setup(): void {
 				$GLOBALS['post'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 				throw new \RuntimeException( 'setup failed' );
 			}
@@ -433,7 +433,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 			/**
 			 * Counts teardowns, which shouldn't happen after a failed setup().
 			 */
-			public function tear_down() {
+			public function tear_down(): void {
 				++ModelGlobalQueryStateTest::$throwing_tear_downs;
 			}
 

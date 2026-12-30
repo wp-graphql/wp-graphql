@@ -1,7 +1,7 @@
 <?php
 
 class DocumentCest {
-	public function _before( FunctionalTester $I ) {
+	public function _before( FunctionalTester $I ): void {
 		// Make sure that is gone.
 		$I->dontHavePostInDatabase(['post_title' => 'Hello world!']);
 
@@ -12,7 +12,7 @@ class DocumentCest {
 		$I->dontHaveOptionInDatabase( 'graphql_persisted_queries_section'  );
 	}
 
-	public function saveQueryWithWhereClauseTest( FunctionalTester $I ) {
+	public function saveQueryWithWhereClauseTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Save a graphql query containing a where clause and double quotes' );
 
 		$query = "{ posts(where: {tag: \"bees\"}) { nodes { id title uri content } } }";
@@ -34,7 +34,7 @@ class DocumentCest {
 		$I->seeTermInDatabase( [ 'name' => $query_alias ] );
 	}
 
-	public function saveMultipleOperationQueryWithQueryTitleTest( FunctionalTester $I ) {
+	public function saveMultipleOperationQueryWithQueryTitleTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Save a named graphql query' );
 
 		$query = "query my_query_1 {\n  __typename\n}\n\nquery my_query_2 {\n  __typename\n}\n";
@@ -76,7 +76,7 @@ class DocumentCest {
 		$I->seePageNotFound();
 	}
 
-	public function saveQueryWithInvalidIdFailsTest( FunctionalTester $I ) {
+	public function saveQueryWithInvalidIdFailsTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Save a graphql query that is invalid, should return error' );
 
 		$query = "{\n  __typename";
@@ -101,7 +101,7 @@ class DocumentCest {
 		] );
 	}
 
-	public function saveQueryWithExistingTermForHashTest( FunctionalTester $I ) {
+	public function saveQueryWithExistingTermForHashTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Refuse to save a graphql query under a hash that already identifies a different query' );
 
 		$query = "{\n  __typename\n}\n";

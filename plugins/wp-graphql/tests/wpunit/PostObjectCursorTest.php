@@ -105,15 +105,15 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		return $created_posts;
 	}
 
-	private function formatNumber( $num ) {
+	private function formatNumber( $num ): string {
 		return sprintf( '%08d', $num );
 	}
 
-	private function numberToMysqlDate( $num ) {
+	private function numberToMysqlDate( $num ): string {
 		return sprintf( '2019-03-%02d', $num );
 	}
 
-	private function deleteByMetaKey( $key, $value ) {
+	private function deleteByMetaKey( $key, $value ): void {
 		$args = [
 			'meta_query' => [
 				[
@@ -134,7 +134,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Assert given query fields in a GraphQL post cursor against a plain WP Query
 	 */
-	public function assertQueryInCursor( $meta_fields, $posts_per_page = 5 ) {
+	public function assertQueryInCursor( $meta_fields, $posts_per_page = 5 ): void {
 
 		add_filter(
 			'graphql_map_input_fields_to_wp_query',

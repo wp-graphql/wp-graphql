@@ -1,13 +1,13 @@
 <?php
 
 class LookupCest {
-	public function _before( FunctionalTester $I ) {
+	public function _before( FunctionalTester $I ): void {
 		// Make sure that is gone.
 		$I->dontHavePostInDatabase( ['post_title' => 'Hello world!'] );
 	}
 
 	// no id/hash. expect an error that it doesn't exist
-	public function queryIdThatDoesNotExistTest( FunctionalTester $I ) {
+	public function queryIdThatDoesNotExistTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Query with a hash that does not exist in the database' );
 		$query_hash = '1234';
 
@@ -22,7 +22,7 @@ class LookupCest {
 	}
 
 	// insert hash with empty query, expect error
-	public function queryIdWithEmptyGraphqlStringTest( FunctionalTester $I ) {
+	public function queryIdWithEmptyGraphqlStringTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Query with a hash that exists but has empty query in the database' );
 
 		$query_hash = '1234';
@@ -52,7 +52,7 @@ class LookupCest {
 	}
 
 	// insert hash and query string that doesn't match. expect error
-	public function queryIdWithQueryAliasStringTest( FunctionalTester $I ) {
+	public function queryIdWithQueryAliasStringTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Query with a query alias saved as term taxonomy for the query, works' );
 
 		$query = '{
@@ -87,7 +87,7 @@ class LookupCest {
 	}
 
 	// insert hash and query string, expect empty result
-	public function invalidQueryStringFailureTest( FunctionalTester $I ) {
+	public function invalidQueryStringFailureTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Query with invalid query results in error' );
 
 		$query = "{\n  posts {\n    nodes {\n      title";
@@ -119,7 +119,7 @@ class LookupCest {
 	}
 
 	// insert hash and query string, expect empty result
-	public function queryIdWithGraphqlEmptyResultsTest( FunctionalTester $I ) {
+	public function queryIdWithGraphqlEmptyResultsTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Query with hash that results in no return content/posts' );
 
 		$query = "{\n  posts {\n    nodes {\n      title\n    }\n  }\n}\n";
@@ -150,7 +150,7 @@ class LookupCest {
 	}
 
 	// insert hash, query string, posts. expect results
-	public function queryIdWithGraphqlReturnsPostsTest( FunctionalTester $I ) {
+	public function queryIdWithGraphqlReturnsPostsTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Query with a hash that results in posts from the database' );
 
 		$query = "{\n  posts {\n    nodes {\n      title\n    }\n  }\n}\n";

@@ -26,7 +26,7 @@ class CookieAuthenticationCest {
 	/**
 	 * Set up test fixtures before each test
 	 */
-	public function _before( AcceptanceTester $I ) {
+	public function _before( AcceptanceTester $I ): void {
 		// Clear any existing session state to prevent pollution between tests
 		$I->resetCookie( 'wordpress_logged_in_' );
 		$I->resetCookie( 'wordpress_sec_' );
@@ -64,7 +64,7 @@ class CookieAuthenticationCest {
 	/**
 	 * Clean up after each test
 	 */
-	public function _after( AcceptanceTester $I ) {
+	public function _after( AcceptanceTester $I ): void {
 		// Clear session state to prevent pollution to next test
 		$I->resetCookie( 'wordpress_logged_in_' );
 		$I->resetCookie( 'wordpress_sec_' );
@@ -109,7 +109,7 @@ class CookieAuthenticationCest {
 	/**
 	 * Test: Unauthenticated request returns only public data
 	 */
-	public function unauthenticatedRequestReturnsPublicData( AcceptanceTester $I ) {
+	public function unauthenticatedRequestReturnsPublicData( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify unauthenticated request returns only public data' );
 
 		$I->haveHttpHeader( 'Content-Type', 'application/json' );
@@ -155,7 +155,7 @@ class CookieAuthenticationCest {
 	/**
 	 * Test: Request with valid nonce header authenticates user
 	 */
-	public function requestWithValidNonceHeaderAuthenticates( AcceptanceTester $I ) {
+	public function requestWithValidNonceHeaderAuthenticates( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify request with valid X-WP-Nonce header authenticates user' );
 
 		// Login as admin
@@ -192,7 +192,7 @@ class CookieAuthenticationCest {
 	 *
 	 * The GraphiQL IDE uses wp_rest nonce, so this tests backward compatibility.
 	 */
-	public function requestWithWpRestNonceWorks( AcceptanceTester $I ) {
+	public function requestWithWpRestNonceWorks( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify request with wp_rest nonce works for backward compatibility' );
 
 		// Login as admin
@@ -229,7 +229,7 @@ class CookieAuthenticationCest {
 	 *
 	 * This is the key CSRF protection behavior.
 	 */
-	public function loggedInUserWithoutNonceIsTreatedAsGuest( AcceptanceTester $I ) {
+	public function loggedInUserWithoutNonceIsTreatedAsGuest( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify logged-in user without nonce is treated as guest' );
 
 		// Login as admin
@@ -265,7 +265,7 @@ class CookieAuthenticationCest {
 	 *
 	 * This verifies auth check happens BEFORE execution.
 	 */
-	public function loggedInUserWithoutNonceCannotSeeDraftPosts( AcceptanceTester $I ) {
+	public function loggedInUserWithoutNonceCannotSeeDraftPosts( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify logged-in user without nonce cannot see draft posts' );
 
 		// Login as admin
@@ -299,7 +299,7 @@ class CookieAuthenticationCest {
 	/**
 	 * Test: Logged-in user WITH nonce CAN see draft posts
 	 */
-	public function loggedInUserWithNonceCanSeeDraftPosts( AcceptanceTester $I ) {
+	public function loggedInUserWithNonceCanSeeDraftPosts( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify logged-in user with nonce CAN see draft posts' );
 
 		// Login as admin
@@ -337,7 +337,7 @@ class CookieAuthenticationCest {
 	/**
 	 * Test: Invalid nonce returns error
 	 */
-	public function invalidNonceReturnsError( AcceptanceTester $I ) {
+	public function invalidNonceReturnsError( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify invalid nonce returns error' );
 
 		// Login as admin
@@ -373,7 +373,7 @@ class CookieAuthenticationCest {
 	 * error response body. Use the 'graphql_authentication_error_status_code' filter in your
 	 * plugin or theme to customize this behavior.
 	 */
-	public function authErrorStatusCodeIs403ByDefault( AcceptanceTester $I ) {
+	public function authErrorStatusCodeIs403ByDefault( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify auth error returns 403 by default (filterable via graphql_authentication_error_status_code)' );
 
 		// Login as admin

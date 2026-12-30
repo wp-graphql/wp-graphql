@@ -13,7 +13,7 @@ use WPGraphQL\SmartCache\Document\Group;
 
 class DocumentGarbageCollectionTest extends \Codeception\TestCase\WPTestCase {
 
-	public function _before() {
+	public function _before(): void {
 		update_option(
 			'graphql_persisted_queries_section',
 			[ 
@@ -22,11 +22,11 @@ class DocumentGarbageCollectionTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function _after() {
+	public function _after(): void {
 		delete_option( 'graphql_persisted_queries_section' );
 	}
 
-	public function updateAge( $age ) {
+	public function updateAge( $age ): void {
 		update_option(
 			'graphql_persisted_queries_section',
 			[ 

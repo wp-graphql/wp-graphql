@@ -2,7 +2,7 @@
 
 class QueryIdCest
 {
-	public function queryIdThatDoesNotExistTest(AcceptanceTester $I)
+	public function queryIdThatDoesNotExistTest(AcceptanceTester $I): void
 	{
 		$I->sendGet('graphql', [ 'queryId' => '1234' ] );
 		$I->seeResponseContainsJson([
@@ -13,7 +13,7 @@ class QueryIdCest
 	}
 
 	// If send empty string and a query id that does not exist, will get not found error
-	public function sendEmptyQueryStringWithQueryIdIsErrorTest(AcceptanceTester $I)
+	public function sendEmptyQueryStringWithQueryIdIsErrorTest(AcceptanceTester $I): void
 	{
 		$I->haveHttpHeader('Content-Type', 'application/json');
 		$I->sendPOST('graphql', json_encode([
@@ -29,7 +29,7 @@ class QueryIdCest
 		]);
 	}
 
-	public function saveQueryAndHashTest(AcceptanceTester $I)
+	public function saveQueryAndHashTest(AcceptanceTester $I): void
 	{
 		$I->haveHttpHeader('Content-Type', 'application/json');
 		$I->sendPOST('graphql', json_encode([

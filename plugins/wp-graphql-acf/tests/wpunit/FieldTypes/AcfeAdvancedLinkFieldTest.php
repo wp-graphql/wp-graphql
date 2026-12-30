@@ -23,7 +23,7 @@ class AcfeAdvancedLinkFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTes
 		return 'ACFE_AdvancedLink';
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testAcfeAdvancedLink {
@@ -38,7 +38,7 @@ class AcfeAdvancedLinkFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTes
 		';
 	}
 
-	public function get_data_to_store() {
+	public function get_data_to_store(): array {
 		return [
 			'type' => 'url',
 			'value' => 'https://wpgraphql.com',
@@ -51,7 +51,7 @@ class AcfeAdvancedLinkFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTes
 		return $this->get_data_to_store();
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): array {
 		return [
 			'__typename' => 'ACFE_AdvancedLink_Url',
 			'url'        => 'https://wpgraphql.com',

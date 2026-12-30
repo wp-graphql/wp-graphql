@@ -13,7 +13,7 @@ use WPGraphQL\Cache\Query;
 class CacheIsFasterTest extends \Codeception\TestCase\WPTestCase {
 	public $timer;
 
-	public function _before() {
+	public function _before(): void {
 		$this->timer = new Timer;
 	}
 

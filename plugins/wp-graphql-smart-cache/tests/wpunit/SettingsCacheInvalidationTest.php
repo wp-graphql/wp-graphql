@@ -303,7 +303,7 @@ class SettingsCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedD
  * built type registry.
  */
 class SmartCacheTestSettingsSourceRequiringTypeRegistry {
-	public static function get_allowed_settings_by_group( \WPGraphQL\Registry\TypeRegistry $type_registry ) {
+	public static function get_allowed_settings_by_group( \WPGraphQL\Registry\TypeRegistry $type_registry ): array {
 		return [
 			'general' => [
 				'blogname' => [],

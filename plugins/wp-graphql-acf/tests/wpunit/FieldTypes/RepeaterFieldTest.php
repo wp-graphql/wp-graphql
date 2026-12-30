@@ -77,7 +77,7 @@ class RepeaterFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		$this->markTestIncomplete( 'For some reason this test passes in isolation, but not as part of the whole wpunit suite 🤷‍♂️' );
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testRepeater {
@@ -96,7 +96,7 @@ class RepeaterFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		parent::testQueryFieldOnPostReturnsExpectedValue();
 	}
 
-	public function get_block_data_to_store() {
+	public function get_block_data_to_store(): array {
 		return [
 			'test_repeater_0_nested_text' => 'nested text field value...',
 			'_test_repeater_0_nested_text' => 'field_nested_text'
@@ -110,7 +110,7 @@ class RepeaterFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		];
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): array {
 		return [
 			[
 				'nestedText' => 'nested text field value...',

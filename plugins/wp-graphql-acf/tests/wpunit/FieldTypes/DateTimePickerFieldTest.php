@@ -18,11 +18,11 @@ class DateTimePickerFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCa
 		return 'String';
 	}
 
-	public function get_data_to_store() {
+	public function get_data_to_store(): string {
 		return '2023-09-28 01:02:03';
 	}
 
-	public function get_expected_value() {
+	public function get_expected_value(): string {
 		return '2023-09-28T01:02:03+00:00';
 	}
 
@@ -50,7 +50,7 @@ class DateTimePickerFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCa
 		';
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testDateTimePicker
@@ -58,11 +58,11 @@ class DateTimePickerFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCa
 		';
 	}
 
-	public function get_block_data_to_store() {
+	public function get_block_data_to_store(): string {
 		return '2023-09-28 01:02:03';
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): string {
 		return '2023-09-28T01:02:03+00:00';
 	}
 

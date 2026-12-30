@@ -6,12 +6,12 @@
 
 class AdminSettingsQueriesCest
 {
-	public function _after( FunctionalTester $I ) {
+	public function _after( FunctionalTester $I ): void {
 		$I->dontHaveOptionInDatabase( 'graphql_persisted_queries_section'  );
 		$I->dontHaveOptionInDatabase( 'graphql_cache_section'  );
 	}
 
-	public function saveAllowOnlySettingsTest( FunctionalTester $I ) {
+	public function saveAllowOnlySettingsTest( FunctionalTester $I ): void {
 		$I->loginAsAdmin();
 
 		$I->amOnPage('/wp-admin/admin.php?page=graphql-settings#graphql_persisted_queries_section');
@@ -22,7 +22,7 @@ class AdminSettingsQueriesCest
 		$I->seeOptionIsSelected("input[name='graphql_persisted_queries_section[grant_mode]']", 'only_allowed');
 	}
 
-	public function testChangeAllowTriggersPurge( FunctionalTester $I ) {
+	public function testChangeAllowTriggersPurge( FunctionalTester $I ): void {
 		$I->wantTo( 'Change the allow/deny grant global setting and verify cache is purged' );
 
 		// Enable caching for this test
@@ -47,7 +47,7 @@ class AdminSettingsQueriesCest
 		$I->assertEmpty( $transients );
 	}
 
-	public function saveSettingCleanUpEnableTest( FunctionalTester $I ) {
+	public function saveSettingCleanUpEnableTest( FunctionalTester $I ): void {
 		$I->loginAsAdmin();
 
 		$I->amOnPage('/wp-admin/admin.php?page=graphql-settings#graphql_persisted_queries_section');
@@ -85,7 +85,7 @@ class AdminSettingsQueriesCest
 	}
 
 	// Test the garbage collection number of days validate and saves
-	public function saveSettingCleanUpDaysTest( FunctionalTester $I ) {
+	public function saveSettingCleanUpDaysTest( FunctionalTester $I ): void {
 		$I->loginAsAdmin();
 
 		$I->amOnPage('/wp-admin/admin.php?page=graphql-settings#graphql_persisted_queries_section');

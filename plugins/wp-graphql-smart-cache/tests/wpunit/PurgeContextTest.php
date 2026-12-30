@@ -28,7 +28,7 @@ class PurgeContextTest extends \Codeception\TestCase\WPTestCase {
 		parent::tearDown();
 	}
 
-	public function capture_purge( $key, $event, $hostname, $context = null ) {
+	public function capture_purge( $key, $event, $hostname, $context = null ): void {
 		$this->purges[] = [ $key, $event, $context ];
 	}
 

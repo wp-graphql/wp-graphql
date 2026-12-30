@@ -81,7 +81,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		return $comment_id;
 	}
 
-	public function trashComment( &$comment_id ) {
+	public function trashComment( &$comment_id ): void {
 		wp_trash_comment( $comment_id );
 	}
 

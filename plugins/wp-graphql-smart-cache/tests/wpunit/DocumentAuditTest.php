@@ -9,7 +9,7 @@ use WPGraphQL\SmartCache\Document;
  */
 class DocumentAuditTest extends \Codeception\TestCase\WPTestCase {
 
-	public function _before() {
+	public function _before(): void {
 		foreach ( get_posts( [ 'post_type' => Document::TYPE_NAME, 'post_status' => 'any', 'numberposts' => -1 ] ) as $post ) {
 			wp_delete_post( $post->ID, true );
 		}

@@ -18,7 +18,7 @@ class TimePickerFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		return 'String';
 	}
 
-	public function get_data_to_store() {
+	public function get_data_to_store(): string {
 		return "00:34:00";
 	}
 

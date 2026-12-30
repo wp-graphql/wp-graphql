@@ -21,7 +21,7 @@ class UserConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 	/**
 	 * Deletes all users that were created using create_users()
 	 */
-	public function delete_users() {
+	public function delete_users(): void {
 		global $wpdb;
 		$wpdb->query(
 			$wpdb->prepare(
@@ -88,7 +88,7 @@ class UserConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		);
 	}
 
-	public function forwardPagination( $graphql_args = [], $query_args = [] ) {
+	public function forwardPagination( $graphql_args = [], $query_args = [] ): void {
 		wp_set_current_user( $this->admin );
 
 		/**
@@ -186,7 +186,7 @@ class UserConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function backwardPagination( $graphql_args = [], $query_args = [] ) {
+	public function backwardPagination( $graphql_args = [], $query_args = [] ): void {
 		wp_set_current_user( $this->admin );
 
 		/**
@@ -502,7 +502,7 @@ class UserConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 	 * @param array $expected An array of the results from WordPress. When testing backwards pagination, the order of this array should be reversed.
 	 * @param array $actual The GraphQL results.
 	 */
-	public function assertValidPagination( $expected, $actual ) {
+	public function assertValidPagination( $expected, $actual ): void {
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 

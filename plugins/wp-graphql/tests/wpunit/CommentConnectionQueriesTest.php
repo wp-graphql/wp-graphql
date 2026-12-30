@@ -120,7 +120,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		';
 	}
 
-	public function forwardPagination( $graphql_args = [], $query_args = [] ) {
+	public function forwardPagination( $graphql_args = [], $query_args = [] ): void {
 		$query    = $this->getQuery();
 		$wp_query = new WP_Comment_Query();
 
@@ -219,7 +219,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertEqualSets( $page_3, $last_page );
 	}
 
-	public function backwardPagination( $graphql_args = [], $query_args = [] ) {
+	public function backwardPagination( $graphql_args = [], $query_args = [] ): void {
 		$query    = $this->getQuery();
 		$wp_query = new WP_Comment_Query();
 
@@ -1505,7 +1505,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 	 * @param array $expected An array of the results from WordPress. When testing backwards pagination, the order of this array should be reversed.
 	 * @param array $actual The GraphQL results.
 	 */
-	public function assertValidPagination( $expected, $actual ) {
+	public function assertValidPagination( $expected, $actual ): void {
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 

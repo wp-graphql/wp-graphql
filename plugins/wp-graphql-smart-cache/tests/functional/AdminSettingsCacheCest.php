@@ -6,11 +6,11 @@
 
 class AdminSettingsCacheCest
 {
-	public function _after( FunctionalTester $I ) {
+	public function _after( FunctionalTester $I ): void {
 		$I->dontHaveOptionInDatabase( 'graphql_cache_section'  );
 	}
 
-	public function selectCacheSettingsTest( FunctionalTester $I ) {
+	public function selectCacheSettingsTest( FunctionalTester $I ): void {
 		$I->loginAsAdmin();
 		$I->amOnPage('/wp-admin/admin.php?page=graphql-settings#graphql_cache_section');
 
@@ -24,7 +24,7 @@ class AdminSettingsCacheCest
 		$I->dontSeeCheckboxIsChecked("//input[@type='checkbox' and @name='graphql_cache_section[cache_toggle]']");
 	}
 
-	public function saveCacheTllExpirationTest( FunctionalTester $I ) {
+	public function saveCacheTllExpirationTest( FunctionalTester $I ): void {
 		$I->loginAsAdmin();
 		$I->amOnPage('/wp-admin/admin.php?page=graphql-settings#graphql_cache_section');
 
@@ -44,7 +44,7 @@ class AdminSettingsCacheCest
 		$I->seeInField("//input[@type='number' and @name='graphql_cache_section[global_ttl]']", 0);
 	}
 
-	public function purgeCacheCheckboxAndTimeTest( FunctionalTester $I ) {
+	public function purgeCacheCheckboxAndTimeTest( FunctionalTester $I ): void {
 		$I->haveOptionInDatabase( 'graphql_cache_section', [ 'cache_toggle' => 'on' ] );
 
 		$I->loginAsAdmin();

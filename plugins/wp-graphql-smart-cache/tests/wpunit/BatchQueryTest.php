@@ -16,7 +16,7 @@ class BatchQueryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 	public $query_alias;
 
-	public function _before() {
+	public function _before(): void {
 		delete_option( 'graphql_cache_section' );
 
 		// Create/save persisted query for the query and query id
@@ -31,7 +31,7 @@ class BatchQueryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		codecept_debug( "$this->query_alias, $query_string" );
 	}
 
-	public function _after() {
+	public function _after(): void {
 		delete_option( 'graphql_cache_section' );
 		foreach ( $this->created_post_ids as $post_id ) {
 			if ( $post_id > 0 ) {

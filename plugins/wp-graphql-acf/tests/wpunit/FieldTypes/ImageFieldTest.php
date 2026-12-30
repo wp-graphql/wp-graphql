@@ -38,7 +38,7 @@ class ImageFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		return $this->imageId;
 	}
 
-	public function get_expected_value() {
+	public function get_expected_value(): array {
 		return [
 			'node' => [
 				'__typename' => 'MediaItem',
@@ -60,7 +60,7 @@ class ImageFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		];;
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testImage {
@@ -78,7 +78,7 @@ class ImageFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 	}
 
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): array {
 		return [
 			'node' => [
 				'__typename' => 'MediaItem',

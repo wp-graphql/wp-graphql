@@ -19,7 +19,7 @@ class UrlFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		return 'String';
 	}
 
-	public function get_data_to_store() {
+	public function get_data_to_store(): string {
 		return 'https://test.com/';
 	}
 
@@ -27,7 +27,7 @@ class UrlFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		return $this->get_data_to_store();
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testUrl

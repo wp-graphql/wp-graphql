@@ -4,7 +4,7 @@
  * Verify the result nodes are saved to the collection map memory/transients.
  */
 class BatchQueryCest {
-	public function _before( FunctionalTester $I ) {
+	public function _before( FunctionalTester $I ): void {
 		// Create/save persisted query for the query and query id
 		// The uniqid manes it's different between test runs, in case something fails and is stuck in database.
 		$this->query_alias = uniqid( "savedquery_posts_" );
@@ -31,7 +31,7 @@ class BatchQueryCest {
 		$I->haveOptionInDatabase( 'graphql_cache_section', [ 'cache_toggle' => 'on' ] );
 	}
 
-	public function _after( FunctionalTester $I ) {
+	public function _after( FunctionalTester $I ): void {
 		// Make sure that is gone.
 		$I->dontHavePostInDatabase(['post_title' => 'foo']);
 
@@ -43,7 +43,7 @@ class BatchQueryCest {
 
 	}
 
-	public function testBatchQueryIsCached( FunctionalTester $I ) {
+	public function testBatchQueryIsCached( FunctionalTester $I ): void {
 		// Test saved/persisted query.
 		$query_string = sprintf( "query %s { posts { nodes { uri id databaseId } } }", $this->query_alias );
 

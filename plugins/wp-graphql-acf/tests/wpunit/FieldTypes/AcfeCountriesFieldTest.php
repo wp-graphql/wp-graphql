@@ -29,7 +29,7 @@ class AcfeCountriesFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTestCa
 		];
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testAcfeCountries {
@@ -40,11 +40,11 @@ class AcfeCountriesFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTestCa
 		';
 	}
 
-	public function get_block_data_to_store() {
+	public function get_block_data_to_store(): array {
 		return [ 'td' ];
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): array {
 		return [
 			[
 				'__typename' => 'ACFE_Country',
@@ -62,7 +62,7 @@ class AcfeCountriesFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTestCa
 		}
 	}
 
-	public function get_clone_value_to_save() {
+	public function get_clone_value_to_save(): array {
 		return [ 'us' ];
 	}
 
@@ -78,7 +78,7 @@ class AcfeCountriesFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTestCa
 		';
 	}
 
-	public function get_expected_clone_value() {
+	public function get_expected_clone_value(): array {
 		return [
 			[
 				'__typename' => 'ACFE_Country',
