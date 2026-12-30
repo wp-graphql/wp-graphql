@@ -303,7 +303,7 @@ export function registerResponseViewMode(value, config, priority = 10) {
 
 /**
  * Register an item in the response toolbar's kebab dropdown ("Response
- * options" — currently houses the data-scope toggle). Useful for
+ * options", alongside the data-scope toggle and Copy response). Useful for
  * "Copy as cURL", "Export to Postman", etc.
  *
  * Items with the same `group` string render under a `<MenuGroup

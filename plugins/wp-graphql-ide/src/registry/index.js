@@ -1,4 +1,5 @@
 import { __, sprintf } from '@wordpress/i18n';
+import copyToClipboard from 'copy-to-clipboard';
 import { registerEditorToolbarButtons } from './editor-toolbar-buttons';
 import hooks from '../wordpress-hooks';
 import { tipify } from '../utils/tipify';
@@ -279,6 +280,38 @@ export const initializeRegistry = () => {
 			isSelected: ({ dataScope }) => dataScope === 'full',
 		},
 		20
+	);
+
+	registerResponseAction(
+		'copy-response',
+		{
+			label: __('Copy response', 'wpgraphql-ide'),
+			isDisabled: ({ response, dataScope, parsedResponse }) =>
+				!response ||
+				(dataScope === 'data' &&
+					(parsedResponse?.data ?? null) === null),
+			onClick: async ({
+				response,
+				parsedResponse,
+				dataScope,
+				closeMenu,
+			}) => {
+				const text =
+					dataScope === 'data'
+						? JSON.stringify(parsedResponse.data, null, 2)
+						: response;
+				closeMenu();
+				const copied = await copyToClipboard(text);
+				hooks.doAction(
+					'wpgraphql-ide.notice',
+					copied
+						? __('Response copied', 'wpgraphql-ide')
+						: __('Could not copy response', 'wpgraphql-ide'),
+					copied ? 'default' : 'error'
+				);
+			},
+		},
+		30
 	);
 
 	// Built-in editor toolbar kebab actions. The leading "registered
