@@ -74,7 +74,7 @@ class PostType extends Model {
 			'label',
 		];
 
-		$capability = isset( $post_type->cap->edit_posts ) ? $post_type->cap->edit_posts : 'edit_posts';
+		$capability = $post_type->cap->edit_posts ?? 'edit_posts';
 
 		parent::__construct( $capability, $allowed_restricted_fields );
 	}

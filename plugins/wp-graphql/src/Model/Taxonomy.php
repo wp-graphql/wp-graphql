@@ -65,7 +65,7 @@ class Taxonomy extends Model {
 			'isRestricted',
 		];
 
-		$capability = isset( $this->data->cap->edit_terms ) ? $this->data->cap->edit_terms : 'edit_terms';
+		$capability = $this->data->cap->edit_terms ?? 'edit_terms';
 
 		parent::__construct( $capability, $allowed_restricted_fields );
 	}

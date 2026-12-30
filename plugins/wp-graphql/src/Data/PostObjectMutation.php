@@ -450,11 +450,7 @@ class PostObjectMutation {
 		}
 
 		if ( is_wp_error( $created_term ) ) {
-			if ( isset( $created_term->error_data['term_exists'] ) ) {
-				return $created_term->error_data['term_exists'];
-			}
-
-			return 0;
+			return $created_term->error_data['term_exists'] ?? 0;
 		}
 
 		/**

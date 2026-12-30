@@ -102,7 +102,7 @@ class EmailAddressScalarFieldsExperiment extends AbstractExperiment {
 				},
 				'resolve'     => static function ( $source ) {
 					// The emailAddress field resolves to the underlying email property
-					return isset( $source->email ) ? $source->email : null;
+					return $source->email ?? null;
 				},
 			]
 		);
@@ -278,7 +278,7 @@ class EmailAddressScalarFieldsExperiment extends AbstractExperiment {
 				}
 
 				// Fallback: return the email property
-				return isset( $source->email ) ? $source->email : null;
+				return $source->email ?? null;
 			};
 		}
 
@@ -310,7 +310,7 @@ class EmailAddressScalarFieldsExperiment extends AbstractExperiment {
 				}
 
 				// Fallback: return the emailAddress property
-				return isset( $source->emailAddress ) ? $source->emailAddress : null;
+				return $source->emailAddress ?? null;
 			};
 		}
 

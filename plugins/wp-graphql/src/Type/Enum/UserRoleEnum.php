@@ -16,7 +16,7 @@ class UserRoleEnum {
 		$roles     = [];
 
 		foreach ( $all_roles as $key => $role ) {
-			$formatted_role = WPEnumType::get_safe_name( isset( $role['name'] ) ? $role['name'] : $key );
+			$formatted_role = WPEnumType::get_safe_name( $role['name'] ?? $key );
 
 			switch ( $key ) {
 				case 'administrator':

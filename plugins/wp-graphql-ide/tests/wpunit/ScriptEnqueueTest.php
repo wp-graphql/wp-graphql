@@ -235,7 +235,7 @@ class ScriptEnqueueTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// Check that menu icon CSS is enqueued (if it exists)
 		// This may need adjustment based on actual implementation
 		global $wp_styles;
-		$enqueued = isset( $wp_styles->queue ) ? $wp_styles->queue : [];
+		$enqueued = $wp_styles->queue ?? [];
 		$this->assertNotEmpty( $enqueued, 'At least some styles should be enqueued' );
 	}
 }

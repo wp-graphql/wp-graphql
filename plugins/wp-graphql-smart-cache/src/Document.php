@@ -1236,7 +1236,7 @@ class Document {
 			$definition_count = $ast->definitions->count();
 			for ( $i = 0; $i < $definition_count; $i++ ) {
 				$node              = $ast->definitions->offsetGet( $i );
-				$operation_names[] = isset( $node->name->value ) ? $node->name->value : __( 'A Persisted Query', 'wpgraphql-smart-cache' );
+				$operation_names[] = $node->name->value ?? __( 'A Persisted Query', 'wpgraphql-smart-cache' );
 			}
 			$data = [
 				'post_content' => \GraphQL\Language\Printer::doPrint( $ast ),

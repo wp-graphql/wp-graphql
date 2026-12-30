@@ -1305,11 +1305,11 @@ class WPGraphQLSmartCacheTestCaseWithSeedDataAndPopulatedCaches extends WPGraphQ
 
 		foreach ( $queries as $query_name => $testable_query ) {
 
-			$name = isset( $testable_query['name'] ) ? $testable_query['name'] : $query_name;
-			$query = isset( $testable_query['query'] ) ? $testable_query['query'] : null;
-			$variables = isset( $testable_query['variables'] ) ? $testable_query['variables'] : null;
-			$assertions = isset( $testable_query['assertions'] ) ? $testable_query['assertions'] : [];
-			$expectedCacheKeys = isset( $testable_query['expectedCacheKeys'] ) ? $testable_query['expectedCacheKeys'] : [];
+			$name = $testable_query['name'] ?? $query_name;
+			$query = $testable_query['query'] ?? null;
+			$variables = $testable_query['variables'] ?? null;
+			$assertions = $testable_query['assertions'] ?? [];
+			$expectedCacheKeys = $testable_query['expectedCacheKeys'] ?? [];
 
 			if ( ! $query ) {
 				continue;

@@ -83,7 +83,7 @@ class ContentNode {
 					 * $post->post_type attribute.
 					 */
 					$type      = null;
-					$post_type = isset( $post->post_type ) ? $post->post_type : null;
+					$post_type = $post->post_type ?? null;
 
 					if ( isset( $post->post_type ) && 'revision' === $post->post_type ) {
 						$parent = get_post( $post->parentDatabaseId );

@@ -344,7 +344,7 @@ abstract class AbstractExperiment {
 	public function get_deprecation_message(): ?string {
 		$config = $this->get_config();
 
-		return isset( $config['deprecationMessage'] ) ? $config['deprecationMessage'] : null;
+		return $config['deprecationMessage'] ?? null;
 	}
 
 	/**

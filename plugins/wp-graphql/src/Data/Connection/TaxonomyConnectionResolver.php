@@ -16,7 +16,7 @@ class TaxonomyConnectionResolver extends AbstractConnectionResolver {
 		/**
 		 * @todo This is for b/c. We can just use $this->get_query().
 		 */
-		$queried = isset( $this->query ) ? $this->query : $this->get_query();
+		$queried = $this->query ?? $this->get_query();
 
 		$ids = [];
 

@@ -347,11 +347,11 @@ function localize_settings_data( array $data ): array {
 				'desc'        => isset( $field['desc'] ) ? wp_kses_post( (string) $field['desc'] ) : '',
 				'default'     => $default,
 				'value'       => $current,
-				'options'     => isset( $field['options'] ) ? $field['options'] : null,
+				'options'     => $field['options'] ?? null,
 				'placeholder' => isset( $field['placeholder'] ) ? (string) $field['placeholder'] : '',
-				'min'         => isset( $field['min'] ) ? $field['min'] : null,
-				'max'         => isset( $field['max'] ) ? $field['max'] : null,
-				'step'        => isset( $field['step'] ) ? $field['step'] : null,
+				'min'         => $field['min'] ?? null,
+				'max'         => $field['max'] ?? null,
+				'step'        => $field['step'] ?? null,
 				'disabled'    => isset( $field['disabled'] ) ? (bool) $field['disabled'] : false,
 			];
 		}

@@ -360,7 +360,7 @@ class AppContext {
 	 * @return mixed|string|null
 	 */
 	public function get_current_connection() {
-		return isset( $this->currentConnection ) ? $this->currentConnection : null;
+		return $this->currentConnection ?? null;
 	}
 
 	/**

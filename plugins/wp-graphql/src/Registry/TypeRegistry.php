@@ -1005,7 +1005,7 @@ class TypeRegistry {
 		$config         = self::prepare_config_for_introspection( $config );
 		$config['name'] = ucfirst( $type_name );
 
-		$kind = isset( $config['kind'] ) ? $config['kind'] : null;
+		$kind = $config['kind'] ?? null;
 		switch ( $kind ) {
 			case 'enum':
 				/** @var WPEnumTypeConfig $config */

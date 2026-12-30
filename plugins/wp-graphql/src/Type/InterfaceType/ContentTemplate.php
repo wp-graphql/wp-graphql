@@ -29,7 +29,7 @@ class ContentTemplate {
 					];
 				},
 				'resolveType' => static function ( $value ) {
-					return isset( $value['__typename'] ) ? $value['__typename'] : 'DefaultTemplate';
+					return $value['__typename'] ?? 'DefaultTemplate';
 				},
 			]
 		);
@@ -82,7 +82,7 @@ class ContentTemplate {
 					'fields'          => [
 						'templateName' => [
 							'resolve' => static function ( $template ) {
-								return isset( $template['templateName'] ) ? $template['templateName'] : null;
+								return $template['templateName'] ?? null;
 							},
 						],
 					],
