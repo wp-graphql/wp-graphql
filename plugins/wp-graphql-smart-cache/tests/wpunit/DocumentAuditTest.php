@@ -136,7 +136,7 @@ class DocumentAuditTest extends \Codeception\TestCase\WPTestCase {
 		$filtered = $document->graphql_query_contains_query_id_cb( $request, [] );
 		$this->assertArrayNotHasKey( 'queryId', $filtered, 'The verified document is re-inserted as the query for this request' );
 		$this->assertSame( "{\n  __typename\n}\n", $filtered['query'] );
-		$this->assertSame( 0, count( Audit::get_automatic_document_ids() ), 'Nothing is written before execution' );
+		$this->assertCount( 0, Audit::get_automatic_document_ids(), 'Nothing is written before execution' );
 
 		$document->persist_pending_document_cb( [ 'data' => [ '__typename' => 'RootQuery' ] ], null, null, $filtered['query'], null, null, null );
 

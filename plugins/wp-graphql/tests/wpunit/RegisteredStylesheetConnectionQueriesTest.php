@@ -328,7 +328,7 @@ class RegisteredStylesheetConnectionQueriesTest extends \Tests\WPGraphQL\TestCas
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
-		$this->assertEquals( 2, count( $actual['data']['registeredStylesheets']['edges'] ) );
+		$this->assertCount( 2, $actual['data']['registeredStylesheets']['edges'] );
 
 		$first_plugin_handle  = $expected['nodes'][0]['handle'];
 		$second_plugin_handle = $expected['nodes'][1]['handle'];

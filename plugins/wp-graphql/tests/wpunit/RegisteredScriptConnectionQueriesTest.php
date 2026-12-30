@@ -337,7 +337,7 @@ class RegisteredScriptConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WP
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
-		$this->assertEquals( 2, count( $actual['data']['registeredScripts']['edges'] ) );
+		$this->assertCount( 2, $actual['data']['registeredScripts']['edges'] );
 
 		$first_plugin_handle  = $expected['nodes'][0]['handle'];
 		$second_plugin_handle = $expected['nodes'][1]['handle'];

@@ -1509,7 +1509,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
-		$this->assertEquals( 2, count( $actual['data']['comments']['edges'] ) );
+		$this->assertCount( 2, $actual['data']['comments']['edges'] );
 
 		$first_comment  = $expected[0];
 		$second_comment = $expected[1];

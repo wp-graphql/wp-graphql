@@ -376,7 +376,7 @@ class PluginConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
-		$this->assertEquals( 2, count( $actual['data']['plugins']['edges'] ) );
+		$this->assertCount( 2, $actual['data']['plugins']['edges'] );
 
 		$first_plugin_path  = $expected['nodes'][0]['path'];
 		$second_plugin_path = $expected['nodes'][1]['path'];

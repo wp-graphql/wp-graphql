@@ -506,7 +506,7 @@ class UserConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
-		$this->assertEquals( 2, count( $actual['data']['users']['edges'] ) );
+		$this->assertCount( 2, $actual['data']['users']['edges'] );
 		$expected = array_values( $expected );
 
 		$first_user_id  = $expected[0];

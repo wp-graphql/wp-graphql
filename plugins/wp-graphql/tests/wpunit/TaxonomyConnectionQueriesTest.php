@@ -307,7 +307,7 @@ class TaxonomyConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
-		$this->assertEquals( 2, count( $actual['data']['taxonomies']['edges'] ) );
+		$this->assertCount( 2, $actual['data']['taxonomies']['edges'] );
 
 		$first_taxonomy  = $expected[0];
 		$second_taxonomy = $expected[1];

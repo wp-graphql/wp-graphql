@@ -821,7 +821,7 @@ class PostConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
-		$this->assertEquals( 2, count( $actual['data']['posts']['edges'] ) );
+		$this->assertCount( 2, $actual['data']['posts']['edges'] );
 
 		$first_post_id  = $expected[0]->ID;
 		$second_post_id = $expected[1]->ID;

@@ -26,9 +26,9 @@ class RegistryTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase {
 		$registry->register_field( [ 'name' => 'foo' ] );
 		$registry->register_field( [ 'name' => 'foo' ] );
 		$registered = $registry->get_registered_fields();
-		$this->assertSame( 1, count( array_filter( $registered, function ( $v ): bool {
+		$this->assertCount( 1, array_filter( $registered, function ( $v ): bool {
 			return $v === 'foo';
-		} ) ) );
+		} ) );
 	}
 
 	public function test_register_field_group_and_has_registered_field_group(): void {

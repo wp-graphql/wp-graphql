@@ -250,7 +250,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
-		$this->assertEquals( 2, count( $actual['data']['users']['edges'] ) );
+		$this->assertCount( 2, $actual['data']['users']['edges'] );
 	}
 
 	public function testPageInfoQueryFilterByAdmin(): void {
@@ -707,7 +707,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$ids = wp_list_pluck( $actual['data']['users']['nodes'], 'databaseId' );
 
 		// There should be 26 users. One published user for each letter of the alphabet.
-		$this->assertEquals( 26, count( $ids ) );
+		$this->assertCount( 26, $ids );
 
 		foreach ( $ids as $id ) {
 			$this->assertContains( $id, $published_users );
@@ -733,7 +733,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$ids = wp_list_pluck( $actual['data']['users']['nodes'], 'databaseId' );
 
 		// There should be 26 users. One published user for each letter of the alphabet.
-		$this->assertEquals( 26, count( $ids ) );
+		$this->assertCount( 26, $ids );
 		foreach ( $ids as $id ) {
 			$this->assertContains( $id, $published_users );
 			$this->assertNotContains( $id, $unpublished_users );
@@ -758,7 +758,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$ids = wp_list_pluck( $actual['data']['users']['nodes'], 'databaseId' );
 
 		// There should be 10 users.
-		$this->assertEquals( 10, count( $ids ) );
+		$this->assertCount( 10, $ids );
 		foreach ( $ids as $id ) {
 			$this->assertContains( $id, $published_users );
 			$this->assertNotContains( $id, $unpublished_users );
@@ -787,7 +787,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 
 		$ids = wp_list_pluck( $actual['data']['users']['nodes'], 'databaseId' );
 		// There should be 52 users. One published and one unpublished user for each letter of the alphabet.
-		$this->assertEquals( 52, count( $ids ) );
+		$this->assertCount( 52, $ids );
 
 		$query = '
 		{
@@ -807,7 +807,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 
 		$ids = wp_list_pluck( $actual['data']['users']['nodes'], 'databaseId' );
 		// There should be 52 users. One published and one unpublished user for each letter of the alphabet.
-		$this->assertEquals( 52, count( $ids ) );
+		$this->assertCount( 52, $ids );
 
 		$this->delete_users();
 	}

@@ -65,7 +65,7 @@ class QueryLogTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertArrayHasKey( 'totalTime', $trace );
 		$this->assertArrayHasKey( 'queries', $trace );
 		$this->assertSame( 2, $trace['queryCount'] );
-		$this->assertSame( 2, count( $trace['queries'] ) );
+		$this->assertCount( 2, $trace['queries'] );
 		$this->assertEqualsWithDelta( 0.03, $trace['totalTime'], 0.00001 );
 	}
 
