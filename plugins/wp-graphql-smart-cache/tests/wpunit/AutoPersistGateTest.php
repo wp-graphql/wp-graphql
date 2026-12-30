@@ -149,7 +149,7 @@ class AutoPersistGateTest extends \Codeception\TestCase\WPTestCase {
 	public function testAutomaticDocumentsAreBoundedByTheLimit(): void {
 		add_filter(
 			'graphql_smart_cache_automatic_document_limit',
-			static function () {
+			static function (): int {
 				return 3;
 			}
 		);
@@ -182,7 +182,7 @@ class AutoPersistGateTest extends \Codeception\TestCase\WPTestCase {
 
 		add_filter(
 			'graphql_smart_cache_automatic_document_limit',
-			static function () {
+			static function (): int {
 				return 1;
 			}
 		);
@@ -207,7 +207,7 @@ class AutoPersistGateTest extends \Codeception\TestCase\WPTestCase {
 
 		add_filter(
 			'graphql_smart_cache_automatic_document_limit',
-			static function () {
+			static function (): int {
 				return 1;
 			}
 		);

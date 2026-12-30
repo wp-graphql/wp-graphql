@@ -240,7 +240,7 @@ class QueryDepthRuleTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testFilterReturningANegativeNumberRemovesTheLimit(): void {
 		add_filter(
 			'graphql_query_depth_max',
-			static function () {
+			static function (): int {
 				return -1;
 			}
 		);
@@ -280,7 +280,7 @@ class QueryDepthRuleTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_filter(
 			'graphql_query_depth_max',
-			static function () {
+			static function (): int {
 				return 2;
 			}
 		);

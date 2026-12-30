@@ -229,7 +229,7 @@ function register_graphql_interfaces_to_types( $interface_names, $type_names ): 
 		// Filter the GraphQL Object Type Interface to apply the interface
 		add_filter(
 			'graphql_type_interfaces',
-			static function ( $interfaces, $config ) use ( $type_name, $interface_names ) {
+			static function ( $interfaces, $config ) use ( $type_name, $interface_names ): array {
 				$interfaces = is_array( $interfaces ) ? $interfaces : [];
 
 				if ( strtolower( $type_name ) === strtolower( $config['name'] ) ) {
@@ -958,13 +958,13 @@ function graphql_debug( $message, $config = [] ): void {
 		?
 		array_values(
 			array_map(
-				static function ( $trace ) {
+				static function ( $trace ): string {
 					$line = isset( $trace['line'] ) ? absint( $trace['line'] ) : 0;
 					return sprintf( '%s:%d', $trace['file'], $line );
 				},
 				array_filter( // Filter out steps without files
 					$debug_backtrace,
-					static function ( $step ) {
+					static function ( $step ): bool {
 						return ! empty( $step['file'] );
 					}
 				)

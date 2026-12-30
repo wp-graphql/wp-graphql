@@ -350,7 +350,7 @@ class UpdatesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// Test with untested autoupdates disabled.
 		add_filter(
 			'wpgraphql_untested_release_type',
-			static function () {
+			static function (): string {
 				return 'minor';
 			}
 		);
@@ -370,7 +370,7 @@ class UpdatesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// Test with autoupdates disabled.
 		add_filter(
 			'wpgraphql_untested_release_type',
-			static function () {
+			static function (): string {
 				return 'patch';
 			}
 		);
@@ -461,7 +461,7 @@ class UpdatesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// Stub a plugin update.
 		add_filter(
 			'pre_site_transient_update_plugins',
-			function () {
+			function (): \stdClass {
 				return (object) [
 					'response' => [
 						'wp-graphql/wp-graphql.php' => $this->get_plugin_update_data( '99.0.0' ),

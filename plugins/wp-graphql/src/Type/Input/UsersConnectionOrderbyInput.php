@@ -16,7 +16,7 @@ class UsersConnectionOrderbyInput {
 				'description' => static function () {
 					return __( 'Options for ordering the connection', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'field' => [
 							'description' => static function () {

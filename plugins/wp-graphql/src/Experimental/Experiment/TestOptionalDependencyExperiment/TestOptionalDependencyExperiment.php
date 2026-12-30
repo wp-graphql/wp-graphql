@@ -110,7 +110,7 @@ class TestOptionalDependencyExperiment extends AbstractExperiment {
 			[
 				'type'        => 'String',
 				'description' => __( 'A test field that demonstrates optional dependencies. Returns enhanced data if TestExperiment is active, basic data otherwise.', 'wp-graphql' ),
-				'resolve'     => static function () {
+				'resolve'     => static function (): string {
 					// Check if our optional dependency is active
 					$registry               = \WPGraphQL\Experimental\ExperimentRegistry::get_instance();
 					$test_experiment_active = $registry ? $registry->is_experiment_active( 'test_experiment' ) : false;

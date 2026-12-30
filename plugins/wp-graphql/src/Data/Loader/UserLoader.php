@@ -166,7 +166,7 @@ class UserLoader extends AbstractDataLoader {
 			array_unique(
 				array_filter(
 					array_values( $key_to_id ),
-					static function ( $id ) {
+					static function ( $id ): bool {
 						return null !== $id;
 					}
 				)

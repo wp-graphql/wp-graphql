@@ -69,7 +69,7 @@ class Plugin extends Model {
 				'description' => function () {
 					return ! empty( $this->data['Description'] ) ? $this->data['Description'] : null;
 				},
-				'id'          => function () {
+				'id'          => function (): ?string {
 					return ! empty( $this->path ) ? self::to_global_id( $this->path ) : null;
 				},
 				'name'        => function () {

@@ -25,7 +25,7 @@ class Theme {
 				},
 				'interfaces'  => [ 'Node' ],
 				'model'       => ThemeModel::class,
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'id'           => [
 							'description' => static function () {

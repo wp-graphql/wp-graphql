@@ -45,7 +45,7 @@ class PostObjectUpdate {
 					'type'        => [
 						'non_null' => 'ID',
 					],
-					'description' => static function () use ( $post_type_object ) {
+					'description' => static function () use ( $post_type_object ): string {
 						// translators: the placeholder is the name of the type of post object being updated
 						return sprintf( __( 'The ID of the %1$s object', 'wp-graphql' ), $post_type_object->graphql_single_name );
 					},
@@ -80,7 +80,7 @@ class PostObjectUpdate {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload( $post_type_object, $mutation_name ) {
-		return static function ( $input, AppContext $context, ResolveInfo $info ) use ( $post_type_object, $mutation_name ) {
+		return static function ( $input, AppContext $context, ResolveInfo $info ) use ( $post_type_object, $mutation_name ): array {
 			/**
 			 * Stop now if a user isn't allowed to edit posts of this type at all.
 			 *

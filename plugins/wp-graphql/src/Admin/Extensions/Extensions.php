@@ -175,7 +175,7 @@ final class Extensions {
 				'args'                => [
 					'plugin' => [
 						'required'          => true,
-						'validate_callback' => static function ( $param, $request, $key ) {
+						'validate_callback' => static function ( $param, $request, $key ): bool {
 							return is_string( $param );
 						},
 					],
@@ -379,7 +379,7 @@ final class Extensions {
 		 */
 		usort(
 			$populated_extensions,
-			static function ( $a, $b ) {
+			static function ( $a, $b ): int {
 				if ( false !== strpos( $a['plugin_url'], 'wordpress.org' ) && false === strpos( $b['plugin_url'], 'wordpress.org' ) ) {
 					return -1;
 				}

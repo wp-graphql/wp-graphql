@@ -16,7 +16,7 @@ class MediaSize {
 				'description' => static function () {
 					return __( 'Details of an available size for a media item', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'name'      => [
 							'type'        => 'String',

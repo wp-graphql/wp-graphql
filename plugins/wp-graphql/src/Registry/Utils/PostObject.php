@@ -376,7 +376,7 @@ class PostObject {
 		$single_name = $post_type_object->graphql_single_name;
 		$fields      = [
 			'id'                => [
-				'description' => static function () use ( $post_type_object ) {
+				'description' => static function () use ( $post_type_object ): string {
 					return sprintf(
 						/* translators: %s: custom post-type name */
 						__( 'The globally unique identifier of the %s object.', 'wp-graphql' ),
@@ -400,7 +400,7 @@ class PostObject {
 			],
 			'hasPassword'       => [
 				'type'        => 'Boolean',
-				'description' => static function () use ( $post_type_object ) {
+				'description' => static function () use ( $post_type_object ): string {
 					return sprintf(
 						// translators: %s: custom post-type name.
 						__( 'Whether the %s object is password protected.', 'wp-graphql' ),
@@ -410,7 +410,7 @@ class PostObject {
 			],
 			'password'          => [
 				'type'        => 'String',
-				'description' => static function () use ( $post_type_object ) {
+				'description' => static function () use ( $post_type_object ): string {
 					return sprintf(
 						// translators: %s: custom post-type name.
 						__( 'The password for the %s object.', 'wp-graphql' ),

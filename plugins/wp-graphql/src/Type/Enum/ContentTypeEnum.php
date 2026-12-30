@@ -44,7 +44,7 @@ class ContentTypeEnum {
 		// Attachments are never published (they use the `inherit` status), so they can't be filtered by published status.
 		$publishable_values = array_filter(
 			$values,
-			static function ( $value ) {
+			static function ( $value ): bool {
 				return 'attachment' !== $value['value'];
 			}
 		);
@@ -91,7 +91,7 @@ class ContentTypeEnum {
 				register_graphql_enum_type(
 					'ContentTypesOf' . Utils::format_type_name( $tax_object->graphql_single_name ) . 'Enum',
 					[
-						'description' => static function () use ( $tax_object ) {
+						'description' => static function () use ( $tax_object ): string {
 							return sprintf(
 								// translators: %s is the taxonomy's GraphQL name.
 								__( 'Allowed Content Types of the %s taxonomy.', 'wp-graphql' ),

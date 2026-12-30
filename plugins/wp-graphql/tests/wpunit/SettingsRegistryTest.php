@@ -70,7 +70,7 @@ class SettingsRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'name'              => 'test_field',
 				'label'             => 'Test Field',
 				'type'              => 'text',
-				'sanitize_callback' => function( $value ) {
+				'sanitize_callback' => function( $value ): string {
 					return strtoupper( $value );
 				},
 			]

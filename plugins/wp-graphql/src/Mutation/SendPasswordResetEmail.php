@@ -134,7 +134,7 @@ class SendPasswordResetEmail {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload(): callable {
-		return static function ( $input, $context ) {
+		return static function ( $input, $context ): array {
 			if ( ! self::was_username_provided( $input ) ) {
 				throw new UserError( esc_html__( 'Enter a username or email address.', 'wp-graphql' ) );
 			}

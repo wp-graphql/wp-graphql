@@ -118,7 +118,7 @@ class MenuItem extends Model {
 				'description'      => function () {
 					return ! empty( $this->data->description ) ? $this->data->description : null;
 				},
-				'id'               => function () {
+				'id'               => function (): ?string {
 					return ! empty( $this->databaseId ) ? self::to_global_id( (string) $this->databaseId ) : null;
 				},
 				'label'            => function () {

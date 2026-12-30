@@ -208,7 +208,7 @@ class AllowDenyQueryRulesTest extends \Codeception\TestCase\WPTestCase {
 	public function testGrantExemptionCapabilityIsFilterable(): void {
 		add_option( 'graphql_persisted_queries_section', [ 'grant_mode' => Grant::GLOBAL_ALLOWED ] );
 
-		$filter = static function () {
+		$filter = static function (): string {
 			return 'read';
 		};
 		add_filter( 'graphql_smart_cache_grant_exempt_capability', $filter );

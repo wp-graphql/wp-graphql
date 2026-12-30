@@ -21,7 +21,7 @@ class MediaItemMeta {
 				'description' => static function () {
 					return __( 'Meta connected to a MediaItem', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'aperture'         => [
 							'type'        => 'Float',

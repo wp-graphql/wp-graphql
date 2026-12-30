@@ -14,7 +14,7 @@ class CloneField {
 		register_graphql_acf_field_type(
 			'clone',
 			[
-				'graphql_type' => static function ( FieldConfig $field_config, AcfGraphQLFieldType $acf_field_type ) {
+				'graphql_type' => static function ( FieldConfig $field_config, AcfGraphQLFieldType $acf_field_type ): string {
 
 					$sub_field_group = $field_config->get_raw_acf_field();
 					$parent_type     = $field_config->get_parent_graphql_type_name( $sub_field_group );
@@ -48,7 +48,7 @@ class CloneField {
 
 					$cloned_group_interfaces = array_filter(
 						array_map(
-							static function ( $cloned ) use ( $field_config ) {
+							static function ( $cloned ) use ( $field_config ): ?string {
 								$cloned_group = acf_get_field_group( $cloned );
 								if ( empty( $cloned_group ) ) {
 									return null;
@@ -74,7 +74,7 @@ class CloneField {
 					return 'NULL';
 				},
 				// The clone field adds its own settings field to display
-				'admin_fields' => static function ( $default_admin_settings, $field, $config, \WPGraphQL\Acf\Admin\Settings $settings ) {
+				'admin_fields' => static function ( $default_admin_settings, $field, $config, \WPGraphQL\Acf\Admin\Settings $settings ): array {
 
 					// Return one GraphQL Field, ignoring the default admin settings
 					return [

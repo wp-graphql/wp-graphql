@@ -13,7 +13,7 @@ class Range {
 			'range',
 			[
 				'graphql_type' => 'Float',
-				'resolve'      => static function ( $root, $args, $context, $info, $field_type, FieldConfig $field_config ) {
+				'resolve'      => static function ( $root, $args, $context, $info, $field_type, FieldConfig $field_config ): float {
 					$value = $field_config->resolve_field( $root, $args, $context, $info );
 					return (float) $value;
 				},

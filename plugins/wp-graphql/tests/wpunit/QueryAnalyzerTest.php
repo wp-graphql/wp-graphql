@@ -181,7 +181,7 @@ class QueryAnalyzerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 								'type' => 'String',
 							],
 						],
-						'resolveType'     => static function () {
+						'resolveType'     => static function (): string {
 							return 'TestType';
 						},
 					]
@@ -205,7 +205,7 @@ class QueryAnalyzerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					'testField',
 					[
 						'type'    => [ 'list_of' => 'TestInterface' ],
-						'resolve' => static function () {
+						'resolve' => static function (): array {
 							return [
 								[
 									'test' => 'value',

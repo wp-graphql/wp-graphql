@@ -20,7 +20,7 @@ class OneToOneConnection {
 					return __( 'A direct one-to-one relationship between objects. Unlike plural connections, this represents a single related object rather than a collection.', 'wp-graphql' );
 				},
 				'interfaces'  => [ 'Edge' ],
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'node' => [
 							'type'        => [ 'non_null' => 'Node' ],

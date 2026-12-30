@@ -1816,7 +1816,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		update_option( 'moderation_keys', 'forbiddenword' );
 
 		$filter_ran    = false;
-		$keep_approval = static function ( $requires_moderation ) use ( &$filter_ran ) {
+		$keep_approval = static function ( $requires_moderation ) use ( &$filter_ran ): bool {
 			$filter_ran = true;
 
 			// The comment would have been held without the filter.
@@ -1881,7 +1881,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		update_option( 'moderation_keys', 'forbiddenword' );
 
 		$observed     = [];
-		$auto_approve = static function ( $approved, $comment_data ) use ( &$observed ) {
+		$auto_approve = static function ( $approved, $comment_data ) use ( &$observed ): int {
 			$observed[] = [ $approved, $comment_data ];
 
 			// A site's own rule: trust this author and approve.
@@ -1949,7 +1949,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		update_option( 'disallowed_keys', 'forbiddenword' );
 
 		$observed = [];
-		$approve  = static function ( $approved, $comment_data ) use ( &$observed ) {
+		$approve  = static function ( $approved, $comment_data ) use ( &$observed ): int {
 			$observed[] = $approved;
 
 			return 1;
@@ -2001,12 +2001,12 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$previous_keys = get_option( 'moderation_keys' );
 		update_option( 'moderation_keys', 'forbiddenword' );
 
-		$core_verdict = static function () {
+		$core_verdict = static function (): string {
 			return 'spam';
 		};
 		add_filter( 'pre_comment_approved', $core_verdict );
 
-		$keep_approval = static function ( $requires_moderation ) {
+		$keep_approval = static function ( $requires_moderation ): bool {
 			\PHPUnit\Framework\Assert::assertTrue( $requires_moderation );
 
 			return false;
@@ -2347,7 +2347,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testUpdateCommentOwnerEditsCanBeTurnedOffByFilter(): void {
 		list( , $comment_id ) = $this->createApprovedSubscriberComment();
 
-		$deny_owner_edits = static function () {
+		$deny_owner_edits = static function (): bool {
 			return false;
 		};
 		add_filter( 'graphql_comment_author_can_update_own_comment', $deny_owner_edits );

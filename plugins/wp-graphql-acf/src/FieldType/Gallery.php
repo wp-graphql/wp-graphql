@@ -16,7 +16,7 @@ class Gallery {
 			'gallery',
 			[
 				'exclude_admin_fields' => [ 'graphql_non_null' ],
-				'graphql_type'         => static function ( FieldConfig $field_config, AcfGraphQLFieldType $acf_field_type ) {
+				'graphql_type'         => static function ( FieldConfig $field_config, AcfGraphQLFieldType $acf_field_type ): ?string {
 					if ( empty( $field_config->get_graphql_field_group_type_name() ) || empty( $field_config->get_graphql_field_name() ) ) {
 						return null;
 					}

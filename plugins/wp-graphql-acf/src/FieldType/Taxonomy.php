@@ -16,7 +16,7 @@ class Taxonomy {
 			'taxonomy',
 			[
 				'exclude_admin_fields' => [ 'graphql_non_null' ],
-				'graphql_type'         => static function ( FieldConfig $field_config, AcfGraphQLFieldType $acf_field_type ) {
+				'graphql_type'         => static function ( FieldConfig $field_config, AcfGraphQLFieldType $acf_field_type ): string {
 					$connection_config = [
 						'toType'  => 'TermNode',
 						'resolve' => static function ( $root, $args, AppContext $context, $info ) use ( $field_config ) {

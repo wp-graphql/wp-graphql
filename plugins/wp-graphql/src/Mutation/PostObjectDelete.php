@@ -45,7 +45,7 @@ class PostObjectDelete {
 				'type'        => [
 					'non_null' => 'ID',
 				],
-				'description' => static function () use ( $post_type_object ) {
+				'description' => static function () use ( $post_type_object ): string {
 					// translators: The placeholder is the name of the post's post_type being deleted
 					return sprintf( __( 'The ID of the %1$s to delete', 'wp-graphql' ), $post_type_object->graphql_single_name );
 				},
@@ -110,7 +110,7 @@ class PostObjectDelete {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload( WP_Post_Type $post_type_object, string $mutation_name ) {
-		return static function ( $input, ?AppContext $context = null ) use ( $post_type_object ) {
+		return static function ( $input, ?AppContext $context = null ) use ( $post_type_object ): array {
 			// Get the database ID for the post.
 			$post_id = DataSource::get_database_id_from_id( $input['id'], $context ?? \WPGraphQL::get_app_context(), 'post' );
 

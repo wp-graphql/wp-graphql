@@ -237,7 +237,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_filter(
 			'wp_revisions_to_keep',
-			static function () {
+			static function (): int {
 				return 0;
 			}
 		);
@@ -358,7 +358,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_filter(
 			'wp_revisions_to_keep',
-			static function () {
+			static function (): int {
 				return 0;
 			}
 		);
@@ -484,7 +484,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_filter(
 			'wp_revisions_to_keep',
-			static function () {
+			static function (): int {
 				return 0;
 			}
 		);
@@ -1214,7 +1214,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			[
 				'type'        => [ 'list_of' => 'String' ],
 				'description' => 'Test meta field with array value',
-				'resolve'     => static function ( \WPGraphQL\Model\Post $post ) use ( $meta_key ) {
+				'resolve'     => static function ( \WPGraphQL\Model\Post $post ) use ( $meta_key ): array {
 					$value = get_post_meta( $post->ID, $meta_key, true );
 					// If we don't wrap in array the query will fail.
 					return is_array( $value ) ? $value : [ $value ];
@@ -2285,10 +2285,10 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'previewResolveProbe',
 			[
 				'type'           => 'String',
-				'resolve'        => static function () {
+				'resolve'        => static function (): string {
 					return 'published value';
 				},
-				'previewResolve' => static function ( $source, $args, $context, $info, $preview ) {
+				'previewResolve' => static function ( $source, $args, $context, $info, $preview ): string {
 					return 'previewed value for ' . $preview['databaseId'];
 				},
 			]

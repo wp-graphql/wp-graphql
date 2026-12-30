@@ -241,7 +241,7 @@ class SettingsReviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$keys   = array_values(
 			array_filter(
 				array_keys( $fields ),
-				static function ( $key ) {
+				static function ( $key ): bool {
 					return 0 === strpos( $key, 'graphql_review_test_settings.' );
 				}
 			)

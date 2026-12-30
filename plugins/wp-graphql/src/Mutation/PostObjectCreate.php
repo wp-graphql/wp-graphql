@@ -179,7 +179,7 @@ class PostObjectCreate {
 			// If the taxonomy is in the array of taxonomies registered to the post_type
 			if ( in_array( $tax_object->name, get_object_taxonomies( $post_type_object->name ), true ) ) {
 				$fields[ $tax_object->graphql_plural_name ] = [
-					'description' => static function () use ( $post_type_object, $tax_object ) {
+					'description' => static function () use ( $post_type_object, $tax_object ): string {
 						return sprintf(
 							// translators: %1$s is the post type GraphQL name, %2$s is the taxonomy GraphQL name.
 							__( 'Set connections between the %1$s and %2$s', 'wp-graphql' ),
@@ -229,7 +229,7 @@ class PostObjectCreate {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload( $post_type_object, $mutation_name ) {
-		return static function ( $input, AppContext $context, ResolveInfo $info ) use ( $post_type_object, $mutation_name ) {
+		return static function ( $input, AppContext $context, ResolveInfo $info ) use ( $post_type_object, $mutation_name ): array {
 
 			/**
 			 * Throw an exception if there's no input

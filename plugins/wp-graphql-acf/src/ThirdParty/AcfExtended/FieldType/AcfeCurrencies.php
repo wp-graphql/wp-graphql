@@ -39,10 +39,10 @@ class AcfeCurrencies {
 		register_graphql_acf_field_type(
 			'acfe_currencies',
 			[
-				'graphql_type' => static function () {
+				'graphql_type' => static function (): array {
 					return [ 'list_of' => 'ACFE_Currency' ];
 				},
-				'resolve'      => static function ( $root, $args, $context, $info, $field_type, $field_config ) {
+				'resolve'      => static function ( $root, $args, $context, $info, $field_type, $field_config ): ?array {
 					$value = $field_config->resolve_field( $root, $args, $context, $info );
 
 					return self::resolve_currencies( $value );

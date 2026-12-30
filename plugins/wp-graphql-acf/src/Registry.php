@@ -521,7 +521,7 @@ class Registry {
 				// leave deprecated fields out when they introspect the schema would then see field group
 				// types (and the AcfFieldGroup interfaces) with no fields, and flexible content layout
 				// types missing a field their _Layout interface requires.
-				'resolve'     => function ( $root, $args, $context, $info ) use ( $acf_field_group ) {
+				'resolve'     => function ( $root, $args, $context, $info ) use ( $acf_field_group ): ?string {
 					return $this->get_field_group_graphql_type_name( $acf_field_group );
 				},
 			],
@@ -843,7 +843,7 @@ class Registry {
 									// the legacy asPreview node swap produced). On WPGraphQL versions
 									// without the overlay this key is inert.
 									'isPreviewable' => true,
-									'resolve'       => static function ( $node, $args, AppContext $context, ResolveInfo $info ) use ( $acf_field_group ) {
+									'resolve'       => static function ( $node, $args, AppContext $context, ResolveInfo $info ) use ( $acf_field_group ): ?array {
 
 										// Every field of the group, including connection fields and
 										// fields of ACF blocks, resolves beneath this field, so a
@@ -946,7 +946,7 @@ class Registry {
 		foreach ( $locations as $type_name ) {
 			add_filter(
 				'graphql_type_interfaces',
-				function ( $interfaces, $config ) use ( $type_name, $with_field_group_interface_name, $field_name, $acf_field_group ) {
+				function ( $interfaces, $config ) use ( $type_name, $with_field_group_interface_name, $field_name, $acf_field_group ): array {
 					$interfaces = is_array( $interfaces ) ? $interfaces : [];
 
 					if ( strtolower( $type_name ) !== strtolower( $config['name'] ?? '' ) ) {

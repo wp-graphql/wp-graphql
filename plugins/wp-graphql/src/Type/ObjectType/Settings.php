@@ -85,7 +85,7 @@ class Settings {
 					$fields[ $field_key ] = [
 						'type'        => $setting_field['type'],
 						// translators: %s is the name of the setting group.
-						'description' => static function () use ( $setting_field ) {
+						'description' => static function () use ( $setting_field ): string {
 							// translators: %s is the name of the setting group.
 							return sprintf( __( 'Settings of the %s Settings Group', 'wp-graphql' ), $setting_field['type'] );
 						},

@@ -70,7 +70,7 @@ class WysiwygFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 	 * @param string $selection The selection on the AcfTestGroup type.
 	 */
 	private function query_test_group_with_the_content_marker( string $selection ): array {
-		$append_marker = static function ( $content ) {
+		$append_marker = static function ( $content ): string {
 			return $content . self::THE_CONTENT_MARKER;
 		};
 
@@ -203,7 +203,7 @@ class WysiwygFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		register_block_type(
 			'wpgraphql-acf-test/dynamic',
 			[
-				'render_callback' => static function () {
+				'render_callback' => static function (): string {
 					return self::DYNAMIC_BLOCK_OUTPUT;
 				},
 			]
@@ -410,7 +410,7 @@ class WysiwygFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		$this->register_dynamic_block();
 		add_shortcode(
 			'wpgraphql_acf_test_shortcode',
-			static function () {
+			static function (): string {
 				return '<div class="shortcode-output">Shortcode</div>';
 			}
 		);

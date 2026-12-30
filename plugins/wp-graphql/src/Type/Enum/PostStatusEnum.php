@@ -92,7 +92,7 @@ class PostStatusEnum {
 					};
 					break;
 				default:
-					$description = static function () use ( $status ) {
+					$description = static function () use ( $status ): string {
 						return sprintf(
 							// translators: %1$s is the post status.
 							__( 'Objects with the %1$s status', 'wp-graphql' ),

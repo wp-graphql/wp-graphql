@@ -51,10 +51,10 @@ class Avatar extends Model {
 				'extraAttr'    => function () {
 					return ! empty( $this->data['extra_attr'] ) ? $this->data['extra_attr'] : null;
 				},
-				'forceDefault' => function () {
+				'forceDefault' => function (): bool {
 					return ! empty( $this->data['force_default'] );
 				},
-				'foundAvatar'  => function () {
+				'foundAvatar'  => function (): bool {
 					return ! empty( $this->data['found_avatar'] );
 				},
 				'height'       => function () {

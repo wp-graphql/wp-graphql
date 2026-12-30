@@ -305,7 +305,7 @@ class WPConnectionType {
 			$this->type_registry->register_input_type(
 				$input_name,
 				[
-					'description' => function () {
+					'description' => function (): string {
 						return sprintf(
 							// translators: %s is the name of the connection
 							__( 'Arguments for filtering the %s connection', 'wp-graphql' ),
@@ -340,7 +340,7 @@ class WPConnectionType {
 			$this->connection_name . 'Edge',
 			[
 				'interfaces'  => $interfaces,
-				'description' => function () {
+				'description' => function (): string {
 					return sprintf(
 						// translators: Placeholders are for the name of the Type the connection is coming from and the name of the Type the connection is going to
 						__( 'Connection between the %1$s type and the %2$s type', 'wp-graphql' ),
@@ -381,7 +381,7 @@ class WPConnectionType {
 			$this->connection_name . 'PageInfo',
 			[
 				'interfaces'  => [ $this->to_type . 'ConnectionPageInfo' ],
-				'description' => function () {
+				'description' => function (): string {
 					return sprintf(
 						// translators: %s is the name of the connection.
 						__( 'Pagination metadata specific to "%1$s" collections. Provides cursors and flags for navigating through sets of %2$s Nodes.', 'wp-graphql' ),
@@ -463,7 +463,7 @@ class WPConnectionType {
 		$this->type_registry->register_object_type(
 			$this->connection_name,
 			[
-				'description'       => function () {
+				'description'       => function (): string {
 					return sprintf(
 						// translators: the placeholders are the name of the Types the connection is between.
 						__( 'Connection between the %1$s type and the %2$s type', 'wp-graphql' ),
@@ -494,7 +494,7 @@ class WPConnectionType {
 				],
 				'edges'    => [
 					'type'        => [ 'non_null' => [ 'list_of' => [ 'non_null' => $this->connection_name . 'Edge' ] ] ],
-					'description' => function () {
+					'description' => function (): string {
 						// translators: %s is the name of the connection.
 						return sprintf( __( 'Edges for the %s connection', 'wp-graphql' ), $this->connection_name );
 					},
@@ -606,7 +606,7 @@ class WPConnectionType {
 				$this->to_type . 'ConnectionPageInfo',
 				[
 					'interfaces'  => [ 'WPPageInfo' ],
-					'description' => static function () use ( $connection_edge_type ) {
+					'description' => static function () use ( $connection_edge_type ): string {
 						// translators: %s is the name of the connection edge.
 						return sprintf( __( 'Pagination metadata specific to "%1$s" collections. Provides cursors and flags for navigating through sets of "%2$s" Nodes.', 'wp-graphql' ), $connection_edge_type, $connection_edge_type );
 					},
@@ -620,14 +620,14 @@ class WPConnectionType {
 				$connection_edge_type,
 				[
 					'interfaces'  => [ 'Edge' ],
-					'description' => function () {
+					'description' => function (): string {
 						// translators: %s is the name of the type the connection edge is to.
 						return sprintf( __( 'Represents a connection to a %1$s. Contains both the %2$s Node and metadata about the relationship.', 'wp-graphql' ), $this->to_type, $this->to_type );
 					},
 					'fields'      => [
 						'node' => [
 							'type'        => [ 'non_null' => $this->to_type ],
-							'description' => function () {
+							'description' => function (): string {
 								// translators: %s is the name of the type the connection edge is to.
 								return sprintf( __( 'The connected %s Node', 'wp-graphql' ), $this->to_type );
 							},
@@ -642,14 +642,14 @@ class WPConnectionType {
 				$this->to_type . 'Connection',
 				[
 					'interfaces'  => [ 'Connection' ],
-					'description' => function () {
+					'description' => function (): string {
 						// translators: %s is the name of the type the connection is to.
 						return sprintf( __( 'A paginated collection of %1$s Nodes, Supports cursor-based pagination and filtering to efficiently retrieve sets of %2$s Nodes', 'wp-graphql' ), $this->to_type, $this->to_type );
 					},
 					'fields'      => [
 						'edges'    => [
 							'type'        => [ 'non_null' => [ 'list_of' => [ 'non_null' => $connection_edge_type ] ] ],
-							'description' => function () {
+							'description' => function (): string {
 								return sprintf(
 									// translators: %1$s is the name of the type the connection is from, %2$s is the name of the type the connection is to.
 									__( 'A list of edges (relational context) between %1$s and connected %2$s Nodes', 'wp-graphql' ),
@@ -663,7 +663,7 @@ class WPConnectionType {
 						],
 						'nodes'    => [
 							'type'        => [ 'non_null' => [ 'list_of' => [ 'non_null' => $this->to_type ] ] ],
-							'description' => function () {
+							'description' => function (): string {
 								// translators: %s is the name of the type the connection is to.
 								return sprintf( __( 'A list of connected %s Nodes', 'wp-graphql' ), $this->to_type );
 							},

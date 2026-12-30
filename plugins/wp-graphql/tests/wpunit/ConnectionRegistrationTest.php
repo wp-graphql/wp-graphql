@@ -27,7 +27,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 			'fromType'      => 'RootQuery',
 			'toType'        => 'TestObject',
 			'fromFieldName' => 'testConnection',
-			'resolve'       => static function ( $source, $args, $context, $info ) {
+			'resolve'       => static function ( $source, $args, $context, $info ): array {
 				$data = [
 					[
 						'id'   => 1,
@@ -46,7 +46,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 				// Mock the data being returned from the connection
 				return [
 					'edges' => array_map(
-						static function ( $item ) {
+						static function ( $item ): array {
 								return [
 									'cursor' => base64_encode( 'arrayconnection:' . $item['id'] ),
 									'node'   => $item,
@@ -207,7 +207,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 								'type'    => 'String',
 								'auth'    => [
 									'errorMessage' => 'Blocked on the field-level!!!',
-									'callback'     => static function ( $field, $field_key, $source, $args, $context, $info, $field_resolver ) {
+									'callback'     => static function ( $field, $field_key, $source, $args, $context, $info, $field_resolver ): bool {
 										return ! empty( $source );
 									},
 								],
@@ -225,12 +225,12 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 						'toType'        => 'TestCustomType',
 						'auth'          => [
 							'errorMessage' => 'Blocked on the type-level!!!',
-							'callback'     => static function ( $field, $field_key, $source, $args, $context, $info, $field_resolver ) {
+							'callback'     => static function ( $field, $field_key, $source, $args, $context, $info, $field_resolver ): bool {
 								return ! empty( $args['first'] );
 							},
 						],
 						'fromFieldName' => 'secretConnection',
-						'resolve'       => static function () {
+						'resolve'       => static function (): array {
 							return [ 'nodes' => [ 'Blah', 'blah', 'blu' ] ];
 						},
 					]
@@ -245,7 +245,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 							'allowedCaps'  => [ 'administrator' ],
 						],
 						'fromFieldName' => 'failingAuthConnection',
-						'resolve'       => static function () {
+						'resolve'       => static function (): array {
 							return [ 'nodes' => [ 'test', false, 0 ] ];
 						},
 					]
@@ -418,7 +418,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 					'count' => [
 						'type'        => 'Int',
 						'description' => 'The number of items in the connection',
-						'resolve'     => static function ( $source, $args, $context, $info ) {
+						'resolve'     => static function ( $source, $args, $context, $info ): int {
 							return count( $source['nodes'] );
 						},
 					],
@@ -469,7 +469,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 						'description' => 'Filter the connection based on a field',
 					],
 				],
-				'resolve'        => function ( $source, $args, $context, $info ) {
+				'resolve'        => function ( $source, $args, $context, $info ): array {
 					$data = [
 						[
 							'id'   => '1',
@@ -492,7 +492,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 					if ( ! empty( $args['where']['name'] ) ) {
 						$data = array_filter(
 							$data,
-							static function ( $item ) use ( $args ) {
+							static function ( $item ) use ( $args ): bool {
 								return $item['name'] === $args['where']['name'];
 							}
 						);
@@ -500,7 +500,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 
 					return [
 						'edges' => array_map(
-							static function ( $item ) {
+							static function ( $item ): array {
 									return [
 										'cursor' => base64_encode( 'arrayconnection:' . $item['id'] ),
 										'node'   => $item,
@@ -554,7 +554,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 					'isFirst' => [
 						'type'        => 'Boolean',
 						'description' => 'Is this the first item in the connection',
-						'resolve'     => static function ( $source ) {
+						'resolve'     => static function ( $source ): bool {
 							return 'arrayconnection:1' === base64_decode( $source['cursor'] );
 						},
 					],

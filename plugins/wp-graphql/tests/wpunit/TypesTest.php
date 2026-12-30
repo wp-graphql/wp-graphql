@@ -241,42 +241,42 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 				$fields['testNonNullString'] = [
 					'type'    => $type_registry->non_null( $type_registry->get_type( 'String' ) ),
-					'resolve' => static function () {
+					'resolve' => static function (): string {
 						return 'string';
 					},
 				];
 
 				$fields['testNonNullStringTwo'] = [
 					'type'    => $type_registry->non_null( 'String' ),
-					'resolve' => static function () {
+					'resolve' => static function (): string {
 						return 'string';
 					},
 				];
 
 				$fields['testListOfString'] = [
 					'type'    => $type_registry->list_of( $type_registry->get_type( 'String' ) ),
-					'resolve' => static function () {
+					'resolve' => static function (): array {
 						return [ 'string' ];
 					},
 				];
 
 				$fields['testListOfStringTwo'] = [
 					'type'    => $type_registry->list_of( 'String' ),
-					'resolve' => static function () {
+					'resolve' => static function (): array {
 						return [ 'string' ];
 					},
 				];
 
 				$fields['testListOfNonNullString'] = [
 					'type'    => $type_registry->list_of( $type_registry->non_null( 'String' ) ),
-					'resolve' => static function () {
+					'resolve' => static function (): array {
 						return [ 'string' ];
 					},
 				];
 
 				$fields['testNonNullListOfString'] = [
 					'type'    => $type_registry->non_null( $type_registry->list_of( 'String' ) ),
-					'resolve' => static function () {
+					'resolve' => static function (): array {
 						return [ 'string' ];
 					},
 				];
@@ -620,7 +620,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				// Use the `graphql_$type_name_fields` filter instead
 				add_filter(
 					'graphql_post_fields',
-					static function ( array $fields ) {
+					static function ( array $fields ): array {
 						if ( isset( $fields['childFieldFiltered'] ) ) {
 							$fields['childFieldFiltered']['type'] = 'Post';
 						}
@@ -720,7 +720,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 									],
 								],
 								'description' => '[Interface] Choices from the interface',
-								'resolve'     => static function () {
+								'resolve'     => static function (): array {
 									return [
 										[
 											'text'  => 'Interface choice',
@@ -745,7 +745,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							],
 						],
 						'description' => '[Override] Post choices narrowed to TestRadioChoice',
-						'resolve'     => static function () {
+						'resolve'     => static function (): array {
 							return [
 								[
 									'text'  => 'Override choice',
@@ -911,7 +911,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					[
 						'type'        => [ 'list_of' => 'TestRadioChoice' ],
 						'description' => '[Override] Post-specific radio choices with narrowed type [TestRadioChoice]',
-						'resolve'     => static function () {
+						'resolve'     => static function (): array {
 							return [
 								[
 									'text'  => '[Override Resolver] Choice #1 from Post.choices',
@@ -1434,7 +1434,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'testTypeWithDirectField',
 			[
 				'type'    => 'TestTypeWithDirectField',
-				'resolve' => static function () {
+				'resolve' => static function (): array {
 					return [ 'customField' => 'test' ];
 				},
 			]
@@ -1668,7 +1668,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// Use only the filter approach (no register_graphql_field)
 		add_filter(
 			'graphql_post_fields',
-			static function ( array $fields ) {
+			static function ( array $fields ): array {
 				if ( isset( $fields['filterField'] ) ) {
 					$fields['filterField']['type'] = 'Post';
 				}
@@ -2167,7 +2167,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'type'    => [
 					'non_null' => 'String',
 				],
-				'resolve' => static function () {
+				'resolve' => static function (): string {
 					return 'test';
 				},
 			]
@@ -2180,7 +2180,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'type'    => [
 					'list_of' => 'String',
 				],
-				'resolve' => static function () {
+				'resolve' => static function (): array {
 					return [ 'test1', 'test2' ];
 				},
 			]
@@ -2195,7 +2195,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 						'list_of' => 'String',
 					],
 				],
-				'resolve' => static function () {
+				'resolve' => static function (): array {
 					return [ 'test1', 'test2' ];
 				},
 			]
@@ -2374,7 +2374,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					'testStringInterfaceField',
 					[
 						'type'    => 'TestStringInterface',
-						'resolve' => static function () {
+						'resolve' => static function (): array {
 							return [ 'id' => 'test' ];
 						},
 					]
@@ -2387,7 +2387,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// This field will still be a string when the duplicate check happens
 		add_filter(
 			'graphql_rootquery_fields',
-			static function ( array $fields ) {
+			static function ( array $fields ): array {
 				// Add a field with string type (not callable) that references the interface
 				// This simulates a field that was added directly with a string type
 				// and hasn't been processed by prepare_field yet
@@ -2485,11 +2485,11 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_filter(
 			'graphql_rootquery_fields',
-			static function ( array $fields ) {
+			static function ( array $fields ): array {
 				$fields['loadedStringField'] = [
 					'type'        => 'LoadedStringInterface',
 					'description' => 'String existing field type referencing loaded interface',
-					'resolve'     => static function () {
+					'resolve'     => static function (): array {
 						return [ 'id' => 'loaded' ];
 					},
 				];
@@ -2504,7 +2504,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'loadedStringField',
 			[
 				'type'    => 'LoadedStringType',
-				'resolve' => static function () {
+				'resolve' => static function (): array {
 					return [ 'id' => 'loaded' ];
 				},
 			]
@@ -2554,11 +2554,11 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_filter(
 			'graphql_rootquery_fields',
-			static function ( array $fields ) {
+			static function ( array $fields ): array {
 				$fields['loaderStringField'] = [
 					'type'        => 'LoaderStringInterface',
 					'description' => 'String existing field type referencing loader-backed interface',
-					'resolve'     => static function () {
+					'resolve'     => static function (): array {
 						return [ 'id' => 'loader' ];
 					},
 				];
@@ -2573,7 +2573,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'loaderStringField',
 			[
 				'type'    => 'LoaderStringType',
-				'resolve' => static function () {
+				'resolve' => static function (): array {
 					return [ 'id' => 'loader' ];
 				},
 			]
@@ -2622,11 +2622,11 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_filter(
 			'graphql_rootquery_fields',
-			static function ( array $fields ) {
+			static function ( array $fields ): array {
 				$fields['stringExistingObjectField'] = [
 					'type'        => 'StringExistingObjectType',
 					'description' => 'String existing field type referencing object type',
-					'resolve'     => static function () {
+					'resolve'     => static function (): array {
 						return [ 'id' => 'object' ];
 					},
 				];
@@ -2641,7 +2641,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'stringExistingObjectField',
 			[
 				'type'    => 'StringExistingOverrideObjectType',
-				'resolve' => static function () {
+				'resolve' => static function (): array {
 					return [ 'id' => 'override' ];
 				},
 			]
@@ -2663,7 +2663,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testInterfaceFieldOverrideWithEmptyArrayExistingFieldType(): void {
 		add_filter(
 			'graphql_rootquery_fields',
-			static function ( array $fields ) {
+			static function ( array $fields ): array {
 				$fields['emptyArrayTypeField'] = [
 					'type'        => [],
 					'description' => 'Invalid empty array existing type',
@@ -2682,7 +2682,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'emptyArrayTypeField',
 			[
 				'type'    => 'String',
-				'resolve' => static function () {
+				'resolve' => static function (): string {
 					return 'value';
 				},
 			]
@@ -2745,7 +2745,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					'testLoadedType',
 					[
 						'type'    => 'TestLoadedType',
-						'resolve' => static function () {
+						'resolve' => static function (): array {
 							return [ 'id' => 'test' ];
 						},
 					]

@@ -48,7 +48,7 @@ class TermObjectDelete {
 				'type'        => [
 					'non_null' => 'ID',
 				],
-				'description' => static function () use ( $taxonomy ) {
+				'description' => static function () use ( $taxonomy ): string {
 					// translators: The placeholder is the name of the taxonomy for the term being deleted
 					return sprintf( __( 'The ID of the %1$s to delete', 'wp-graphql' ), $taxonomy->graphql_single_name );
 				},
@@ -81,7 +81,7 @@ class TermObjectDelete {
 				'description' => static function () {
 					return __( 'The deleted term object', 'wp-graphql' );
 				},
-				'resolve'     => static function ( $payload ) {
+				'resolve'     => static function ( $payload ): Term {
 					return new Term( $payload['termObject'] );
 				},
 			],
@@ -97,7 +97,7 @@ class TermObjectDelete {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload( WP_Taxonomy $taxonomy, string $mutation_name ) {
-		return static function ( $input, ?AppContext $context = null ) use ( $taxonomy ) {
+		return static function ( $input, ?AppContext $context = null ) use ( $taxonomy ): array {
 			// Get the database ID for the comment.
 			$term_id = DataSource::get_database_id_from_id( $input['id'], $context ?? \WPGraphQL::get_app_context(), 'term' );
 

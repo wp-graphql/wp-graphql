@@ -16,7 +16,7 @@ class DateQueryInput {
 				'description' => static function () {
 					return __( 'Filter the connection based on input', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'year'      => [
 							'type'        => 'Int',

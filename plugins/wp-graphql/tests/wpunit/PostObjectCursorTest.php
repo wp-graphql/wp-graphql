@@ -138,7 +138,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		add_filter(
 			'graphql_map_input_fields_to_wp_query',
-			static function ( $query_args ) use ( $meta_fields ) {
+			static function ( $query_args ) use ( $meta_fields ): array {
 				return array_merge( $query_args, $meta_fields );
 			},
 			10,

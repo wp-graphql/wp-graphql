@@ -67,7 +67,7 @@ class CommentUpdate {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload() {
-		return static function ( $input, AppContext $context, ResolveInfo $info ) {
+		return static function ( $input, AppContext $context, ResolveInfo $info ): array {
 			/**
 			 * A caller who is not logged in can neither moderate comments nor own one, so they can
 			 * never pass the check below. Rejecting them before the comment is looked up means they

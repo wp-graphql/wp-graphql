@@ -64,7 +64,7 @@ class CommentAuthor extends Model {
 				'email'      => function () {
 					return current_user_can( 'moderate_comments' ) && ! empty( $this->data->comment_author_email ) ? $this->data->comment_author_email : null;
 				},
-				'id'         => function () {
+				'id'         => function (): ?string {
 					return ! empty( $this->databaseId ) ? self::to_global_id( (string) $this->databaseId ) : null;
 				},
 				'name'       => function () {

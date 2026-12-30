@@ -123,7 +123,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 */
 	protected function assertSubdirectoryHomeResolves( string $subdir, int $page_id, int $child_id ): void {
 		$subdir_home = home_url() . '/' . $subdir;
-		$home_filter = static function () use ( $subdir_home ) {
+		$home_filter = static function () use ( $subdir_home ): string {
 			return $subdir_home;
 		};
 		add_filter( 'home_url', $home_filter );
@@ -3112,7 +3112,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		// Set a custom REST API prefix
 		$custom_prefix   = 'api';
-		$filter_callback = static function ( $prefix ) use ( $custom_prefix ) {
+		$filter_callback = static function ( $prefix ) use ( $custom_prefix ): string {
 			return $custom_prefix;
 		};
 		add_filter( 'rest_url_prefix', $filter_callback );

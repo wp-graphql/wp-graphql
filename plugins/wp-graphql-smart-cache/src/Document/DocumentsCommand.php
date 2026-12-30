@@ -106,7 +106,7 @@ class DocumentsCommand extends \WP_CLI_Command {
 		$ids             = Audit::get_automatic_document_ids( false );
 
 		if ( ! $include_curated ) {
-			$ids = array_values( array_filter( $ids, static function ( $id ) {
+			$ids = array_values( array_filter( $ids, static function ( $id ): bool {
 				return ! Audit::is_curated( $id );
 			} ) );
 		}

@@ -96,11 +96,11 @@ class MutationGlobalIdTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 			);
 		};
 
-		$post_state     = static function ( int $id ) {
+		$post_state     = static function ( int $id ): ?array {
 			$post = get_post( $id );
 			return $post ? [ $post->post_title, $post->post_status ] : null;
 		};
-		$comment_state  = static function ( int $id ) {
+		$comment_state  = static function ( int $id ): ?array {
 			$comment = get_comment( $id );
 			return $comment ? [ $comment->comment_content, $comment->comment_approved ] : null;
 		};

@@ -2321,7 +2321,7 @@ class MediaItemMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 	public function testRejectsImageTypesTheServerCannotResize(): void {
 		wp_set_current_user( $this->admin );
 
-		$disable_editors = static function () {
+		$disable_editors = static function (): array {
 			return [];
 		};
 		add_filter( 'wp_image_editors', $disable_editors );

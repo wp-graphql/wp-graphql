@@ -74,7 +74,7 @@ class UserRegister {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload() {
-		return static function ( $input, AppContext $context, ResolveInfo $info ) {
+		return static function ( $input, AppContext $context, ResolveInfo $info ): array {
 			if ( ! get_option( 'users_can_register' ) ) {
 				throw new UserError( esc_html__( 'User registration is currently not allowed.', 'wp-graphql' ) );
 			}

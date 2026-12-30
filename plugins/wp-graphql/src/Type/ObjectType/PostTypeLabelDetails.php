@@ -21,7 +21,7 @@ class PostTypeLabelDetails {
 				'description' => static function () {
 					return __( 'Details for labels of the PostType', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'name'                => [
 							'type'        => 'String',

@@ -155,7 +155,7 @@ class Term extends Model {
 
 					return $queue;
 				},
-				'id'                       => function () {
+				'id'                       => function (): ?string {
 					return ( ! empty( $this->data->taxonomy ) && ! empty( $this->databaseId ) ) ? self::to_global_id( (string) $this->databaseId ) : null;
 				},
 				'link'                     => function () {
@@ -172,7 +172,7 @@ class Term extends Model {
 				'parentId'                 => function () {
 					return ! empty( $this->parentDatabaseId ) ? Relay::toGlobalId( 'term', (string) $this->parentDatabaseId ) : null;
 				},
-				'slug'                     => function () {
+				'slug'                     => function (): ?string {
 					return ! empty( $this->data->slug ) ? urldecode( $this->data->slug ) : null;
 				},
 				'taxonomyName'             => function () {

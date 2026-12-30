@@ -101,7 +101,7 @@ class MenuItem {
 						},
 					],
 				],
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'id'               => [
 							'description' => static function () {

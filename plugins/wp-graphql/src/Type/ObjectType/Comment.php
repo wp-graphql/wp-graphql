@@ -71,7 +71,7 @@ class Comment {
 								},
 							],
 						],
-						'resolve'     => static function ( $comment, $_args, AppContext $context ) {
+						'resolve'     => static function ( $comment, $_args, AppContext $context ): array {
 							$node = null;
 
 							// try and load the user node
@@ -92,7 +92,7 @@ class Comment {
 						},
 					],
 				],
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'agent'            => [
 							'type'        => 'String',
@@ -106,7 +106,7 @@ class Comment {
 								return __( 'The approval status of the comment.', 'wp-graphql' );
 							},
 							'deprecationReason' => __( 'Deprecated in favor of the `status` field', 'wp-graphql' ),
-							'resolve'           => static function ( $comment ) {
+							'resolve'           => static function ( $comment ): bool {
 								return 'approve' === $comment->status;
 							},
 						],

@@ -20,7 +20,7 @@ class NodeWithExcerpt {
 				'description' => static function () {
 					return __( 'A node which provides an excerpt field, which is a condensed summary of the main content. Excerpts can be manually created or automatically generated and are often used in content listings and search results.', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'excerpt' => [
 							'type'          => 'String',

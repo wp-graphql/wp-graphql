@@ -498,7 +498,7 @@ class SettingsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Test register_settings with graphql_endpoint filter uses custom endpoint
 	 */
 	public function testRegisterSettingsRespectsGraphqlEndpointFilter(): void {
-		add_filter( 'graphql_endpoint', function () {
+		add_filter( 'graphql_endpoint', function (): string {
 			return 'custom-api';
 		}, 10, 0 );
 		$settings = new \WPGraphQL\Admin\Settings\Settings();

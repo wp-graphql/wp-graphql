@@ -76,7 +76,7 @@ class UserDelete {
 				'description' => static function () {
 					return __( 'The deleted user object', 'wp-graphql' );
 				},
-				'resolve'     => static function ( $payload ) {
+				'resolve'     => static function ( $payload ): User {
 					return new User( $payload['user'] );
 				},
 			],
@@ -89,7 +89,7 @@ class UserDelete {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload() {
-		return static function ( $input, ?AppContext $context = null ) {
+		return static function ( $input, ?AppContext $context = null ): array {
 			// Get the user ID.
 			$user_id = DataSource::get_database_id_from_id( $input['id'], $context ?? \WPGraphQL::get_app_context(), 'user' );
 

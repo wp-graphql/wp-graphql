@@ -222,7 +222,7 @@ class RouterTest extends WPTestCase {
 	 */
 	public function testContentRenderingWorksWithRouterOutputBuffering(): void {
 		// Add a filter that modifies content (this should still work)
-		add_filter( 'the_content', function( $content ) {
+		add_filter( 'the_content', function( $content ): string {
 			return $content . '<p>This content was filtered and should appear in the response.</p>';
 		});
 
@@ -431,7 +431,7 @@ class RouterTest extends WPTestCase {
 			wp_print_inline_script_tag( 'console.log("Debug script");' );
 		});
 
-		add_filter( 'wp_die_handler', function() {
+		add_filter( 'wp_die_handler', function(): \Closure {
 			return function( $message ): void {
 				echo '<div class="wp-die-message">' . $message . '</div>';
 			};

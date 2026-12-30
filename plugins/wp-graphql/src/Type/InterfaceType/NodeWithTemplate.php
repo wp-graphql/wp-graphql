@@ -20,7 +20,7 @@ class NodeWithTemplate {
 					return __( 'Content that provides template metadata. The template can help inform how the content is might be structured, styled, and presented to the user.', 'wp-graphql' );
 				},
 				'interfaces'  => [ 'Node' ],
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'template' => [
 							'description' => static function () {

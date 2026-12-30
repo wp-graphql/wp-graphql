@@ -77,7 +77,7 @@ class RequestTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 
 		add_filter(
 			'graphql_request_results',
-			static function () {
+			static function (): string {
 				return 'filtered response';
 			}
 		);

@@ -36,7 +36,7 @@ class DataConfigTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 		// Sort posts either ASC (">") or DESC ("<") by post_date.
 		usort(
 			$posts,
-			static function ( $one, $two ) use ( $operator ) {
+			static function ( $one, $two ) use ( $operator ): int {
 				if ( '<' === $operator ) {
 					return strcmp( $two->post_date, $one->post_date );
 				}
@@ -98,7 +98,7 @@ class DataConfigTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 
 		add_filter(
 			'is_graphql_request',
-			static function () use ( $is_graphql_request ) {
+			static function () use ( $is_graphql_request ): bool {
 				return $is_graphql_request;
 			}
 		);

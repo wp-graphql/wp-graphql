@@ -17,7 +17,7 @@ class PageLink {
 				'admin_fields'         => static function ( $admin_fields, $field, $config, \WPGraphQL\Acf\Admin\Settings $settings ): array {
 					return Relationship::get_admin_fields( $admin_fields, $field, $config, $settings );
 				},
-				'graphql_type'         => static function ( FieldConfig $field_config, AcfGraphQLFieldType $acf_field_type ) {
+				'graphql_type'         => static function ( FieldConfig $field_config, AcfGraphQLFieldType $acf_field_type ): string {
 					return Relationship::get_graphql_type( $field_config, $acf_field_type );
 				},
 			]

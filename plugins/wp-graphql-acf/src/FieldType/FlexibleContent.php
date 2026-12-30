@@ -14,7 +14,7 @@ class FlexibleContent {
 		register_graphql_acf_field_type(
 			'flexible_content',
 			[
-				'graphql_type' => static function ( FieldConfig $field_config, AcfGraphQLFieldType $acf_field_type ) {
+				'graphql_type' => static function ( FieldConfig $field_config, AcfGraphQLFieldType $acf_field_type ): array {
 					$acf_field               = $field_config->get_acf_field();
 					$parent_type             = $field_config->get_parent_graphql_type_name( $acf_field );
 					$field_name              = $field_config->get_graphql_field_name();
@@ -31,14 +31,14 @@ class FlexibleContent {
 								'fields'          => [
 									'fieldGroupName' => [
 										'type'        => 'String',
-										'resolve'     => static function ( $source ) use ( $layout_interface_prefix ) {
+										'resolve'     => static function ( $source ) use ( $layout_interface_prefix ): string {
 											$layout = $source['acf_fc_layout'] ?? null;
 											return Utils::format_type_name( $layout_interface_prefix . ' ' . $layout ) . 'Layout';
 										},
 										'description' => __( 'The name of the ACF Flex Field Layout', 'wpgraphql-acf' ),
 									],
 								],
-								'resolveType'     => static function ( $source ) use ( $layout_interface_prefix ) {
+								'resolveType'     => static function ( $source ) use ( $layout_interface_prefix ): string {
 									$layout = $source['acf_fc_layout'] ?? null;
 									return Utils::format_type_name( $layout_interface_prefix . ' ' . $layout ) . 'Layout';
 								},

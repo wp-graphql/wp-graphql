@@ -20,7 +20,7 @@ class NodeWithTitle {
 				'description' => static function () {
 					return __( 'Content with a dedicated title field. The title typically serves as the main heading and identifier for the content.', 'wp-graphql' );
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'title' => [
 							'type'          => 'String',

@@ -20,7 +20,7 @@ class UserRole {
 				},
 				'model'       => UserRoleModel::class,
 				'interfaces'  => [ 'Node' ],
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'id'           => [
 							'description' => static function () {

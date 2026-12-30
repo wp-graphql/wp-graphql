@@ -149,7 +149,7 @@ class MediaItemCreate {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload() {
-		return static function ( $input, AppContext $context, ResolveInfo $info ) {
+		return static function ( $input, AppContext $context, ResolveInfo $info ): array {
 			/**
 			 * Stop now if a user isn't allowed to upload a mediaItem
 			 */

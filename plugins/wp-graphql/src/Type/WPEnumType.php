@@ -156,7 +156,7 @@ class WPEnumType extends EnumType {
 
 		// map over the values and if the description is a callable, call it
 		$values = array_map(
-			static function ( $value ) {
+			static function ( $value ): array {
 				if ( ! is_array( $value ) ) {
 					$value = [ 'value' => $value ];
 				}

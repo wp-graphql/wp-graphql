@@ -68,7 +68,7 @@ class AccessControl {
 	public static function can_resolve_field_group( array $acf_field_group, $node, AppContext $context, ResolveInfo $info ): bool {
 		$denial = self::get_first_denial(
 			[
-				'capability' => static function () use ( $acf_field_group ) {
+				'capability' => static function () use ( $acf_field_group ): ?array {
 					return self::check_capabilities( [ self::get_required_capability( $acf_field_group ) ] );
 				},
 			]
@@ -115,7 +115,7 @@ class AccessControl {
 
 		$denial = self::get_first_denial(
 			[
-				'capability' => static function () use ( $required_capabilities ) {
+				'capability' => static function () use ( $required_capabilities ): ?array {
 					return self::check_capabilities( $required_capabilities );
 				},
 			]
@@ -159,7 +159,7 @@ class AccessControl {
 	public static function can_resolve_options_page( array $options_page ): bool {
 		$denial = self::get_first_denial(
 			[
-				'capability' => static function () use ( $options_page ) {
+				'capability' => static function () use ( $options_page ): ?array {
 					return self::check_capabilities( [ self::get_required_capability( $options_page ) ] );
 				},
 			]

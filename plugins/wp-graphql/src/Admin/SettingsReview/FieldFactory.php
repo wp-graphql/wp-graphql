@@ -86,7 +86,7 @@ final class FieldFactory {
 		// supports 7.4.
 		uasort(
 			$fields,
-			static function ( $a, $b ) {
+			static function ( $a, $b ): int {
 				return [ $a['order'], $a['key'] ] <=> [ $b['order'], $b['key'] ];
 			}
 		);
@@ -269,7 +269,7 @@ final class FieldFactory {
 		return array_values(
 			array_filter(
 				$items,
-				static function ( $item ) {
+				static function ( $item ): bool {
 					return is_string( $item ) && '' !== $item;
 				}
 			)

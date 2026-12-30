@@ -14,7 +14,7 @@ class AcfeMenus {
 			'acfe_menus',
 			[
 				'graphql_type' => [ 'list_of' => 'Menu' ],
-				'resolve'      => static function ( $root, $args, $context, $info, $field_type, $field_config ) {
+				'resolve'      => static function ( $root, $args, $context, $info, $field_type, $field_config ): ?Deferred {
 					$value = $field_config->resolve_field( $root, $args, $context, $info );
 
 					if ( empty( $value ) ) {
@@ -26,7 +26,7 @@ class AcfeMenus {
 					}
 
 					return new Deferred(
-						static function () use ( $value, $context ) {
+						static function () use ( $value, $context ): array {
 							return array_filter(
 								array_map(
 									static function ( $id ) use ( $context ) {

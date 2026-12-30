@@ -120,7 +120,7 @@ class ContentTemplateEnum {
 
 			$values[ $enum_name ] = [
 				'value'       => $file,
-				'description' => static function () use ( $name ) {
+				'description' => static function () use ( $name ): string {
 					// translators: %s is the human-readable name of the template.
 					return sprintf( __( 'The "%s" template.', 'wp-graphql' ), $name );
 				},

@@ -12,7 +12,7 @@ class AcfeMenuLocations {
 			'acfe_menu_locations',
 			[
 				'graphql_type' => [ 'list_of' => 'MenuLocationEnum' ],
-				'resolve'      => static function ( $root, $args, $context, $info, $field_type, $field_config ) {
+				'resolve'      => static function ( $root, $args, $context, $info, $field_type, $field_config ): ?array {
 					$value = $field_config->resolve_field( $root, $args, $context, $info );
 
 					if ( empty( $value ) ) {

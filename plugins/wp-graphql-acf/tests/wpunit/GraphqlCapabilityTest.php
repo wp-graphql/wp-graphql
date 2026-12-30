@@ -181,7 +181,7 @@ class GraphqlCapabilityTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 		return array_values(
 			array_filter(
 				$debug,
-				static function ( $entry ) {
+				static function ( $entry ): bool {
 					return isset( $entry['type'] ) && 'RESTRICTED_FIELD' === $entry['type'];
 				}
 			)
@@ -660,7 +660,7 @@ class GraphqlCapabilityTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 		$messages = wp_list_pluck( $actual['extensions']['debug'] ?? [], 'message' );
 		$warning  = array_filter(
 			$messages,
-			static function ( $message ) {
+			static function ( $message ): bool {
 				return false !== strpos( $message, 'Non-Null' ) && false !== strpos( $message, 'manage_options' );
 			}
 		);
@@ -1212,7 +1212,7 @@ class GraphqlCapabilityTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTest
 		$received = [];
 		add_filter(
 			'wpgraphql/acf/options_page_should_resolve',
-			static function ( $should, $options_page ) use ( &$received ) {
+			static function ( $should, $options_page ) use ( &$received ): bool {
 				$received[] = $options_page['menu_slug'] ?? null;
 				return ! $should;
 			},

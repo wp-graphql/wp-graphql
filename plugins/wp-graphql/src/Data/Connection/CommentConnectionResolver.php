@@ -509,7 +509,7 @@ class CommentConnectionResolver extends AbstractConnectionResolver {
 			$visible = array_values(
 				array_filter(
 					$post_in,
-					function ( $id ) {
+					function ( $id ): bool {
 						return $this->is_content_visible( $id );
 					}
 				)

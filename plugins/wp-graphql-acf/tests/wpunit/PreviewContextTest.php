@@ -245,7 +245,7 @@ class PreviewContextTest extends \Codeception\TestCase\WPTestCase {
 		wp_set_current_user( $this->admin );
 
 		// Enable the datastore setting while reporting an ACF version that predates it.
-		$version_filter = static function () {
+		$version_filter = static function (): string {
 			return '6.7.0';
 		};
 		add_filter( 'acf/settings/enable_datastore', '__return_true' );

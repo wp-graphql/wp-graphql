@@ -141,7 +141,7 @@ final class StepRegistry {
 		// and this plugin supports 7.4, so without a tiebreak their order is left to the sort.
 		uasort(
 			$steps,
-			static function ( $a, $b ) {
+			static function ( $a, $b ): int {
 				return [ $a['order'], $a['slug'] ] <=> [ $b['order'], $b['slug'] ];
 			}
 		);

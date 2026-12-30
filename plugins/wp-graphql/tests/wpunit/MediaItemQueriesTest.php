@@ -1044,7 +1044,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 */
 	public function testMediaItemSizeEnumWithNoIntermediateSizes(): void {
 		// Filter get_intermediate_image_sizes to return empty array (simulating VIP)
-		add_filter( 'intermediate_image_sizes', function() {
+		add_filter( 'intermediate_image_sizes', function(): array {
 			return [];
 		}, 999 );
 

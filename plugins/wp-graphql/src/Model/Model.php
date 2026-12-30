@@ -624,13 +624,13 @@ abstract class Model {
 		/**
 		 * @todo: potentially abstract this out into a more central spot
 		 */
-		$this->fields['isPublic']     = function () {
+		$this->fields['isPublic']     = function (): bool {
 			return 'public' === $this->get_visibility();
 		};
-		$this->fields['isRestricted'] = function () {
+		$this->fields['isRestricted'] = function (): bool {
 			return 'restricted' === $this->get_visibility();
 		};
-		$this->fields['isPrivate']    = function () {
+		$this->fields['isPrivate']    = function (): bool {
 			return 'private' === $this->get_visibility();
 		};
 	}

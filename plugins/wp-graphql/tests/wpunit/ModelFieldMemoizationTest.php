@@ -242,7 +242,7 @@ class ModelFieldMemoizationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 				}
 				// The resolver returns a STRING naming a real callable, mimicking an
 				// attacker-controlled value read from the database.
-				$fields['attackerControlledField'] = static function () use ( $callable_name ) {
+				$fields['attackerControlledField'] = static function () use ( $callable_name ): string {
 					return $callable_name;
 				};
 				return $fields;

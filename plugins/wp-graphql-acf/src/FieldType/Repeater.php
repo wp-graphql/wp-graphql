@@ -14,7 +14,7 @@ class Repeater {
 		register_graphql_acf_field_type(
 			'repeater',
 			[
-				'graphql_type' => static function ( FieldConfig $field_config, AcfGraphQLFieldType $acf_field_type ) {
+				'graphql_type' => static function ( FieldConfig $field_config, AcfGraphQLFieldType $acf_field_type ): array {
 					$sub_field_group = $field_config->get_acf_field();
 					$parent_type     = $field_config->get_parent_graphql_type_name( $sub_field_group );
 					$field_name      = $field_config->get_graphql_field_name();

@@ -36,7 +36,7 @@ class Commenter {
 
 					return $type;
 				},
-				'fields'      => static function () {
+				'fields'      => static function (): array {
 					return [
 						'id'           => [
 							'type'        => [

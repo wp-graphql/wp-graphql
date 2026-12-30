@@ -56,7 +56,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					// share fields and a default resolver can be implemented at the Interface level
 					'interfaceOnlyField' => [
 						'type'    => 'String',
-						'resolve' => static function () use ( $test ) {
+						'resolve' => static function () use ( $test ): string {
 							return $test['interfaceOnlyField'];
 						},
 					],
@@ -80,18 +80,18 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					// fields can be inherited by interfaces, but that Types can override the
 					// resolver as needed.
 					'id'         => [
-						'resolve' => static function () use ( $test ) {
+						'resolve' => static function () use ( $test ): string {
 							return $test['id'];
 						},
 					],
 					'testInt'    => [
 						'type'    => 'Int',
-						'resolve' => static function () use ( $test ) {
+						'resolve' => static function () use ( $test ): int {
 							return $test['testInt'];
 						},
 					],
 					'testString' => [
-						'resolve' => static function () use ( $test ) {
+						'resolve' => static function () use ( $test ): string {
 							return $test['testString'];
 						},
 					],
@@ -104,7 +104,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'tester',
 			[
 				'type'    => 'MyTestType',
-				'resolve' => static function () use ( $test ) {
+				'resolve' => static function () use ( $test ): array {
 					return $test;
 				},
 			]
@@ -184,7 +184,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'testTypeWithInterfaces',
 			[
 				'type'    => 'TestTypeWithInterfaces',
-				'resolve' => static function () {
+				'resolve' => static function (): array {
 					return [
 						'one'   => 'one value',
 						'two'   => 'two value',
@@ -437,7 +437,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			[
 				'interfaces'  => [ 'Node', 'InterfaceA', 'interfaceA', 'interfacea' ],
 				'fields'      => [ 'fieldA' => [ 'type' => 'String' ] ],
-				'resolveType' => static function () {
+				'resolveType' => static function (): string {
 					return 'Post';
 				},
 			]
@@ -468,7 +468,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 								'defaultValue' => 'parent',
 							],
 						],
-						'resolve' => static function ( $source, $args ) {
+						'resolve' => static function ( $source, $args ): string {
 							return implode( ' ', array_keys( $args ) );
 						},
 					],
@@ -489,7 +489,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 								'defaultValue' => 'another parent',
 							],
 						],
-						'resolve' => static function ( $source, $args ) {
+						'resolve' => static function ( $source, $args ): string {
 							return implode( ' ', array_keys( $args ) );
 						},
 					],
@@ -521,7 +521,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'interfaces' => [ 'InterfaceWithArgs' ],
 				'fields'     => [
 					'fieldWithArgs' => [
-						'resolve' => static function ( $_, $args ) {
+						'resolve' => static function ( $_, $args ): string {
 							return implode( ',', array_keys( $args ) );
 						},
 					],
@@ -624,7 +624,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							'interfaceArg' => [ 'type' => 'Number' ],
 						],
 						'type'    => 'String',
-						'resolve' => static function () {
+						'resolve' => static function (): string {
 							return 'object value';
 						},
 					],
@@ -644,7 +644,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							],
 						],
 						'type'    => 'String',
-						'resolve' => static function () {
+						'resolve' => static function (): string {
 							return 'object value';
 						},
 					],
@@ -730,7 +730,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'fields'     => [
 					'testField' => [
 						'type'    => 'String',
-						'resolve' => static function () {
+						'resolve' => static function (): string {
 							return 'object value';
 						},
 					],
@@ -789,7 +789,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 						},
 					],
 				],
-				'resolveType' => static function () {
+				'resolveType' => static function (): string {
 					return 'TestType';
 				},
 			]
@@ -811,7 +811,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 						},
 					],
 				],
-				'resolveType' => static function () {
+				'resolveType' => static function (): string {
 					return 'TestType';
 				},
 			]
@@ -824,7 +824,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 				'fields'     => [
 					'testField' => [
 						'type'    => 'String',
-						'resolve' => static function () {
+						'resolve' => static function (): string {
 							return 'object value';
 						},
 					],
@@ -881,7 +881,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 								],
 							],
 						],
-						'resolve' => static function () {
+						'resolve' => static function (): array {
 							return [ 'test1', 'test2' ];
 						},
 					],
@@ -911,7 +911,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 								],
 							],
 						],
-						'resolve' => static function () {
+						'resolve' => static function (): array {
 							return [ 'test1', 'test2' ];
 						},
 					],
@@ -991,7 +991,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			'testInheritance',
 			[
 				'type'    => 'TestObject',
-				'resolve' => static function () {
+				'resolve' => static function (): array {
 					return [
 						'parentField' => 'parent value',
 						'childField'  => 'child value',
@@ -1393,7 +1393,7 @@ class InterfaceTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 								'defaultValue' => 'object default',
 							],
 						],
-						'resolve'     => static function ( $_, $args ) {
+						'resolve'     => static function ( $_, $args ): string {
 							// Return a string that includes all provided arguments
 							$result = [];
 							if ( isset( $args['parentArg'] ) ) {

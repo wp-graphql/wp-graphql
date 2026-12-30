@@ -387,7 +387,7 @@ class CookieAuthenticationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 		$this->assertEquals( 403, $default_status, 'Default status code should be 403' );
 
 		// Add filter to change to 200
-		add_filter( 'graphql_authentication_error_status_code', function ( $status_code, $error ) {
+		add_filter( 'graphql_authentication_error_status_code', function ( $status_code, $error ): int {
 			return 200;
 		}, 10, 2 );
 
@@ -581,7 +581,7 @@ class CookieAuthenticationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 		// This filter is called by Router::validate_http_request_authentication()
 		add_filter(
 			'graphql_authentication_errors',
-			function ( $errors ) {
+			function ( $errors ): bool {
 				// Return false to indicate no errors - allow auth to proceed
 				return false;
 			},

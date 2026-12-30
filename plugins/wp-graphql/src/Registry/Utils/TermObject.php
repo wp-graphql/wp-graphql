@@ -162,7 +162,7 @@ class TermObject {
 			// Children.
 			$connections['children'] = [
 				'toType'         => $tax_object->graphql_single_name,
-				'description'    => static function () use ( $tax_object ) {
+				'description'    => static function () use ( $tax_object ): string {
 					return sprintf(
 						// translators: %1$s is the term object singular name, %2$s is the term object plural name.
 						__( 'Connection between the %1$s type and its children %2$s.', 'wp-graphql' ),
@@ -183,7 +183,7 @@ class TermObject {
 			// Parent.
 			$connections['parent'] = [
 				'toType'             => $tax_object->graphql_single_name,
-				'description'        => static function () use ( $tax_object ) {
+				'description'        => static function () use ( $tax_object ): string {
 					return sprintf(
 						// translators: %s is the term object singular name.
 						__( 'Connection between the %1$s type and its parent %1$s.', 'wp-graphql' ),

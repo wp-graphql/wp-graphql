@@ -270,7 +270,7 @@ final class EmailUpdates {
 
 		$plugins = array_filter(
 			DataSharing::get_registered_plugins(),
-			static function ( $slug ) use ( $value ) {
+			static function ( $slug ) use ( $value ): bool {
 				return array_key_exists( self::get_field_name( (string) $slug ), $value );
 			},
 			ARRAY_FILTER_USE_KEY

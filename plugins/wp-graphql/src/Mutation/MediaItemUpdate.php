@@ -41,7 +41,7 @@ class MediaItemUpdate {
 					'type'        => [
 						'non_null' => 'ID',
 					],
-					'description' => static function () use ( $post_type_object ) {
+					'description' => static function () use ( $post_type_object ): string {
 						// translators: the placeholder is the name of the type of post object being updated
 						return sprintf( __( 'The ID of the %1$s object', 'wp-graphql' ), $post_type_object->graphql_single_name );
 					},
@@ -65,7 +65,7 @@ class MediaItemUpdate {
 	 * @return callable(array<string,mixed>$input,\WPGraphQL\AppContext $context,\GraphQL\Type\Definition\ResolveInfo $info):array<string,mixed>
 	 */
 	public static function mutate_and_get_payload() {
-		return static function ( $input, AppContext $context, ResolveInfo $info ) {
+		return static function ( $input, AppContext $context, ResolveInfo $info ): array {
 			$post_type_object = get_post_type_object( 'attachment' );
 
 			if ( empty( $post_type_object ) ) {
