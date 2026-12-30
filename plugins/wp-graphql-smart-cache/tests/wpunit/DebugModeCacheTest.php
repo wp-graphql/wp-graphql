@@ -70,7 +70,7 @@ class DebugModeCacheTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertArrayNotHasKey( 'extensions', $cached );
 	}
 
-	public function testDebugEntryWithClosureDoesNotBreakCachedQuery() {
+	public function testDebugEntryWithClosureDoesNotBreakCachedQuery(): void {
 		$this->log_debug_entry( 'closure context', [ 'callback' => static function (): void {} ] );
 
 		$query = '{ posts { nodes { id } } }';
@@ -92,7 +92,7 @@ class DebugModeCacheTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertServedFromCacheWithoutStoredExtensions( $response );
 	}
 
-	public function testDebugEntryWithoutClosureIsCachedWithoutExtensions() {
+	public function testDebugEntryWithoutClosureIsCachedWithoutExtensions(): void {
 		$this->log_debug_entry( 'scalar context', [ 'value' => 'foo' ] );
 
 		// A query not used by the other tests, so no earlier cache hit is reported for it.
@@ -107,7 +107,7 @@ class DebugModeCacheTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertServedFromCacheWithoutStoredExtensions( $response );
 	}
 
-	public function testMultipleOperationsWithClosureDebugEntryAreCached() {
+	public function testMultipleOperationsWithClosureDebugEntryAreCached(): void {
 		$this->log_debug_entry( 'closure context', [ 'callback' => static function (): void {} ] );
 
 		// graphql() executes each operation of a list as a separate request.
@@ -135,7 +135,7 @@ class DebugModeCacheTest extends \Codeception\TestCase\WPTestCase {
 		}
 	}
 
-	public function testStripExtensionsConvertsResultObjects() {
+	public function testStripExtensionsConvertsResultObjects(): void {
 		$object             = new \GraphQL\Executor\ExecutionResult( [ 'posts' => [] ] );
 		$object->extensions = [
 			'debug' => [ [ 'callback' => static function (): void {} ] ],

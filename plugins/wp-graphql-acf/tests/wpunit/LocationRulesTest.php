@@ -18,7 +18,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 		parent::tearDown();
 	}
 
-	public function testFieldGroupAssignedToPostTypeWithoutGraphqlTypesFieldShowsInSchema() {
+	public function testFieldGroupAssignedToPostTypeWithoutGraphqlTypesFieldShowsInSchema(): void {
 
 		$this->register_acf_field([], [
 			'location'              => [
@@ -60,7 +60,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 
 	}
 
-	public function testFieldGroupAssignedToTagWithoutGraphqlTypesFieldShowsInSchema() {
+	public function testFieldGroupAssignedToTagWithoutGraphqlTypesFieldShowsInSchema(): void {
 
 		/**
 		 * Register a field group to a specific post type
@@ -107,7 +107,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 
 	}
 
-	public function testFieldGroupAssignedToCategoryWithoutGraphqlTypesFieldShowsInSchema() {
+	public function testFieldGroupAssignedToCategoryWithoutGraphqlTypesFieldShowsInSchema(): void {
 
 		/**
 		 * Register a field group to a specific post type
@@ -154,7 +154,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 
 	}
 
-	public function testFieldGroupAssignedToCommentsWithoutGraphqlTypesFieldShowsInSchema() {
+	public function testFieldGroupAssignedToCommentsWithoutGraphqlTypesFieldShowsInSchema(): void {
 
 		/**
 		 * Register a field group to a specific post type
@@ -200,7 +200,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 
 	}
 
-	public function testFieldGroupAssignedToMenusWithoutGraphqlTypesFieldShowsInSchema() {
+	public function testFieldGroupAssignedToMenusWithoutGraphqlTypesFieldShowsInSchema(): void {
 
 		/**
 		 * Register a field group to a specific post type
@@ -244,7 +244,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 
 	}
 
-	public function testFieldGroupAssignedToMenuItemsWithoutGraphqlTypesFieldShowsInSchema() {
+	public function testFieldGroupAssignedToMenuItemsWithoutGraphqlTypesFieldShowsInSchema(): void {
 
 		/**
 		 * Register a field group to a specific post type
@@ -290,7 +290,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 
 	}
 
-	public function testFieldGroupAssignedToMediaWithoutGraphqlTypesFieldShowsInSchema() {
+	public function testFieldGroupAssignedToMediaWithoutGraphqlTypesFieldShowsInSchema(): void {
 
 		/**
 		 * Register a field group to a specific post type
@@ -336,7 +336,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 
 	}
 
-	public function testFieldGroupAssignedToIndividualPostWithoutGraphqlTypesFieldShowsInSchema() {
+	public function testFieldGroupAssignedToIndividualPostWithoutGraphqlTypesFieldShowsInSchema(): void {
 
 		/**
 		 * Register a field group to a specific post type
@@ -403,7 +403,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 
 	}
 
-	public function testFieldGroupAssignedToUserEditWithoutGraphqlTypesFieldShowsInSchema() {
+	public function testFieldGroupAssignedToUserEditWithoutGraphqlTypesFieldShowsInSchema(): void {
 
 		/**
 		 * Register a field group to a specific post type
@@ -470,7 +470,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 
 	}
 
-	public function testFieldGroupAssignedToUserRegisterWithoutGraphqlTypesFieldShowsInSchema() {
+	public function testFieldGroupAssignedToUserRegisterWithoutGraphqlTypesFieldShowsInSchema(): void {
 
 		/**
 		 * Register a field group to a specific post type
@@ -537,7 +537,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 
 	}
 
-	public function testNoErrorIfFieldGroupIsAssignedToOrphanedOptionsPage() {
+	public function testNoErrorIfFieldGroupIsAssignedToOrphanedOptionsPage(): void {
 
 		if ( ! defined( 'ACF_PRO' ) ) {
 			$this->markTestSkipped( 'Only test for ACF Pro' );
@@ -706,7 +706,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 	 * @see: https://github.com/wp-graphql/wp-graphql-acf/issues/251
 	 * @throws Exception
 	 */
-	public function testOnlyFieldGroupsSetToShowInGraphqlAreInTheSchema() {
+	public function testOnlyFieldGroupsSetToShowInGraphqlAreInTheSchema(): void {
 
 
 
@@ -803,7 +803,7 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/4398
 	 */
-	public function testFieldGroupWithPostTypeNotEqualToPostDoesNotShowOnPost() {
+	public function testFieldGroupWithPostTypeNotEqualToPostDoesNotShowOnPost(): void {
 
 		$this->register_acf_field_group([
 			'key'                => 'notOnPostTest',

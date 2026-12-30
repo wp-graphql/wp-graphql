@@ -20,7 +20,7 @@ class CacheIsFasterTest extends \Codeception\TestCase\WPTestCase {
 	public function _after() {
 	}
 
-	public function testCachedQueryIsFaster() {
+	public function testCachedQueryIsFaster(): void {
 		$this->timer->start();
 		$query_string = '{ __typename }';
 		$result = graphql( [ 'query' => $query_string ] );
@@ -37,7 +37,7 @@ class CacheIsFasterTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertLessThan( $duration1->asSeconds()+10, $duration2->asSeconds() );
 	}
 
-	public function testCompareCachedVsNotCached() {
+	public function testCompareCachedVsNotCached(): void {
 		$query = "query GetPosts {
 			posts {
 				nodes {

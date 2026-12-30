@@ -79,7 +79,7 @@ class ExplicitOptionsTest extends \Codeception\TestCase\WPTestCase {
 	 * Register an acf group field and enable it for Post and CPT, but disable for Page
 	 * Check if the acf field is queriable for each post types
 	 */
-	public function testExplicitOptions() {
+	public function testExplicitOptions(): void {
 
 		$cpt_name = 'acf_cpt';
 		// register a custom post type.

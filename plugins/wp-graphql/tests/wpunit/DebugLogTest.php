@@ -17,7 +17,7 @@ class DebugLogTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 		parent::tearDown();
 	}
 
-	public function testDebugLogShowsLogs() {
+	public function testDebugLogShowsLogs(): void {
 
 		wp_set_current_user( $this->admin );
 		graphql_debug( 'Test message', [ 'type' => 'TEST' ] );

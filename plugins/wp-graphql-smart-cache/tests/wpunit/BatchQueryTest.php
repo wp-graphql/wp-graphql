@@ -40,7 +40,7 @@ class BatchQueryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		}
 	}
 
-	public function testBatchQueryIsCached() {
+	public function testBatchQueryIsCached(): void {
 		// Enable the local cache transient cache for these tests
 		add_option( 'graphql_cache_section', [ 'cache_toggle' => 'on' ] );
 
@@ -90,7 +90,7 @@ class BatchQueryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( $query_alias_cache['data']['posts']['nodes'][0]['id'], $query_string_cache['data']['posts']['nodes'][0]['id'] );
 	}
 
-	public function testBatchQueryMaxAgeMinimum() {
+	public function testBatchQueryMaxAgeMinimum(): void {
 		$saved_query = new Document();
 
 		// Create/save persisted query for the query and query id

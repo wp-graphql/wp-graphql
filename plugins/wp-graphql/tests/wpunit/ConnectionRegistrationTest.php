@@ -67,7 +67,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 		parent::tearDown();
 	}
 
-	public function testRegisteringConnectionsFromTypeRegistrationAddsConnectionsToSchema() {
+	public function testRegisteringConnectionsFromTypeRegistrationAddsConnectionsToSchema(): void {
 
 		register_graphql_object_type(
 			'TestTypeWithOneToOneConnection',
@@ -133,7 +133,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	/**
 	 * See: https://github.com/wp-graphql/wp-graphql/issues/2054
 	 */
-	public function testRegisteringConnectionWithArgsAllowsArgsToBeUsedInQuery() {
+	public function testRegisteringConnectionWithArgsAllowsArgsToBeUsedInQuery(): void {
 
 		register_graphql_object_type(
 			'Test',
@@ -195,7 +195,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 		);
 	}
 
-	public function testRegisterCustomConnectionWithAuth() {
+	public function testRegisterCustomConnectionWithAuth(): void {
 		add_action(
 			'graphql_register_types',
 			static function (): void {
@@ -363,7 +363,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 		$this->assertCount( 3, $actual['data']['testConnection']['nodes'] );
 	}
 
-	public function testWithConflictingObjectType() {
+	public function testWithConflictingObjectType(): void {
 		register_graphql_object_type(
 			'RootQueryToTestObjectConnection',
 			[
@@ -702,7 +702,7 @@ class ConnectionRegistrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 		$this->markTestIncomplete();
 	}
 
-	public function testConnectionConfigIsAvailableInResolvers() {
+	public function testConnectionConfigIsAvailableInResolvers(): void {
 
 		$expected = uniqid( 'test', true );
 

@@ -68,7 +68,7 @@ class AliasUniquenessTest extends \Codeception\TestCase\WPTestCase {
 		] );
 	}
 
-	public function test_same_alias_on_two_documents_is_rejected() {
+	public function test_same_alias_on_two_documents_is_rejected(): void {
 		$first  = $this->create_doc();
 		$second = $this->create_doc();
 
@@ -88,7 +88,7 @@ class AliasUniquenessTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'rest_invalid_param', $conflict->get_data()['code'] ?? null );
 	}
 
-	public function test_replacing_own_alias_does_not_collide_with_self() {
+	public function test_replacing_own_alias_does_not_collide_with_self(): void {
 		$id = $this->create_doc();
 
 		$this->dispatch(

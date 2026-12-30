@@ -34,7 +34,7 @@ class OptionsPageTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase {
 		);
 	}
 
-	public function testAcfOptionsPageIsQueryableInSchema() {
+	public function testAcfOptionsPageIsQueryableInSchema(): void {
 
 		$this->registerOptionsPage();
 
@@ -106,7 +106,7 @@ class OptionsPageTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase {
 	/**
 	 * @throws Exception
 	 */
-	public function testOptionsPageNotInSchemaIfShowInGraphqlIsFalse() {
+	public function testOptionsPageNotInSchemaIfShowInGraphqlIsFalse(): void {
 		$this->registerOptionsPage(
 			[
 				'page_title' => 'ShowInGraphQLFalse',
@@ -179,7 +179,7 @@ class OptionsPageTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase {
 	}
 
 	// - options page shows with different name if "graphql_field_name" is set
-	public function testOptionsPageRespectsGraphqlFieldName() {
+	public function testOptionsPageRespectsGraphqlFieldName(): void {
 
 		$this->registerOptionsPage(
 			[
@@ -261,7 +261,7 @@ class OptionsPageTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase {
 		]);
 	}
 
-	public function testQueryOptionsPageAsNode() {
+	public function testQueryOptionsPageAsNode(): void {
 
 		$this->registerOptionsPage(
 			[
@@ -302,7 +302,7 @@ class OptionsPageTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase {
 
 	}
 
-	public function testOptionsPageResolvesNullWhenItsLoaderIsReplaced() {
+	public function testOptionsPageResolvesNullWhenItsLoaderIsReplaced(): void {
 
 		$this->registerOptionsPage();
 

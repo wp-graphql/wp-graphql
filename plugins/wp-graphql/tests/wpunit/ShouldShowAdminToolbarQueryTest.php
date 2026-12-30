@@ -12,7 +12,7 @@ class ShouldShowAdminToolbarQueryTest extends \lucatume\WPBrowser\TestCase\WPTes
 		parent::tearDown();
 	}
 
-	public function testViewerQuery() {
+	public function testViewerQuery(): void {
 
 		$user_id = $this->factory->user->create(
 			[

@@ -86,7 +86,7 @@ class ScriptEnqueueTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that scripts are enqueued on admin pages when user has capability
 	 */
-	public function test_scripts_enqueued_on_admin_pages() {
+	public function test_scripts_enqueued_on_admin_pages(): void {
 		// Skip test if build assets don't exist
 		if ( ! $this->build_assets_exist() ) {
 			$this->markTestSkipped( 'Build assets not found. Run `npm run build:main` to generate them.' );
@@ -107,7 +107,7 @@ class ScriptEnqueueTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that styles are enqueued on admin pages
 	 */
-	public function test_styles_enqueued_on_admin_pages() {
+	public function test_styles_enqueued_on_admin_pages(): void {
 		// Skip test if build assets don't exist
 		if ( ! $this->build_assets_exist() ) {
 			$this->markTestSkipped( 'Build assets not found. Run `npm run build:main` to generate them.' );
@@ -130,7 +130,7 @@ class ScriptEnqueueTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that localized data is attached to script
 	 */
-	public function test_script_localized_data() {
+	public function test_script_localized_data(): void {
 		// Skip test if build assets don't exist
 		if ( ! $this->build_assets_exist() ) {
 			$this->markTestSkipped( 'Build assets not found. Run `npm run build:main` to generate them.' );
@@ -165,7 +165,7 @@ class ScriptEnqueueTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * with 403 on every IDE REST route). Restructuring this assertion
 	 * to be order-independent would be a separate cleanup PR.
 	 */
-	public function test_scripts_not_enqueued_without_capability() {
+	public function test_scripts_not_enqueued_without_capability(): void {
 		$this->markTestSkipped(
 			'Order-dependent; capability gate is covered by CapabilityHelpersTest and Rest/PermissionsTest.'
 		);
@@ -215,7 +215,7 @@ class ScriptEnqueueTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that scripts are not enqueued when WPGraphQL is not available
 	 */
-	public function test_scripts_not_enqueued_without_wpgraphql() {
+	public function test_scripts_not_enqueued_without_wpgraphql(): void {
 		// Temporarily remove WPGraphQL class
 		// Note: This test may need adjustment based on how WPGraphQL is loaded
 		// For now, we'll test the normal case where WPGraphQL is available
@@ -225,7 +225,7 @@ class ScriptEnqueueTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that menu icon CSS is enqueued
 	 */
-	public function test_menu_icon_css_enqueued() {
+	public function test_menu_icon_css_enqueued(): void {
 		// Set up admin context
 		set_current_screen( 'dashboard' );
 		

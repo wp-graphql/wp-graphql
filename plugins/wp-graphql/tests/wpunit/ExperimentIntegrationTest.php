@@ -48,7 +48,7 @@ class ExperimentIntegrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * Test that activation/deactivation persists to database
 	 */
-	public function testExperimentActivationPersistence() {
+	public function testExperimentActivationPersistence(): void {
 		// Initially, the setting should not exist
 		$settings = get_option( 'graphql_experiments_settings', [] );
 		$this->assertEmpty( $settings );
@@ -74,7 +74,7 @@ class ExperimentIntegrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * Test that experiment hooks fire correctly when activated via settings
 	 */
-	public function testExperimentHooksFireWhenActive() {
+	public function testExperimentHooksFireWhenActive(): void {
 		// Activate the test experiment via settings
 		update_option( 'graphql_experiments_settings', [ 'test_experiment_enabled' => 'on' ] );
 
@@ -94,7 +94,7 @@ class ExperimentIntegrationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * Test that multiple experiments can be active simultaneously (concept test)
 	 */
-	public function testMultipleExperimentsCanBeRegistered() {
+	public function testMultipleExperimentsCanBeRegistered(): void {
 		// Initialize the registry
 		$this->registry->init();
 

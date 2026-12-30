@@ -14,12 +14,12 @@ class CommentCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDa
 		parent::tearDown();
 	}
 
-	public function testItWorks() {
+	public function testItWorks(): void {
 		$this->assertTrue( true );
 	}
 
 	// create comment (unapproved)
-	public function testCreateUnapprovedCommentDoesNotEvictCache() {
+	public function testCreateUnapprovedCommentDoesNotEvictCache(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -32,7 +32,7 @@ class CommentCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDa
 	}
 
 	// create comment (approved)
-	public function testCreateApprovedCommentEvictsCache() {
+	public function testCreateApprovedCommentEvictsCache(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -51,7 +51,7 @@ class CommentCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDa
 	}
 
 	// approve comment
-	public function testTransitionCommentToApprovedEvictsCache() {
+	public function testTransitionCommentToApprovedEvictsCache(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -69,7 +69,7 @@ class CommentCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDa
 	}
 
 	// unapprove comment
-	public function testTransitionCommentToUnapprovedEvictsCache() {
+	public function testTransitionCommentToUnapprovedEvictsCache(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -88,7 +88,7 @@ class CommentCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDa
 	}
 
 	// delete comment
-	public function testDeleteApprovedCommentEvictsCache() {
+	public function testDeleteApprovedCommentEvictsCache(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -109,7 +109,7 @@ class CommentCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDa
 	 * See WP transition_comment_status().
 	 * unapproved -> spam
 	 */
-	public function testTransitionUnApprovedCommentToSpamDoesNotEvictCache() {
+	public function testTransitionUnApprovedCommentToSpamDoesNotEvictCache(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 

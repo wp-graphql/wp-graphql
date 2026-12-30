@@ -25,7 +25,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 		parent::tearDown();
 	}
 
-	public function testNodeQueryWithVariables() {
+	public function testNodeQueryWithVariables(): void {
 
 		/**
 		 * Set up the $args
@@ -92,7 +92,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @since 0.0.5
 	 */
-	public function testPageNodeQuery() {
+	public function testPageNodeQuery(): void {
 
 		/**
 		 * Set up the $args
@@ -151,7 +151,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @since 0.0.5
 	 */
-	public function testPostNodeQuery() {
+	public function testPostNodeQuery(): void {
 
 		$args = [
 			'post_status'  => 'publish',
@@ -191,7 +191,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @since 0.0.5
 	 */
-	public function testAttachmentNodeQuery() {
+	public function testAttachmentNodeQuery(): void {
 
 		$args = [
 			'post_status'  => 'inherit',
@@ -229,7 +229,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @since 0.0.5
 	 */
-	public function testPluginNodeQuery() {
+	public function testPluginNodeQuery(): void {
 
 		$plugin_path = 'wp-graphql/wp-graphql.php';
 		$global_id   = \GraphQLRelay\Relay::toGlobalId( 'plugin', $plugin_path );
@@ -263,7 +263,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @since 0.0.5
 	 */
-	public function testThemeNodeQuery() {
+	public function testThemeNodeQuery(): void {
 
 		$themes       = wp_get_themes();
 		$active_theme = $themes[ array_key_first( $themes ) ]->get_stylesheet();
@@ -306,7 +306,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testUserNodeQuery( $has_posts, $user, $private ) {
+	public function testUserNodeQuery( $has_posts, $user, $private ): void {
 
 		$user_args = [
 			'role'       => 'editor',
@@ -399,7 +399,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @since 0.0.5
 	 */
-	public function testCommentNodeQuery() {
+	public function testCommentNodeQuery(): void {
 
 		$user_args = [
 			'role'       => 'editor',
@@ -450,7 +450,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Test that a comment author can be retrieved in a single node
 	 */
-	public function testCommentAuthorQuery() {
+	public function testCommentAuthorQuery(): void {
 
 		// A comment author is only visible where its comment is, and a comment needs a
 		// published post to be visible.
@@ -491,7 +491,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Tests querying for a single post node
 	 */
-	public function testSuccessfulPostTypeResolver() {
+	public function testSuccessfulPostTypeResolver(): void {
 
 		$query = '
 		{
@@ -517,7 +517,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Tests querying for a single post node where the post id doesn't exist
 	 */
-	public function testUnsuccessfulPostTypeResolver() {
+	public function testUnsuccessfulPostTypeResolver(): void {
 
 		$id = \GraphQLRelay\Relay::toGlobalId( 'post_type', 'non-existent-type' );
 
@@ -540,7 +540,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Tests querying for a single taxonomy node
 	 */
-	public function testSuccessfulTaxonomyResolver() {
+	public function testSuccessfulTaxonomyResolver(): void {
 
 		$query = '
 		{
@@ -566,7 +566,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Tests querying for a single taxonomy node where the ID doesn't exist
 	 */
-	public function testUnsuccessfulTaxonomyResolver() {
+	public function testUnsuccessfulTaxonomyResolver(): void {
 
 		$query = '
 		{
@@ -587,7 +587,7 @@ class NodesTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Tests querying for a single comment node where the comment ID doesn't exist
 	 */
-	public function testUnsuccessfulCommentResolver() {
+	public function testUnsuccessfulCommentResolver(): void {
 
 		$query = '
 		{

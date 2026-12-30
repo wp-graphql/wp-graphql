@@ -29,7 +29,7 @@ class ContentTypeQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		';
 	}
 
-	public function testContentTypeQueryByName() {
+	public function testContentTypeQueryByName(): void {
 		wp_set_current_user( $this->admin );
 
 		$variables = [
@@ -48,7 +48,7 @@ class ContentTypeQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase
 		$this->assertEquals( 'post', $actual['data']['contentType']['name'] );
 	}
 
-	public function testContentTypeQueryByEnumName() {
+	public function testContentTypeQueryByEnumName(): void {
 		wp_set_current_user( $this->admin );
 
 		// The schema exposes content types as ContentTypeEnum names (POST for

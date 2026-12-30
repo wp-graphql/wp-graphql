@@ -37,7 +37,7 @@ class RequestTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 		return new Request( $request_data );
 	}
 
-	public function testConstructor() {
+	public function testConstructor(): void {
 		$this->assertEquals( 0, did_action( 'init_graphql_request' ) );
 
 		$this->create_example_request();
@@ -49,7 +49,7 @@ class RequestTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Create an example request and verify that the request works and calls actions.
 	 */
-	public function testRequestExecution() {
+	public function testRequestExecution(): void {
 		$this->factory->post->create();
 		$request = $this->create_example_request();
 
@@ -71,7 +71,7 @@ class RequestTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Test that the request results can be filtered with graphql_request_results.
 	 */
-	public function testRequestResultsFilter() {
+	public function testRequestResultsFilter(): void {
 		$this->factory->post->create();
 		$request = $this->create_example_request();
 
@@ -90,7 +90,7 @@ class RequestTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * When passing invalid request data, the response should include an error.
 	 */
-	public function testRequestError() {
+	public function testRequestError(): void {
 		$this->factory->post->create();
 
 		$request = new Request( [ 'query' => 'query {}' ] );
@@ -101,7 +101,7 @@ class RequestTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * The request should not clobber the global post since it can be called in the Loop.
 	 */
-	public function testRequestPreservesGlobalPost() {
+	public function testRequestPreservesGlobalPost(): void {
 		$GLOBALS['post'] = 'testing';
 
 		$this->factory->post->create();
@@ -113,7 +113,7 @@ class RequestTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * The request should provide a public method to get the parsed operation params.
 	 */
-	public function testRequestCanGetOperationParams() {
+	public function testRequestCanGetOperationParams(): void {
 		$this->factory->post->create();
 		$request          = $this->create_example_request();
 		$operation_params = $request->get_params();

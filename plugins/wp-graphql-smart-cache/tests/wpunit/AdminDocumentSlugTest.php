@@ -62,7 +62,7 @@ class AdminDocumentSlugTest extends \Codeception\TestCase\WPTestCase {
 	 * authored, and the slug must be the hash of the *stored* content so the
 	 * alias term, re-saves, and SLUG lookups all agree.
 	 */
-	public function testAdminAuthoredDocumentWithEscapedStringsKeepsContentAndSlugInSync() {
+	public function testAdminAuthoredDocumentWithEscapedStringsKeepsContentAndSlugInSync(): void {
 		wp_set_current_user( $this->admin );
 
 		// Raw text as typed by the author. The GraphQL string argument contains
@@ -110,7 +110,7 @@ class AdminDocumentSlugTest extends \Codeception\TestCase\WPTestCase {
 	 * wp_insert_post() expects slashed data, so save() must slash what it
 	 * inserts or stored documents lose backslashes.
 	 */
-	public function testProgrammaticallySavedDocumentWithEscapedStringsRoundTrips() {
+	public function testProgrammaticallySavedDocumentWithEscapedStringsRoundTrips(): void {
 		$raw = 'query EscapedStrings { contentNodes( where: { search: "say \"hi\" to \\\\ backslash" } ) { nodes { __typename } } }';
 
 		$expected_normalized = \GraphQL\Language\Printer::doPrint( \GraphQL\Language\Parser::parse( $raw ) );
@@ -137,7 +137,7 @@ class AdminDocumentSlugTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( $expected_normalized, $document->get( $expected_hash ) );
 	}
 
-	public function testAdminAuthoredDocumentGetsContentHashSlug() {
+	public function testAdminAuthoredDocumentGetsContentHashSlug(): void {
 		wp_set_current_user( $this->admin );
 
 		$content = 'query QueryDemo { __typename }';
@@ -153,7 +153,7 @@ class AdminDocumentSlugTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function testAdminAuthoredDocumentResolvesByContentHashSlug() {
+	public function testAdminAuthoredDocumentResolvesByContentHashSlug(): void {
 		wp_set_current_user( $this->admin );
 
 		$content       = 'query QueryDemo { __typename }';

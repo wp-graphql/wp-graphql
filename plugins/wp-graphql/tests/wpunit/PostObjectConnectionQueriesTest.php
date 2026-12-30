@@ -151,7 +151,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		return $data;
 	}
 
-	public function testMaxQueryAmount() {
+	public function testMaxQueryAmount(): void {
 		// Create some additional posts to test a large query.
 		$post_ids = $this->create_posts( 150 );
 
@@ -205,7 +205,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/1234
 	 */
-	public function testDateQueryAfterFiltersByHour() {
+	public function testDateQueryAfterFiltersByHour(): void {
 		// Two posts on the same calendar day, twelve hours apart. Use a fixed past
 		// date so both remain `publish` (a future date would flip to `future`).
 		$early = $this->createPostObject(
@@ -259,7 +259,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		wp_delete_post( $late, true );
 	}
 
-	public function testDefaultQueryAmount() {
+	public function testDefaultQueryAmount(): void {
 		// Create some additional posts to test a large query.
 		$post_ids = $this->create_posts( 25 );
 
@@ -328,7 +328,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/2795
 	 */
-	public function testMalformedCursorReturnsNoResults() {
+	public function testMalformedCursorReturnsNoResults(): void {
 		$query = $this->getQuery();
 
 		foreach ( $this->get_malformed_cursors() as $label => $cursor ) {
@@ -353,7 +353,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/2795
 	 */
-	public function testCursorForMissingPostAndEmptyCursorAreIgnored() {
+	public function testCursorForMissingPostAndEmptyCursorAreIgnored(): void {
 		$query = $this->getQuery();
 
 		foreach ( [ base64_encode( 'arrayconnection:999999' ), '' ] as $cursor ) {
@@ -377,7 +377,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/2795
 	 */
-	public function testMalformedCursorCanBeIgnoredWithConnectionArgsFilter() {
+	public function testMalformedCursorCanBeIgnoredWithConnectionArgsFilter(): void {
 		add_filter(
 			'graphql_connection_args',
 			static function ( array $args, $resolver ) {
@@ -412,7 +412,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	/**
 	 * Test to assert that the global post object is being set correctly
 	 */
-	public function testPostExcerptsAreDifferent() {
+	public function testPostExcerptsAreDifferent(): void {
 
 		$post_1_args = [
 			'post_content' => 'Post content 1',
@@ -447,7 +447,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertNotEquals( $edges[0]['node']['content'], $edges[1]['node']['content'] );
 	}
 
-	public function testPrivatePostsWithoutProperCaps() {
+	public function testPrivatePostsWithoutProperCaps(): void {
 
 		$private_post = $this->createPostObject(
 			[
@@ -477,7 +477,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertEmpty( $this->getReturnField( $actual, 1 ) );
 	}
 
-	public function testPrivatePostsWithProperCaps() {
+	public function testPrivatePostsWithProperCaps(): void {
 
 		$post_args = [
 			'post_title'  => 'Private post WITH caps for PostObjectConnectionQueriesTest',
@@ -515,7 +515,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertEquals( $post_id, $actual['data']['posts']['nodes'][0]['databaseId'] );
 	}
 
-	public function testPrivatePostsForCurrentUser() {
+	public function testPrivatePostsForCurrentUser(): void {
 
 		$post_args = [
 			'post_title'  => 'Private post WITH caps',
@@ -564,7 +564,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/2819
 	 */
-	public function testPublicCustomPostStatusIsQueryableByAnonymousUserInConnection() {
+	public function testPublicCustomPostStatusIsQueryableByAnonymousUserInConnection(): void {
 		register_post_status(
 			'gqltest_public',
 			[
@@ -609,7 +609,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/3248
 	 */
-	public function testNonPublicCustomPostStatusIsHiddenFromAnonymousUserInConnection() {
+	public function testNonPublicCustomPostStatusIsHiddenFromAnonymousUserInConnection(): void {
 		register_post_status(
 			'gqltest_hidden',
 			[
@@ -653,7 +653,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/2859
 	 */
-	public function testReadPrivatePostsCapAllowsPrivateStatiWithoutEditPosts() {
+	public function testReadPrivatePostsCapAllowsPrivateStatiWithoutEditPosts(): void {
 		$reader = $this->factory()->user->create( [ 'role' => 'subscriber' ] );
 		$reader_user = new WP_User( $reader );
 		$reader_user->add_cap( 'read_private_posts' );
@@ -695,7 +695,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	/**
 	 * @dataProvider dataProviderUserVariance
 	 */
-	public function testRevisionWithoutProperCaps( $role, $show_revisions ) {
+	public function testRevisionWithoutProperCaps( $role, $show_revisions ): void {
 
 		$parent_post = $this->createPostObject( [] );
 		$revision    = $this->createPostObject(
@@ -748,7 +748,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	/**
 	 * @dataProvider dataProviderUserVariance
 	 */
-	public function testDraftPosts( $role, $show_draft ) {
+	public function testDraftPosts( $role, $show_draft ): void {
 
 		$public_post = $this->createPostObject( [] );
 		$draft_args  = [
@@ -802,7 +802,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	/**
 	 * @dataProvider dataProviderUserVariance
 	 */
-	public function testTrashPosts( $role, $show_trash ) {
+	public function testTrashPosts( $role, $show_trash ): void {
 
 		$public_post = $this->createPostObject( [] );
 		$draft_args  = [
@@ -867,7 +867,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	/**
 	 * @throws \Exception
 	 */
-	public function testPrivatePostsNotReturnedToPublicUserInConnection() {
+	public function testPrivatePostsNotReturnedToPublicUserInConnection(): void {
 
 		$public_post_id = $this->factory()->post->create(
 			[
@@ -955,7 +955,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertArrayNotHasKey( $private_post_id, $ids );
 	}
 
-	public function testSuppressFiltersThrowsException() {
+	public function testSuppressFiltersThrowsException(): void {
 
 		$this->clearSchema();
 
@@ -990,7 +990,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	/**
 	 * @see: https://github.com/wp-graphql/wp-graphql/issues/1477
 	 */
-	public function testPostInArgumentWorksWithCursors() {
+	public function testPostInArgumentWorksWithCursors(): void {
 
 		$post_1 = $this->factory()->post->create(
 			[
@@ -1121,7 +1121,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	/**
 	 * @see: https://github.com/wp-graphql/wp-graphql/issues/1477
 	 */
-	public function testCustomPostConnectionWithSetIdsWorksWithCursors() {
+	public function testCustomPostConnectionWithSetIdsWorksWithCursors(): void {
 
 		$post_1 = $this->factory()->post->create(
 			[
@@ -1248,7 +1248,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	 * if the user was deleted, but their posts were never trashed
 	 * or assigned to another user.
 	 */
-	public function testQueryPostsWithOrphanedAuthorDoesntThrowErrors() {
+	public function testQueryPostsWithOrphanedAuthorDoesntThrowErrors(): void {
 		global $wpdb;
 
 		$highest_user_id     = (int) $wpdb->get_var( "SELECT ID FROM {$wpdb->users} ORDER BY ID DESC limit 0,1" );
@@ -1297,7 +1297,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	/**
 	 * @throws \Exception
 	 */
-	public function testUriFieldAvailableForPublicQueries() {
+	public function testUriFieldAvailableForPublicQueries(): void {
 
 		/**
 		 * Create a password protected post
@@ -1341,7 +1341,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertNotEmpty( $post_id, $actual['data']['posts']['nodes'][0]['link'], 'Ensure the link field is not empty for public requests' );
 	}
 
-	public function testQueryPasswordProtectedPost() {
+	public function testQueryPasswordProtectedPost(): void {
 
 		$title   = 'Test Title for QueryPasswordProtectedPost' . uniqid();
 		$content = 'Test Content for QueryPasswordProtectedPost' . uniqid();
@@ -1395,7 +1395,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertSame( $title, $actual['data']['posts']['nodes'][0]['title'] );
 	}
 
-	public function testIsStickyFieldOnPost() {
+	public function testIsStickyFieldOnPost(): void {
 
 		$sticky_post_id = $this->factory()->post->create(
 			[
@@ -1455,7 +1455,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/786
 	 */
-	public function testIsStickyWhereArgFiltersConnection() {
+	public function testIsStickyWhereArgFiltersConnection(): void {
 		// setUp() already created 6 non-sticky published posts.
 		$sticky_one = $this->createPostObject( [ 'post_title' => 'Sticky One' ] );
 		$sticky_two = $this->createPostObject( [ 'post_title' => 'Sticky Two' ] );
@@ -1530,7 +1530,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	 *
 	 * @throws \Exception
 	 */
-	public function testTemplateWhereArgFiltersConnection() {
+	public function testTemplateWhereArgFiltersConnection(): void {
 		// Register templates for the active theme so they appear as ContentTemplateEnum values.
 		// A `.php` file name models a classic template; a bare slug models a block-theme one.
 		$register_templates = static function ( $templates ) {
@@ -1618,7 +1618,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	 *
 	 * @throws \Exception
 	 */
-	public function testContentTemplateEnumDistinguishesTemplatesByKind() {
+	public function testContentTemplateEnumDistinguishesTemplatesByKind(): void {
 		// A classic `.php` template and a block-theme slug that collapse to the same base name.
 		$register = static function ( $templates ) {
 			$templates['my-layout.php'] = 'My Layout (classic)';
@@ -1669,7 +1669,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	 *
 	 * @throws \Exception
 	 */
-	public function testContentTemplateEnumDisambiguatesSameKindNameCollisions() {
+	public function testContentTemplateEnumDisambiguatesSameKindNameCollisions(): void {
 		$register = static function ( $templates ) {
 			$templates['full-width.php'] = 'Full Width (hyphen)';
 			$templates['full_width.php'] = 'Full Width (underscore)';
@@ -1707,7 +1707,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->clearSchema();
 	}
 
-	public function testWhereArgs() {
+	public function testWhereArgs(): void {
 		$query = $this->getQuery();
 
 		// test id
@@ -1794,7 +1794,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertEquals( $this->created_post_ids[1], $actual['data']['posts']['nodes'][0]['databaseId'] );
 	}
 
-	public function testAuthorWhereArgs() {
+	public function testAuthorWhereArgs(): void {
 		$author_one_id = $this->factory()->user->create(
 			[
 				'role'          => 'author',
@@ -1876,7 +1876,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertCount( 6, $actual['data']['posts']['nodes'] );
 	}
 
-	public function testCategoryWhereArgs() {
+	public function testCategoryWhereArgs(): void {
 		$term_one_id = $this->factory()->term->create(
 			[
 				'taxonomy' => 'category',
@@ -1948,7 +1948,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertCount( 4, $actual['data']['posts']['nodes'] );
 	}
 
-	public function testContentTypesWhereArgs() {
+	public function testContentTypesWhereArgs(): void {
 		$page_id = $this->factory()->post->create(
 			[
 				'post_type'   => 'page',
@@ -1993,7 +1993,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertCount( 7, $actual['data']['contentNodes']['nodes'] );
 	}
 
-	public function testParentWhereArgs() {
+	public function testParentWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$parent_one_id = $this->created_post_ids[1];
@@ -2086,7 +2086,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertCount( 6, $actual['data']['posts']['nodes'] );
 	}
 
-	public function testPasswordWhereArgs() {
+	public function testPasswordWhereArgs(): void {
 		// Create a test post with a password
 		$this->createPostObject(
 			[
@@ -2168,7 +2168,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		}
 	}
 
-	public function testTagWhereArgs() {
+	public function testTagWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$tag_one_id = $this->factory()->tag->create(
@@ -2284,7 +2284,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertCount( 2, $actual['data']['posts']['nodes'] );
 	}
 
-	public function testQueryForAncestorsIsInCorrectOrder() {
+	public function testQueryForAncestorsIsInCorrectOrder(): void {
 
 		$grandchild = $this->factory()->post->create(
 			[
@@ -2422,7 +2422,7 @@ class PostObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		remove_filter( 'graphql_connection_is_valid_model', '__return_false' );
 	}
 
-	public function testConnectionArgsAsArrayAreMergedProperly() {
+	public function testConnectionArgsAsArrayAreMergedProperly(): void {
 
 		$categoryId = $this->factory()->category->create( [ 'name' => 'Test Category' ] );
 		$postId     = $this->factory()->post->create(

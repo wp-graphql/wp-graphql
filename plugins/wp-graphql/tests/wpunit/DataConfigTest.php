@@ -65,7 +65,7 @@ class DataConfigTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @dataProvider get_create_posts_args
 	 */
-	public function testGraphqlWpQueryCursorPaginationSupportMethod( $operator, $offset_multiplier ) {
+	public function testGraphqlWpQueryCursorPaginationSupportMethod( $operator, $offset_multiplier ): void {
 
 		$posts = $this->create_posts( 15, $operator, $offset_multiplier );
 

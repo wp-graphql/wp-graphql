@@ -18,7 +18,7 @@ class AdminSettingsCacheTest extends \Codeception\TestCase\WPTestCase {
 		delete_option( 'graphql_cache_section' );
 	}
 
-	public function testCacheSettingsOff() {
+	public function testCacheSettingsOff(): void {
 		delete_option( 'graphql_cache_section' );
 		$this->assertFalse( Settings::caching_enabled() );
 
@@ -32,12 +32,12 @@ class AdminSettingsCacheTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertFalse( Settings::caching_enabled() );
 	}
 
-	public function testCacheSettingsOn() {
+	public function testCacheSettingsOn(): void {
 		add_option( 'graphql_cache_section', [ 'cache_toggle' => 'on' ] );
 		$this->assertTrue( Settings::caching_enabled() );
 	}
 
-	public function testQueryAnalyzerSettingIsForcedOn() {
+	public function testQueryAnalyzerSettingIsForcedOn(): void {
 
 		// disable debug mode
 		add_filter( 'graphql_debug_enabled', '__return_false' );

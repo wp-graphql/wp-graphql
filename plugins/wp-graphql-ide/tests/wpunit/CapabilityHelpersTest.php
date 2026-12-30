@@ -67,11 +67,11 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 	// Unit: wpgraphql_ide_get_capability()
 	// ---------------------------------------------------------------
 
-	public function test_get_capability_returns_default_when_filter_unset() {
+	public function test_get_capability_returns_default_when_filter_unset(): void {
 		$this->assertSame( 'manage_graphql_ide', wpgraphql_ide_get_capability() );
 	}
 
-	public function test_get_capability_returns_filter_result() {
+	public function test_get_capability_returns_filter_result(): void {
 		add_filter(
 			'wpgraphql_ide_capability_required',
 			static function () {
@@ -82,7 +82,7 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'use_custom_ide_cap', wpgraphql_ide_get_capability() );
 	}
 
-	public function test_get_capability_falls_back_when_filter_returns_empty_string() {
+	public function test_get_capability_falls_back_when_filter_returns_empty_string(): void {
 		add_filter(
 			'wpgraphql_ide_capability_required',
 			static function () {
@@ -93,7 +93,7 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'manage_graphql_ide', wpgraphql_ide_get_capability() );
 	}
 
-	public function test_get_capability_falls_back_when_filter_returns_non_string() {
+	public function test_get_capability_falls_back_when_filter_returns_non_string(): void {
 		add_filter(
 			'wpgraphql_ide_capability_required',
 			static function () {
@@ -108,25 +108,25 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 	// Unit: wpgraphql_ide_user_can()
 	// ---------------------------------------------------------------
 
-	public function test_user_can_returns_false_for_anonymous() {
+	public function test_user_can_returns_false_for_anonymous(): void {
 		wp_set_current_user( 0 );
 		$this->assertFalse( wpgraphql_ide_user_can() );
 	}
 
-	public function test_user_can_returns_true_for_user_with_default_cap() {
+	public function test_user_can_returns_true_for_user_with_default_cap(): void {
 		$admin = $this->factory()->user->create( [ 'role' => 'administrator' ] );
 		wp_set_current_user( $admin );
 
 		$this->assertTrue( wpgraphql_ide_user_can() );
 	}
 
-	public function test_user_can_returns_false_for_subscriber_with_no_cap_filter() {
+	public function test_user_can_returns_false_for_subscriber_with_no_cap_filter(): void {
 		wp_set_current_user( $this->custom_cap_user );
 
 		$this->assertFalse( wpgraphql_ide_user_can() );
 	}
 
-	public function test_user_can_follows_filter_to_custom_cap() {
+	public function test_user_can_follows_filter_to_custom_cap(): void {
 		// Same subscriber+custom_cap user, but now the filter declares
 		// `use_custom_ide_cap` is the required cap. The user has the cap,
 		// so the gate should open.
@@ -141,7 +141,7 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertTrue( wpgraphql_ide_user_can() );
 	}
 
-	public function test_user_can_denies_user_without_filtered_cap() {
+	public function test_user_can_denies_user_without_filtered_cap(): void {
 		// Filter to a cap the subscriber doesn't have.
 		add_filter(
 			'wpgraphql_ide_capability_required',
@@ -166,7 +166,7 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 	 * filter — a user with the filtered cap but NOT the literal default
 	 * is allowed through.
 	 */
-	public function test_filter_propagates_to_rest_permission_callbacks() {
+	public function test_filter_propagates_to_rest_permission_callbacks(): void {
 		add_filter(
 			'wpgraphql_ide_capability_required',
 			static function () {
@@ -187,7 +187,7 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertNotSame( 403, $response->get_status(), '/wpgraphql-ide/v1/documents/export was 403 — the cap filter did not reach Rest::register permission_callbacks.' );
 	}
 
-	public function test_filter_denies_user_who_lacks_filtered_cap() {
+	public function test_filter_denies_user_who_lacks_filtered_cap(): void {
 		// Inverse: filter to a cap the user doesn't have. Every route
 		// should 403, proving the gate is still doing its job and not
 		// just open to everyone.
@@ -210,7 +210,7 @@ class CapabilityHelpersTest extends \Codeception\TestCase\WPTestCase {
 	// Back-compat: the namespaced wrapper still works.
 	// ---------------------------------------------------------------
 
-	public function test_user_has_graphql_ide_capability_back_compat_wrapper() {
+	public function test_user_has_graphql_ide_capability_back_compat_wrapper(): void {
 		// Existing internal callers (AdminUI, AssetEnqueue) use the
 		// namespaced \WPGraphQLIDE\user_has_graphql_ide_capability().
 		// After consolidation, that wrapper must still behave identically

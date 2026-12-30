@@ -120,7 +120,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testUsersForwardPagination() {
+	public function testUsersForwardPagination(): void {
 
 		$paged_count = 3;
 
@@ -196,7 +196,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testUsersBackwardPagination() {
+	public function testUsersBackwardPagination(): void {
 
 		$search_string = 'http://www.test.test';
 
@@ -403,14 +403,14 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test default order
 	 */
-	public function testDefaultUserOrdering() {
+	public function testDefaultUserOrdering(): void {
 		$this->assertQueryInCursor( [], [] );
 	}
 
 	/**
 	 * Simple login__in ordering test
 	 */
-	public function testUserOrderingByLoginInDefault() {
+	public function testUserOrderingByLoginInDefault(): void {
 		$this->assertQueryInCursor(
 			[
 				'orderby' => [
@@ -426,7 +426,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Simple login__in ordering test by ASC
 	 */
-	public function testUserOrderingByLoginInASC() {
+	public function testUserOrderingByLoginInASC(): void {
 		$this->assertQueryInCursor(
 			[
 				'orderby' => [
@@ -444,7 +444,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Simple login__in ordering test by DESC
 	 */
-	public function testUserOrderingByLoginInDESC() {
+	public function testUserOrderingByLoginInDESC(): void {
 		$this->assertQueryInCursor(
 			[
 				'orderby' => [
@@ -462,7 +462,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Simple nice name ordering test by ASC
 	 */
-	public function testUserOrderingByNiceNameASC() {
+	public function testUserOrderingByNiceNameASC(): void {
 		$this->assertQueryInCursor(
 			[
 				'orderby' => [
@@ -480,7 +480,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Simple nice name ordering test by DESC
 	 */
-	public function testUserOrderingByNiceNameDESC() {
+	public function testUserOrderingByNiceNameDESC(): void {
 		$this->assertQueryInCursor(
 			[
 				'orderby' => [
@@ -495,7 +495,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testUserOrderingByDuplicateUserNames() {
+	public function testUserOrderingByDuplicateUserNames(): void {
 		foreach ( $this->created_user_ids as $index => $user_id ) {
 			wp_update_user(
 				[
@@ -520,7 +520,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testUserOrderingByMetaString() {
+	public function testUserOrderingByMetaString(): void {
 
 		// Add user meta to created users
 		foreach ( $this->created_user_ids as $index => $user_id ) {
@@ -548,7 +548,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testUserOrderingByMetaDate() {
+	public function testUserOrderingByMetaDate(): void {
 
 		// Add user meta to created users
 		foreach ( $this->created_user_ids as $index => $user_id ) {
@@ -575,7 +575,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testUserOrderingByMetaDateDESC() {
+	public function testUserOrderingByMetaDateDESC(): void {
 
 		// Add user meta to created users
 		foreach ( $this->created_user_ids as $index => $user_id ) {
@@ -601,7 +601,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testUserOrderingByMetaNumber() {
+	public function testUserOrderingByMetaNumber(): void {
 
 		// Add user meta to created users
 		foreach ( $this->created_user_ids as $index => $user_id ) {
@@ -628,7 +628,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testUserOrderingByMetaNumberDESC() {
+	public function testUserOrderingByMetaNumberDESC(): void {
 
 		// Add user meta to created users
 		foreach ( $this->created_user_ids as $index => $user_id ) {
@@ -654,7 +654,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testUserOrderingWithMetaFiltering() {
+	public function testUserOrderingWithMetaFiltering(): void {
 		// Add user meta to created users
 		foreach ( $this->created_user_ids as $index => $user_id ) {
 			update_user_meta( $user_id, 'test_meta', $index );
@@ -689,7 +689,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testUserOrderingByMetaQueryClause() {
+	public function testUserOrderingByMetaQueryClause(): void {
 
 		foreach ( $this->created_user_ids as $index => $user_id ) {
 			update_user_meta( $user_id, 'test_meta', $this->formatNumber( $index ) );
@@ -719,7 +719,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testUserOrderingByMetaQueryClauseString() {
+	public function testUserOrderingByMetaQueryClauseString(): void {
 
 		foreach ( $this->created_user_ids as $index => $user_id ) {
 			update_user_meta( $user_id, 'test_meta', $this->formatNumber( $index ) );
@@ -755,7 +755,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * there isn't a second ordering field. This test does not fail every time
 	 * so it tries to execute the assertion multiple times to make happen more often
 	 */
-	public function testUserOrderingStability() {
+	public function testUserOrderingStability(): void {
 
 		foreach ( $this->created_user_ids as $index => $user_id ) {
 			update_user_meta( $user_id, 'test_meta', $this->numberToMysqlDate( $index ) );
@@ -816,7 +816,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test support for meta_value_num
 	 */
-	public function testUserOrderingByMetaValueNum() {
+	public function testUserOrderingByMetaValueNum(): void {
 
 		// Add user meta to created users
 		foreach ( $this->created_user_ids as $index => $user_id ) {
@@ -851,7 +851,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testOrderbyNiceNameIn() {
+	public function testOrderbyNiceNameIn(): void {
 		$this->assertQueryInCursor(
 			[
 				'orderby' => [
@@ -866,7 +866,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testThresholdFieldsQueryVar() {
+	public function testThresholdFieldsQueryVar(): void {
 		// Get username - lowercase to match WordPress sanitized usernames (required for multisite)
 		$usernames = range( 'a', 'z' );
 		// Register new posts connection.

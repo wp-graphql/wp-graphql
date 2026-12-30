@@ -86,7 +86,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	// tests
-	public function testCreateComment() {
+	public function testCreateComment(): void {
 		add_filter( 'duplicate_comment_id', '__return_false' );
 		add_filter( 'comment_flood_filter', '__return_false' );
 
@@ -196,7 +196,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 
-	public function testCreateChildComment() {
+	public function testCreateChildComment(): void {
 		// Create parent comment.
 		$this->createComment( $post_id, $comment_id, $this->author, $this->subscriber );
 
@@ -249,7 +249,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( $comment_id, $actual['data']['createComment']['comment']['parent']['node']['databaseId'] );
 	}
 
-	public function testUpdateCommentWithAuthorConnection() {
+	public function testUpdateCommentWithAuthorConnection(): void {
 		$this->createComment( $post_id, $comment_id, $this->author, $this->subscriber );
 
 		$new_post = $this->factory()->post->get_object_by_id( $post_id );
@@ -322,7 +322,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Each comment mutation passes its own name to
 	 * graphql_comment_object_mutation_update_additional_data.
 	 */
-	public function testUpdateAdditionalDataActionReceivesTheMutationName() {
+	public function testUpdateAdditionalDataActionReceivesTheMutationName(): void {
 		add_filter( 'duplicate_comment_id', '__return_false' );
 		add_filter( 'comment_flood_filter', '__return_false' );
 
@@ -389,7 +389,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( [ 'createComment', 'updateComment' ], $mutation_names );
 	}
 
-	public function testUpdateCommentWithStatus() {
+	public function testUpdateCommentWithStatus(): void {
 		$this->createComment( $post_id, $comment_id, $this->author, $this->subscriber );
 
 		$comment = get_comment( $comment_id );
@@ -453,7 +453,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Non-moderator comment owner must not be able to change comment status (e.g. self-approve).
 	 * Only users with moderate_comments may set status/approved on updateComment.
 	 */
-	public function testUpdateCommentStatusRequiresModerateCommentsCapability() {
+	public function testUpdateCommentStatusRequiresModerateCommentsCapability(): void {
 		// Create post as author, then a pending comment owned by subscriber (no moderate_comments).
 		wp_set_current_user( $this->author );
 		$post_id = $this->factory()->post->create( [
@@ -500,7 +500,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertNotEquals( '1', $comment_after->comment_approved, 'Comment must remain unapproved when non-moderator tries to approve.' );
 	}
 
-	public function testDeleteCommentWithPostConnection() {
+	public function testDeleteCommentWithPostConnection(): void {
 		$this->createComment( $post_id, $comment_id, $this->author, $this->subscriber );
 		$new_post = $this->factory()->post->get_object_by_id( $post_id );
 
@@ -572,7 +572,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( $expected, $actual['data'] );
 	}
 
-	public function testRestoreComment() {
+	public function testRestoreComment(): void {
 		$this->createComment( $post_id, $comment_id, $this->author, $this->subscriber );
 		$new_post = $this->factory()->post->get_object_by_id( $post_id );
 
@@ -654,7 +654,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Regression test for #4817: restoreComment returned no error for a comment ID that does not exist,
 	 * with both restoredId and comment null. It should return the same error as a failed restore.
 	 */
-	public function testRestoreNonexistentCommentReturnsError() {
+	public function testRestoreNonexistentCommentReturnsError(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = '
@@ -683,7 +683,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Regression test for #4840: restoreComment on an approved comment that was never trashed
 	 * moved it to pending and reported success. It should return an error and leave the comment approved.
 	 */
-	public function testRestoreApprovedCommentNotInTrashReturnsErrorAndKeepsStatus() {
+	public function testRestoreApprovedCommentNotInTrashReturnsErrorAndKeepsStatus(): void {
 		wp_set_current_user( $this->admin );
 
 		$post_id    = $this->factory()->post->create( [ 'post_status' => 'publish' ] );
@@ -761,7 +761,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @param array<string,mixed> $extra       Extra arguments for the post.
 	 * @param bool                $trash_first Whether to trash the post before commenting.
 	 */
-	public function testAnonymousCannotCommentOnPostsItCannotRead( string $status, array $extra, bool $trash_first ) {
+	public function testAnonymousCannotCommentOnPostsItCannotRead( string $status, array $extra, bool $trash_first ): void {
 		$post_id = $this->factory()->post->create(
 			array_merge(
 				[
@@ -813,7 +813,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * The refusal must not say which kind of post it was, or the mutation becomes a
 	 * way to map which IDs exist and what state they are in.
 	 */
-	public function testRefusalIsIndistinguishableFromANonexistentPost() {
+	public function testRefusalIsIndistinguishableFromANonexistentPost(): void {
 		$draft = $this->factory()->post->create(
 			[
 				'post_status'    => 'draft',
@@ -833,7 +833,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * The guard must not over-block. Someone who can read the post is told why
 	 * comments are refused, and can still comment where WordPress allows it.
 	 */
-	public function testCapableUserIsToldWhyAndCanStillComment() {
+	public function testCapableUserIsToldWhyAndCanStillComment(): void {
 		wp_set_current_user( $this->admin );
 		update_option( 'comment_registration', '0' );
 
@@ -885,7 +885,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * branch is reached only for a post the caller can already read, which is why it has
 	 * its own message instead of the shared "invalid" one.
 	 */
-	public function testCannotCommentOnAReadablePostWithCommentsClosed() {
+	public function testCannotCommentOnAReadablePostWithCommentsClosed(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_type'      => 'post',
@@ -921,7 +921,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * comments refused on old posts whose `comment_status` still says open, so it is worth
 	 * pinning in both directions: the old post is refused, a recent one is not.
 	 */
-	public function testCannotCommentOnAPostClosedByTheOldPostsSetting() {
+	public function testCannotCommentOnAPostClosedByTheOldPostsSetting(): void {
 		$previous = [
 			'close_comments_for_old_posts' => get_option( 'close_comments_for_old_posts' ),
 			'close_comments_days_old'      => get_option( 'close_comments_days_old' ),
@@ -975,7 +975,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * with no capability check, so any caller could backdate a comment or file it
 	 * as another type. Core draws the same line with `moderate_comments`.
 	 */
-	public function testDateAndTypeRequireModerateComments() {
+	public function testDateAndTypeRequireModerateComments(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_status'    => 'publish',
@@ -1026,7 +1026,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Make sure that we can't leave a comment if we are not logged in and the comment registration
 	 * flag is set
 	 */
-	public function testCantCreateCommentNotLoggedIn() {
+	public function testCantCreateCommentNotLoggedIn(): void {
 
 		$args = [
 			'post_type'    => 'post',
@@ -1087,7 +1087,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Make sure that we can leave a comment if we are not logged in BUT the comment registration
 	 * flag is allowed
 	 */
-	public function testCanCreateCommentNotLoggedIn() {
+	public function testCanCreateCommentNotLoggedIn(): void {
 
 		$args = [
 			'post_type'    => 'post',
@@ -1144,7 +1144,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertTrue( $actual['data']['createComment']['success'] );
 	}
 
-	public function testUpdateCommentWithoutChangesDoesNotErrorButReturnsFalseSuccess() {
+	public function testUpdateCommentWithoutChangesDoesNotErrorButReturnsFalseSuccess(): void {
 
 		update_option( 'comment_registration', '1' );
 		update_option( 'moderation_notify', '1' );
@@ -1198,7 +1198,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testCommentStatusTransitions() {
+	public function testCommentStatusTransitions(): void {
 		// Create a post first
 		$post_id = $this->factory()->post->create();
 		
@@ -1256,7 +1256,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @param string $mutation The mutation to exercise, either `delete` or `update`.
 	 */
-	public function testCommentMutationsDoNotDiscloseWhichIdsExistToAnonymousCallers( $mutation ) {
+	public function testCommentMutationsDoNotDiscloseWhichIdsExistToAnonymousCallers( $mutation ): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_author' => $this->admin,
@@ -1339,7 +1339,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @param string $mutation The mutation to exercise, either `delete` or `update`.
 	 */
-	public function testCommentMutationsDoNotDiscloseWhichIdsExistToUnprivilegedUsers( $mutation ) {
+	public function testCommentMutationsDoNotDiscloseWhichIdsExistToUnprivilegedUsers( $mutation ): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_author' => $this->admin,
@@ -1403,7 +1403,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @param string $mutation The mutation to exercise, either `delete` or `update`.
 	 */
-	public function testModeratorsStillLearnThatACommentIdHoldsNothing( $mutation ) {
+	public function testModeratorsStillLearnThatACommentIdHoldsNothing( $mutation ): void {
 		$query = 'delete' === $mutation
 			? 'mutation deleteComment( $id: ID! ) { deleteComment( input: { id: $id } ) { deletedId } }'
 			: 'mutation updateComment( $id: ID! ) { updateComment( input: { id: $id, content: "edited" } ) { success } }';
@@ -1486,7 +1486,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * A non-moderator must not be able to carry an approved comment onto a post they were never
 	 * allowed to comment on. @see GHSA-cf67-w9ww-p68v, GHSA-2w4p-8q7g-h7xv
 	 */
-	public function testUpdateCommentOwnerCannotMoveCommentToAnotherPost() {
+	public function testUpdateCommentOwnerCannotMoveCommentToAnotherPost(): void {
 		list( $post_id, $comment_id ) = $this->createApprovedSubscriberComment();
 
 		$target_post_id = $this->factory()->post->create(
@@ -1535,7 +1535,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @param string $field  The input field a non-moderator must not be allowed to change.
 	 * @param string $column The comment column that field writes to.
 	 */
-	public function testUpdateCommentOwnerCannotChangeIdentityFields( $field, $column ) {
+	public function testUpdateCommentOwnerCannotChangeIdentityFields( $field, $column ): void {
 		list( $post_id, $comment_id ) = $this->createApprovedSubscriberComment();
 
 		// A sibling comment to point `parent` at.
@@ -1604,7 +1604,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * A client that resubmits a whole form sends fields it did not change, which must not be read
 	 * as an attempt to change them.
 	 */
-	public function testUpdateCommentOwnerCanResendUnchangedValues() {
+	public function testUpdateCommentOwnerCanResendUnchangedValues(): void {
 		list( $post_id, $comment_id ) = $this->createApprovedSubscriberComment();
 
 		$before          = get_comment( $comment_id );
@@ -1654,7 +1654,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/security/advisories/GHSA-cf67-w9ww-p68v
 	 */
-	public function testUpdateCommentOwnerContentEditKeepsTheStoredByline() {
+	public function testUpdateCommentOwnerContentEditKeepsTheStoredByline(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_author' => $this->author,
@@ -1713,7 +1713,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * A moderator may change the byline, so the guard above must not apply to them.
 	 */
-	public function testUpdateCommentModeratorCanStillChangeTheByline() {
+	public function testUpdateCommentModeratorCanStillChangeTheByline(): void {
 		list( $post_id, $comment_id ) = $this->createApprovedSubscriberComment();
 
 		wp_set_current_user( $this->admin );
@@ -1750,7 +1750,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Approval belongs to the content a moderator read, so content edited into something that
 	 * fails the site's moderation checks goes back for review.
 	 */
-	public function testUpdateCommentOwnerContentEditIsHeldWhenItFailsModeration() {
+	public function testUpdateCommentOwnerContentEditIsHeldWhenItFailsModeration(): void {
 		$previous = [
 			'comment_moderation'          => get_option( 'comment_moderation' ),
 			'comment_previously_approved' => get_option( 'comment_previously_approved' ),
@@ -1811,7 +1811,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Sites that treat their comment owners as trusted can keep the old behavior.
 	 */
-	public function testUpdateCommentOwnerContentEditKeepsApprovalWhenFilterSaysSo() {
+	public function testUpdateCommentOwnerContentEditKeepsApprovalWhenFilterSaysSo(): void {
 		$previous_keys = get_option( 'moderation_keys' );
 		update_option( 'moderation_keys', 'forbiddenword' );
 
@@ -1869,7 +1869,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @see wp_check_comment_data()
 	 */
-	public function testUpdateCommentOwnerContentEditFiresWordPressPreCommentApprovedFilter() {
+	public function testUpdateCommentOwnerContentEditFiresWordPressPreCommentApprovedFilter(): void {
 		$previous = [
 			'comment_moderation'          => get_option( 'comment_moderation' ),
 			'comment_previously_approved' => get_option( 'comment_previously_approved' ),
@@ -1937,7 +1937,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * A disallowed-list hit reaches `pre_comment_approved` as `trash` or `spam`,
 	 * matching core's `wp_check_comment_data()`, rather than `0`.
 	 */
-	public function testUpdateCommentOwnerContentEditPassesTrashOrSpamForDisallowedListHit() {
+	public function testUpdateCommentOwnerContentEditPassesTrashOrSpamForDisallowedListHit(): void {
 		$previous = [
 			'comment_moderation'          => get_option( 'comment_moderation' ),
 			'comment_previously_approved' => get_option( 'comment_previously_approved' ),
@@ -1974,7 +1974,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		}
 	}
 
-	public function testUpdateCommentOwnerContentEditHoldsCommentWhenPreCommentApprovedReturnsSpam() {
+	public function testUpdateCommentOwnerContentEditHoldsCommentWhenPreCommentApprovedReturnsSpam(): void {
 		$this->assertEditedCommentIsHeldWhenPreCommentApprovedReturns( 'spam' );
 	}
 
@@ -1982,14 +1982,14 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * A `pre_comment_approved` verdict of `trash` holds the edited comment for review
 	 * rather than moving it to trash.
 	 */
-	public function testUpdateCommentOwnerContentEditHoldsCommentWhenPreCommentApprovedReturnsTrash() {
+	public function testUpdateCommentOwnerContentEditHoldsCommentWhenPreCommentApprovedReturnsTrash(): void {
 		$this->assertEditedCommentIsHeldWhenPreCommentApprovedReturns( 'trash' );
 	}
 
 	/**
 	 * A `WP_Error` from `pre_comment_approved` holds the edited comment for review.
 	 */
-	public function testUpdateCommentOwnerContentEditHoldsCommentWhenPreCommentApprovedReturnsWPError() {
+	public function testUpdateCommentOwnerContentEditHoldsCommentWhenPreCommentApprovedReturnsWPError(): void {
 		$this->assertEditedCommentIsHeldWhenPreCommentApprovedReturns( new \WP_Error( 'test', 'Blocked.' ) );
 	}
 
@@ -1997,7 +1997,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * `graphql_comment_update_requires_moderation` returning false overrides a hold coming
 	 * from WordPress's own filter, even when that filter returns a non-zero verdict.
 	 */
-	public function testUpdateCommentOwnerContentEditGraphQLFilterOverridesHoldFromCoreFilter() {
+	public function testUpdateCommentOwnerContentEditGraphQLFilterOverridesHoldFromCoreFilter(): void {
 		$previous_keys = get_option( 'moderation_keys' );
 		update_option( 'moderation_keys', 'forbiddenword' );
 
@@ -2105,7 +2105,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @see wp_check_comment_data()
 	 */
-	public function testUpdateCommentByTheNodeAuthorKeepsApprovalWithoutAModerationDecision() {
+	public function testUpdateCommentByTheNodeAuthorKeepsApprovalWithoutAModerationDecision(): void {
 		$previous_keys = get_option( 'moderation_keys' );
 		update_option( 'moderation_keys', 'forbiddenword' );
 
@@ -2138,7 +2138,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * filter a site uses to override one is never applied to a comment that was not
 	 * approved to begin with.
 	 */
-	public function testUpdateCommentThatIsNotApprovedReachesNoModerationDecision() {
+	public function testUpdateCommentThatIsNotApprovedReachesNoModerationDecision(): void {
 		$previous_keys = get_option( 'moderation_keys' );
 		update_option( 'moderation_keys', 'forbiddenword' );
 
@@ -2167,7 +2167,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * contain it, and re-running the checks on content a moderator has already seen would
 	 * do exactly that.
 	 */
-	public function testUpdateCommentWithUnchangedContentReachesNoModerationDecision() {
+	public function testUpdateCommentWithUnchangedContentReachesNoModerationDecision(): void {
 		$previous_keys = get_option( 'moderation_keys' );
 		update_option( 'moderation_keys', 'forbiddenword' );
 
@@ -2205,7 +2205,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @see \WPGraphQL\Mutation\CommentUpdate::assert_only_content_changes()
 	 */
-	public function testPrepareCommentObjectWritesNoColumnOutsideTheReviewedSet() {
+	public function testPrepareCommentObjectWritesNoColumnOutsideTheReviewedSet(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_author'    => $this->author,
@@ -2272,7 +2272,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Regression guard: the restrictions apply to callers without `moderate_comments` only.
 	 */
-	public function testUpdateCommentModeratorCanChangeTargetAndAuthor() {
+	public function testUpdateCommentModeratorCanChangeTargetAndAuthor(): void {
 		list( , $comment_id ) = $this->createApprovedSubscriberComment();
 
 		$target_post_id = $this->factory()->post->create(
@@ -2315,7 +2315,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * `wp_update_comment()` rejects a `comment_post_ID` that holds nothing, so this is a guard on
 	 * WordPress's behavior rather than on anything WPGraphQL checks itself.
 	 */
-	public function testUpdateCommentCannotMoveCommentToANodeThatDoesNotExist() {
+	public function testUpdateCommentCannotMoveCommentToANodeThatDoesNotExist(): void {
 		list( $post_id, $comment_id ) = $this->createApprovedSubscriberComment();
 
 		wp_set_current_user( $this->admin );
@@ -2344,7 +2344,7 @@ class CommentMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * WPGraphQL lets a comment's author edit it, which WordPress does not. A site that wants
 	 * WordPress's rule can turn the ownership path off.
 	 */
-	public function testUpdateCommentOwnerEditsCanBeTurnedOffByFilter() {
+	public function testUpdateCommentOwnerEditsCanBeTurnedOffByFilter(): void {
 		list( , $comment_id ) = $this->createApprovedSubscriberComment();
 
 		$deny_owner_edits = static function () {

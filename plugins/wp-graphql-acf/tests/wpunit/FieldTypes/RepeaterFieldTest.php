@@ -73,7 +73,7 @@ class RepeaterFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		return null;
 	}
 
-	public function testFieldOnAcfBlock() {
+	public function testFieldOnAcfBlock(): void {
 		$this->markTestIncomplete( 'For some reason this test passes in isolation, but not as part of the whole wpunit suite 🤷‍♂️' );
 	}
 
@@ -88,7 +88,7 @@ class RepeaterFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 	}
 
 	// Skip the test for older versions of ACF 🤷‍♂️
-	public function testQueryFieldOnPostReturnsExpectedValue() {
+	public function testQueryFieldOnPostReturnsExpectedValue(): void {
 		if ( ! defined( 'ACF_VERSION' ) || version_compare( ACF_VERSION, '6.1', '<' ) ) {
 			$this->markTestSkipped( 'Skipping test for old versions of WPGraphQL' );
 		}

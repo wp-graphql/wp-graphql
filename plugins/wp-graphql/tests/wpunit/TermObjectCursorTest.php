@@ -7,7 +7,7 @@ class TermObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		parent::tearDown();
 	}
 
-	public function testThresholdFieldsQueryVar() {
+	public function testThresholdFieldsQueryVar(): void {
 		// Create taxonomy.
 		register_taxonomy(
 			'letter',
@@ -343,7 +343,7 @@ class TermObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @see: https://github.com/wp-graphql/wp-graphql/pull/3063
 	 * @return void
 	 */
-	public function testWpTermQueryCursorPaginationSupport() {
+	public function testWpTermQueryCursorPaginationSupport(): void {
 
 		$category       = self::factory()->term->create( [ 'taxonomy' => 'category' ] );
 		$child_category = self::factory()->term->create(

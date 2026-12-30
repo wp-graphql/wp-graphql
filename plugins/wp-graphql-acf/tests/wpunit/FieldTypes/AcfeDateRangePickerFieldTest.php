@@ -73,7 +73,7 @@ class AcfeDateRangePickerFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeField
 	}
 
 
-	public function testQueryDateRangePickerFieldOnPost() {
+	public function testQueryDateRangePickerFieldOnPost(): void {
 
 		$this->register_acf_field();
 

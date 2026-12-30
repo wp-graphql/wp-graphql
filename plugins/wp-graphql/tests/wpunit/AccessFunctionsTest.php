@@ -30,7 +30,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testCustomScalarCanBeUsedInSchema() {
+	public function testCustomScalarCanBeUsedInSchema(): void {
 
 		$test_value = 'test';
 
@@ -153,7 +153,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		remove_all_filters( 'graphql_pre_format_name' );
 	}
 
-	public function testFormatNameWithBadFilter() {
+	public function testFormatNameWithBadFilter(): void {
 		add_filter(
 			'graphql_pre_format_name',
 			static function ( $name, string $original_name, string $replacement_chars, string $regex ) {
@@ -197,13 +197,13 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 	// tests
-	public function testFormatFieldName() {
+	public function testFormatFieldName(): void {
 		$actual   = graphql_format_field_name( 'This is some field name' );
 		$expected = 'thisIsSomeFieldName';
 		self::assertEquals( $expected, $actual );
 	}
 
-	public function testRegisterFieldStartingWithNumberOutputsDebugMessage() {
+	public function testRegisterFieldStartingWithNumberOutputsDebugMessage(): void {
 		register_graphql_field(
 			'RootQuery',
 			'123TestField',
@@ -241,7 +241,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertTrue( $has_debug_message );
 	}
 
-	public function testRegisterInputField() {
+	public function testRegisterInputField(): void {
 
 		/**
 		 * Register Input Field CPT
@@ -310,7 +310,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testFilteredInputFieldDoesntExistByDefault() {
+	public function testFilteredInputFieldDoesntExistByDefault(): void {
 		/**
 		 * Query the "RootQueryToPostConnectionWhereArgs" Type
 		 */
@@ -353,7 +353,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testFilterInputFields() {
+	public function testFilterInputFields(): void {
 
 		/**
 		 * Query the "RootQueryToPostConnectionWhereArgs" Type
@@ -406,7 +406,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertContains( 'testInputField', $field_names );
 	}
 
-	public function testRegisterFields() {
+	public function testRegisterFields(): void {
 		/**
 		 * Register Input Field CPT
 		 */
@@ -476,7 +476,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		WPGraphQL::clear_schema();
 	}
 
-	public function testRegisterEdgeField() {
+	public function testRegisterEdgeField(): void {
 		// Register cpt for connection.
 		register_post_type(
 			'register_edge_cpt',
@@ -544,7 +544,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		WPGraphQL::clear_schema();
 	}
 
-	public function testRegisterEdgeFields() {
+	public function testRegisterEdgeFields(): void {
 		// Register cpt for connection.
 		register_post_type(
 			'edge_fields_cpt',
@@ -623,7 +623,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		WPGraphQL::clear_schema();
 	}
 
-	public function testRegisterConnectionInput() {
+	public function testRegisterConnectionInput(): void {
 		// Register cpt for connection.
 		register_post_type(
 			'connect_input_cpt',
@@ -686,7 +686,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		WPGraphQL::clear_schema();
 	}
 
-	public function testRegisterConnectionInputs() {
+	public function testRegisterConnectionInputs(): void {
 		// Register cpt for connection.
 		register_post_type(
 			'connect_inputs_cpt',
@@ -755,7 +755,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		WPGraphQL::clear_schema();
 	}
 
-	public function testRenameGraphQLFieldName() {
+	public function testRenameGraphQLFieldName(): void {
 
 		rename_graphql_field( 'RootQuery', 'user', 'wpUser' );
 
@@ -771,7 +771,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testRenameGraphQLConnectionFieldName() {
+	public function testRenameGraphQLConnectionFieldName(): void {
 		rename_graphql_field( 'RootQuery', 'users', 'wpUsers' );
 
 		$query    = '{ __type(name: "RootQuery") { fields { name } } }';
@@ -788,7 +788,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testRenameGraphQLType() {
+	public function testRenameGraphQLType(): void {
 
 		register_graphql_union_type(
 			'PostObjectUnion',
@@ -824,7 +824,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testRenamedGraphQLTypeCanBeReferencedInFieldRegistration() {
+	public function testRenamedGraphQLTypeCanBeReferencedInFieldRegistration(): void {
 
 		// Rename the User type
 		rename_graphql_type( 'User', 'RenamedUser' );
@@ -891,7 +891,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testGraphqlFunctionWorksInResolvers() {
+	public function testGraphqlFunctionWorksInResolvers(): void {
 
 		register_graphql_field(
 			'RootQuery',
@@ -942,7 +942,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testGraphqlFunctionWorksInResolversForBatchQueries() {
+	public function testGraphqlFunctionWorksInResolversForBatchQueries(): void {
 
 		register_graphql_field(
 			'RootQuery',
@@ -1003,7 +1003,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		}
 	}
 
-	public function testSettingRootValueWhenCallingGraphqlFunction() {
+	public function testSettingRootValueWhenCallingGraphqlFunction(): void {
 
 		$value = uniqid( 'test-', true );
 
@@ -1030,7 +1030,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( $value, $actual['data']['someRootField'] );
 	}
 
-	public function testRegisterFieldWithIsPrivateConfigReturnsNullForPublicUser() {
+	public function testRegisterFieldWithIsPrivateConfigReturnsNullForPublicUser(): void {
 
 		register_graphql_field(
 			'RootQuery',
@@ -1080,7 +1080,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( 'privateValue', $actual['data']['testPrivateField'] );
 	}
 
-	public function testRegisterFieldWithAuthCallbackIsProperlyRespected() {
+	public function testRegisterFieldWithAuthCallbackIsProperlyRespected(): void {
 
 		register_graphql_field(
 			'RootQuery',
@@ -1134,7 +1134,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( 'privateValue', $actual['data']['testAuthCallbackField'] );
 	}
 
-	public function testRegisterMutationWithAuthCallbackPreventsMutationExecution() {
+	public function testRegisterMutationWithAuthCallbackPreventsMutationExecution(): void {
 
 		$expected = 'test_value';
 
@@ -1198,7 +1198,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( $expected, $actual['data']['authCallbackMutation']['test'] );
 	}
 
-	public function testRegisterMutationWithIsPrivatePreventsPublicMutationExecution() {
+	public function testRegisterMutationWithIsPrivatePreventsPublicMutationExecution(): void {
 
 		$expected = 'test_value';
 
@@ -1258,14 +1258,14 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( $expected, $actual['data']['isPrivateMutation']['test'] );
 	}
 
-	public function testGraphqlGetEndpointUrl() {
+	public function testGraphqlGetEndpointUrl(): void {
 		$actual = graphql_get_endpoint_url();
 		$this->assertNotEmpty( $actual );
 		$expected = site_url( graphql_get_endpoint() );
 		$this->assertSame( $expected, $actual );
 	}
 
-	public function testFilterGraphqlGetEndpointUrl() {
+	public function testFilterGraphqlGetEndpointUrl(): void {
 
 		$expected = 'potatoes';
 
@@ -1282,7 +1282,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( site_url( $expected ), $actual );
 	}
 
-	public function testDeregisterObjectType() {
+	public function testDeregisterObjectType(): void {
 
 		deregister_graphql_type( 'Post' );
 
@@ -1437,7 +1437,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertContains( 'post', array_column( $actual['data']['contentTypes']['nodes'], 'name' ) );
 	}
 
-	public function testDeregisterEnumType() {
+	public function testDeregisterEnumType(): void {
 		// Test case-sensitivity.
 		deregister_graphql_type( 'ContentTypeenum' );
 
@@ -1502,7 +1502,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertCount( 1, $actual['data']['contentNodes']['nodes'] );
 	}
 
-	public function testDeregisterInputType() {
+	public function testDeregisterInputType(): void {
 		deregister_graphql_type( 'DateQueryInput' );
 
 		// Ensure the schema is still queryable.
@@ -1563,7 +1563,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertCount( 1, $actual['data']['posts']['nodes'] );
 	}
 
-	public function testDeregisterInterfaceType() {
+	public function testDeregisterInterfaceType(): void {
 		deregister_graphql_type( 'NodeWithTitle' );
 
 		// Ensure the schema is still queryable.
@@ -1623,7 +1623,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertCount( 1, $actual['data']['posts']['nodes'] );
 	}
 
-	public function testDeregisterUnionType() {
+	public function testDeregisterUnionType(): void {
 		deregister_graphql_type( 'MenuItemObjectUnion' );
 
 		// Ensure the schema is still queryable.
@@ -1660,7 +1660,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertNotContains( 'connectedObject', array_column( $actual['data']['__type']['fields'], 'name' ) );
 	}
 
-	public function testDeregisterMutation() {
+	public function testDeregisterMutation(): void {
 		deregister_graphql_mutation( 'createPost' );
 
 		// Ensure the schema is still queryable.
@@ -1721,7 +1721,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertStringContainsString( 'Cannot query field "createPost" on type "RootMutation".', $actual['errors'][0]['message'] );
 	}
 
-	public function testRegisterConnectionToNonExistentTypeReturnsDebugMessage() {
+	public function testRegisterConnectionToNonExistentTypeReturnsDebugMessage(): void {
 
 		register_graphql_connection(
 			[
@@ -1750,7 +1750,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertArrayNotHasKey( 'errors', $actual );
 	}
 
-	public function testRegisterConnectionFromNonExistentTypeReturnsDebugMessage() {
+	public function testRegisterConnectionFromNonExistentTypeReturnsDebugMessage(): void {
 
 		register_graphql_connection(
 			[
@@ -1779,7 +1779,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertArrayNotHasKey( 'errors', $actual );
 	}
 
-	public function testRegisterMutationWithUppercaseFirstAddsToSchemaWithLcFirst() {
+	public function testRegisterMutationWithUppercaseFirstAddsToSchemaWithLcFirst(): void {
 
 		register_graphql_mutation(
 			'CreateSomething',
@@ -1818,7 +1818,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( $test_input, $actual['data']['createSomething']['test'] );
 	}
 
-	public function testRegisterFieldWithUppercaseNameIsAddedToSchemaWithLcFirst() {
+	public function testRegisterFieldWithUppercaseNameIsAddedToSchemaWithLcFirst(): void {
 
 		$expected = uniqid( 'gql', true );
 
@@ -1851,7 +1851,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( $expected, $actual['data']['uppercaseField'] );
 	}
 
-	public function testRegisterFieldWithUnderscoreIsAddedAsFormattedField() {
+	public function testRegisterFieldWithUnderscoreIsAddedAsFormattedField(): void {
 
 		$expected = uniqid( 'gql', true );
 
@@ -1884,7 +1884,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( $expected, $actual['data']['fieldWithUnderscore'] );
 	}
 
-	public function testRegisterObjectTypeWithFieldWithUnderscoreIsAddedAsFormattedField() {
+	public function testRegisterObjectTypeWithFieldWithUnderscoreIsAddedAsFormattedField(): void {
 
 		$expected = uniqid( 'gql', true );
 
@@ -1933,7 +1933,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( $expected, $actual['data']['testField']['field_with_underscore'] );
 	}
 
-	public function testRegisterTypeWithFieldStartingWithUppercaseLetterIsAllowed() {
+	public function testRegisterTypeWithFieldStartingWithUppercaseLetterIsAllowed(): void {
 
 		register_graphql_object_type(
 			'TypeWithUcFirstField',
@@ -1991,7 +1991,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertNotContains( 'UC_First', $field_names );
 	}
 
-	public function testRegisterGraphqlFieldWithAllowedUnderscores() {
+	public function testRegisterGraphqlFieldWithAllowedUnderscores(): void {
 
 		$expected_value = uniqid( 'test value: ', true );
 
@@ -2025,7 +2025,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testDeRegisterGraphqlFieldWithAllowedUnderscores() {
+	public function testDeRegisterGraphqlFieldWithAllowedUnderscores(): void {
 
 		$expected_value = uniqid( 'test value: ', true );
 
@@ -2139,7 +2139,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testRegisterUnionType() {
+	public function testRegisterUnionType(): void {
 		register_graphql_union_type(
 			'TestUnion',
 			[
@@ -2187,7 +2187,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testRegisterConnectionWithUnderscores() {
+	public function testRegisterConnectionWithUnderscores(): void {
 
 		register_graphql_connection(
 			[
@@ -2220,7 +2220,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testDeRegisterConnectionWithUnderscores() {
+	public function testDeRegisterConnectionWithUnderscores(): void {
 		deregister_graphql_connection( 'Test_Connection_With_Underscores' );
 
 		register_graphql_connection(
@@ -2257,7 +2257,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		self::assertQueryError( $actual, [] );
 	}
 
-	public function testRegisterMutationWithUnderscores() {
+	public function testRegisterMutationWithUnderscores(): void {
 
 		$expected = 'test';
 
@@ -2299,7 +2299,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testDeRegisterMutationWithUnderscores() {
+	public function testDeRegisterMutationWithUnderscores(): void {
 
 		deregister_graphql_mutation( 'test_mutation_with_underscores' );
 
@@ -2334,7 +2334,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		self::assertQueryError( $actual, [] );
 	}
 
-	public function testRegisterFieldWithNonExistingTypeReturnsErrorWhenFieldIsReferenced() {
+	public function testRegisterFieldWithNonExistingTypeReturnsErrorWhenFieldIsReferenced(): void {
 
 		register_graphql_field(
 			'User',

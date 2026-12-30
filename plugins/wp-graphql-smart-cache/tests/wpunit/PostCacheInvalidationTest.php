@@ -10,12 +10,12 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 		parent::tearDown();
 	}
 
-	public function testItWorks() {
+	public function testItWorks(): void {
 		$this->assertTrue( true );
 	}
 
 
-	public function testCreateDraftPostDoesNotInvalidatePostCache() {
+	public function testCreateDraftPostDoesNotInvalidatePostCache(): void {
 
 		// all queries should be in the cache, non should be empty
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -30,7 +30,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
 	}
 
-	public function testPublishingScheduledPostWithoutAssociatedTerm() {
+	public function testPublishingScheduledPostWithoutAssociatedTerm(): void {
 
 		// ensure all queries have a cache
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -80,7 +80,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	 *
 	 * @throws Exception
 	 */
-	public function testPublishingScheduledPostWithCategoryAssigned() {
+	public function testPublishingScheduledPostWithCategoryAssigned(): void {
 
 		// ensure all queries have a cache
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -111,7 +111,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published post is changed to draft
-	public function testPublishedPostIsChangedToDraft() {
+	public function testPublishedPostIsChangedToDraft(): void {
 
 		// no caches should be evicted to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -142,7 +142,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	 *
 	 * @return void
 	 */
-	public function testUpdatePostWithCategory() {
+	public function testUpdatePostWithCategory(): void {
 
 		// set the object terms on the published post
 		wp_set_object_terms( $this->published_post->ID, [ $this->category->term_id ], 'category' );
@@ -177,7 +177,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
 	}
 
-	public function testPublishedPostWithCategoryIsChangedToDraft() {
+	public function testPublishedPostWithCategoryIsChangedToDraft(): void {
 
 		// set the object terms on the published post
 		wp_set_object_terms( $this->published_post->ID, [ $this->category->term_id ], 'category' );
@@ -216,7 +216,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
 
 	// published post is changed to private
-	public function testPublishPostChangedToPrivate() {
+	public function testPublishPostChangedToPrivate(): void {
 		// no caches should be evicted to start
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -240,7 +240,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 		], $evicted_caches );
 	}
 
-	public function testPublishedPostWithCategoryIsChangedToPrivate() {
+	public function testPublishedPostWithCategoryIsChangedToPrivate(): void {
 
 		// set the object terms on the published post
 		wp_set_object_terms( $this->published_post->ID, [ $this->category->term_id ], 'category' );
@@ -280,7 +280,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
 	}
 	// published post is trashed
-	public function testPublishPostIsTrashed() {
+	public function testPublishPostIsTrashed(): void {
 		// no caches should be evicted to start
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -304,7 +304,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 		], $evicted_caches );
 	}
 
-	public function testPublishedPostWithCategoryIsTrashed() {
+	public function testPublishedPostWithCategoryIsTrashed(): void {
 
 		// set the object terms on the published post
 		wp_set_object_terms( $this->published_post->ID, [ $this->category->term_id ], 'category' );
@@ -345,7 +345,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published post is force deleted
-	public function testPublishPostIsForceDeleted() {
+	public function testPublishPostIsForceDeleted(): void {
 		// no caches should be evicted to start
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -369,7 +369,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 		], $evicted_caches );
 	}
 
-	public function testPublishedPostWithCategoryIsForceDeleted() {
+	public function testPublishedPostWithCategoryIsForceDeleted(): void {
 
 		// set the object terms on the published post
 		wp_set_object_terms( $this->published_post->ID, [ $this->category->term_id ], 'category' );
@@ -411,7 +411,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// delete draft post (doesnt evoke purge action)
-	public function testDraftPostIsForceDeleted() {
+	public function testDraftPostIsForceDeleted(): void {
 
 		// no caches should be evicted to start
 		$non_evicted_caches_before_delete = $this->getNonEvictedCaches();
@@ -429,7 +429,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// trashed post is restored
-	public function testTrashedPostIsRestored() {
+	public function testTrashedPostIsRestored(): void {
 
 		// ensure we have no evicted caches to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -457,7 +457,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// page is created as auto draft
-	public function testPageIsCreatedAsAutoDraft() {
+	public function testPageIsCreatedAsAutoDraft(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -472,7 +472,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// page is published from draft
-	public function testDraftPageIsPublished() {
+	public function testDraftPageIsPublished(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -496,7 +496,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published page is changed to draft
-	public function testPublishedPageIsChangedToDraft() {
+	public function testPublishedPageIsChangedToDraft(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -520,7 +520,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published page is changed to private
-	public function testPublishedPageIsChangedToPrivate() {
+	public function testPublishedPageIsChangedToPrivate(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -542,7 +542,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published page is trashed
-	public function testPublishedPageIsTrashed() {
+	public function testPublishedPageIsTrashed(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -566,7 +566,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published page is force deleted
-	public function testPublishedPageIsForceDeleted() {
+	public function testPublishedPageIsForceDeleted(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -588,7 +588,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// delete draft page (doesnt evoke purge action)
-	public function testDeleteDraftPage() {
+	public function testDeleteDraftPage(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -601,7 +601,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
 
 	// trashed page is restored
-	public function testTrashedPageIsRestored() {
+	public function testTrashedPageIsRestored(): void {
 
 		// ensure we have no evicted caches to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -642,7 +642,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// publish first post to a user (user->post connection should purge)
-	public function testPublishFirstPostToUserShouldPurgeUserToPostConnection() {
+	public function testPublishFirstPostToUserShouldPurgeUserToPostConnection(): void {
 
 		/**
 		 * We could call purge() on the post->post_author node when a post is published, but that
@@ -718,7 +718,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// delete only post of a user (user->post connection should purge)
-	public function testDeleteOnlyPostOfUserShouldPurgeUserToPostConnection() {
+	public function testDeleteOnlyPostOfUserShouldPurgeUserToPostConnection(): void {
 
 		$new_user = self::factory()->user->create_and_get([
 			'role' => 'administrator'
@@ -788,7 +788,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	// change only post of a user from publish to draft (user->post connection should purge)
 
 	// change post author (user->post connection should purge)
-	public function testChangeAuthorOfPost() {
+	public function testChangeAuthorOfPost(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -819,7 +819,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// update post meta of draft post does not evict cache
-	public function testUpdatePostMetaOfDraftPostDoesntEvictCache() {
+	public function testUpdatePostMetaOfDraftPostDoesntEvictCache(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 		$non_evicted_caches_before = $this->getNonEvictedCaches();
@@ -834,7 +834,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// delete post meta of draft post does not evoke purge action
-	public function testUpdatePostMetaOnDraftPost() {
+	public function testUpdatePostMetaOnDraftPost(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 		$non_evicted_caches_before = $this->getNonEvictedCaches();
@@ -849,7 +849,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// update allowed (meta without underscore at the front) post meta on published post
-	public function testUpdateAllowedPostMetaOnPost() {
+	public function testUpdateAllowedPostMetaOnPost(): void {
 
 		// there should be no evicted caches to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -887,7 +887,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
 	}
 
-	public function testUpdateAllowedPostMetaOnPage() {
+	public function testUpdateAllowedPostMetaOnPage(): void {
 
 		// there should be no evicted caches to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -922,7 +922,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
 	}
 
-	public function testUpdateAllowedPostMetaOnCustomPostType() {
+	public function testUpdateAllowedPostMetaOnCustomPostType(): void {
 
 		// there should be no evicted caches to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -958,7 +958,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
 	}
 
-	public function testUpdateDisallowedPostMetaOnPost() {
+	public function testUpdateDisallowedPostMetaOnPost(): void {
 		$this->assertEmpty( $this->getEvictedCaches() );
 		$non_evicted_caches_before = $this->getNonEvictedCaches();
 
@@ -970,7 +970,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 		$this->assertSame( $non_evicted_caches_before, $this->getNonEvictedCaches() );
 	}
 
-	public function testUpdateDisallowedPostMetaOnPage() {
+	public function testUpdateDisallowedPostMetaOnPage(): void {
 		$this->assertEmpty( $this->getEvictedCaches() );
 		$non_evicted_caches_before = $this->getNonEvictedCaches();
 
@@ -982,7 +982,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 		$this->assertSame( $non_evicted_caches_before, $this->getNonEvictedCaches() );
 	}
 
-	public function testUpdateDisallowedPostMetaOnCustomPostType() {
+	public function testUpdateDisallowedPostMetaOnCustomPostType(): void {
 		$this->assertEmpty( $this->getEvictedCaches() );
 		$non_evicted_caches_before = $this->getNonEvictedCaches();
 
@@ -996,7 +996,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
 
 	// delete post meta of published post
-	public function testDeleteAllowedPostMetaOnPost() {
+	public function testDeleteAllowedPostMetaOnPost(): void {
 
 		// update post meta on the draft post
 		update_post_meta( $this->published_post->ID, 'test_meta', uniqid( null, true ) );
@@ -1015,7 +1015,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 		$this->assertNotSame( $non_evicted_caches_before, $this->getNonEvictedCaches() );
 	}
 
-	public function testDeleteAllowedPostMetaOnPage() {
+	public function testDeleteAllowedPostMetaOnPage(): void {
 
 		// setup the data
 		update_post_meta( $this->published_page->ID, 'test_meta', uniqid( null, true ) );
@@ -1041,7 +1041,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 		], $evicted_caches );
 	}
 
-	public function testDeleteAllowedPostMetaOnCustomPostType() {
+	public function testDeleteAllowedPostMetaOnCustomPostType(): void {
 
 		// setup the data
 		update_post_meta( $this->published_test_post_type->ID, 'test_meta', uniqid( null, true ) );
@@ -1066,7 +1066,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 		], $evicted_caches );
 	}
 
-	public function testDeleteDisallowedPostMetaOnPost() {
+	public function testDeleteDisallowedPostMetaOnPost(): void {
 
 		// update post meta on the draft post
 		update_post_meta( $this->published_post->ID, '_private_meta', uniqid( null, true ) );
@@ -1082,7 +1082,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 		$this->assertSame( $non_evicted_caches_before, $this->getNonEvictedCaches() );
 	}
 
-	public function testDeleteDisallowedPostMetaOnPage() {
+	public function testDeleteDisallowedPostMetaOnPage(): void {
 
 		// setup the data
 		update_post_meta( $this->published_page->ID, '_private_meta', uniqid( null, true ) );
@@ -1098,7 +1098,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 		$this->assertSame( $non_evicted_caches_before, $this->getNonEvictedCaches() );
 	}
 
-	public function testDeleteDisallowedPostMetaOnCustomPostType() {
+	public function testDeleteDisallowedPostMetaOnCustomPostType(): void {
 
 		// setup the data
 		update_post_meta( $this->published_test_post_type->ID, '_private_meta', uniqid( null, true ) );
@@ -1116,7 +1116,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// post of publicly queryable/show in graphql cpt is created as auto draft
-	public function testCreateDraftCustomPostTypePostDoesNotInvalidatePostCache() {
+	public function testCreateDraftCustomPostTypePostDoesNotInvalidatePostCache(): void {
 
 		// all queries should be in the cache, non should be empty
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -1133,7 +1133,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// post of publicly queryable/show in graphql cpt is published from draft
-	public function testPublishingScheduledCustomPostTypePostWithoutAssociatedTerm() {
+	public function testPublishingScheduledCustomPostTypePostWithoutAssociatedTerm(): void {
 
 		// ensure all queries have a cache
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -1152,7 +1152,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
 	}
 
-	public function testPublishingScheduledPostWithCustomTaxTermAssigned() {
+	public function testPublishingScheduledPostWithCustomTaxTermAssigned(): void {
 
 		// ensure all queries have a cache
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -1183,7 +1183,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published post of publicly queryable/show in graphql cpt is changed to draft
-	public function testPublishedPostOfTestPostTypeWithAssociatedTermIsChangedToDraft() {
+	public function testPublishedPostOfTestPostTypeWithAssociatedTermIsChangedToDraft(): void {
 
 		// update a published post to draft status
 		self::factory()->post->update_object( $this->published_test_post_type_with_term->ID, [
@@ -1215,7 +1215,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published post of publicly queryable/show in graphql cpt is changed to private
-	public function testPublishPostOfTestPostTypeChangedToPrivate() {
+	public function testPublishPostOfTestPostTypeChangedToPrivate(): void {
 		// no caches should be evicted to start
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -1239,7 +1239,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published post of publicly queryable/show in graphql cpt is trashed
-	public function testPublishedPostOfTestPostTypeIsTrashed() {
+	public function testPublishedPostOfTestPostTypeIsTrashed(): void {
 
 		// no caches should be evicted to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -1262,7 +1262,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 
 
 	// published post of publicly queryable/show in graphql cpt is force deleted
-	public function testPublishedPostOfTestPostTypeIsForceDeleted() {
+	public function testPublishedPostOfTestPostTypeIsForceDeleted(): void {
 
 		// no caches should be evicted to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -1280,7 +1280,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// delete draft post of publicly queryable/show in graphql post type (doesn't evoke purge action)
-	public function testDraftPostOfTestPostTypeIsForceDeleted() {
+	public function testDraftPostOfTestPostTypeIsForceDeleted(): void {
 
 		// no caches should be evicted to start
 		$non_evicted_caches_before_delete = $this->getNonEvictedCaches();
@@ -1298,7 +1298,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// trashed post of publicly queryable/show in graphql post type
-	public function testTrashedPostOfTestPostTypeIsRestored() {
+	public function testTrashedPostOfTestPostTypeIsRestored(): void {
 
 		// ensure we have no evicted caches to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -1326,7 +1326,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// post of non-gql post type cpt is created as auto draft
-	public function testPrivatePostTypePostIsCreatedAsAutoDraft() {
+	public function testPrivatePostTypePostIsCreatedAsAutoDraft(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -1341,7 +1341,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// post of private cpt is published from draft
-	public function testDraftPrivatePostTypeIsPublished() {
+	public function testDraftPrivatePostTypeIsPublished(): void {
 
 		// evicted caches
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -1360,7 +1360,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	// @todo
 
 	// published post of private cpt is changed to draft
-	public function testPublishedPrivatePostTypePostIsChangedToDraft() {
+	public function testPublishedPrivatePostTypePostIsChangedToDraft(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -1378,7 +1378,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published post of private cpt is changed to private
-	public function testPublishPostOfPrivatePostTypeChangedToPrivate() {
+	public function testPublishPostOfPrivatePostTypeChangedToPrivate(): void {
 		// no caches should be evicted to start
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -1394,7 +1394,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published post of private cpt is trashed
-	public function testPublishPostOfPrivatePostTypeIsTrashed() {
+	public function testPublishPostOfPrivatePostTypeIsTrashed(): void {
 		// no caches should be evicted to start
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -1409,7 +1409,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published post of private cpt is force deleted
-	public function testPublishPostOfPrivatePostTypeIsForceDeleted() {
+	public function testPublishPostOfPrivatePostTypeIsForceDeleted(): void {
 		// no caches should be evicted to start
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -1421,7 +1421,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// delete draft post of private post type (doesnt evoke purge action)
-	public function testDraftPostOfPrivatePostTypeIsForceDeleted() {
+	public function testDraftPostOfPrivatePostTypeIsForceDeleted(): void {
 
 		// no caches should be evicted to start
 		$non_evicted_caches_before_delete = $this->getNonEvictedCaches();
@@ -1439,7 +1439,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// post of public=>false/publicly_queryable=>true post type cpt is created as auto draft
-	public function testPubliclyQueryablePostTypePostIsCreatedAsAutoDraft() {
+	public function testPubliclyQueryablePostTypePostIsCreatedAsAutoDraft(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -1454,7 +1454,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// post of public=>false/publicly_queryable=>true cpt is published from draft
-	public function testDraftPubliclyQueryablePostTypeIsPublished() {
+	public function testDraftPubliclyQueryablePostTypeIsPublished(): void {
 
 		// evicted caches
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -1477,7 +1477,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	// @todo
 
 	// published post of public=>false/publicly_queryable=>true cpt is changed to draft
-	public function testPublishedPubliclyQueryablePostTypePostIsChangedToDraft() {
+	public function testPublishedPubliclyQueryablePostTypePostIsChangedToDraft(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -1500,7 +1500,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published post of public=>false/publicly_queryable=>true cpt is changed to private
-	public function testPublishPostOfPubliclyQueryablePostTypeChangedToPrivate() {
+	public function testPublishPostOfPubliclyQueryablePostTypeChangedToPrivate(): void {
 		// no caches should be evicted to start
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -1520,7 +1520,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published post of public=>false/publicly_queryable=>true cpt is trashed
-	public function testPublishPostOfPubliclyQueryablePostTypeIsTrashed() {
+	public function testPublishPostOfPubliclyQueryablePostTypeIsTrashed(): void {
 		// no caches should be evicted to start
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -1542,7 +1542,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// published post of public=>false/publicly_queryable=>true cpt is force deleted
-	public function testPublishPostOfPubliclyQueryablePostTypeIsForceDeleted() {
+	public function testPublishPostOfPubliclyQueryablePostTypeIsForceDeleted(): void {
 		// no caches should be evicted to start
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -1560,7 +1560,7 @@ class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\W
 	}
 
 	// delete draft post of public=>false/publicly_queryable=>true post type (doesnt evoke purge action)
-	public function testDraftPostOfPubliclyQueryablePostTypeIsForceDeleted() {
+	public function testDraftPostOfPubliclyQueryablePostTypeIsForceDeleted(): void {
 
 		// no caches should be evicted to start
 		$non_evicted_caches_before_delete = $this->getNonEvictedCaches();

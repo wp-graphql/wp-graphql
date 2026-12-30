@@ -5,7 +5,7 @@ class UtilsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests get_query_id generates consistent hashes and handles malformed queries.
 	 */
-	public function testGetQueryId() {
+	public function testGetQueryId(): void {
 
 		$query_without_spaces   = '{posts{nodes{id,title}}}';
 		$query_with_spaces      = '{ posts { nodes { id, title } } }';
@@ -46,7 +46,7 @@ class UtilsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests map_enum_name_to_value maps registered enum names to their underlying values.
 	 */
-	public function testMapEnumNameToValue() {
+	public function testMapEnumNameToValue(): void {
 		// An enum name maps back to its underlying value.
 		$this->assertSame( 'post', \WPGraphQL\Utils\Utils::map_enum_name_to_value( 'ContentTypeEnum', 'POST' ) );
 
@@ -69,7 +69,7 @@ class UtilsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests format_type_name_for_wp_template correctly formats template names and handles fallbacks.
 	 */
-	public function testFormatTypeNameForWpTemplate() {
+	public function testFormatTypeNameForWpTemplate(): void {
 		// Standard template name should be prefixed with Template_ and converted to PascalCase.
 		$this->assertSame( 'Template_FullWidth', \WPGraphQL\Utils\Utils::format_type_name_for_wp_template( 'Full Width', 'full-width.php' ) );
 
@@ -89,7 +89,7 @@ class UtilsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests format_graphql_name enforces valid characters and collapses leading underscores.
 	 */
-	public function testFormatGraphqlName() {
+	public function testFormatGraphqlName(): void {
 		// Valid alphanumeric name passes through.
 		$this->assertSame( 'PostTitle', \WPGraphQL\Utils\Utils::format_graphql_name( 'PostTitle' ) );
 
@@ -118,7 +118,7 @@ class UtilsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests format_field_name formats strings to camelCase and format_type_name to PascalCase.
 	 */
-	public function testFormatFieldNameAndTypeName() {
+	public function testFormatFieldNameAndTypeName(): void {
 		// Hyphenated string converted to camelCase.
 		$this->assertSame( 'postContent', \WPGraphQL\Utils\Utils::format_field_name( 'post-content' ) );
 
@@ -139,7 +139,7 @@ class UtilsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests prepare_date_response formats valid dates and handles zero dates.
 	 */
-	public function testPrepareDateResponse() {
+	public function testPrepareDateResponse(): void {
 		// A valid MySQL GMT date is formatted to RFC3339.
 		$date_gmt = '2026-09-13 12:00:00';
 		$expected = mysql_to_rfc3339( $date_gmt );
@@ -157,7 +157,7 @@ class UtilsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests get_node_type_from_id returns null for numeric IDs and resolves type from Relay global ID.
 	 */
-	public function testGetNodeTypeFromId() {
+	public function testGetNodeTypeFromId(): void {
 		// Numeric IDs are not Relay global IDs and return null.
 		$this->assertNull( \WPGraphQL\Utils\Utils::get_node_type_from_id( 123 ) );
 		$this->assertNull( \WPGraphQL\Utils\Utils::get_node_type_from_id( '456' ) );
@@ -173,7 +173,7 @@ class UtilsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests get_allowed_wp_kses_html returns expected allowed tags and attributes.
 	 */
-	public function testGetAllowedWpKsesHtml() {
+	public function testGetAllowedWpKsesHtml(): void {
 		$allowed_html = \WPGraphQL\Utils\Utils::get_allowed_wp_kses_html();
 
 		$this->assertIsArray( $allowed_html );
@@ -192,7 +192,7 @@ class UtilsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests get_post_preview_id resolves post ID or latest revision ID.
 	 */
-	public function testGetPostPreviewId() {
+	public function testGetPostPreviewId(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_title'   => 'Original Post',
@@ -221,7 +221,7 @@ class UtilsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests get_database_id_from_id resolves database ID from numeric IDs and Relay global IDs.
 	 */
-	public function testGetDatabaseIdFromId() {
+	public function testGetDatabaseIdFromId(): void {
 		// Numeric integers return as integers.
 		$this->assertSame( 123, \WPGraphQL\Utils\Utils::get_database_id_from_id( 123 ) );
 
@@ -243,7 +243,7 @@ class UtilsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests map_input maps input argument keys, handles skip lists, and sanitizes strings.
 	 */
-	public function testMapInput() {
+	public function testMapInput(): void {
 		// Non-array input returns an empty array.
 		$this->assertSame( [], \WPGraphQL\Utils\Utils::map_input( 'not-an-array', [] ) );
 		$this->assertSame( [], \WPGraphQL\Utils\Utils::map_input( [], 'not-an-array' ) );

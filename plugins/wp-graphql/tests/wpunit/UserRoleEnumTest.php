@@ -24,7 +24,7 @@ class UserRoleEnumTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testUserEdittableRoleWhenNameEmpty() {
+	public function testUserEdittableRoleWhenNameEmpty(): void {
 
 		/**
 		 * Modify the user role enums for testing null name.
@@ -69,7 +69,7 @@ class UserRoleEnumTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testBuiltInRolesHaveRoleSpecificDescriptions() {
+	public function testBuiltInRolesHaveRoleSpecificDescriptions(): void {
 		$query = '
 		query GetUserRoleEnum {
 			__type(name: "UserRoleEnum") {

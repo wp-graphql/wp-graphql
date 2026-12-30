@@ -25,7 +25,7 @@ class WPHelperTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Test parsing of empty request params to verify that we are proxying to parent class.
 	 */
-	public function testParseEmptyRequestParams() {
+	public function testParseEmptyRequestParams(): void {
 		$helper = new WPHelper();
 		$params = $helper->parseRequestParams( 'POST', [], [] );
 
@@ -38,7 +38,7 @@ class WPHelperTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Test parsing of POST request params.
 	 */
-	public function testParsePostRequestParams() {
+	public function testParsePostRequestParams(): void {
 		$body_params = $this->get_example_params();
 
 		$helper = new WPHelper();
@@ -53,7 +53,7 @@ class WPHelperTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Test parsing of GET request params.
 	 */
-	public function testParseGetRequestParams() {
+	public function testParseGetRequestParams(): void {
 		$query_params = $this->get_example_params();
 
 		$helper = new WPHelper();
@@ -68,7 +68,7 @@ class WPHelperTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Test parsing of batched POST request params.
 	 */
-	public function testParseBatchPostRequestParams() {
+	public function testParseBatchPostRequestParams(): void {
 		$body_params = [
 			$this->get_example_params(),
 			$this->get_example_params(),
@@ -89,7 +89,7 @@ class WPHelperTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Test the Apollo method of passing a persisted query ID on POST.
 	 */
-	public function testApolloPersistedQueryIdOnPost() {
+	public function testApolloPersistedQueryIdOnPost(): void {
 		$body_params = [
 			'extensions'    => [
 				'persistedQuery' => [
@@ -111,7 +111,7 @@ class WPHelperTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Test the Apollo method of passing a persisted query ID on GET.
 	 */
-	public function testApolloPersistedQueryIdOnGet() {
+	public function testApolloPersistedQueryIdOnGet(): void {
 		$query_params = [
 			'extensions'    => '{"persistedQuery":{"sha256Hash":"fake hash"}}',
 			'operationName' => 'ApolloPersistedQueryIdTest',
@@ -129,7 +129,7 @@ class WPHelperTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Test that POST params can be filtered with graphql_request_data.
 	 */
-	public function testRequestPostDataFilter() {
+	public function testRequestPostDataFilter(): void {
 		$body_params = $this->get_example_params();
 
 		add_filter(
@@ -148,7 +148,7 @@ class WPHelperTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Test that POST request can access query params
 	 */
-	public function testRequestContext() {
+	public function testRequestContext(): void {
 		$body_params = $this->get_example_params();
 
 		add_filter(
@@ -169,7 +169,7 @@ class WPHelperTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Test that GET params can be filtered with graphql_request_data.
 	 */
-	public function testRequestGetDataFilter() {
+	public function testRequestGetDataFilter(): void {
 		$query_params = $this->get_example_params();
 
 		add_filter(

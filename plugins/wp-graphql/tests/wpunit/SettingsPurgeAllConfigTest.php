@@ -43,7 +43,7 @@ class SettingsPurgeAllConfigTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	 * The permalink options should carry graphql_purge_all: they drive the `uri`
 	 * field across the schema, so a change has schema-wide impact.
 	 */
-	public function testPermalinkSettingsCarryPurgeAllFlag() {
+	public function testPermalinkSettingsCarryPurgeAllFlag(): void {
 		$by_group = $this->get_settings_by_group();
 
 		$this->assertNotEmpty( $by_group['permalink']['permalink_structure']['graphql_purge_all'] ?? null );
@@ -56,7 +56,7 @@ class SettingsPurgeAllConfigTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	 * outside the permalink group should carry graphql_purge_all in the first
 	 * cut, so a change to (e.g.) the site title stays a per-group invalidation.
 	 */
-	public function testPurgeAllFlagDoesNotLeakToOtherSettings() {
+	public function testPurgeAllFlagDoesNotLeakToOtherSettings(): void {
 		$by_group = $this->get_settings_by_group();
 
 		foreach ( $by_group as $group => $settings ) {
@@ -79,7 +79,7 @@ class SettingsPurgeAllConfigTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	 * normalized settings map can flag it graphql_purge_all, and the flag
 	 * survives into the grouped map.
 	 */
-	public function testExtensionCanFlagPurgeAllViaNormalizedFilter() {
+	public function testExtensionCanFlagPurgeAllViaNormalizedFilter(): void {
 		$filter = static function ( $settings ) {
 			$settings['my_broad_option'] = [
 				'key'               => 'my_broad_option',
@@ -109,7 +109,7 @@ class SettingsPurgeAllConfigTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	 * This test deliberately does NOT boot the schema (no graphql() call) before
 	 * reading the map.
 	 */
-	public function testGroupedMapResolvesWithoutBuiltSchema() {
+	public function testGroupedMapResolvesWithoutBuiltSchema(): void {
 		// No registry passed, and the schema is never booted in this test.
 		$by_group = \WPGraphQL\Data\DataSource::get_allowed_settings_by_group();
 
@@ -130,7 +130,7 @@ class SettingsPurgeAllConfigTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	 * become a field), but included when the map is resolved without one (where
 	 * the map only identifies settings).
 	 */
-	public function testTypeGateAppliesOnlyWhenRegistryProvided() {
+	public function testTypeGateAppliesOnlyWhenRegistryProvided(): void {
 		register_setting(
 			'general',
 			'wpgraphql_test_unknown_type_option',

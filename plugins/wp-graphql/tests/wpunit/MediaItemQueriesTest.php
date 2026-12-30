@@ -95,7 +95,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @param array $image_meta Image meta to merge into defaults.
 	 * @since 0.0.5
 	 */
-	public function testMediaItemQuery( $image_meta = [] ) {
+	public function testMediaItemQuery( $image_meta = [] ): void {
 
 		/**
 		 * Create a post to set as the attachment's parent
@@ -340,7 +340,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @since 0.3.6
 	 */
-	public function testMediaItemImageUrl() {
+	public function testMediaItemImageUrl(): void {
 
 		$filename      = ( WPGRAPHQL_PLUGIN_DIR . 'tests/_data/images/test.png' );
 		$attachment_id = $this->factory()->attachment->create_upload_object( $filename );
@@ -368,7 +368,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( $expected_filesize, $result['data']['mediaItemBy']['fileSize'] );
 	}
 
-	public function testQueryMediaItemsByMimeType() {
+	public function testQueryMediaItemsByMimeType(): void {
 
 		$png_filename      = ( WPGRAPHQL_PLUGIN_DIR . 'tests/_data/images/test.png' );
 		$png_attachment_id = $this->factory()->attachment->create_upload_object( $png_filename );
@@ -417,7 +417,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testQueryMediaItemBySourceUrl() {
+	public function testQueryMediaItemBySourceUrl(): void {
 
 		$filename          = ( WPGRAPHQL_PLUGIN_DIR . 'tests/_data/images/test.png' );
 		$attachment_id     = $this->factory()->attachment->create_upload_object( $filename );
@@ -538,7 +538,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @since 1.2.5
 	 */
-	public function testMediaItemNotExistingSizeQuery() {
+	public function testMediaItemNotExistingSizeQuery(): void {
 
 		/**
 		 * Upload a medium size attachment
@@ -591,7 +591,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @since 1.2.5
 	 */
-	public function testMediaDetailsSizesWithArgs() {
+	public function testMediaDetailsSizesWithArgs(): void {
 
 		/**
 		 * Upload a medium size attachment
@@ -663,7 +663,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( 'thumbnail', $actual_sizes[0]['name'] );
 	}
 
-	public function testSourceUrlSizes() {
+	public function testSourceUrlSizes(): void {
 
 		// upload large attachment that will be resized to medium and thumbnail
 		$filename         = ( WPGRAPHQL_PLUGIN_DIR . 'tests/_data/images/test-2000x1000.png' );
@@ -726,7 +726,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		return ! empty( $filesize_path ) ? filesize( $filesize_path ) : null;
 	}
 
-	public function testGetSourceUrlBySize() {
+	public function testGetSourceUrlBySize(): void {
 
 		$filename         = ( WPGRAPHQL_PLUGIN_DIR . 'tests/_data/images/test-2000x1000.png' );
 		$attachment_id    = $this->factory()->attachment->create_upload_object( $filename );
@@ -766,7 +766,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test the filePath field returns the correct relative path for media items
 	 */
-	public function testMediaItemFilePath() {
+	public function testMediaItemFilePath(): void {
 		// Upload a test image that will generate different sizes
 		$filename = ( WPGRAPHQL_PLUGIN_DIR . 'tests/_data/images/test.png' );
 		$attachment_id = $this->factory()->attachment->create_upload_object( $filename );
@@ -854,7 +854,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test the file field returns the correct filename for media items
 	 */
-	public function testMediaItemFile() {
+	public function testMediaItemFile(): void {
 		// Upload a test image that will generate different sizes
 		$filename = ( WPGRAPHQL_PLUGIN_DIR . 'tests/_data/images/test.png' );
 		$attachment_id = $this->factory()->attachment->create_upload_object( $filename );
@@ -945,7 +945,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that MediaDetails.file returns just the filename without the path
 	 */
-	public function testMediaDetailsFile() {
+	public function testMediaDetailsFile(): void {
 		// Upload a test image
 		$filename = ( WPGRAPHQL_PLUGIN_DIR . 'tests/_data/images/test.png' );
 		$attachment_id = $this->factory()->attachment->create_upload_object( $filename );
@@ -985,7 +985,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that MediaDetails.filePath returns the correct relative path
 	 */
-	public function testMediaDetailsFilePath() {
+	public function testMediaDetailsFilePath(): void {
 		// Upload a test image
 		$filename = ( WPGRAPHQL_PLUGIN_DIR . 'tests/_data/images/test.png' );
 		$attachment_id = $this->factory()->attachment->create_upload_object( $filename );
@@ -1042,7 +1042,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * 
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/3432
 	 */
-	public function testMediaItemSizeEnumWithNoIntermediateSizes() {
+	public function testMediaItemSizeEnumWithNoIntermediateSizes(): void {
 		// Filter get_intermediate_image_sizes to return empty array (simulating VIP)
 		add_filter( 'intermediate_image_sizes', function() {
 			return [];
@@ -1100,7 +1100,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/3438
 	 */
-	public function testMediaItemWithDraftParentInheritsPrivacy() {
+	public function testMediaItemWithDraftParentInheritsPrivacy(): void {
 		/**
 		 * Create a draft post
 		 */
@@ -1238,7 +1238,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Test that media items with "inherit" status and published parent posts
 	 * remain public (preserving existing behavior).
 	 */
-	public function testMediaItemWithPublishedParentRemainsPublic() {
+	public function testMediaItemWithPublishedParentRemainsPublic(): void {
 		/**
 		 * Create a published post
 		 */
@@ -1326,7 +1326,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * Without the fix: If prepare_query_args() runs first, it sets post_status='inherit',
 	 * and WordPress filters out the attachment even for admins who should have access.
 	 */
-	public function testFeaturedImageWithInheritStatusAndDraftParent() {
+	public function testFeaturedImageWithInheritStatusAndDraftParent(): void {
 		/**
 		 * Create a draft post (this will be the parent of the attachment)
 		 */
@@ -1425,7 +1425,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * 
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/1999
 	 */
-	public function testFeaturedImageBugScenarioWithInheritStatus() {
+	public function testFeaturedImageBugScenarioWithInheritStatus(): void {
 		/**
 		 * Create a draft post (this will be the parent of the attachment)
 		 */
@@ -1511,7 +1511,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * 
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/1999#issuecomment-2690840042
 	 */
-	public function testFeaturedImageBugScenarioWithPublishStatus() {
+	public function testFeaturedImageBugScenarioWithPublishStatus(): void {
 		/**
 		 * Create a draft post (this will be the parent of the attachment)
 		 */
@@ -1624,7 +1624,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * 
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/1999#issuecomment-2690840042
 	 */
-	public function testMediaItemsQueryWithPublishStatus() {
+	public function testMediaItemsQueryWithPublishStatus(): void {
 		/**
 		 * Create an attachment with "inherit" status (WordPress default)
 		 */
@@ -1696,7 +1696,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * 
 	 * @see PR_DESCRIPTION.md - Overriding Behavior section
 	 */
-	public function testGraphqlPreModelDataIsPrivateFilterMakesAttachmentsPublic() {
+	public function testGraphqlPreModelDataIsPrivateFilterMakesAttachmentsPublic(): void {
 		/**
 		 * Create a draft post
 		 */
@@ -1777,7 +1777,7 @@ class MediaItemQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * 
 	 * @see PR_DESCRIPTION.md - Overriding Behavior section
 	 */
-	public function testGraphqlDataIsPrivateFilterMakesAttachmentsPublic() {
+	public function testGraphqlDataIsPrivateFilterMakesAttachmentsPublic(): void {
 		/**
 		 * Create a draft post
 		 */

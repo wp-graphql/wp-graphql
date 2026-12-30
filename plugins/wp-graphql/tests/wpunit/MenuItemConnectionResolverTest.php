@@ -17,7 +17,7 @@ class MenuItemConnectionResolverTest extends \lucatume\WPBrowser\TestCase\WPTest
 		parent::tearDown();
 	}
 
-	public function testMenuItemConnectionResolverWithNoMenuItem() {
+	public function testMenuItemConnectionResolverWithNoMenuItem(): void {
 
 		$query = '
 		{
@@ -62,7 +62,7 @@ class MenuItemConnectionResolverTest extends \lucatume\WPBrowser\TestCase\WPTest
 	 * registered menu location. Items belonging to a menu with no location
 	 * stay hidden. This locks the privacy default (see #3043).
 	 */
-	public function testUnassignedMenuItemsHiddenFromPublicByDefault() {
+	public function testUnassignedMenuItemsHiddenFromPublicByDefault(): void {
 		$menu_item_id = $this->create_unassigned_menu_item();
 
 		wp_set_current_user( 0 );
@@ -84,7 +84,7 @@ class MenuItemConnectionResolverTest extends \lucatume\WPBrowser\TestCase\WPTest
 	 * disabled via `graphql_menu_item_connection_restrict_to_locations`, an
 	 * anonymous request should see the unassigned menu's items.
 	 */
-	public function testUnassignedMenuItemsVisibleToPublicWhenLocationRestrictionDisabled() {
+	public function testUnassignedMenuItemsVisibleToPublicWhenLocationRestrictionDisabled(): void {
 		$menu_item_id = $this->create_unassigned_menu_item();
 
 		wp_set_current_user( 0 );

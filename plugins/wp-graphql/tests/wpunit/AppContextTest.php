@@ -24,7 +24,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that AppContext can be instantiated.
 	 */
-	public function testAppContextCanBeInstantiated() {
+	public function testAppContextCanBeInstantiated(): void {
 		$context = new \WPGraphQL\AppContext();
 		$this->assertInstanceOf( \WPGraphQL\AppContext::class, $context );
 	}
@@ -32,7 +32,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that AppContext initializes with expected properties.
 	 */
-	public function testAppContextInitializesWithExpectedProperties() {
+	public function testAppContextInitializesWithExpectedProperties(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		// Test that core properties exist
@@ -48,7 +48,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that node_resolver is properly initialized.
 	 */
-	public function testNodeResolverIsInitialized() {
+	public function testNodeResolverIsInitialized(): void {
 		$context = new \WPGraphQL\AppContext();
 		$this->assertInstanceOf( \WPGraphQL\Data\NodeResolver::class, $context->node_resolver );
 	}
@@ -56,7 +56,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that config property can be filtered via graphql_app_context_config.
 	 */
-	public function testConfigPropertyCanBeFiltered() {
+	public function testConfigPropertyCanBeFiltered(): void {
 		$test_config = [ 'test_key' => 'test_value' ];
 
 		add_filter(
@@ -78,7 +78,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test get_loader() method returns correct loader instance.
 	 */
-	public function testGetLoaderReturnsCorrectInstance() {
+	public function testGetLoaderReturnsCorrectInstance(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$post_loader = $context->get_loader( 'post' );
@@ -94,7 +94,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test get_loader() throws exception for non-existent loader.
 	 */
-	public function testGetLoaderThrowsExceptionForNonExistentLoader() {
+	public function testGetLoaderThrowsExceptionForNonExistentLoader(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->expectException( \GraphQL\Error\UserError::class );
@@ -106,7 +106,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that loaders are instantiated lazily (on first access).
 	 */
-	public function testLoadersAreInstantiatedLazily() {
+	public function testLoadersAreInstantiatedLazily(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		// Access the loaders property via __get (which should trigger deprecation notice)
@@ -129,7 +129,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test get_connection_args() method.
 	 */
-	public function testGetConnectionArgs() {
+	public function testGetConnectionArgs(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		// Initially should return empty array
@@ -149,7 +149,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test get_current_connection() method.
 	 */
-	public function testGetCurrentConnection() {
+	public function testGetCurrentConnection(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		// Initially should return null
@@ -163,7 +163,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that dynamic properties can be set and retrieved (existing behavior).
 	 */
-	public function testDynamicPropertiesCanBeSetAndRetrieved() {
+	public function testDynamicPropertiesCanBeSetAndRetrieved(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedIncorrectUsage( 'WPGraphQL\AppContext::__set' );
@@ -178,7 +178,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that existing public properties can be set without issues.
 	 */
-	public function testExistingPublicPropertiesCanBeSet() {
+	public function testExistingPublicPropertiesCanBeSet(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedIncorrectUsage( 'WPGraphQL\AppContext::__set' );
@@ -198,7 +198,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test deprecated getLoader() method still works.
 	 */
-	public function testDeprecatedGetLoaderMethodStillWorks() {
+	public function testDeprecatedGetLoaderMethodStillWorks(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedDeprecated( 'WPGraphQL\AppContext::getLoader' );
@@ -211,7 +211,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test deprecated getConnectionArgs() method still works.
 	 */
-	public function testDeprecatedGetConnectionArgsMethodStillWorks() {
+	public function testDeprecatedGetConnectionArgsMethodStillWorks(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedDeprecated( 'WPGraphQL\AppContext::getConnectionArgs' );
@@ -228,7 +228,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test deprecated getCurrentConnection() method still works.
 	 */
-	public function testDeprecatedGetCurrentConnectionMethodStillWorks() {
+	public function testDeprecatedGetCurrentConnectionMethodStillWorks(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedDeprecated( 'WPGraphQL\AppContext::getCurrentConnection' );
@@ -248,7 +248,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test set() and get() methods with various data types.
 	 */
-	public function testSetAndGetWithVariousDataTypes() {
+	public function testSetAndGetWithVariousDataTypes(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedDeprecated( 'WPGraphQL\AppContext::getLoader' );
@@ -290,7 +290,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test get() returns default value when key doesn't exist.
 	 */
-	public function testGetReturnsDefaultValueWhenKeyDoesntExist() {
+	public function testGetReturnsDefaultValueWhenKeyDoesntExist(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedDeprecated( 'WPGraphQL\AppContext::getLoader' );
@@ -308,7 +308,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test has() method returns correct boolean values.
 	 */
-	public function testHasReturnsCorrectBoolean() {
+	public function testHasReturnsCorrectBoolean(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedDeprecated( 'WPGraphQL\AppContext::getLoader' );
@@ -332,7 +332,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test remove() method correctly removes keys.
 	 */
-	public function testRemoveCorrectlyRemovesKeys() {
+	public function testRemoveCorrectlyRemovesKeys(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedDeprecated( 'WPGraphQL\AppContext::getLoader' );
@@ -354,7 +354,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test clear() method removes entire namespace.
 	 */
-	public function testClearRemovesEntireNamespace() {
+	public function testClearRemovesEntireNamespace(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedDeprecated( 'WPGraphQL\AppContext::getLoader' );
@@ -385,7 +385,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test all() method returns all keys in namespace.
 	 */
-	public function testAllReturnsAllKeysInNamespace() {
+	public function testAllReturnsAllKeysInNamespace(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedDeprecated( 'WPGraphQL\AppContext::getLoader' );
@@ -415,7 +415,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test namespace isolation - different namespaces don't interfere.
 	 */
-	public function testNamespaceIsolation() {
+	public function testNamespaceIsolation(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedDeprecated( 'WPGraphQL\AppContext::getLoader' );
@@ -446,7 +446,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that dynamic property deprecation notice is triggered for new properties.
 	 */
-	public function testDynamicPropertyDeprecationNoticeIsTriggered() {
+	public function testDynamicPropertyDeprecationNoticeIsTriggered(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedIncorrectUsage( 'WPGraphQL\AppContext::__set' );
@@ -466,7 +466,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that existing public properties don't trigger deprecation.
 	 */
-	public function testExistingPropertiesDontTriggerDeprecation() {
+	public function testExistingPropertiesDontTriggerDeprecation(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedDeprecated( 'WPGraphQL\AppContext::getLoader' );
@@ -486,7 +486,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that dynamic properties still work alongside new API (backward compatibility).
 	 */
-	public function testDynamicPropertiesStillWorkAlongsideNewAPI() {
+	public function testDynamicPropertiesStillWorkAlongsideNewAPI(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedDeprecated( 'WPGraphQL\AppContext::getLoader' );
@@ -513,7 +513,7 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * This test shows how the new API could be used in a directive
 	 * to store and retrieve state across execution lifecycle.
 	 */
-	public function testDirectiveLikePattern() {
+	public function testDirectiveLikePattern(): void {
 		$context = new \WPGraphQL\AppContext();
 
 		$this->setExpectedDeprecated( 'WPGraphQL\AppContext::getLoader' );

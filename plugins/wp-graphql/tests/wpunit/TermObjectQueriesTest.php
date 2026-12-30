@@ -21,7 +21,7 @@ class TermObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		return $this->factory()->term->create( $args );
 	}
 
-	public function testTermObjectConnectionQuery() {
+	public function testTermObjectConnectionQuery(): void {
 
 		$term_id1 = $this->createTermObject(
 			[
@@ -155,7 +155,7 @@ class TermObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testTermQuery() {
+	public function testTermQuery(): void {
 
 		/**
 		 * Create a term
@@ -247,7 +247,7 @@ class TermObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testTermQueryWithAssociatedPostObjects() {
+	public function testTermQueryWithAssociatedPostObjects(): void {
 
 		/**
 		 * Create a term
@@ -343,7 +343,7 @@ class TermObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.2.2
 	 */
-	public function testTermQueryWithChildTerm() {
+	public function testTermQueryWithChildTerm(): void {
 
 		$parent_id = $this->createTermObject(
 			[
@@ -403,7 +403,7 @@ class TermObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * Tests query for term ancestors
 	 */
-	public function testTermQueryWithParentTerm() {
+	public function testTermQueryWithParentTerm(): void {
 
 		$parent_id = $this->createTermObject(
 			[
@@ -475,7 +475,7 @@ class TermObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testTermQueryWhereTermDoesNotExist() {
+	public function testTermQueryWhereTermDoesNotExist(): void {
 
 		/**
 		 * Create the global ID based on the term_type and the created $id
@@ -518,7 +518,7 @@ class TermObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertEquals( $expected_errors, $actual['errors'] );
 	}
 
-	public function testQueryChildCategoryByUri() {
+	public function testQueryChildCategoryByUri(): void {
 
 		$parent_id = $this->factory()->category->create(
 			[
@@ -562,7 +562,7 @@ class TermObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertEquals( 'child', $actual['data']['nodeByUri']['name'] );
 	}
 
-	public function testCustomTaxonomyChildTermQueryByUri() {
+	public function testCustomTaxonomyChildTermQueryByUri(): void {
 
 		register_taxonomy(
 			'news',
@@ -651,7 +651,7 @@ class TermObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	}
 
 
-	public function testQueryNonCategoryAsCategoryReturnsNull() {
+	public function testQueryNonCategoryAsCategoryReturnsNull(): void {
 		$query = '
 		query CategoryByUri($uri: ID!) {
 			category(id: $uri, idType: URI) {
@@ -736,7 +736,7 @@ class TermObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		$this->assertNull( $actual['data']['category'] );
 	}
 
-	public function testUnicodeSlugsAreDecoded() {
+	public function testUnicodeSlugsAreDecoded(): void {
 		$term_id       = $this->factory()->term->create(
 			[
 				'taxonomy' => 'category',

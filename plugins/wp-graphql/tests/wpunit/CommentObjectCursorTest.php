@@ -2,7 +2,7 @@
 use WPGraphQL\Data\Connection\CommentConnectionResolver;
 
 class CommentObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
-	public function testThresholdFieldsQueryVar() {
+	public function testThresholdFieldsQueryVar(): void {
 		// Skip until bugs in CommentObjectCursor class are resolved.
 		$this->markTestIncomplete();
 

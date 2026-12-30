@@ -64,7 +64,7 @@ class MenuQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		';
 	}
 
-	public function testMenuQuery() {
+	public function testMenuQuery(): void {
 		$query = $this->get_query();
 
 		$menu_relay_id = Relay::toGlobalId( 'term', $this->menu_id );
@@ -132,7 +132,7 @@ class MenuQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( $menu_relay_id, $actual['data']['menu']['id'] );
 	}
 
-	public function testMenuQueryByLocation() {
+	public function testMenuQueryByLocation(): void {
 		set_theme_mod( 'nav_menu_locations', [ $this->location_name => $this->menu_id ] );
 
 		$query = $this->get_query();
@@ -151,7 +151,7 @@ class MenuQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( WPEnumType::get_safe_name( array_search( $this->menu_id, $locations, true ) ), $actual['data']['menu']['locations'][0] );
 	}
 
-	public function testMenuQueryByLocationEnumName() {
+	public function testMenuQueryByLocationEnumName(): void {
 		set_theme_mod( 'nav_menu_locations', [ $this->location_name => $this->menu_id ] );
 
 		$query = $this->get_query();
@@ -169,7 +169,7 @@ class MenuQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( $this->menu_id, $actual['data']['menu']['databaseId'] );
 	}
 
-	public function testUnicodeSlugsAreDecoded() {
+	public function testUnicodeSlugsAreDecoded(): void {
 		$unicode_slug = 'חדשות';
 		$menu_id      = wp_create_nav_menu( $unicode_slug );
 

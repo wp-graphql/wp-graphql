@@ -2,7 +2,7 @@
 
 class QueryLogTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
-	public function testGetQueryLogSupportsCoreNumericQueryRows() {
+	public function testGetQueryLogSupportsCoreNumericQueryRows(): void {
 		global $wpdb;
 
 		$previous_queries = $wpdb->queries;
@@ -21,7 +21,7 @@ class QueryLogTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( 'stack', $trace['queries'][0]['stack'] );
 	}
 
-	public function testGetQueryLogSupportsHyperDbStyleQueryRows() {
+	public function testGetQueryLogSupportsHyperDbStyleQueryRows(): void {
 		global $wpdb;
 
 		$previous_queries = $wpdb->queries;
@@ -46,7 +46,7 @@ class QueryLogTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( 'caller', $trace['queries'][0]['stack'] );
 	}
 
-	public function testGetQueryLogCalculatesAggregateCountsAndTime() {
+	public function testGetQueryLogCalculatesAggregateCountsAndTime(): void {
 		global $wpdb;
 
 		$previous_queries = $wpdb->queries;
@@ -69,7 +69,7 @@ class QueryLogTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEqualsWithDelta( 0.03, $trace['totalTime'], 0.00001 );
 	}
 
-	public function testGetQueryLogDefaultsMalformedRows() {
+	public function testGetQueryLogDefaultsMalformedRows(): void {
 		global $wpdb;
 
 		$previous_queries = $wpdb->queries;

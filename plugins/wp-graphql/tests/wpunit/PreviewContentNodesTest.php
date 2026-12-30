@@ -53,7 +53,7 @@ class PreviewContentNodesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Ensure the post types are queryable in the schema
 	 */
-	public function testValidSchema() {
+	public function testValidSchema(): void {
 
 		$actual = $this->graphql(
 			[
@@ -100,7 +100,7 @@ class PreviewContentNodesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * - If so: create a revision, return that revision as the preview
 	 * - If not: create a draft, return the draft as the revision
 	 */
-	public function testPreviewNewPostOfTypeWithRevisionSupport() {
+	public function testPreviewNewPostOfTypeWithRevisionSupport(): void {
 
 		// user creates a new post, nothing exists in the database yet
 		// user clicks "preview"
@@ -249,7 +249,7 @@ class PreviewContentNodesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertSame( $uri_preview['data']['node']['title'], $not_uri_preview['data']['node']['title'] );
 	}
 
-	public function testPreviewNewPostOfTypeWithoutRevisionSupport() {
+	public function testPreviewNewPostOfTypeWithoutRevisionSupport(): void {
 
 		// user creates a new post, nothing exists in the database yet
 		// user clicks "preview"
@@ -342,7 +342,7 @@ class PreviewContentNodesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * WPGraphQL uses the revision as the preview if it exists. If not, it
 	 * returns the draft itself as the preview.
 	 */
-	public function testPreviewDraftPostOfTypeWithRevisionSupport() {
+	public function testPreviewDraftPostOfTypeWithRevisionSupport(): void {
 
 		// user creates a new post or edits an existing draft
 		// user clicks "preview"
@@ -461,7 +461,7 @@ class PreviewContentNodesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * WPGraphQL uses the revision as the preview if it exists. Otherwise, it
 	 * returns the draft itself as the preview.
 	 */
-	public function testPreviewDraftPostOfTypeWithoutRevisionSupport() {
+	public function testPreviewDraftPostOfTypeWithoutRevisionSupport(): void {
 
 		// user creates a new post or edits an existing draft
 		// user clicks "preview"
@@ -570,7 +570,7 @@ class PreviewContentNodesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * WPGraphQL uses the latest revision as the preview for published posts. This
 	 * is usually the autosave created by clicking "Preview".
 	 */
-	public function testPreviewPublishedPostOfTypeWithRevisionSupport() {
+	public function testPreviewPublishedPostOfTypeWithRevisionSupport(): void {
 
 		// we're starting with a published post
 		$title        = 'published title';
@@ -695,7 +695,7 @@ class PreviewContentNodesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * WPGraphQL uses the latest revision as the preview for published posts. This
 	 * is usually the autosave created by clicking "Preview".
 	 */
-	public function testPreviewPublishedPostOfTypeWithoutRevisionSupport() {
+	public function testPreviewPublishedPostOfTypeWithoutRevisionSupport(): void {
 
 		// we're starting with a published post
 		$title        = 'published title';

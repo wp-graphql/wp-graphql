@@ -46,19 +46,19 @@ class DocumentOwnershipTest extends \Codeception\TestCase\WPTestCase {
 	// Positive cases
 	// ---------------------------------------------------------------
 
-	public function test_returns_true_when_current_user_is_author() {
+	public function test_returns_true_when_current_user_is_author(): void {
 		wp_set_current_user( $this->author_a );
 		$this->assertTrue( wpgraphql_ide_user_owns_document( $this->post_by_a ) );
 	}
 
-	public function test_accepts_a_wp_post_instance() {
+	public function test_accepts_a_wp_post_instance(): void {
 		wp_set_current_user( $this->author_a );
 		$post = get_post( $this->post_by_a );
 		$this->assertInstanceOf( \WP_Post::class, $post );
 		$this->assertTrue( wpgraphql_ide_user_owns_document( $post ) );
 	}
 
-	public function test_accepts_a_post_id() {
+	public function test_accepts_a_post_id(): void {
 		wp_set_current_user( $this->author_a );
 		$this->assertTrue( wpgraphql_ide_user_owns_document( $this->post_by_a ) );
 	}
@@ -67,17 +67,17 @@ class DocumentOwnershipTest extends \Codeception\TestCase\WPTestCase {
 	// Negative cases
 	// ---------------------------------------------------------------
 
-	public function test_returns_false_when_current_user_is_a_different_author() {
+	public function test_returns_false_when_current_user_is_a_different_author(): void {
 		wp_set_current_user( $this->author_b );
 		$this->assertFalse( wpgraphql_ide_user_owns_document( $this->post_by_a ) );
 	}
 
-	public function test_returns_false_for_anonymous_visitors() {
+	public function test_returns_false_for_anonymous_visitors(): void {
 		wp_set_current_user( 0 );
 		$this->assertFalse( wpgraphql_ide_user_owns_document( $this->post_by_a ) );
 	}
 
-	public function test_returns_false_for_an_invalid_post_id() {
+	public function test_returns_false_for_an_invalid_post_id(): void {
 		wp_set_current_user( $this->author_a );
 		$this->assertFalse(
 			wpgraphql_ide_user_owns_document( 999999 ),
@@ -85,7 +85,7 @@ class DocumentOwnershipTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function test_returns_false_for_null_input() {
+	public function test_returns_false_for_null_input(): void {
 		wp_set_current_user( $this->author_a );
 		$this->assertFalse( wpgraphql_ide_user_owns_document( null ) );
 	}
@@ -94,7 +94,7 @@ class DocumentOwnershipTest extends \Codeception\TestCase\WPTestCase {
 	// Edge case the helper specifically guards
 	// ---------------------------------------------------------------
 
-	public function test_anonymous_user_does_not_own_a_zero_author_post() {
+	public function test_anonymous_user_does_not_own_a_zero_author_post(): void {
 		// A post with post_author = 0 (system-authored / orphaned) should
 		// NOT read as "owned by everyone" just because anonymous = 0.
 		// This is exactly the guard `current_user_id > 0` in the helper.

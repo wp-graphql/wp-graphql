@@ -48,7 +48,7 @@ class QueryCacheKeyPartsFilterTest extends \Codeception\TestCase\WPTestCase {
 		return $query_cache->build_key( null, $query, $variables, $operation );
 	}
 
-	public function testDefaultKeyIsUnchanged() {
+	public function testDefaultKeyIsUnchanged(): void {
 		$this->assertSame(
 			self::DEFAULT_KEY,
 			$this->build_key(),
@@ -56,7 +56,7 @@ class QueryCacheKeyPartsFilterTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function testDefaultKeyWithVariablesIsUnchanged() {
+	public function testDefaultKeyWithVariablesIsUnchanged(): void {
 		$this->assertSame(
 			self::DEFAULT_KEY_WITH_VARS,
 			$this->build_key( 'query GetPost($id: ID!) { post(id: $id) { title } }', [ 'id' => 42 ], 'GetPost' ),
@@ -64,7 +64,7 @@ class QueryCacheKeyPartsFilterTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function testDefaultKeyIsDeterministic() {
+	public function testDefaultKeyIsDeterministic(): void {
 		$this->assertSame(
 			$this->build_key(),
 			$this->build_key(),
@@ -72,7 +72,7 @@ class QueryCacheKeyPartsFilterTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function testFilterChangesTheKey() {
+	public function testFilterChangesTheKey(): void {
 		$unfiltered = $this->build_key();
 
 		add_filter(
@@ -91,7 +91,7 @@ class QueryCacheKeyPartsFilterTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function testDifferentFilterValuesProduceDifferentKeys() {
+	public function testDifferentFilterValuesProduceDifferentKeys(): void {
 		add_filter(
 			self::FILTER,
 			function ( $parts ) {
@@ -121,7 +121,7 @@ class QueryCacheKeyPartsFilterTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function testIdenticalFilterValuesProduceIdenticalKeys() {
+	public function testIdenticalFilterValuesProduceIdenticalKeys(): void {
 		$callback = function ( $parts ) {
 			$parts['locale'] = 'fr_FR';
 
@@ -151,7 +151,7 @@ class QueryCacheKeyPartsFilterTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @param mixed $return_value A filter return value that is not an array.
 	 */
-	public function testNonArrayFilterReturnIsIgnored( $return_value ) {
+	public function testNonArrayFilterReturnIsIgnored( $return_value ): void {
 		add_filter(
 			self::FILTER,
 			function () use ( $return_value ) {

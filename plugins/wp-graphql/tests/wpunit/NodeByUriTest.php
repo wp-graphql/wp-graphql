@@ -824,7 +824,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test Attachment URIs
 	 */
-	public function testAttachmentByUri() {
+	public function testAttachmentByUri(): void {
 		$attachment_id = $this->factory()->attachment->create_object(
 			[
 				'file'           => 'example.jpg',
@@ -863,7 +863,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( $uri, $actual['data']['nodeByUri']['uri'] );
 	}
 
-	public function testAttachmentWithParent() {
+	public function testAttachmentWithParent(): void {
 		$post_id       = $this->factory()->post->create(
 			[
 				'post_title'  => 'Example Post',
@@ -1314,7 +1314,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test Category URIs
 	 */
-	public function testCategoryByUri() {
+	public function testCategoryByUri(): void {
 		$category_id = $this->factory()->term->create(
 			[
 				'taxonomy' => 'category',
@@ -1359,7 +1359,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertTrue( $actual['data']['nodeByUri']['isTermNode'] );
 	}
 
-	public function testUncategorizedCategoryByUri() {
+	public function testUncategorizedCategoryByUri(): void {
 		$category    = get_term_by( 'slug', 'uncategorized', 'category' );
 		$category_id = $category->term_id;
 
@@ -1403,7 +1403,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test Tag URIs
 	 */
-	public function testTagByUri() {
+	public function testTagByUri(): void {
 		$tag_id = $this->factory()->term->create(
 			[
 				'taxonomy' => 'post_tag',
@@ -1451,7 +1451,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test Post Format URIs
 	 */
-	public function testPostFormatByUri() {
+	public function testPostFormatByUri(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_title'  => 'Test postFormatByUri',
@@ -1493,7 +1493,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test Custom Tax term URIs
 	 */
-	public function testDefaultTaxTermByUri() {
+	public function testDefaultTaxTermByUri(): void {
 		$term    = get_term_by( 'slug', 'default-term', 'by_uri_tax' );
 		$term_id = $term->term_id;
 
@@ -1520,7 +1520,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertValidURIResolution( $uri, $expected_graphql_type, $term_id, $actual );
 	}
 
-	public function testCustomTaxTermByUri() {
+	public function testCustomTaxTermByUri(): void {
 		$term_id = $this->factory()->term->create(
 			[
 				'taxonomy' => 'by_uri_tax',
@@ -1551,7 +1551,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertValidURIResolution( $uri, $expected_graphql_type, $term_id, $actual );
 	}
 
-	public function testCustomTaxTermWithIdenticalSlugs() {
+	public function testCustomTaxTermWithIdenticalSlugs(): void {
 		register_taxonomy(
 			'identical_slugs_tax',
 			'by_uri_cpt',
@@ -1672,7 +1672,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'identical_slugs_tax' );
 	}
 
-	public function testHierarchicalCustomTaxTerm() {
+	public function testHierarchicalCustomTaxTerm(): void {
 		register_taxonomy(
 			'test_hierarchical',
 			'by_uri_cpt',
@@ -1780,7 +1780,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		unregister_taxonomy( 'test_hierarchical' );
 	}
 
-	public function testCustomTaxTermWithFront() {
+	public function testCustomTaxTermWithFront(): void {
 		// Set the permalink structure to include a base
 		$this->set_permalink_structure( '/blog/%year%/%monthnum%/%day%/%postname%/' );
 
@@ -1833,7 +1833,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @throws \Exception
 	 */
-	public function testAuthorByUri() {
+	public function testAuthorByUri(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_type'   => 'post',
@@ -1868,7 +1868,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test Date Archive Uris
 	 */
-	public function testDateYearArchiveByUri() {
+	public function testDateYearArchiveByUri(): void {
 		$query = '
 			query GET_NODE_BY_URI( $uri: String! ) {
 				nodeByUri( uri: $uri ) {
@@ -1907,7 +1907,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( 'post', $actual['data']['nodeByUri']['name'] );
 	}
 
-	public function testDateMonthArchiveByUri() {
+	public function testDateMonthArchiveByUri(): void {
 		$query = '
 			query GET_NODE_BY_URI( $uri: String! ) {
 				nodeByUri( uri: $uri ) {
@@ -1947,7 +1947,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( 'post', $actual['data']['nodeByUri']['name'] );
 	}
 
-	public function testDateDayArchiveByUri() {
+	public function testDateDayArchiveByUri(): void {
 		$query = '
 			query GET_NODE_BY_URI( $uri: String! ) {
 				nodeByUri( uri: $uri ) {
@@ -1991,7 +1991,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests the Home Page URI
 	 */
-	public function testHomePageByUri() {
+	public function testHomePageByUri(): void {
 
 		$title   = 'Home Test' . uniqid();
 		$post_id = $this->factory()->post->create(
@@ -2063,7 +2063,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertFalse( $actual['data']['nodeByUri']['isPostsPage'] );
 	}
 
-	public function testPageQueryWhenPageIsSetToHomePage() {
+	public function testPageQueryWhenPageIsSetToHomePage(): void {
 
 		$page_id = $this->factory()->post->create(
 			[
@@ -2123,7 +2123,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests the Posts Archive Page URI
 	 */
-	public function testPageForPostsByUri() {
+	public function testPageForPostsByUri(): void {
 
 		$page_id = self::factory()->post->create(
 			[
@@ -2174,7 +2174,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( 'Page', $actual['data']['nodeByUri']['__typename'] );
 	}
 
-	public function testExternalUriReturnsNull() {
+	public function testExternalUriReturnsNull(): void {
 		$query = $this->getQuery();
 
 		$actual = graphql(
@@ -2190,7 +2190,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( null, $actual['data']['nodeByUri'] );
 	}
 
-	public function testMediaWithExternalUriReturnsNull() {
+	public function testMediaWithExternalUriReturnsNull(): void {
 
 		$query = '
 		query Media( $uri: ID! ){
@@ -2235,7 +2235,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( null, $actual['data']['mediaItem'] );
 	}
 
-	public function testParseRequestFilterExecutesOnNodeByUriQueries() {
+	public function testParseRequestFilterExecutesOnNodeByUriQueries(): void {
 
 		$value = null;
 
@@ -2290,7 +2290,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @see: https://github.com/wp-graphql/wp-graphql/issues/2751
 	 */
-	public function testNodeByUriWithCustomPermalinkStructure() {
+	public function testNodeByUriWithCustomPermalinkStructure(): void {
 
 		$this->set_permalink_structure( '/posts/%postname%/' );
 
@@ -2326,7 +2326,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @see: https://github.com/wp-graphql/wp-graphql/issues/2751
 	 */
-	public function testNodeByUriWithCustomPermalinkStructureAndFrontPageSet() {
+	public function testNodeByUriWithCustomPermalinkStructureAndFrontPageSet(): void {
 
 		$page_id = $this->factory()->post->create(
 			[
@@ -2374,7 +2374,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		wp_delete_post( $page_id, true );
 	}
 
-	public function testQueryPostsPageByUriReturnsExpectedUriOnNode() {
+	public function testQueryPostsPageByUriReturnsExpectedUriOnNode(): void {
 
 		$page_id = $this->factory()->post->create(
 			[
@@ -2434,7 +2434,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testQueryPostBySlugWhenPermalinksAreSetCustom() {
+	public function testQueryPostBySlugWhenPermalinksAreSetCustom(): void {
 
 		$this->set_permalink_structure( '/articles/%postname%/' );
 
@@ -2482,7 +2482,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testQueryPostsOfMultiplePostTypesBySameSlug() {
+	public function testQueryPostsOfMultiplePostTypesBySameSlug(): void {
 
 		$slug = 'duplicate-slug-test';
 
@@ -2587,7 +2587,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @see: https://github.com/wp-graphql/wp-graphql/issues/3240
 	 * @return void
 	 */
-	public function testQueryPostWithCustomPermalinkStructure() {
+	public function testQueryPostWithCustomPermalinkStructure(): void {
 
 		$post_id = $this->factory()->post->create(
 			[

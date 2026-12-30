@@ -51,7 +51,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 		return apply_filters( 'graphql_response_headers_to_send', [ 'Content-Type' => 'application/json' ] );
 	}
 
-	public function testErrorResponseIsNotAdvertisedAsCacheable() {
+	public function testErrorResponseIsNotAdvertisedAsCacheable(): void {
 		$this->enable_cache( [ 'global_max_age' => '30' ] );
 
 		$response = graphql( [ 'query' => 'query { thisFieldDoesNotExist }' ] );
@@ -68,7 +68,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	 * out specifically, and it is the shape most likely to slip through a check that
 	 * only looks for "did the whole thing fail".
 	 */
-	public function testPartialResponseIsNotAdvertisedAsCacheable() {
+	public function testPartialResponseIsNotAdvertisedAsCacheable(): void {
 		$this->enable_cache( [ 'global_max_age' => '30' ] );
 
 		add_action(
@@ -98,7 +98,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'no-store', $headers['Cache-Control'] );
 	}
 
-	public function testCleanResponseStillGetsMaxAge() {
+	public function testCleanResponseStillGetsMaxAge(): void {
 		$this->enable_cache( [ 'global_max_age' => '30' ] );
 
 		$response = graphql( [ 'query' => 'query { __typename }' ] );
@@ -109,7 +109,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'max-age=30, s-maxage=30, must-revalidate', $headers['Cache-Control'] );
 	}
 
-	public function testBatchWithOneErrorIsNotAdvertisedAsCacheable() {
+	public function testBatchWithOneErrorIsNotAdvertisedAsCacheable(): void {
 		$this->enable_cache( [ 'global_max_age' => '30' ] );
 
 		$response = graphql( [
@@ -129,7 +129,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	 * The batch verdict accumulates, so it cannot depend on which operation happens to
 	 * be the last one in the batch.
 	 */
-	public function testErrorAnywhereInTheBatchWinsRegardlessOfOrder() {
+	public function testErrorAnywhereInTheBatchWinsRegardlessOfOrder(): void {
 		$this->enable_cache( [ 'global_max_age' => '30' ] );
 
 		graphql( [
@@ -142,7 +142,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'no-store', $headers['Cache-Control'] );
 	}
 
-	public function testCleanBatchStillGetsMaxAge() {
+	public function testCleanBatchStillGetsMaxAge(): void {
 		$this->enable_cache( [ 'global_max_age' => '30' ] );
 
 		$response = graphql( [
@@ -158,7 +158,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'max-age=30, s-maxage=30, must-revalidate', $headers['Cache-Control'] );
 	}
 
-	public function testErrorResponseWithNoMaxAgeConfiguredIsStillNoStore() {
+	public function testErrorResponseWithNoMaxAgeConfiguredIsStillNoStore(): void {
 		$this->enable_cache();
 
 		graphql( [ 'query' => 'query { thisFieldDoesNotExist }' ] );
@@ -173,7 +173,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	 * PHP process that serves more than one request - must not carry an error verdict
 	 * into a request that succeeded.
 	 */
-	public function testErrorVerdictDoesNotLeakIntoTheNextRequest() {
+	public function testErrorVerdictDoesNotLeakIntoTheNextRequest(): void {
 		$this->enable_cache( [ 'global_max_age' => '30' ] );
 
 		graphql( [ 'query' => 'query { thisFieldDoesNotExist }' ] );
@@ -187,7 +187,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	 * The mirror image: a clean request followed by an errored one. The errored request
 	 * must still be caught.
 	 */
-	public function testCleanVerdictDoesNotMaskTheNextError() {
+	public function testCleanVerdictDoesNotMaskTheNextError(): void {
 		$this->enable_cache( [ 'global_max_age' => '30' ] );
 
 		graphql( [ 'query' => 'query { __typename }' ] );
@@ -200,7 +200,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * The opt-out has to be reachable, or it is dead code.
 	 */
-	public function testFilterRestoresCacheableErrorResponses() {
+	public function testFilterRestoresCacheableErrorResponses(): void {
 		$this->enable_cache( [ 'global_max_age' => '30' ] );
 		add_filter( 'graphql_cache_error_responses', '__return_true' );
 
@@ -215,7 +215,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	 * The opt-out restores the old behaviour, it does not invent a max-age. With nothing
 	 * configured there is still nothing to send.
 	 */
-	public function testFilterOptOutDoesNotInventAMaxAge() {
+	public function testFilterOptOutDoesNotInventAMaxAge(): void {
 		$this->enable_cache();
 		add_filter( 'graphql_cache_error_responses', '__return_true' );
 
@@ -230,7 +230,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	 * A configured max-age of zero already means "do not cache". An error response still
 	 * has to say so, and it must not be upgraded to a real TTL.
 	 */
-	public function testZeroMaxAgeIsUnchanged() {
+	public function testZeroMaxAgeIsUnchanged(): void {
 		$this->enable_cache( [ 'global_max_age' => '0' ] );
 
 		graphql( [ 'query' => 'query { __typename }' ] );
@@ -245,7 +245,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	 * `no-store, private` for a preview-context request, and `private` narrows the
 	 * audience further, so replacing the value would throw away a stronger directive.
 	 */
-	public function testExistingNoStoreDirectivesArePreserved() {
+	public function testExistingNoStoreDirectivesArePreserved(): void {
 		$this->enable_cache( [ 'global_max_age' => '30' ] );
 
 		graphql( [ 'query' => 'query { thisFieldDoesNotExist }' ] );
@@ -263,7 +263,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	 * a `max-age` in one header contradict each other, and a shared cache only gets to
 	 * act on the header as a whole.
 	 */
-	public function testContradictoryExistingDirectivesAreReplaced() {
+	public function testContradictoryExistingDirectivesAreReplaced(): void {
 		$this->enable_cache( [ 'global_max_age' => '30' ] );
 
 		graphql( [ 'query' => 'query { thisFieldDoesNotExist }' ] );
@@ -280,7 +280,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	 * An error response must not be written to the object cache: it would then be
 	 * replayed for the whole TTL, with no cache key to purge it by.
 	 */
-	public function testErrorResponseIsNotSavedToTheObjectCache() {
+	public function testErrorResponseIsNotSavedToTheObjectCache(): void {
 		$this->enable_cache();
 
 		$query    = 'query { aFieldThatDoesNotExist }';
@@ -297,7 +297,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * The companion guard: a clean response is still cached.
 	 */
-	public function testCleanResponseIsStillSavedToTheObjectCache() {
+	public function testCleanResponseIsStillSavedToTheObjectCache(): void {
 		$this->enable_cache();
 
 		$query    = 'query { __typename }';
@@ -317,7 +317,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	 * In a batch the object cache decision is per operation, so a clean operation is
 	 * still worth storing.
 	 */
-	public function testOnlyTheErroringOperationIsSkippedInTheObjectCache() {
+	public function testOnlyTheErroringOperationIsSkippedInTheObjectCache(): void {
 		$this->enable_cache();
 
 		$clean_query   = 'query { __typename }';
@@ -338,7 +338,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	 * The error detector backs two decisions that must never disagree, so it is worth
 	 * pinning down the shapes it is handed.
 	 */
-	public function testResponseCarriesErrorsDetectsTheShapesItIsHanded() {
+	public function testResponseCarriesErrorsDetectsTheShapesItIsHanded(): void {
 		$this->assertTrue( Results::response_carries_errors( new \GraphQL\Executor\ExecutionResult( null, [ new \GraphQL\Error\Error( 'boom' ) ] ) ) );
 		$this->assertFalse( Results::response_carries_errors( new \GraphQL\Executor\ExecutionResult( [ 'ok' => true ] ) ) );
 
@@ -369,7 +369,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	 * present costs one extra `no-store`; missing them would re-advertise the failure,
 	 * which is the bug this whole change is about.
 	 */
-	public function testResponseCarriesErrorsReadsErrorsFromAMagicAccessor() {
+	public function testResponseCarriesErrorsReadsErrorsFromAMagicAccessor(): void {
 		$response = new class() {
 			private $errors = [ 'boom' ];
 
@@ -385,7 +385,7 @@ class ErrorResponseCacheControlTest extends \Codeception\TestCase\WPTestCase {
 	 * An opaque object with nothing to read is not an error, and must not be fatal:
 	 * this runs on every response, so a crash here would take down the whole request.
 	 */
-	public function testResponseCarriesErrorsToleratesAnOpaqueObject() {
+	public function testResponseCarriesErrorsToleratesAnOpaqueObject(): void {
 		$response = new class() {
 			public $data = [];
 		};

@@ -27,7 +27,7 @@ class SettingsRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * via the sanitize_option filter, the method returns them unchanged instead of
 	 * throwing a TypeError.
 	 */
-	public function testSanitizeOptionsHandlesNonArrayValues() {
+	public function testSanitizeOptionsHandlesNonArrayValues(): void {
 		// Test with empty string (the scenario from issue #3439)
 		$result = $this->registry->sanitize_options( '' );
 		$this->assertSame( '', $result );
@@ -55,7 +55,7 @@ class SettingsRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that sanitize_options() processes array values correctly
 	 */
-	public function testSanitizeOptionsProcessesArrayValues() {
+	public function testSanitizeOptionsProcessesArrayValues(): void {
 		// Register a test section and field with a sanitize callback
 		$this->registry->register_section(
 			'test_section',
@@ -94,7 +94,7 @@ class SettingsRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that sanitize_options() handles empty arrays
 	 */
-	public function testSanitizeOptionsHandlesEmptyArrays() {
+	public function testSanitizeOptionsHandlesEmptyArrays(): void {
 		$result = $this->registry->sanitize_options( [] );
 		$this->assertIsArray( $result );
 		$this->assertEmpty( $result );
@@ -103,7 +103,7 @@ class SettingsRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test that sanitize_options() handles arrays without registered fields
 	 */
-	public function testSanitizeOptionsHandlesArraysWithoutRegisteredFields() {
+	public function testSanitizeOptionsHandlesArraysWithoutRegisteredFields(): void {
 		// Test with an array that doesn't have any registered fields
 		$input = [
 			'unregistered_field' => 'some_value',
@@ -122,7 +122,7 @@ class SettingsRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/4698
 	 */
-	public function testSectionDescriptionPreservesDoubleQuotedAttributes() {
+	public function testSectionDescriptionPreservesDoubleQuotedAttributes(): void {
 		$this->registry->register_section(
 			'graphql_quote_test_settings',
 			[
@@ -153,7 +153,7 @@ class SettingsRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * A text field's placeholder is shown, and escaped, rather than stripped from the markup.
 	 */
-	public function testTextFieldShowsItsPlaceholder() {
+	public function testTextFieldShowsItsPlaceholder(): void {
 		ob_start();
 		$this->registry->callback_text(
 			[
@@ -175,7 +175,7 @@ class SettingsRegistryTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * 
 	 * This simulates how WordPress calls the sanitization callback via the filter
 	 */
-	public function testSanitizeOptionsViaWordPressFilter() {
+	public function testSanitizeOptionsViaWordPressFilter(): void {
 		// Register a test section
 		$this->registry->register_section(
 			'test_filter_section',

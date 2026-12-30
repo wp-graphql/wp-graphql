@@ -7,7 +7,7 @@ class SemVerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests the get_release_type method.
 	 */
-	public function testGetReleaseType() {
+	public function testGetReleaseType(): void {
 
 		// Test from 1.x.y
 		$this->assertEquals( 'major', SemVer::get_release_type( '1.2.3', '2.0.0' ) );
@@ -34,7 +34,7 @@ class SemVerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Tests the parse method.
 	 */
-	public function testParse() {
+	public function testParse(): void {
 		// Test invalid version.
 		$this->assertNull( SemVer::parse( 'invalid-version' ) );
 

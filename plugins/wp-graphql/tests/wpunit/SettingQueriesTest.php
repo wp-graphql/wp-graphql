@@ -35,7 +35,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @return void
 	 * @throws \Exception
 	 */
-	public function testRestrictedSettingsReturnNullWithoutAffectingSiblingFields() {
+	public function testRestrictedSettingsReturnNullWithoutAffectingSiblingFields(): void {
 		if ( is_multisite() ) {
 			$this->markTestSkipped( 'The admin_email setting is not registered on multisite.' );
 		}
@@ -81,7 +81,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testGeneralSettingQuery() {
+	public function testGeneralSettingQuery(): void {
 		/**
 		 * Set the admin user
 		 * Set the query
@@ -172,7 +172,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @return void
 	 * @throws \Exception
 	 */
-	public function testGeneralSettingTimezoneFallsBackToUtcOffset() {
+	public function testGeneralSettingTimezoneFallsBackToUtcOffset(): void {
 		wp_set_current_user( $this->admin );
 
 		// Simulate a site configured with a manual UTC offset (e.g. UTC+2).
@@ -202,7 +202,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @return void
 	 * @throws \Exception
 	 */
-	public function testRegisteredNumberSettingResolvesAsFloat() {
+	public function testRegisteredNumberSettingResolvesAsFloat(): void {
 		wp_set_current_user( $this->admin );
 
 		register_setting(
@@ -240,7 +240,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @return void
 	 * @throws \Exception
 	 */
-	public function testRegisteredSettingWithUnmappedTypeResolvesRawValue() {
+	public function testRegisteredSettingWithUnmappedTypeResolvesRawValue(): void {
 		wp_set_current_user( $this->admin );
 
 		// `id` resolves to the ID scalar but is not handled by an explicit `case`,
@@ -278,7 +278,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @return void
 	 * @throws \Exception
 	 */
-	public function testSettingFieldValueFilterCanOverrideResolvedValue() {
+	public function testSettingFieldValueFilterCanOverrideResolvedValue(): void {
 		wp_set_current_user( $this->admin );
 
 		update_option( 'blogname', 'original title' );
@@ -314,7 +314,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testWritingSettingQuery() {
+	public function testWritingSettingQuery(): void {
 		/**
 		 * Set the admin user
 		 * Set the query
@@ -347,7 +347,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return array $actual
 	 */
-	public function testReadingSettingQuery() {
+	public function testReadingSettingQuery(): void {
 		/**
 		 * Set the admin user
 		 * Set the query
@@ -379,7 +379,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return array $actual
 	 */
-	public function testDiscussionSettingQuery() {
+	public function testDiscussionSettingQuery(): void {
 		/**
 		 * Set the admin user
 		 * Set the query
@@ -415,7 +415,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testGetAllowedSettingsByGroup() {
+	public function testGetAllowedSettingsByGroup(): void {
 
 		/**
 		 * Set the admin user
@@ -472,7 +472,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testGetAllowedSettings() {
+	public function testGetAllowedSettings(): void {
 
 		/**
 		 * Set the admin user
@@ -541,7 +541,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * as a field on its group type and as a group-prefixed field on the
 	 * flat Settings type.
 	 */
-	public function testRegisteredSettingAppearsInFlatAndGroupedTypes() {
+	public function testRegisteredSettingAppearsInFlatAndGroupedTypes(): void {
 		wp_set_current_user( $this->admin );
 
 		register_setting(
@@ -584,7 +584,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * A setting registered with `show_in_rest` (and no explicit
 	 * `show_in_graphql`) must also surface on both read surfaces.
 	 */
-	public function testSettingRegisteredForRestAppearsInFlatAndGroupedTypes() {
+	public function testSettingRegisteredForRestAppearsInFlatAndGroupedTypes(): void {
 		wp_set_current_user( $this->admin );
 
 		register_setting(
@@ -628,7 +628,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * emptying `graphql_allowed_settings_by_group` removes the per-group
 	 * root fields but leaves the flat allSettings surface intact.
 	 */
-	public function testFilteringGroupedSettingsDoesNotAffectFlatSettings() {
+	public function testFilteringGroupedSettingsDoesNotAffectFlatSettings(): void {
 		wp_set_current_user( $this->admin );
 
 		$filter = static function () {
@@ -672,7 +672,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * without calling register_setting(), and its `graphql_resolve` callback
 	 * normalizes the resolved value.
 	 */
-	public function testNormalizedSettingsFilterCanAddSetting() {
+	public function testNormalizedSettingsFilterCanAddSetting(): void {
 		wp_set_current_user( $this->admin );
 
 		update_option( 'shim_option', 'raw value' );
@@ -718,7 +718,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertContains( 'shimmedSettingsShimOption', $flat_fields );
 	}
 
-	public function testUnregisteringSettingPreventsItFromBeingInTheSchema() {
+	public function testUnregisteringSettingPreventsItFromBeingInTheSchema(): void {
 
 		register_setting(
 			'zool',
@@ -762,7 +762,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testRegisteredSettingInCamelcaseQuery() {
+	public function testRegisteredSettingInCamelcaseQuery(): void {
 		wp_set_current_user( $this->admin );
 
 		register_setting(
@@ -794,7 +794,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testRegisteredSettingWithUnderscoresQuery() {
+	public function testRegisteredSettingWithUnderscoresQuery(): void {
 		wp_set_current_user( $this->admin );
 
 		register_setting(
@@ -821,7 +821,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( '2.2', $actual['data']['zooBarSettings']['biz'] );
 	}
 
-	public function testRegisterFieldToSettingGroupTypeSuccessfullyAddsFieldToTheType() {
+	public function testRegisterFieldToSettingGroupTypeSuccessfullyAddsFieldToTheType(): void {
 
 		$expected = 'my custom field value';
 
@@ -925,7 +925,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testSiteIconUrlReturnsNullWhenNotSet() {
+	public function testSiteIconUrlReturnsNullWhenNotSet(): void {
 		// Ensure no site icon is set.
 		delete_option( 'site_icon' );
 
@@ -948,7 +948,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testSiteIconUrlReturnsUrlWhenSet() {
+	public function testSiteIconUrlReturnsUrlWhenSet(): void {
 		// Create a test attachment to use as site icon.
 		$filename      = WPGRAPHQL_PLUGIN_DIR . 'tests/_data/images/test.png';
 		$attachment_id = $this->factory()->attachment->create_upload_object( $filename );
@@ -980,7 +980,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testSiteIconUrlWithSizeArgument() {
+	public function testSiteIconUrlWithSizeArgument(): void {
 		// Create a test attachment to use as site icon.
 		$filename      = WPGRAPHQL_PLUGIN_DIR . 'tests/_data/images/test.png';
 		$attachment_id = $this->factory()->attachment->create_upload_object( $filename );
@@ -1015,7 +1015,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testSiteIconConnectionReturnsNullWhenNotSet() {
+	public function testSiteIconConnectionReturnsNullWhenNotSet(): void {
 		// Ensure no site icon is set.
 		delete_option( 'site_icon' );
 
@@ -1044,7 +1044,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testSiteIconConnectionReturnsMediaItemWhenSet() {
+	public function testSiteIconConnectionReturnsMediaItemWhenSet(): void {
 		// Create a test attachment to use as site icon.
 		$filename      = WPGRAPHQL_PLUGIN_DIR . 'tests/_data/images/test.png';
 		$attachment_id = $this->factory()->attachment->create_upload_object( $filename );
@@ -1086,7 +1086,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testHomeUrlShimResolvesOnBothSurfaces() {
+	public function testHomeUrlShimResolvesOnBothSurfaces(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = '
@@ -1109,7 +1109,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testPermalinkSettingsShimResolvesOnBothSurfaces() {
+	public function testPermalinkSettingsShimResolvesOnBothSurfaces(): void {
 		wp_set_current_user( $this->admin );
 
 		update_option( 'permalink_structure', '/%postname%/' );
@@ -1149,7 +1149,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testGraphqlFieldNameOverrideIsAuthoritative() {
+	public function testGraphqlFieldNameOverrideIsAuthoritative(): void {
 		$filter = static function ( array $settings ) {
 			$settings['my_shim_option'] = [
 				'group'              => 'general',
@@ -1191,7 +1191,7 @@ class SettingQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testSiteUrlResolvesOnBothSurfaces() {
+	public function testSiteUrlResolvesOnBothSurfaces(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = '

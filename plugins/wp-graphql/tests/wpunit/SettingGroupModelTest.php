@@ -55,7 +55,7 @@ class SettingGroupModelTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @throws \Exception
 	 */
-	public function testGraphqlCapabilityRestrictsSettingOnBothSurfaces() {
+	public function testGraphqlCapabilityRestrictsSettingOnBothSurfaces(): void {
 		update_option( 'secret_shim', 'top secret' );
 
 		$filter = static function ( $settings ) {
@@ -118,7 +118,7 @@ class SettingGroupModelTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @throws \Exception
 	 */
-	public function testGroupPrivatizedViaDataIsPrivateFilterResolvesNull() {
+	public function testGroupPrivatizedViaDataIsPrivateFilterResolvesNull(): void {
 		update_option( 'permalink_structure', '/%postname%/' );
 
 		$filter = static function ( $is_private, $model_name ) {
@@ -155,7 +155,7 @@ class SettingGroupModelTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @throws \Exception
 	 */
-	public function testNodeQueryForPrivatizedGroupReturnsNull() {
+	public function testNodeQueryForPrivatizedGroupReturnsNull(): void {
 		$filter = static function ( $is_private, $model_name ) {
 			if ( 'GeneralSettings' === $model_name ) {
 				return true;

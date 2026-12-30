@@ -523,7 +523,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * The reproduction from the issue: a field resolved after a post's part of the query must see
 	 * the state the request started with, not the post.
 	 */
-	public function testFieldResolvedAfterAPostSeesTheOriginalState() {
+	public function testFieldResolvedAfterAPostSeesTheOriginalState(): void {
 		$post_id  = $this->create_post();
 		$expected = self::current_state();
 
@@ -542,7 +542,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * A field another plugin registers on Post sees the post as the current object, whether or not
 	 * a model field was selected before it.
 	 */
-	public function testFieldRegisteredOnPostSeesThePost() {
+	public function testFieldRegisteredOnPostSeesThePost(): void {
 		$post_id = $this->create_post();
 
 		$actual = $this->graphql(
@@ -559,7 +559,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * Fields of nested values that are not models (like blocks) see the post they belong to.
 	 */
-	public function testFieldsNestedUnderAPostSeeThePost() {
+	public function testFieldsNestedUnderAPostSeeThePost(): void {
 		$post_id = $this->create_post();
 
 		$actual = $this->graphql(
@@ -582,7 +582,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * In a list, each node's fields see that node, not the one resolved before it.
 	 */
-	public function testEachNodeInAListSeesItself() {
+	public function testEachNodeInAListSeesItself(): void {
 		$post_ids = [ $this->create_post(), $this->create_post(), $this->create_post() ];
 
 		$actual = $this->graphql(
@@ -609,7 +609,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/1398
 	 */
-	public function testFieldSelectedFirstInAListSeesItsOwnNode() {
+	public function testFieldSelectedFirstInAListSeesItsOwnNode(): void {
 		$post_ids = [ $this->create_post(), $this->create_post(), $this->create_post() ];
 
 		$actual = $this->graphql(
@@ -631,7 +631,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * A node nested under another sees itself, and the outer node's later fields see the outer
 	 * node again.
 	 */
-	public function testNestedNodeSeesItselfAndTheOuterNodeIsRestoredAfter() {
+	public function testNestedNodeSeesItselfAndTheOuterNodeIsRestoredAfter(): void {
 		$post_id = $this->create_post();
 
 		// Resolve as an administrator so the author is visible.
@@ -658,7 +658,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * A node is set up once for its part of the query, not around each of its fields, and not
 	 * again for a nested object that resolves to the same model.
 	 */
-	public function testNodeIsSetUpOncePerPartOfTheQuery() {
+	public function testNodeIsSetUpOncePerPartOfTheQuery(): void {
 		$post_id = $this->create_post();
 
 		$main_query_parses = 0;
@@ -685,7 +685,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * When a field leaves the globals pointing at another post, the node's later fields, and the
 	 * fields nested under them, still see the node.
 	 */
-	public function testNodeIsSetUpAgainAfterAFieldPointsTheGlobalsElsewhere() {
+	public function testNodeIsSetUpAgainAfterAFieldPointsTheGlobalsElsewhere(): void {
 		$post_id  = $this->create_post();
 		$other_id = $this->create_post();
 
@@ -713,7 +713,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * A model with a setup() of its own is set up around each of its fields, as before, rather
 	 * than once for its part of the query, and the node above it is in place around it.
 	 */
-	public function testModelWithItsOwnSetupIsSetUpAroundEachField() {
+	public function testModelWithItsOwnSetupIsSetUpAroundEachField(): void {
 		$post_id             = $this->create_post();
 		self::$custom_setups = 0;
 
@@ -735,7 +735,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * A global a plugin sets when a post is set up (as WooCommerce sets $product on the_post) is
 	 * restored when resolution leaves the post, once it's added to the restored globals.
 	 */
-	public function testFilteredGlobalIsRestoredWhenLeavingANode() {
+	public function testFilteredGlobalIsRestoredWhenLeavingANode(): void {
 		$post_id = $this->create_post();
 		$query   = 'query ( $id: Int! ) { modelPost( id: $id ) { currentItem parts { currentItem } } currentItem }';
 
@@ -783,7 +783,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * A model that opts in to node scope is set up once for its part of the query, everything under
 	 * it sees its context, and the node above gets its own context back afterwards.
 	 */
-	public function testModelThatOptsInIsSetUpOnceForItsPartOfTheQuery() {
+	public function testModelThatOptsInIsSetUpOnceForItsPartOfTheQuery(): void {
 		$post_id            = $this->create_post();
 		self::$opted_setups = 0;
 
@@ -813,7 +813,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * A Deferred callback bound with graphql_bind_node_context() sees the node its field is
 	 * selected under, though it runs after the other nodes in the list have resolved.
 	 */
-	public function testBoundDeferredCallbackSeesItsOwnNode() {
+	public function testBoundDeferredCallbackSeesItsOwnNode(): void {
 		$post_ids = [ $this->create_post(), $this->create_post(), $this->create_post() ];
 
 		$actual = $this->graphql(
@@ -840,7 +840,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * A bound callback that throws still restores the state it was called with.
 	 */
-	public function testBoundCallbackThatThrowsRestoresTheState() {
+	public function testBoundCallbackThatThrowsRestoresTheState(): void {
 		$post_id = $this->create_post();
 		$before  = $this->global_state();
 
@@ -871,7 +871,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * The filters a connection runs in its Deferred callback see the node the connection belongs
 	 * to, not whichever node was set up last.
 	 */
-	public function testConnectionCallbacksSeeTheNodeTheyBelongTo() {
+	public function testConnectionCallbacksSeeTheNodeTheyBelongTo(): void {
 		$expected = [];
 		foreach ( [ 'A', 'B', 'C' ] as $name ) {
 			$category_id = self::factory()->category->create( [ 'name' => 'Category ' . $name ] );
@@ -913,7 +913,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * A post the requester isn't allowed to see is never set up as the current object, even when
 	 * a resolver hands the executor its model directly.
 	 */
-	public function testPostTheRequesterCannotSeeIsNotSetUp() {
+	public function testPostTheRequesterCannotSeeIsNotSetUp(): void {
 		$draft_id = self::factory()->post->create(
 			[
 				'post_status'  => 'draft',
@@ -938,7 +938,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * Hooks that run on the response see the request's own state, not the last node.
 	 */
-	public function testResponseHooksSeeTheRequestsOwnState() {
+	public function testResponseHooksSeeTheRequestsOwnState(): void {
 		$post_id  = $this->create_post();
 		$expected = self::current_state();
 		$seen     = null;
@@ -967,7 +967,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * When a node's setup() fails, its fields error, the state is put back without a teardown,
 	 * and the node above it is still in place for its later fields.
 	 */
-	public function testNodeWhoseSetupFailsLeavesTheStateAsItWas() {
+	public function testNodeWhoseSetupFailsLeavesTheStateAsItWas(): void {
 		$post_id                   = $this->create_post();
 		self::$throwing_tear_downs = 0;
 		$before                    = $this->global_state();
@@ -990,7 +990,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * Reading a field of a model whose setup() fails, from PHP, throws without a teardown and
 	 * leaves the state as it was.
 	 */
-	public function testReadingAFieldOfAModelWhoseSetupFailsLeavesTheStateAsItWas() {
+	public function testReadingAFieldOfAModelWhoseSetupFailsLeavesTheStateAsItWas(): void {
 		$this->create_post();
 		self::$throwing_tear_downs = 0;
 		$before                    = $this->global_state();
@@ -1010,7 +1010,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * Aliased sibling nodes each see themselves.
 	 */
-	public function testAliasedSiblingNodesEachSeeThemselves() {
+	public function testAliasedSiblingNodesEachSeeThemselves(): void {
 		$first  = $this->create_post();
 		$second = $this->create_post();
 
@@ -1032,7 +1032,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * Nodes reached through a connection's edges each see themselves.
 	 */
-	public function testNodesThroughEdgesEachSeeThemselves() {
+	public function testNodesThroughEdgesEachSeeThemselves(): void {
 		$post_ids = [ $this->create_post(), $this->create_post() ];
 
 		$actual = $this->graphql(
@@ -1053,7 +1053,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * A node resolved by URI, through an interface, sees itself.
 	 */
-	public function testNodeResolvedByUriSeesItself() {
+	public function testNodeResolvedByUriSeesItself(): void {
 		$this->set_permalink_structure( '/%postname%/' );
 		$post_id = $this->create_post();
 
@@ -1072,7 +1072,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * A mutation's resolver sees the request's own state, and the node in its payload sees itself.
 	 */
-	public function testMutationPayloadNodeSeesItself() {
+	public function testMutationPayloadNodeSeesItself(): void {
 		$admin_id = self::factory()->user->create( [ 'role' => 'administrator' ] );
 		wp_set_current_user( $admin_id );
 		$expected_root = self::current_state();
@@ -1094,7 +1094,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * In a batch, an operation with a value that isn't a node at the same path as another
 	 * operation's node doesn't see that node.
 	 */
-	public function testBatchOperationDoesNotInheritAnotherOperationsNode() {
+	public function testBatchOperationDoesNotInheritAnotherOperationsNode(): void {
 		$post_id  = $this->create_post();
 		$expected = self::current_state();
 
@@ -1120,7 +1120,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * Term nodes are set up as the current object for their part of the query too.
 	 */
-	public function testFieldRegisteredOnACategorySeesTheCategory() {
+	public function testFieldRegisteredOnACategorySeesTheCategory(): void {
 		$term_id = self::factory()->category->create();
 
 		$actual = $this->graphql(
@@ -1139,7 +1139,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * A GraphQL request run from inside a resolver leaves the outer node's context in place.
 	 */
-	public function testNestedRequestLeavesTheOuterNodeInPlace() {
+	public function testNestedRequestLeavesTheOuterNodeInPlace(): void {
 		$post_id  = $this->create_post();
 		$other_id = $this->create_post();
 
@@ -1160,7 +1160,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * The global state after a request is what it was before it.
 	 */
-	public function testRequestLeavesTheGlobalStateAsItFoundIt() {
+	public function testRequestLeavesTheGlobalStateAsItFoundIt(): void {
 		$post_id = $this->create_post();
 		$before  = $this->global_state();
 
@@ -1181,7 +1181,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/1420
 	 */
-	public function testRequestInsideATemplateLoopLeavesTheLoopAsItWas() {
+	public function testRequestInsideATemplateLoopLeavesTheLoopAsItWas(): void {
 		$page_post_id = $this->create_post();
 		$other_ids    = [ $this->create_post(), $this->create_post() ];
 
@@ -1230,7 +1230,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * Reading a Post model's fields from PHP restores the state afterwards, including fields whose
 	 * resolvers read other fields of the same model (id reads databaseId).
 	 */
-	public function testPostModelRestoresTheGlobalStateAfterAField() {
+	public function testPostModelRestoresTheGlobalStateAfterAField(): void {
 		$post_id = $this->create_post();
 		$before  = $this->global_state();
 
@@ -1244,7 +1244,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * Reading a Term model's fields from PHP restores the state afterwards.
 	 */
-	public function testTermModelRestoresTheGlobalStateAfterAField() {
+	public function testTermModelRestoresTheGlobalStateAfterAField(): void {
 		$term_id = self::factory()->category->create();
 		$before  = $this->global_state();
 
@@ -1257,7 +1257,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * Reading a User model's fields from PHP restores the state afterwards.
 	 */
-	public function testUserModelRestoresTheGlobalStateAfterAField() {
+	public function testUserModelRestoresTheGlobalStateAfterAField(): void {
 		// Resolve as an administrator so the user is visible regardless of their published posts.
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
 		$before = $this->global_state();
@@ -1272,7 +1272,7 @@ class ModelGlobalQueryStateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 * The modeled post is the current post while its own fields resolve from PHP, which is what
 	 * setup() is for.
 	 */
-	public function testPostIsCurrentWhileItsFieldsResolveFromPhp() {
+	public function testPostIsCurrentWhileItsFieldsResolveFromPhp(): void {
 		$post_id = $this->create_post();
 
 		$add_field = static function ( $fields, $model_name ) {

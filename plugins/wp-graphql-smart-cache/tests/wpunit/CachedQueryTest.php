@@ -25,7 +25,7 @@ class CachedQueryTest extends \Codeception\TestCase\WPTestCase {
 	 * Make graphql request.
 	 * Very we see the results from cache.
 	 */
-	public function testGetResultsFromCache() {
+	public function testGetResultsFromCache(): void {
 		add_option( 'graphql_cache_section', [ 'cache_toggle' => 'on' ] );
 
 		$query = "query GetPosts {
@@ -52,7 +52,7 @@ class CachedQueryTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertEquals($expected['data'], $response['data']);
 	}
 
-	public function testOperationNameAndVariablesGetResultsFromCache() {
+	public function testOperationNameAndVariablesGetResultsFromCache(): void {
 		add_option( 'graphql_cache_section', [ 'cache_toggle' => 'on' ] );
 
 		$query = "query GetPosts(\$count:Int){
@@ -127,7 +127,7 @@ class CachedQueryTest extends \Codeception\TestCase\WPTestCase {
 
 	}
 
-	public function testQueryIdGetResultsFromCache() {
+	public function testQueryIdGetResultsFromCache(): void {
 		add_option( 'graphql_cache_section', [ 'cache_toggle' => 'on' ] );
 
 		$query = "query GetPosts {
@@ -160,7 +160,7 @@ class CachedQueryTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertEquals($expected['data'], $response['data']);
 	}
 
-	public function testPurgeCacheWhenNotEnabled() {
+	public function testPurgeCacheWhenNotEnabled(): void {
 		add_option( 'graphql_cache_section', [ 'cache_toggle' => 'off' ] );
 
 		$results_object = new Results();
@@ -168,7 +168,7 @@ class CachedQueryTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertNotFalse( $response );
 	}
 
-	public function testPurgeCacheWhenNothingCached() {
+	public function testPurgeCacheWhenNothingCached(): void {
 		add_option( 'graphql_cache_section', [ 'cache_toggle' => 'on' ] );
 
 		$results_object = new Results();
@@ -176,7 +176,7 @@ class CachedQueryTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertTrue( $response );
 	}
 
-	public function testPurgeCache() {
+	public function testPurgeCache(): void {
 		add_option( 'graphql_cache_section', [ 'cache_toggle' => 'on' ] );
 
 		$results_object = new Results();
@@ -221,7 +221,7 @@ class CachedQueryTest extends \Codeception\TestCase\WPTestCase {
 	 * Verifyy we see the results from cache.
 	 * Verify we see transient expiration set.
 	 */
-	public function testExpirationTtlIsSetForCachedResults() {
+	public function testExpirationTtlIsSetForCachedResults(): void {
 		add_option( 'graphql_cache_section', [ 'cache_toggle' => 'on', 'global_ttl' => '30' ] );
 
 		$query = "query GetPosts {
@@ -248,7 +248,7 @@ class CachedQueryTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertLessThanOrEqual( $time_after + 30, $transient_timeout_option );
 	}
 
-	public function testPurgeAllCacheAction() {
+	public function testPurgeAllCacheAction(): void {
 		add_option( 'graphql_cache_section', [ 'cache_toggle' => 'on' ] );
 
 		$results_object = new Results();

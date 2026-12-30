@@ -87,7 +87,7 @@ class TaxonomyFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		];
 	}
 
-	public function testQueryReturnsTermsInOrderTheyWereSaved() {
+	public function testQueryReturnsTermsInOrderTheyWereSaved(): void {
 
 		$field_key = $this->register_acf_field([
 			'type' => 'taxonomy',
@@ -185,7 +185,7 @@ class TaxonomyFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 
 	}
 
-	public function testQueryTaxononomyFieldOnBlock() {
+	public function testQueryTaxononomyFieldOnBlock(): void {
 
 		// if ACF PRO is not active, skip the test
 		if ( ! defined( 'ACF_PRO' ) ) {
@@ -387,7 +387,7 @@ class TaxonomyFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		wp_delete_term( $category_2_id, 'category' );
 	}
 
-	public function testTaxonomyFieldReturnsExpectedNodeWhenObjectIsSavedInsteadOfId() {
+	public function testTaxonomyFieldReturnsExpectedNodeWhenObjectIsSavedInsteadOfId(): void {
 
 		register_taxonomy( 'test_taxonomy', 'post', [
 			'show_in_graphql' => true,

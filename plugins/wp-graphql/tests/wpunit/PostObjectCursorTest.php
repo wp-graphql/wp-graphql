@@ -226,14 +226,14 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test default order
 	 */
-	public function testDefaultPostOrdering() {
+	public function testDefaultPostOrdering(): void {
 		$this->assertQueryInCursor( [] );
 	}
 
 	/**
 	 * Simple title ordering test
 	 */
-	public function testPostOrderingByPostTitleDefault() {
+	public function testPostOrderingByPostTitleDefault(): void {
 		$this->assertQueryInCursor(
 			[
 				'orderby' => 'post_title',
@@ -244,7 +244,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Simple title ordering test by ASC
 	 */
-	public function testPostOrderingByPostTitleASC() {
+	public function testPostOrderingByPostTitleASC(): void {
 		$this->assertQueryInCursor(
 			[
 				'orderby' => 'post_title',
@@ -256,7 +256,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Simple title ordering test by ASC
 	 */
-	public function testPostOrderingByPostTitleDESC() {
+	public function testPostOrderingByPostTitleDESC(): void {
 		$this->assertQueryInCursor(
 			[
 				'orderby' => 'post_title',
@@ -265,7 +265,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testPostOrderingByDuplicatePostTitles() {
+	public function testPostOrderingByDuplicatePostTitles(): void {
 		foreach ( $this->created_post_ids as $index => $post_id ) {
 			wp_update_post(
 				[
@@ -284,7 +284,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testPostOrderingByMetaString() {
+	public function testPostOrderingByMetaString(): void {
 
 		// Add post meta to created posts
 		foreach ( $this->created_post_ids as $index => $post_id ) {
@@ -304,7 +304,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 
-	public function testPostOrderingByMetaDate() {
+	public function testPostOrderingByMetaDate(): void {
 
 		// Add post meta to created posts
 		foreach ( $this->created_post_ids as $index => $post_id ) {
@@ -324,7 +324,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testPostOrderingByMetaDateDESC() {
+	public function testPostOrderingByMetaDateDESC(): void {
 
 		// Add post meta to created posts
 		foreach ( $this->created_post_ids as $index => $post_id ) {
@@ -343,7 +343,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testPostOrderingByMetaNumber() {
+	public function testPostOrderingByMetaNumber(): void {
 
 		// Add post meta to created posts
 		foreach ( $this->created_post_ids as $index => $post_id ) {
@@ -363,7 +363,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testPostOrderingByMetaNumberDESC() {
+	public function testPostOrderingByMetaNumberDESC(): void {
 
 		// Add post meta to created posts
 		foreach ( $this->created_post_ids as $index => $post_id ) {
@@ -382,7 +382,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testPostOrderingWithMetaFiltering() {
+	public function testPostOrderingWithMetaFiltering(): void {
 		// Add post meta to created posts
 		foreach ( $this->created_post_ids as $index => $post_id ) {
 			update_post_meta( $post_id, 'test_meta', $index );
@@ -410,7 +410,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testPostOrderingByMetaQueryClause() {
+	public function testPostOrderingByMetaQueryClause(): void {
 
 		foreach ( $this->created_post_ids as $index => $post_id ) {
 			update_post_meta( $post_id, 'test_meta', $this->formatNumber( $index ) );
@@ -433,7 +433,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testPostOrderingByMetaQueryClauseString() {
+	public function testPostOrderingByMetaQueryClauseString(): void {
 
 		foreach ( $this->created_post_ids as $index => $post_id ) {
 			update_post_meta( $post_id, 'test_meta', $this->formatNumber( $index ) );
@@ -462,7 +462,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * there isn't a second ordering field. This test does not fail every time
 	 * so it tries to execute the assertion multiple times to make happen more often
 	 */
-	public function testPostOrderingStability() {
+	public function testPostOrderingStability(): void {
 
 		add_filter( 'is_graphql_request', '__return_true' );
 
@@ -504,7 +504,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Test support for meta_value_num
 	 */
-	public function testPostOrderingByMetaValueNum() {
+	public function testPostOrderingByMetaValueNum(): void {
 
 		// Add post meta to created posts
 		foreach ( $this->created_post_ids as $index => $post_id ) {
@@ -527,7 +527,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testPostOrderingByMultipleMeta() {
+	public function testPostOrderingByMultipleMeta(): void {
 		// Add fields to Post type.
 		register_graphql_fields(
 			'Post',
@@ -872,7 +872,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertQuerySuccessful( $response, $expected );
 	}
 
-	public function testThresholdFieldsQueryVar() {
+	public function testThresholdFieldsQueryVar(): void {
 		// Register new posts connection.
 		register_graphql_connection(
 			[
@@ -1168,7 +1168,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @return void
 	 */
-	public function testPaginationOrderedByMultipleMetaKeys() {
+	public function testPaginationOrderedByMultipleMetaKeys(): void {
 
 		$post_type = 'cursor_test';
 

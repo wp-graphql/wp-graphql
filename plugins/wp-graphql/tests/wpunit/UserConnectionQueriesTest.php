@@ -64,7 +64,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * @throws \Exception
 	 */
-	public function testWithPublishedPosts() {
+	public function testWithPublishedPosts(): void {
 		/**
 		 * Create a user
 		 */
@@ -141,7 +141,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->assertSame( $expected, $actual['data'] );
 	}
 
-	public function testQueryAllUsersAsAdmin() {
+	public function testQueryAllUsersAsAdmin(): void {
 		$user_1 = [
 			'user_email' => 'user1@email.com',
 			'user_login' => 'user1',
@@ -187,7 +187,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->assertCount( 3, $actual['data']['users']['edges'] );
 	}
 
-	public function testQueryAllUsersAsSubscriber() {
+	public function testQueryAllUsersAsSubscriber(): void {
 
 		$user_1 = [
 			'user_email'  => 'user1@email.com',
@@ -253,7 +253,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->assertEquals( 2, count( $actual['data']['users']['edges'] ) );
 	}
 
-	public function testPageInfoQueryFilterByAdmin() {
+	public function testPageInfoQueryFilterByAdmin(): void {
 
 		/**
 		 * Let's create a few admins and 1 subscriber so we can test our "where" arg is working
@@ -326,7 +326,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	}
 
 
-	public function testPageInfoQueryFilterBySubscriberAsAdmin() {
+	public function testPageInfoQueryFilterBySubscriberAsAdmin(): void {
 
 		$this->delete_users();
 
@@ -396,7 +396,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 *
 	 * @throws \Exception
 	 */
-	public function testFilterByRole() {
+	public function testFilterByRole(): void {
 
 		$subscriber = $this->createUserObject( [ 'role' => 'subscriber' ] );
 
@@ -439,7 +439,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 *
 	 * @throws \Exception
 	 */
-	public function testFilterByRoleIn() {
+	public function testFilterByRoleIn(): void {
 
 		$subscriber = $this->createUserObject( [ 'role' => 'subscriber' ] );
 
@@ -482,7 +482,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 *
 	 * @throws \Exception
 	 */
-	public function testFilterByRoleNotIn() {
+	public function testFilterByRoleNotIn(): void {
 
 		$subscriber = $this->createUserObject( [ 'role' => 'subscriber' ] );
 
@@ -525,7 +525,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 *
 	 * @throws \Exception
 	 */
-	public function testAdminFilterUsersByRole() {
+	public function testAdminFilterUsersByRole(): void {
 
 		$admin = $this->createUserObject( [ 'role' => 'administrator' ] );
 
@@ -572,7 +572,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 *
 	 * @throws \Exception
 	 */
-	public function testAdminFilterUsersByRoleIn() {
+	public function testAdminFilterUsersByRoleIn(): void {
 
 		$admin = $this->createUserObject( [ 'role' => 'administrator' ] );
 
@@ -617,7 +617,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	 *
 	 * @throws \Exception
 	 */
-	public function testAdminFilterUsersByRoleNotIn() {
+	public function testAdminFilterUsersByRoleNotIn(): void {
 
 		$admin = $this->createUserObject( [ 'role' => 'administrator' ] );
 
@@ -655,7 +655,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->assertNotEmpty( $actual['data']['users']['edges'] );
 	}
 
-	public function testQueryUsersAsPublicUserShouldReturnOnlyPublishedAuthors() {
+	public function testQueryUsersAsPublicUserShouldReturnOnlyPublishedAuthors(): void {
 
 		$this->delete_users();
 
@@ -812,7 +812,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->delete_users();
 	}
 
-	public function testWithHasPublishedPostsFilter() {
+	public function testWithHasPublishedPostsFilter(): void {
 		$user_id = $this->factory()->user->create(
 			[
 				'role' => 'administrator',
@@ -945,7 +945,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->assertEmpty( $actual['data']['users']['edges'] );
 	}
 
-	public function testWithHasPublishedContentFilter() {
+	public function testWithHasPublishedContentFilter(): void {
 		$user_id = $this->factory()->user->create(
 			[
 				'role' => 'administrator',
@@ -1023,7 +1023,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->assertFalse( $fields['hasPublishedContent'] );
 	}
 
-	public function testHasPublishedContentIsOmittedWhenOnlyMediaIsExposed() {
+	public function testHasPublishedContentIsOmittedWhenOnlyMediaIsExposed(): void {
 		$only_media = static function () {
 			return [ 'attachment' ];
 		};
@@ -1042,7 +1042,7 @@ class UserConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->clearSchema();
 	}
 
-	public function testWithSearchColumns() {
+	public function testWithSearchColumns(): void {
 		$admin_id = $this->factory()->user->create(
 			[
 				'role' => 'administrator',

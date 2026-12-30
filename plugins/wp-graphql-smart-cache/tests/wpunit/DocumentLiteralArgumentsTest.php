@@ -113,7 +113,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @dataProvider literalArgumentProvider
 	 */
-	public function testOffByDefaultStoresQueryWithLiteralArguments( string $query ) {
+	public function testOffByDefaultStoresQueryWithLiteralArguments( string $query ): void {
 		[ $response, $document ] = $this->persist( $query );
 
 		$this->assertNotNull( $document, 'With no setting saved, a query with literal arguments is stored as before.' );
@@ -126,7 +126,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @dataProvider modeLookupProvider
 	 */
-	public function testNormalizedHashIsOnlyLookedUpWhenTheSettingActs( string $mode, bool $looks_up ) {
+	public function testNormalizedHashIsOnlyLookedUpWhenTheSettingActs( string $mode, bool $looks_up ): void {
 		$this->set_mode( $mode );
 
 		$query           = '{ post(id: 123, idType: DATABASE_ID) { id title } }';
@@ -179,7 +179,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @dataProvider literalArgumentProvider
 	 */
-	public function testWarnStoresQueryAndNamesTheArguments( string $query, array $arguments ) {
+	public function testWarnStoresQueryAndNamesTheArguments( string $query, array $arguments ): void {
 		$this->set_mode( Document::LITERAL_ARGUMENTS_WARN );
 
 		[ $response, $document ] = $this->persist( $query );
@@ -196,7 +196,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @dataProvider literalArgumentProvider
 	 */
-	public function testRejectRefusesQueryAndNamesTheArguments( string $query, array $arguments ) {
+	public function testRejectRefusesQueryAndNamesTheArguments( string $query, array $arguments ): void {
 		$this->set_mode( Document::LITERAL_ARGUMENTS_REJECT );
 		$hash = Utils::generateHash( $query );
 
@@ -218,7 +218,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @dataProvider argumentsAsVariablesProvider
 	 */
-	public function testRejectStoresQueryWithoutLiteralArguments( string $query, array $variables = [] ) {
+	public function testRejectStoresQueryWithoutLiteralArguments( string $query, array $variables = [] ): void {
 		$this->set_mode( Document::LITERAL_ARGUMENTS_REJECT );
 
 		[ $response, $document ] = $this->persist( $query, $variables );
@@ -230,7 +230,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @dataProvider argumentsAsVariablesProvider
 	 */
-	public function testWarnIsSilentForQueryWithoutLiteralArguments( string $query, array $variables = [] ) {
+	public function testWarnIsSilentForQueryWithoutLiteralArguments( string $query, array $variables = [] ): void {
 		$this->set_mode( Document::LITERAL_ARGUMENTS_WARN );
 
 		[ $response, $document ] = $this->persist( $query, $variables );
@@ -239,7 +239,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( [], $this->literal_warnings( $response ) );
 	}
 
-	public function testRejectNamesDirectiveArguments() {
+	public function testRejectNamesDirectiveArguments(): void {
 		// No built-in directive takes a string or number, but the check runs before
 		// validation, so a parseable query still shows how directive arguments are named.
 		$this->set_mode( Document::LITERAL_ARGUMENTS_REJECT );
@@ -252,7 +252,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 		}
 	}
 
-	public function testWarnDoesNotStoreQueryThatFailsValidation() {
+	public function testWarnDoesNotStoreQueryThatFailsValidation(): void {
 		// The warning goes out before execution, and a query that fails validation is
 		// never stored, which is why the message says "unless it fails validation".
 		$this->set_mode( Document::LITERAL_ARGUMENTS_WARN );
@@ -264,7 +264,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertCount( 1, $this->literal_warnings( $response ) );
 	}
 
-	public function testRejectDoesNothingWhenAutomaticSavingIsOff() {
+	public function testRejectDoesNothingWhenAutomaticSavingIsOff(): void {
 		// Nothing is stored when automatic saving is off, so there is nothing to refuse.
 		$this->set_mode( Document::LITERAL_ARGUMENTS_REJECT, Document::AUTO_PERSIST_OFF );
 
@@ -274,7 +274,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertArrayNotHasKey( 'errors', $response );
 	}
 
-	public function testWarnIsSilentWhenAutomaticSavingIsNotAllowedForTheRequest() {
+	public function testWarnIsSilentWhenAutomaticSavingIsNotAllowedForTheRequest(): void {
 		// Logged out, with saving limited to logged in users, the query is served but not stored.
 		$this->set_mode( Document::LITERAL_ARGUMENTS_WARN, Document::AUTO_PERSIST_AUTHENTICATED );
 		wp_set_current_user( 0 );
@@ -285,7 +285,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( [], $this->literal_warnings( $response ) );
 	}
 
-	public function testRejectKeepsAlreadyStoredQueryWorking() {
+	public function testRejectKeepsAlreadyStoredQueryWorking(): void {
 		// A document stored before Reject was turned on keeps working by its hash.
 		$query   = '{ post(id: 123, idType: DATABASE_ID) { id } }';
 		$post_id = self::factory()->post->create(
@@ -312,7 +312,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 	 *
 	 * @dataProvider modesThatActProvider
 	 */
-	public function testStoredQueryIsNotCheckedWhenTheQueryIdIsAHashOfItsRawText( string $mode ) {
+	public function testStoredQueryIsNotCheckedWhenTheQueryIdIsAHashOfItsRawText( string $mode ): void {
 		$normalized = '{ post(id: 123, idType: DATABASE_ID) { id } }';
 		$post_id    = self::factory()->post->create(
 			[
@@ -363,7 +363,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 	 * mutation that logs the user in. It skipped the check up front, so under Reject
 	 * the save afterwards must still be refused.
 	 */
-	public function testRejectDoesNotSaveWhenTheRequestBecomesAllowedWhileItRuns() {
+	public function testRejectDoesNotSaveWhenTheRequestBecomesAllowedWhileItRuns(): void {
 		$admin_id = self::factory()->user->create( [ 'role' => 'administrator' ] );
 
 		add_action(
@@ -399,7 +399,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 		\WPGraphQL::clear_schema();
 	}
 
-	public function testRejectChecksLoggedInUsersWhenOnlyTheyCanSave() {
+	public function testRejectChecksLoggedInUsersWhenOnlyTheyCanSave(): void {
 		$this->set_mode( Document::LITERAL_ARGUMENTS_REJECT, Document::AUTO_PERSIST_AUTHENTICATED );
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'subscriber' ] ) );
 
@@ -411,7 +411,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 	 * Requests that only send a query, or only a queryId, aren't saving a query, so
 	 * Reject doesn't apply to them.
 	 */
-	public function testRejectDoesNotAffectRequestsThatAreNotSavingAQuery() {
+	public function testRejectDoesNotAffectRequestsThatAreNotSavingAQuery(): void {
 		$query = '{ post(id: 123, idType: DATABASE_ID) { id } }';
 		$hash  = Utils::generateHash( $query );
 		self::factory()->post->create(
@@ -432,7 +432,7 @@ class DocumentLiteralArgumentsTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertArrayHasKey( 'post', $query_id_only['data'] );
 	}
 
-	public function testUnknownModeFallsBackToOff() {
+	public function testUnknownModeFallsBackToOff(): void {
 		$this->set_mode( 'not-a-mode' );
 
 		$this->assertSame( Document::LITERAL_ARGUMENTS_OFF, Document::literal_arguments_mode() );

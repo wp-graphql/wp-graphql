@@ -30,7 +30,7 @@ class WP_GraphQL_Test_Settings_Queries extends \Tests\WPGraphQL\TestCase\WPGraph
 	 *
 	 * @return void
 	 */
-	public function testAllSettingsQueryAsEditor() {
+	public function testAllSettingsQueryAsEditor(): void {
 		if ( is_multisite() ) {
 			$this->markTestSkipped( 'The admin_email setting is not registered on multisite.' );
 		}
@@ -54,7 +54,7 @@ class WP_GraphQL_Test_Settings_Queries extends \Tests\WPGraphQL\TestCase\WPGraph
 	 *
 	 * @return void
 	 */
-	public function testAllSettingsQuery() {
+	public function testAllSettingsQuery(): void {
 
 		/**
 		 * Set the admin user
@@ -160,7 +160,7 @@ class WP_GraphQL_Test_Settings_Queries extends \Tests\WPGraphQL\TestCase\WPGraph
 	 * @see: https://github.com/wp-graphql/wp-graphql/pull/2276
 	 * @throws \Exception
 	 */
-	public function testGeneralSettingsUrlDoesntThrowErrorOnMultisite() {
+	public function testGeneralSettingsUrlDoesntThrowErrorOnMultisite(): void {
 
 		$query = '
 		{
@@ -192,7 +192,7 @@ class WP_GraphQL_Test_Settings_Queries extends \Tests\WPGraphQL\TestCase\WPGraph
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/2520
 	 * @throws \Exception
 	 */
-	public function testGeneralSettingsHomeUrlIsExposed() {
+	public function testGeneralSettingsHomeUrlIsExposed(): void {
 		wp_set_current_user( $this->admin );
 
 		// Set the Site Address (home) to a value distinct from the WordPress Address (siteurl).
@@ -259,7 +259,7 @@ class WP_GraphQL_Test_Settings_Queries extends \Tests\WPGraphQL\TestCase\WPGraph
 	 * `timezone_string` is empty) must apply on the flat allSettings surface,
 	 * not just the grouped generalSettings surface.
 	 */
-	public function testFlatTimezoneSettingFallsBackToUtcOffset() {
+	public function testFlatTimezoneSettingFallsBackToUtcOffset(): void {
 		wp_set_current_user( $this->admin );
 
 		update_option( 'timezone_string', '' );
@@ -279,7 +279,7 @@ class WP_GraphQL_Test_Settings_Queries extends \Tests\WPGraphQL\TestCase\WPGraph
 		$this->assertSame( '+02:00', $actual['data']['allSettings']['generalSettingsTimezone'] );
 	}
 
-	public function testAllSettingsFieldIsHiddenWhenNoSettingsAreExposed() {
+	public function testAllSettingsFieldIsHiddenWhenNoSettingsAreExposed(): void {
 		$filter = static function () {
 			return [];
 		};

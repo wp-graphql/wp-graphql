@@ -93,7 +93,7 @@ class PostObjectNestedMutationsTest extends \lucatume\WPBrowser\TestCase\WPTestC
 		return do_graphql_request( $mutation, 'CreatePostWithTerms', $variables );
 	}
 
-	public function testCreatePostAndAttachCategories() {
+	public function testCreatePostAndAttachCategories(): void {
 
 		$tag_slug        = uniqid();
 		$tag             = wp_insert_term( $tag_slug, 'post_tag' );
@@ -136,7 +136,7 @@ class PostObjectNestedMutationsTest extends \lucatume\WPBrowser\TestCase\WPTestC
 		$this->assertEquals( $expected_category_id, $createdPost['categories']['edges'][0]['node']['id'] );
 	}
 
-	public function testCreatePostAndAttachTagByID() {
+	public function testCreatePostAndAttachTagByID(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -171,7 +171,7 @@ class PostObjectNestedMutationsTest extends \lucatume\WPBrowser\TestCase\WPTestC
 		$this->assertEquals( $new_term_global_id, $createdPost['tags']['edges'][0]['node']['id'] );
 	}
 
-	public function testCreatePostAndAttachTagByTagID() {
+	public function testCreatePostAndAttachTagByTagID(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -206,7 +206,7 @@ class PostObjectNestedMutationsTest extends \lucatume\WPBrowser\TestCase\WPTestC
 		$this->assertEquals( $new_term_global_id, $createdPost['tags']['edges'][0]['node']['id'] );
 	}
 
-	public function testCreatePostWithInvalidTagId() {
+	public function testCreatePostWithInvalidTagId(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -244,7 +244,7 @@ class PostObjectNestedMutationsTest extends \lucatume\WPBrowser\TestCase\WPTestC
 		$this->assertEmpty( $createdPost['tags']['edges'] );
 	}
 
-	public function testCreatePostAndCreateTerms() {
+	public function testCreatePostAndCreateTerms(): void {
 
 		wp_set_current_user( $this->admin );
 

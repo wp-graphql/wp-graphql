@@ -109,7 +109,7 @@ class TermObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		';
 	}
 
-	public function testConnectedTermsConnectionReturnsTermNodesOfExpectedTaxonomies() {
+	public function testConnectedTermsConnectionReturnsTermNodesOfExpectedTaxonomies(): void {
 		$term_one_id = self::factory()->term->create(
 			[
 				'taxonomy' => 'category',
@@ -167,7 +167,7 @@ class TermObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		wp_delete_term( $term_two_id, 'post_tag' );
 	}
 
-	public function testForwardPagination() {
+	public function testForwardPagination(): void {
 		$query    = $this->getQuery();
 		$wp_query = new WP_Term_Query();
 
@@ -259,7 +259,7 @@ class TermObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testBackwardPagination() {
+	public function testBackwardPagination(): void {
 		$query    = $this->getQuery();
 		$wp_query = new WP_Term_Query();
 
@@ -352,7 +352,7 @@ class TermObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testQueryWithFirstAndLast() {
+	public function testQueryWithFirstAndLast(): void {
 		$query = $this->getQuery();
 
 		$variables = [
@@ -401,7 +401,7 @@ class TermObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertSame( $expected, $actual['data']['categories']['nodes'][0] );
 	}
 
-	public function testWhereArgs() {
+	public function testWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$parent_id = self::factory()->term->create(
@@ -616,7 +616,7 @@ class TermObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertCount( 2, $actual['data']['categories']['nodes'] );
 	}
 
-	public function testObjectIdsWhereArgs() {
+	public function testObjectIdsWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$term_one_id = self::factory()->term->create(
@@ -663,7 +663,7 @@ class TermObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertCount( 2, $actual['data']['categories']['nodes'] );
 	}
 
-	public function testOrderWhereArgs() {
+	public function testOrderWhereArgs(): void {
 
 		$category_id = self::factory()->term->create(
 			[
@@ -753,7 +753,7 @@ class TermObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertEquals( $end_cursor, $actual['data']['categories']['pageInfo']['endCursor'] );
 	}
 
-	public function testQueryForAncestorsIsInCorrectOrder() {
+	public function testQueryForAncestorsIsInCorrectOrder(): void {
 
 		$parent = self::factory()->term->create(
 			[
@@ -846,7 +846,7 @@ class TermObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		wp_delete_term( $grandchild, 'category' );
 	}
 
-	public function testPaginateTermsWithDuplicateNamesAndOrderbyName() {
+	public function testPaginateTermsWithDuplicateNamesAndOrderbyName(): void {
 
 		$parent_category = self::factory()->term->create(
 			[
@@ -1011,7 +1011,7 @@ class TermObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/2739
 	 */
-	public function testChildOfReturnsChildrenBeyondTheQueryLimit() {
+	public function testChildOfReturnsChildrenBeyondTheQueryLimit(): void {
 		$query = $this->getQuery();
 
 		// Create more decoy terms than the default query limit (10). These sort

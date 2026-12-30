@@ -125,7 +125,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	}
 
 
-	public function testPreviewReturnsNullForPublicRequest() {
+	public function testPreviewReturnsNullForPublicRequest(): void {
 		$the_post = get_post( $this->post );
 
 		$actual_by_database_id = $this->graphql(
@@ -180,7 +180,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testReturnsPreviewNodeForAdminRequest() {
+	public function testReturnsPreviewNodeForAdminRequest(): void {
 		$the_post = get_post( $this->post );
 		wp_set_current_user( $this->admin );
 
@@ -301,7 +301,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testGetPostMetaWithNullAsSingleDoesNotBreakPreview() {
+	public function testGetPostMetaWithNullAsSingleDoesNotBreakPreview(): void {
 		$the_post = get_post( $this->post );
 		wp_set_current_user( $this->admin );
 
@@ -427,7 +427,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testGetPostMetaWithNullMetaKeyDoesNotBreakPreviews() {
+	public function testGetPostMetaWithNullMetaKeyDoesNotBreakPreviews(): void {
 		$the_post = get_post( $this->post );
 		wp_set_current_user( $this->admin );
 
@@ -553,7 +553,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testPreviewAuthorMatchesPublishedAuthor() {
+	public function testPreviewAuthorMatchesPublishedAuthor(): void {
 		$the_post = get_post( $this->post );
 		wp_set_current_user( $this->admin );
 
@@ -615,7 +615,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testPreviewTermsMatchPublishedTerms() {
+	public function testPreviewTermsMatchPublishedTerms(): void {
 		$the_post = get_post( $this->post );
 		wp_set_current_user( $this->admin );
 
@@ -707,7 +707,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testPreviewFeaturedImageMatchesPublishedFeaturedImage() {
+	public function testPreviewFeaturedImageMatchesPublishedFeaturedImage(): void {
 		$the_post = get_post( $this->post );
 		wp_set_current_user( $this->admin );
 
@@ -799,7 +799,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 	}
 
-	public function testMetaOnPreview() {
+	public function testMetaOnPreview(): void {
 
 		WPGraphQL::clear_schema();
 		$meta_key   = 'metaKey';
@@ -923,7 +923,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function testRevisedMetaOnPreview() {
+	public function testRevisedMetaOnPreview(): void {
 
 		WPGraphQL::clear_schema();
 		$published_meta_key   = 'publishedMetaKey';
@@ -1086,7 +1086,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @see: https://github.com/wp-graphql/wp-graphql/issues/1615#issuecomment-741817101
 	 */
-	public function testMultipleMetaFieldsResolveOnPreviewNodes() {
+	public function testMultipleMetaFieldsResolveOnPreviewNodes(): void {
 
 		WPGraphQL::clear_schema();
 		$published_meta_key   = 'publishedMetaKey';
@@ -1201,7 +1201,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * @see https://github.com/wp-graphql/wp-graphql/pull/3422
 	 */
-	public function testPreviewMetaWithArrayValueAndSingleTrue() {
+	public function testPreviewMetaWithArrayValueAndSingleTrue(): void {
 		WPGraphQL::clear_schema();
 
 		$meta_key   = 'array_meta_key';
@@ -1314,7 +1314,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/2664
 	 */
-	public function testPreviewThumbnailIdExtensionOverridesFeaturedImage() {
+	public function testPreviewThumbnailIdExtensionOverridesFeaturedImage(): void {
 		wp_set_current_user( $this->admin );
 
 		// A different image than the published post's featured image ($this->featured_image),
@@ -1378,7 +1378,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/2664
 	 */
-	public function testPreviewThumbnailIdExtensionIgnoredWithoutEditCapability() {
+	public function testPreviewThumbnailIdExtensionIgnoredWithoutEditCapability(): void {
 		$subscriber = $this->factory()->user->create( [ 'role' => 'subscriber' ] );
 		wp_set_current_user( $subscriber );
 
@@ -1424,7 +1424,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * revision while preserving the node's published identity (databaseId is unchanged),
 	 * for an authenticated user who can edit the post, without needing `asPreview`.
 	 */
-	public function testPreviewContextOverlaysContentAndPreservesIdentity() {
+	public function testPreviewContextOverlaysContentAndPreservesIdentity(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = '
@@ -1462,7 +1462,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * simply the latest revision. A regular revision saved after the autosave must not
 	 * be used as the preview source.
 	 */
-	public function testOverlayUsesAutosaveNotLatestRevision() {
+	public function testOverlayUsesAutosaveNotLatestRevision(): void {
 		wp_set_current_user( $this->admin );
 
 		// Create a regular revision AFTER the autosave (from setUp). It is newer than the
@@ -1498,7 +1498,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * user who can edit the post must see the newest autosave even though another user
 	 * authored it.
 	 */
-	public function testOverlayUsesNewestAutosaveRegardlessOfAuthor() {
+	public function testOverlayUsesNewestAutosaveRegardlessOfAuthor(): void {
 		// The autosave from setUp is authored by admin; authenticate as a different
 		// user (an editor, who can edit_others_posts).
 		wp_set_current_user( $this->editor );
@@ -1522,7 +1522,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * parsing (an integer and a string member) and both the content overlay and the
 	 * featured-image override.
 	 */
-	public function testPreviewContextFromStructuredFieldHeader() {
+	public function testPreviewContextFromStructuredFieldHeader(): void {
 		wp_set_current_user( $this->admin );
 
 		$filename  = WPGRAPHQL_PLUGIN_DIR . 'tests/_data/images/test.png';
@@ -1559,7 +1559,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * inner lists, booleans, and quoted strings containing commas must not confuse
 	 * the recognized profile keys.
 	 */
-	public function testHeaderParsingHandlesFullStructuredFieldSyntax() {
+	public function testHeaderParsingHandlesFullStructuredFieldSyntax(): void {
 		wp_set_current_user( $this->admin );
 
 		$_SERVER['HTTP_X_GRAPHQL_PREVIEW'] = sprintf(
@@ -1588,7 +1588,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * entirety; no partial reading is allowed, and the `extensions.preview` fallback
 	 * then applies.
 	 */
-	public function testMalformedHeaderIsDiscardedEntirelyAndFallbackApplies() {
+	public function testMalformedHeaderIsDiscardedEntirelyAndFallbackApplies(): void {
 		wp_set_current_user( $this->admin );
 
 		// A trailing comma is a parse error: the bogus database_id before it must NOT
@@ -1621,7 +1621,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * keys (the classic mistake: camelCase-looking or wrong key names) is ignored with
 	 * a debug notice, and the extensions.preview fallback still applies.
 	 */
-	public function testHeaderWithNoRecognizedKeysSurfacesDebugNotice() {
+	public function testHeaderWithNoRecognizedKeysSurfacesDebugNotice(): void {
 		wp_set_current_user( $this->admin );
 
 		// `post_id` is a valid dictionary key, but not one the preview profile defines.
@@ -1650,7 +1650,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * The `X-GraphQL-Preview` header takes precedence over the `extensions.preview` object
 	 * when both are present (the header is the primary source).
 	 */
-	public function testHeaderTakesPrecedenceOverExtensionsPreview() {
+	public function testHeaderTakesPrecedenceOverExtensionsPreview(): void {
 		wp_set_current_user( $this->admin );
 
 		// Extensions points at a bogus post; the header points at the real one. The header
@@ -1682,7 +1682,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/3260
 	 */
-	public function testRevisionedMetaResolvesFromRevisionInPreview() {
+	public function testRevisionedMetaResolvesFromRevisionInPreview(): void {
 		if ( version_compare( get_bloginfo( 'version' ), '6.4', '<' ) ) {
 			$this->markTestSkipped( 'Revisioned post meta (revisions_enabled / wp_post_revision_meta_keys) requires WordPress 6.4+.' );
 		}
@@ -1765,7 +1765,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * directions: the computed default resolves a revisioned key from the revision, and
 	 * a callback returning true forces even a revisioned key back to the parent.
 	 */
-	public function testFilterCanForceRevisionedMetaBackToParent() {
+	public function testFilterCanForceRevisionedMetaBackToParent(): void {
 		if ( version_compare( get_bloginfo( 'version' ), '6.4', '<' ) ) {
 			$this->markTestSkipped( 'Revisioned post meta (revisions_enabled / wp_post_revision_meta_keys) requires WordPress 6.4+.' );
 		}
@@ -1824,7 +1824,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/3260
 	 */
-	public function testRevisionedMetaResolvesFromRevisionInRevisionsConnection() {
+	public function testRevisionedMetaResolvesFromRevisionInRevisionsConnection(): void {
 		if ( version_compare( get_bloginfo( 'version' ), '6.4', '<' ) ) {
 			$this->markTestSkipped( 'Revisioned post meta (revisions_enabled / wp_post_revision_meta_keys) requires WordPress 6.4+.' );
 		}
@@ -1889,7 +1889,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/2876
 	 */
-	public function testPreviewExtensionExposesPublishedIdForNonHierarchicalPost() {
+	public function testPreviewExtensionExposesPublishedIdForNonHierarchicalPost(): void {
 		wp_set_current_user( $this->admin );
 
 		// The legacy `asPreview: true` swap returns the REVISION's databaseId (the #2876 problem).
@@ -1922,7 +1922,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * provided, the extension wins (the node keeps its published identity and overlays),
 	 * and the `asPreview` argument is ignored rather than swapping to the revision node.
 	 */
-	public function testExtensionWinsOverDeprecatedAsPreviewArg() {
+	public function testExtensionWinsOverDeprecatedAsPreviewArg(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = '
@@ -1952,7 +1952,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * The overlay also applies to a previewed post appearing inside a connection: only the
 	 * targeted node overlays, and it keeps its published identity.
 	 */
-	public function testPreviewContextOverlaysContentForNodeInConnection() {
+	public function testPreviewContextOverlaysContentForNodeInConnection(): void {
 		wp_set_current_user( $this->admin );
 
 		// A second published post that is NOT the preview target.
@@ -2003,7 +2003,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * node is returned, identical to a request with no preview context. This prevents
 	 * preview context from being used to read unpublished content.
 	 */
-	public function testPreviewContextIgnoredForUnauthenticatedRequest() {
+	public function testPreviewContextIgnoredForUnauthenticatedRequest(): void {
 		wp_set_current_user( 0 );
 
 		$query = '
@@ -2035,7 +2035,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * viewer cannot edit) must be treated as if no preview context were provided. No error is
 	 * thrown, so preview context cannot be used to enumerate inaccessible content.
 	 */
-	public function testInvalidPreviewContextIdIsSilentlyIgnored() {
+	public function testInvalidPreviewContextIdIsSilentlyIgnored(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = '
@@ -2068,7 +2068,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * starts failing because verification was added, that is a breaking change to a
 	 * documented contract and needs a major version.
 	 */
-	public function testNonceIsAcceptedButNotVerifiedToday() {
+	public function testNonceIsAcceptedButNotVerifiedToday(): void {
 		wp_set_current_user( $this->admin );
 
 		$query       = 'query( $id: ID! ) { post( id: $id, idType: DATABASE_ID ) { isPreview content } }';
@@ -2141,7 +2141,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * A negative `databaseId` means no preview context at all, and a negative
 	 * `featuredImageDatabaseId` means no featured-image override.
 	 */
-	public function testNegativePreviewIdsAreRejectedNotCoerced() {
+	public function testNegativePreviewIdsAreRejectedNotCoerced(): void {
 		wp_set_current_user( $this->admin );
 
 		// A negative databaseId must not be flipped into a valid preview target.
@@ -2186,7 +2186,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * unauthorized request, must both resolve identically to a request without preview
 	 * context, so the fields cannot be used to probe.
 	 */
-	public function testIsPreviewAndPreviewRevisionFieldsReflectOverlayState() {
+	public function testIsPreviewAndPreviewRevisionFieldsReflectOverlayState(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = 'query( $id: ID! ) { post( id: $id, idType: DATABASE_ID ) { isPreview previewRevisionDatabaseId previewRevisionId content } }';
@@ -2277,7 +2277,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * request-derived previewed value. It must run only inside an authorized preview
 	 * targeting the node, and it must receive the request's preview context.
 	 */
-	public function testPreviewResolveFieldConfigSuppliesRequestDerivedValue() {
+	public function testPreviewResolveFieldConfigSuppliesRequestDerivedValue(): void {
 		WPGraphQL::clear_schema();
 
 		register_graphql_field(
@@ -2325,7 +2325,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * resolve as no image on all three fields, rather than echoing a fabricated id
 	 * (or minting a global ID for a node that does not exist).
 	 */
-	public function testPreviewedFeaturedImageMustBeAnExistingAttachment() {
+	public function testPreviewedFeaturedImageMustBeAnExistingAttachment(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = '
@@ -2425,7 +2425,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/4379
 	 */
-	public function testPreviewPostFormatOverridesPublishedPostFormat() {
+	public function testPreviewPostFormatOverridesPublishedPostFormat(): void {
 		set_post_format( $this->post, 'aside' );
 		if ( ! get_term_by( 'slug', 'post-format-video', 'post_format' ) ) {
 			wp_insert_term( 'video', 'post_format', [ 'slug' => 'post-format-video' ] );
@@ -2464,7 +2464,7 @@ class PreviewTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * The `asPreview` argument should be marked deprecated in the schema in favor of the
 	 * preview context.
 	 */
-	public function testAsPreviewArgumentIsDeprecatedInSchema() {
+	public function testAsPreviewArgumentIsDeprecatedInSchema(): void {
 		$query = '
 		query {
 			__type( name: "RootQuery" ) {

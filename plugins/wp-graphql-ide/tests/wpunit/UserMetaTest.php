@@ -70,7 +70,7 @@ class UserMetaTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @dataProvider provide_theme_round_trip_cases
 	 */
-	public function test_theme_sanitizer_round_trips_only_valid_values( $input, string $expected ) {
+	public function test_theme_sanitizer_round_trips_only_valid_values( $input, string $expected ): void {
 		// `register_meta`'s sanitize_callback runs on every update. Bad
 		// values must not land in storage — empty string is the agreed
 		// "default" sentinel that means "use the system theme."
@@ -96,7 +96,7 @@ class UserMetaTest extends \Codeception\TestCase\WPTestCase {
 	// sanitize_personal_collections
 	// ---------------------------------------------------------------
 
-	public function test_personal_collections_filters_each_entry_to_a_known_shape() {
+	public function test_personal_collections_filters_each_entry_to_a_known_shape(): void {
 		wp_set_current_user( $this->admin_a );
 		$doc = $this->create_doc( $this->admin_a );
 
@@ -122,7 +122,7 @@ class UserMetaTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function test_personal_collections_drops_entries_with_invalid_id_or_missing_name() {
+	public function test_personal_collections_drops_entries_with_invalid_id_or_missing_name(): void {
 		wp_set_current_user( $this->admin_a );
 
 		$result = \WPGraphQLIDE\UserMeta::sanitize_personal_collections( [
@@ -135,7 +135,7 @@ class UserMetaTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( [], $result );
 	}
 
-	public function test_personal_collections_caps_name_at_200_chars() {
+	public function test_personal_collections_caps_name_at_200_chars(): void {
 		wp_set_current_user( $this->admin_a );
 
 		$result = \WPGraphQLIDE\UserMeta::sanitize_personal_collections( [
@@ -149,7 +149,7 @@ class UserMetaTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 200, strlen( $result[0]['name'] ) );
 	}
 
-	public function test_personal_collections_drops_document_ids_the_user_does_not_own() {
+	public function test_personal_collections_drops_document_ids_the_user_does_not_own(): void {
 		// Authorization boundary: even if the client sends another
 		// user's document id, the sanitizer must strip it. Without
 		// this, a malicious client could pin references to docs they
@@ -169,7 +169,7 @@ class UserMetaTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( [ $mine ], $result[0]['document_ids'] );
 	}
 
-	public function test_personal_collections_drops_shared_with_targets_who_cannot_use_the_ide() {
+	public function test_personal_collections_drops_shared_with_targets_who_cannot_use_the_ide(): void {
 		// Sharing with a subscriber is meaningless — they can't open
 		// the IDE. Drop those entries instead of silently persisting
 		// dead references.
@@ -191,7 +191,7 @@ class UserMetaTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( [ $this->admin_b ], $result[0]['shared_with'] );
 	}
 
-	public function test_personal_collections_dedupes_document_ids_and_shared_with_entries() {
+	public function test_personal_collections_dedupes_document_ids_and_shared_with_entries(): void {
 		wp_set_current_user( $this->admin_a );
 		$mine = $this->create_doc( $this->admin_a );
 
@@ -208,7 +208,7 @@ class UserMetaTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( [ $this->admin_b ], $result[0]['shared_with'] );
 	}
 
-	public function test_personal_collections_rejects_non_array_payloads() {
+	public function test_personal_collections_rejects_non_array_payloads(): void {
 		$this->assertSame(
 			[],
 			\WPGraphQLIDE\UserMeta::sanitize_personal_collections( 'not-an-array' )
@@ -223,7 +223,7 @@ class UserMetaTest extends \Codeception\TestCase\WPTestCase {
 	// aggregate_shared_collections
 	// ---------------------------------------------------------------
 
-	public function test_aggregate_shared_collections_surfaces_only_collections_shared_with_me() {
+	public function test_aggregate_shared_collections_surfaces_only_collections_shared_with_me(): void {
 		// admin_a shares one collection with admin_b. admin_b also has
 		// their own collection (not shared). When admin_b reads the
 		// aggregate, they should see admin_a's shared entry only.
@@ -255,7 +255,7 @@ class UserMetaTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertArrayNotHasKey( 'shared_with', $shared[0] );
 	}
 
-	public function test_aggregate_shared_collections_returns_empty_for_anonymous() {
+	public function test_aggregate_shared_collections_returns_empty_for_anonymous(): void {
 		wp_set_current_user( 0 );
 		$this->assertSame( [], \WPGraphQLIDE\UserMeta::aggregate_shared_collections() );
 	}
@@ -286,7 +286,7 @@ class UserMetaTest extends \Codeception\TestCase\WPTestCase {
 		wp_cache_delete( $owner, 'user_meta' );
 	}
 
-	public function test_purge_strips_deleted_document_id_from_owner_collections() {
+	public function test_purge_strips_deleted_document_id_from_owner_collections(): void {
 		$mine  = $this->create_doc( $this->admin_a );
 		$other = $this->create_doc( $this->admin_a );
 
@@ -306,7 +306,7 @@ class UserMetaTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( [ $other ], $after[0]['document_ids'] );
 	}
 
-	public function test_purge_is_a_noop_when_no_collection_references_the_id() {
+	public function test_purge_is_a_noop_when_no_collection_references_the_id(): void {
 		$mine = $this->create_doc( $this->admin_a );
 		$this->seed_personal_collections( $this->admin_a, [
 			[
@@ -324,7 +324,7 @@ class UserMetaTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( [ 9999 ], $after[0]['document_ids'] );
 	}
 
-	public function test_purge_ignores_non_graphql_document_post_types() {
+	public function test_purge_ignores_non_graphql_document_post_types(): void {
 		// `purge_document_from_personal_collections` runs from the
 		// generic `before_delete_post` hook, which fires for every
 		// post type. The guard against non-graphql_document types is

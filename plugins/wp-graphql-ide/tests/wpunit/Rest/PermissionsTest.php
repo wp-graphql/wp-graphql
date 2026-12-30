@@ -104,13 +104,13 @@ class PermissionsTest extends \Codeception\TestCase\WPTestCase {
 	// Capability gate (enforce_rest_permissions)
 	// ---------------------------------------------------------------
 
-	public function test_subscriber_cannot_list_documents() {
+	public function test_subscriber_cannot_list_documents(): void {
 		wp_set_current_user( $this->subscriber );
 		$response = $this->dispatch( 'GET', '/wp/v2/graphql_document' );
 		$this->assertSame( 403, $response->get_status() );
 	}
 
-	public function test_anonymous_cannot_call_custom_routes() {
+	public function test_anonymous_cannot_call_custom_routes(): void {
 		// Sample the four remaining custom routes — they share the same
 		// permission_callback shape (wpgraphql_ide_user_can). The publish
 		// and cascade-collection routes were removed in 5.0; they no
@@ -121,7 +121,7 @@ class PermissionsTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 401, $this->dispatch( 'POST', '/wpgraphql-ide/v1/collections/reorder', [ 'order' => [] ] )->get_status() );
 	}
 
-	public function test_admin_can_call_custom_routes() {
+	public function test_admin_can_call_custom_routes(): void {
 		wp_set_current_user( $this->admin_a );
 		$this->assertSame( 200, $this->dispatch( 'GET', '/wpgraphql-ide/v1/documents/export' )->get_status() );
 	}
@@ -130,7 +130,7 @@ class PermissionsTest extends \Codeception\TestCase\WPTestCase {
 	// Per-user list scoping (scope_rest_queries)
 	// ---------------------------------------------------------------
 
-	public function test_admin_only_sees_own_documents_in_list() {
+	public function test_admin_only_sees_own_documents_in_list(): void {
 		$mine = $this->create_doc( $this->admin_a );
 		$theirs = $this->create_doc( $this->admin_b );
 
@@ -147,7 +147,7 @@ class PermissionsTest extends \Codeception\TestCase\WPTestCase {
 	// Per-document author check (restrict_document_response)
 	// ---------------------------------------------------------------
 
-	public function test_admin_cannot_read_other_admins_document_by_id() {
+	public function test_admin_cannot_read_other_admins_document_by_id(): void {
 		$theirs = $this->create_doc( $this->admin_b );
 
 		wp_set_current_user( $this->admin_a );
@@ -158,7 +158,7 @@ class PermissionsTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 403, $response->get_status() );
 	}
 
-	public function test_admin_can_read_own_document_by_id() {
+	public function test_admin_can_read_own_document_by_id(): void {
 		$mine = $this->create_doc( $this->admin_a );
 
 		wp_set_current_user( $this->admin_a );
@@ -172,13 +172,13 @@ class PermissionsTest extends \Codeception\TestCase\WPTestCase {
 	// Reorder routes — payload validation
 	// ---------------------------------------------------------------
 
-	public function test_reorder_documents_rejects_missing_order() {
+	public function test_reorder_documents_rejects_missing_order(): void {
 		wp_set_current_user( $this->admin_a );
 		$response = $this->dispatch( 'POST', '/wpgraphql-ide/v1/documents/reorder', [] );
 		$this->assertSame( 400, $response->get_status() );
 	}
 
-	public function test_reorder_documents_only_touches_own_posts() {
+	public function test_reorder_documents_only_touches_own_posts(): void {
 		$mine   = $this->create_doc( $this->admin_a );
 		$theirs = $this->create_doc( $this->admin_b );
 
@@ -204,7 +204,7 @@ class PermissionsTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertEquals( 0, get_post( $theirs )->menu_order, 'Other admin\'s doc should not move' );
 	}
 
-	public function test_reorder_collections_persists_per_user_order() {
+	public function test_reorder_collections_persists_per_user_order(): void {
 		// Collections are Smart Cache's `graphql_document_group` taxonomy
 		// terms as of 5.0.
 		$term_a = wp_insert_term( 'col-a', 'graphql_document_group' )['term_id'];
@@ -226,7 +226,7 @@ class PermissionsTest extends \Codeception\TestCase\WPTestCase {
 	// Import payload validation
 	// ---------------------------------------------------------------
 
-	public function test_import_rejects_invalid_payload() {
+	public function test_import_rejects_invalid_payload(): void {
 		wp_set_current_user( $this->admin_a );
 		$response = $this->dispatch( 'POST', '/wpgraphql-ide/v1/documents/import', [] );
 		$this->assertSame( 400, $response->get_status() );

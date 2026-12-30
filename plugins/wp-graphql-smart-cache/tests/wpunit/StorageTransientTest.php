@@ -6,7 +6,7 @@ use WPGraphQL\SmartCache\Storage\Transient;
 
 class StorageTransientTest extends \Codeception\TestCase\WPTestCase {
 
-    public function testAddDeleteData() {
+    public function testAddDeleteData(): void {
         $group = 'my-group0';
         $key = uniqid( 'test-' );
         $data = [ 'foo-bar' ];
@@ -29,7 +29,7 @@ class StorageTransientTest extends \Codeception\TestCase\WPTestCase {
         $this->assertFalse( get_transient( $group . '_' . $key ) );
     }
 
-    public function testPurgeAll() {
+    public function testPurgeAll(): void {
         // Save data
         $cache = new Transient( 'my-group1' );
         $cache->set( 'test-1', [ uniqid( 'foobar-' ) ], 600 );

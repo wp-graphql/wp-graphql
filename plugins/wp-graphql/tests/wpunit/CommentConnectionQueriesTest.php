@@ -320,15 +320,15 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testForwardPagination() {
+	public function testForwardPagination(): void {
 		$this->forwardPagination();
 	}
 
-	public function testBackwardPagination() {
+	public function testBackwardPagination(): void {
 		$this->backwardPagination();
 	}
 
-	public function testQueryWithAfterAndBefore() {
+	public function testQueryWithAfterAndBefore(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = $this->getQuery();
@@ -379,7 +379,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertSame( $expected, $actual['data']['comments']['nodes'][0] );
 	}
 
-	public function testAuthorWhereArgs() {
+	public function testAuthorWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$author_one_id      = $this->factory()->user->create(
@@ -472,7 +472,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertNotEquals( $comment_ids[0], $actual['data']['comments']['nodes'][0]['databaseId'] );
 	}
 
-	public function testCommentInWhereArgs() {
+	public function testCommentInWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$comment_one_global_id = Relay::toGlobalId( 'comment', $this->created_comment_ids[1] );
@@ -507,7 +507,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertNotEquals( $this->created_comment_ids[2], $actual['data']['comments']['nodes'][0]['databaseId'] );
 	}
 
-	public function testCommentTypeWhereArgs() {
+	public function testCommentTypeWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$comment_type_one = 'custom-type-one';
@@ -559,7 +559,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertEquals( $comment_ids[0], $actual['data']['comments']['nodes'][1]['databaseId'] );
 	}
 
-	public function testContentWhereArgs() {
+	public function testContentWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$author_one_id = $this->factory->user->create( [ 'role' => 'author' ] );
@@ -708,7 +708,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertCount( 1, $actual['data']['comments']['nodes'] );
 	}
 
-	public function testContentStatusWhereArgs() {
+	public function testContentStatusWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$post_id = $this->factory->post->create(
@@ -747,7 +747,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertCount( 1, $actual['data']['comments']['nodes'] );
 	}
 
-	public function testContentParentWhereArgs() {
+	public function testContentParentWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$parent_post_id = $this->factory->post->create(
@@ -798,7 +798,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertCount( 2, $actual['data']['comments']['nodes'] );
 	}
 
-	public function testIncludeUnapprovedWhereArgs() {
+	public function testIncludeUnapprovedWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$author_id = $this->factory()->user->create(
@@ -856,7 +856,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertCount( 8, $actual['data']['comments']['nodes'] );
 	}
 
-	public function testOrderWhereArgs() {
+	public function testOrderWhereArgs(): void {
 		$query = $this->getQuery();
 
 		// Test ascending by COMMENT_ID.
@@ -896,7 +896,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/3068
 	 */
-	public function testCommentParentOrderbyPaginationDoesNotThrow() {
+	public function testCommentParentOrderbyPaginationDoesNotThrow(): void {
 		$query = $this->getQuery();
 
 		// First page, ordered by COMMENT_PARENT (all top-level => comment_parent 0).
@@ -929,7 +929,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertEmpty( array_intersect( $first_page_ids, $second_page_ids ) );
 	}
 
-	public function testParentWhereArgs() {
+	public function testParentWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$comment_one_id = $this->createCommentObject(
@@ -995,7 +995,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertCount( 6, $actual['data']['comments']['nodes'] );
 	}
 
-	public function testSearchWhereArgs() {
+	public function testSearchWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$comment_one_id = $this->createCommentObject(
@@ -1018,7 +1018,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertEquals( $comment_one_id, $actual['data']['comments']['nodes'][0]['databaseId'] );
 	}
 
-	public function testStatusWhereArgs() {
+	public function testStatusWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$comment_one_id = $this->createCommentObject(
@@ -1044,7 +1044,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertEquals( $comment_one_id, $actual['data']['comments']['nodes'][0]['databaseId'] );
 	}
 
-	public function testUserIdWhereArgs() {
+	public function testUserIdWhereArgs(): void {
 		$query = $this->getQuery();
 
 		$user_id = $this->factory()->user->create(
@@ -1083,7 +1083,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertEquals( $comment_id, $actual['data']['comments']['nodes'][0]['databaseId'] );
 	}
 
-	public function testStatusFilterOnlyMatchesApprovedCommentsForNonModerators() {
+	public function testStatusFilterOnlyMatchesApprovedCommentsForNonModerators(): void {
 		$query = $this->getQuery();
 
 		for ( $i = 0; $i < 3; $i++ ) {
@@ -1129,7 +1129,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		}
 	}
 
-	public function testDeprecatedStatusFilterOnlyMatchesApprovedCommentsForNonModerators() {
+	public function testDeprecatedStatusFilterOnlyMatchesApprovedCommentsForNonModerators(): void {
 		$query = $this->getQuery();
 
 		for ( $i = 0; $i < 3; $i++ ) {
@@ -1180,7 +1180,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		}
 	}
 
-	public function testContentStatusFilterIgnoresNonPublicStatusesForNonModerators() {
+	public function testContentStatusFilterIgnoresNonPublicStatusesForNonModerators(): void {
 		$query = $this->getQuery();
 
 		$draft_id          = $this->factory()->post->create( [ 'post_status' => 'draft' ] );
@@ -1227,7 +1227,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		}
 	}
 
-	public function testCommentsOnHiddenContentAreNotCountedForNonModerators() {
+	public function testCommentsOnHiddenContentAreNotCountedForNonModerators(): void {
 		$query = $this->getQuery();
 
 		$draft_id          = $this->factory()->post->create( [ 'post_status' => 'draft' ] );
@@ -1282,7 +1282,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertFalse( $actual['data']['comments']['pageInfo']['hasNextPage'] );
 	}
 
-	public function testMediaCommentsFollowTheContentTheMediaIsAttachedTo() {
+	public function testMediaCommentsFollowTheContentTheMediaIsAttachedTo(): void {
 		// Build a fresh schema, so the MediaItem comments connection is registered.
 		$this->clearSchema();
 
@@ -1392,7 +1392,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertEqualSets( $comment_ids[ $on_draft ], $database_ids( $actual ) );
 	}
 
-	public function testRepliesAreLimitedToTheContentOfTheirParentComment() {
+	public function testRepliesAreLimitedToTheContentOfTheirParentComment(): void {
 		$published_id = $this->factory()->post->create();
 		$draft_id     = $this->factory()->post->create( [ 'post_status' => 'draft' ] );
 
@@ -1447,7 +1447,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertTrue( $actual['data']['comment']['replies']['pageInfo']['hasNextPage'] );
 	}
 
-	public function testAuthorEmailFilterMatchesNothingForNonModerators() {
+	public function testAuthorEmailFilterMatchesNothingForNonModerators(): void {
 		$query = $this->getQuery();
 
 		$comment_id = $this->createCommentObject( [ 'comment_author_email' => 'private@example.test' ] );
@@ -1547,7 +1547,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 	 * For users who can't moderate comments, `search` only matches the fields they can read: the
 	 * author's name and URL, and the comment's content.
 	 */
-	public function testSearchOnlyMatchesVisibleFieldsForNonModerators() {
+	public function testSearchOnlyMatchesVisibleFieldsForNonModerators(): void {
 		$comment_id = $this->createCommentObject(
 			[
 				'user_id'              => 0,
@@ -1587,7 +1587,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 	 * For users who can't moderate comments, ordering by a field only moderators can read falls
 	 * back to the comment date.
 	 */
-	public function testOrderingByHiddenFieldsFallsBackToDateForNonModerators() {
+	public function testOrderingByHiddenFieldsFallsBackToDateForNonModerators(): void {
 		$post_id = $this->factory()->post->create( [ 'post_status' => 'publish' ] );
 
 		// Ordered by date: $first, $second. Ordered by any of the hidden fields: $second, $first.
@@ -1632,7 +1632,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 	 * A cursor that points at a comment the user can't see is treated like a cursor that points at
 	 * no comment at all.
 	 */
-	public function testCursorOnACommentTheUserCannotSeeIsIgnored() {
+	public function testCursorOnACommentTheUserCannotSeeIsIgnored(): void {
 		$hidden = $this->createCommentObject( [ 'comment_approved' => 'spam' ] );
 
 		$query = 'query ( $after: String, $before: String ) { comments( first: 2, after: $after, before: $before ) { pageInfo { hasNextPage hasPreviousPage } nodes { databaseId } } }';
@@ -1649,7 +1649,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 	 * Comments on published content of a post type the user can't see aren't queried, so they
 	 * aren't counted.
 	 */
-	public function testCommentsOnNonPublicContentTypesAreNotCountedForNonModerators() {
+	public function testCommentsOnNonPublicContentTypesAreNotCountedForNonModerators(): void {
 		// Reusable blocks are a post type that's neither public nor publicly queryable.
 		$block_id = $this->factory()->post->create(
 			[
@@ -1676,7 +1676,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 	 * Blocking the `authorEmail` filter doesn't depend on the query being skipped: it matches no
 	 * comments even when a filter forces the query to run.
 	 */
-	public function testAuthorEmailFilterMatchesNothingEvenWhenTheQueryIsForcedToRun() {
+	public function testAuthorEmailFilterMatchesNothingEvenWhenTheQueryIsForcedToRun(): void {
 		$this->createCommentObject( [ 'comment_author_email' => 'forced@example.test' ] );
 
 		$force = static function () {
@@ -1694,7 +1694,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 	/**
 	 * Editorial notes are only visible to users who can edit them, in lists and by ID.
 	 */
-	public function testNotesAreOnlyVisibleToUsersWhoCanEditThem() {
+	public function testNotesAreOnlyVisibleToUsersWhoCanEditThem(): void {
 		// This file doesn't reset the schema between tests, and the content and user comment fields need a fresh one.
 		$this->clearSchema();
 
@@ -1753,7 +1753,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 	 * `viewer { comments }` follows the same rules as the root list: a user who can't moderate
 	 * comments only gets their comments on published content.
 	 */
-	public function testUserCommentsOnlyIncludeCommentsOnPublishedContentForNonModerators() {
+	public function testUserCommentsOnlyIncludeCommentsOnPublishedContentForNonModerators(): void {
 		// This file doesn't reset the schema between tests, and the content and user comment fields need a fresh one.
 		$this->clearSchema();
 
@@ -1778,7 +1778,7 @@ class CommentConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 	 * A comment's `parent` is limited to the content of the comment it's queried from, like its
 	 * replies.
 	 */
-	public function testParentIsLimitedToTheContentOfTheComment() {
+	public function testParentIsLimitedToTheContentOfTheComment(): void {
 		$draft_id      = $this->factory()->post->create( [ 'post_status' => 'draft' ] );
 		$hidden_parent = $this->factory()->comment->create(
 			[

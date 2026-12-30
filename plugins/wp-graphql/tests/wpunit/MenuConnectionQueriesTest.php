@@ -84,7 +84,7 @@ class MenuConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 	/**
 	 * Tests querying for menus with id where arg.
 	 */
-	public function testMenusQueryById() {
+	public function testMenusQueryById(): void {
 		$menu_id = $this->created_menus[2];
 
 		$query = $this->getQuery();
@@ -112,7 +112,7 @@ class MenuConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->assertEquals( $expected->name, $actual['data']['menus']['edges'][0]['node']['name'] );
 	}
 
-	public function testMenusQueryByLocation() {
+	public function testMenusQueryByLocation(): void {
 
 		$menu_id = $this->created_menus[3];
 
@@ -141,7 +141,7 @@ class MenuConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->assertEquals( $expected->name, $actual['data']['menus']['edges'][0]['node']['name'] );
 	}
 
-	public function testMenusQueryBySlug() {
+	public function testMenusQueryBySlug(): void {
 		$menu_id     = $this->created_menus[5];
 		$menu_object = wp_get_nav_menu_object( $menu_id );
 
@@ -166,7 +166,7 @@ class MenuConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->assertEquals( $menu_object->slug, $actual['data']['menus']['edges'][0]['node']['name'] );
 	}
 
-	public function testForwardPagination() {
+	public function testForwardPagination(): void {
 		wp_set_current_user( $this->admin );
 
 		$query    = $this->getQuery();
@@ -242,7 +242,7 @@ class MenuConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testBackwardPagination() {
+	public function testBackwardPagination(): void {
 		wp_set_current_user( $this->admin );
 
 		$query    = $this->getQuery();
@@ -322,7 +322,7 @@ class MenuConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testQueryWithFirstAndLast() {
+	public function testQueryWithFirstAndLast(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = $this->getQuery();

@@ -60,14 +60,14 @@ class AutoPersistGateTest extends \Codeception\TestCase\WPTestCase {
 		return count( $q->posts );
 	}
 
-	public function testAnyoneCanAutoPersistByDefault() {
+	public function testAnyoneCanAutoPersistByDefault(): void {
 		// The default must not change behavior for applications relying on it.
 		wp_set_current_user( 0 );
 
 		$this->assertNotNull( $this->persist( 'query defaultModeAnon { __typename }' ) );
 	}
 
-	public function testAuthenticatedModeBlocksLoggedOutVisitors() {
+	public function testAuthenticatedModeBlocksLoggedOutVisitors(): void {
 		add_option(
 			'graphql_persisted_queries_section',
 			[ 'apq_auto_persist_mode' => Document::AUTO_PERSIST_AUTHENTICATED ]
@@ -77,7 +77,7 @@ class AutoPersistGateTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertNull( $this->persist( 'query authedModeAnon { __typename }' ) );
 	}
 
-	public function testAuthenticatedModeAllowsLoggedInUsers() {
+	public function testAuthenticatedModeAllowsLoggedInUsers(): void {
 		add_option(
 			'graphql_persisted_queries_section',
 			[ 'apq_auto_persist_mode' => Document::AUTO_PERSIST_AUTHENTICATED ]
@@ -87,7 +87,7 @@ class AutoPersistGateTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertNotNull( $this->persist( 'query authedModeUser { __typename }' ) );
 	}
 
-	public function testOffModeBlocksEveryone() {
+	public function testOffModeBlocksEveryone(): void {
 		add_option(
 			'graphql_persisted_queries_section',
 			[ 'apq_auto_persist_mode' => Document::AUTO_PERSIST_OFF ]
@@ -101,7 +101,7 @@ class AutoPersistGateTest extends \Codeception\TestCase\WPTestCase {
 	 * Reading an already saved document must keep working whatever the mode is.
 	 * Only saving a new one is gated.
 	 */
-	public function testOffModeStillExecutesAlreadySavedDocuments() {
+	public function testOffModeStillExecutesAlreadySavedDocuments(): void {
 		$query = 'query offModeExisting { __typename }';
 		$hash  = Utils::generateHash( $query );
 
@@ -123,7 +123,7 @@ class AutoPersistGateTest extends \Codeception\TestCase\WPTestCase {
 	 * The filter is the seam for anything the setting cannot express, such as an
 	 * API key belonging to a known first-party client.
 	 */
-	public function testFilterCanAllowWhatTheSettingBlocks() {
+	public function testFilterCanAllowWhatTheSettingBlocks(): void {
 		add_option(
 			'graphql_persisted_queries_section',
 			[ 'apq_auto_persist_mode' => Document::AUTO_PERSIST_OFF ]
@@ -134,7 +134,7 @@ class AutoPersistGateTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertNotNull( $this->persist( 'query filterAllows { __typename }' ) );
 	}
 
-	public function testFilterCanBlockWhatTheSettingAllows() {
+	public function testFilterCanBlockWhatTheSettingAllows(): void {
 		add_filter( 'graphql_smart_cache_can_auto_persist_document', '__return_false' );
 		wp_set_current_user( 0 );
 
@@ -146,7 +146,7 @@ class AutoPersistGateTest extends \Codeception\TestCase\WPTestCase {
 	 * the table cannot grow without end on a default install, where garbage
 	 * collection is off.
 	 */
-	public function testAutomaticDocumentsAreBoundedByTheLimit() {
+	public function testAutomaticDocumentsAreBoundedByTheLimit(): void {
 		add_filter(
 			'graphql_smart_cache_automatic_document_limit',
 			static function () {
@@ -173,7 +173,7 @@ class AutoPersistGateTest extends \Codeception\TestCase\WPTestCase {
 	 * A document somebody filed in a Group is curated, so the limit must leave it
 	 * alone even though it was saved anonymously.
 	 */
-	public function testGroupedDocumentsAreNeverRemovedByTheLimit() {
+	public function testGroupedDocumentsAreNeverRemovedByTheLimit(): void {
 		wp_set_current_user( 0 );
 
 		$keeper = $this->persist( 'query groupedKeeper { __typename }' );
@@ -198,7 +198,7 @@ class AutoPersistGateTest extends \Codeception\TestCase\WPTestCase {
 	 * A document an administrator granted is curated, so the limit must leave it
 	 * alone even though it arrived through the automatic path.
 	 */
-	public function testCuratedDocumentsSurviveTheLimit() {
+	public function testCuratedDocumentsSurviveTheLimit(): void {
 		wp_set_current_user( 0 );
 
 		$keeper = $this->persist( 'query grantedKeeper { __typename }' );

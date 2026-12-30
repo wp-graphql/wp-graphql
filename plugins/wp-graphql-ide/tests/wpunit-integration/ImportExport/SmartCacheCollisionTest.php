@@ -85,7 +85,7 @@ class SmartCacheCollisionTest extends \Codeception\TestCase\WPTestCase {
 	// resolve to `skipped` + existing post reused.
 	// ---------------------------------------------------------------
 
-	public function test_importing_draft_with_same_content_as_existing_draft_is_skipped() {
+	public function test_importing_draft_with_same_content_as_existing_draft_is_skipped(): void {
 		$query    = 'query QexistingDraft { posts { nodes { id } } }';
 		$existing = $this->seed_doc( $query, 'draft', 'Existing draft' );
 
@@ -104,7 +104,7 @@ class SmartCacheCollisionTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function test_importing_draft_with_same_content_as_existing_publish_is_skipped() {
+	public function test_importing_draft_with_same_content_as_existing_publish_is_skipped(): void {
 		$query    = 'query QexistingPub { posts { nodes { id } } }';
 		$existing = $this->seed_doc( $query, 'publish', 'Existing publish' );
 
@@ -125,7 +125,7 @@ class SmartCacheCollisionTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function test_importing_publish_with_same_content_as_existing_draft_is_skipped() {
+	public function test_importing_publish_with_same_content_as_existing_draft_is_skipped(): void {
 		$query    = 'query QdraftToPub { posts { nodes { id } } }';
 		$existing = $this->seed_doc( $query, 'draft', 'Existing draft' );
 
@@ -146,7 +146,7 @@ class SmartCacheCollisionTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function test_importing_publish_with_same_content_as_existing_publish_is_skipped() {
+	public function test_importing_publish_with_same_content_as_existing_publish_is_skipped(): void {
 		$query    = 'query QpubToPub { posts { nodes { id } } }';
 		$existing = $this->seed_doc( $query, 'publish', 'Existing publish' );
 
@@ -168,7 +168,7 @@ class SmartCacheCollisionTest extends \Codeception\TestCase\WPTestCase {
 	// Negative: distinct content still creates fresh posts.
 	// ---------------------------------------------------------------
 
-	public function test_importing_distinct_drafts_still_creates_them() {
+	public function test_importing_distinct_drafts_still_creates_them(): void {
 		// Sanity check that the dedup-by-hash path doesn't over-match.
 		$this->seed_doc(
 			'query QseedDistinct { posts { nodes { id } } }',

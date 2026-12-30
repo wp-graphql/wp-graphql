@@ -11,14 +11,14 @@ namespace Tests\WPGraphQLIDE\Integration;
 
 class SmokeTest extends \Codeception\TestCase\WPTestCase {
 
-	public function test_smart_cache_classes_are_loaded() {
+	public function test_smart_cache_classes_are_loaded(): void {
 		$this->assertTrue(
 			class_exists( '\WPGraphQL\SmartCache\Document' ),
 			'Smart Cache must be active for the wpunit-integration suite.'
 		);
 	}
 
-	public function test_smart_cache_post_type_is_registered() {
+	public function test_smart_cache_post_type_is_registered(): void {
 		$this->assertTrue(
 			post_type_exists( 'graphql_document' ),
 			'`graphql_document` post type must be registered (Smart Cache owns it).'

@@ -287,14 +287,14 @@ class UserConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testForwardPaginationOrderedByDefault() {
+	public function testForwardPaginationOrderedByDefault(): void {
 		$this->forwardPagination();
 	}
-	public function testBackwardPaginationOrderedByDefault() {
+	public function testBackwardPaginationOrderedByDefault(): void {
 		$this->backwardPagination();
 	}
 
-	public function testForwardPaginationOrderedByLogin() {
+	public function testForwardPaginationOrderedByLogin(): void {
 		// Set the variables to use in the GraphQL query.
 		$variables = [
 			'first' => 2,
@@ -320,7 +320,7 @@ class UserConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->forwardPagination( $variables, $wp_variables );
 	}
 
-	public function testBackwardPaginationOrderedByLogin() {
+	public function testBackwardPaginationOrderedByLogin(): void {
 		// Set the variables to use in the GraphQL query.
 		$variables = [
 			'last'  => 2,
@@ -346,7 +346,7 @@ class UserConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->backwardPagination( $variables, $wp_variables );
 	}
 
-	public function testForwardPaginationOrderedByEmail() {
+	public function testForwardPaginationOrderedByEmail(): void {
 		// Set the variables to use in the GraphQL query.
 		$variables = [
 			'first' => 2,
@@ -372,7 +372,7 @@ class UserConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->forwardPagination( $variables, $wp_variables );
 	}
 
-	public function testBackwardPaginationOrderedByEmail() {
+	public function testBackwardPaginationOrderedByEmail(): void {
 		// Set the variables to use in the GraphQL query.
 		$variables = [
 			'last'  => 2,
@@ -398,7 +398,7 @@ class UserConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->backwardPagination( $variables, $wp_variables );
 	}
 
-	public function testForwardPaginationOrderedByEmailAscending() {
+	public function testForwardPaginationOrderedByEmailAscending(): void {
 		// Set the variables to use in the GraphQL query.
 		$variables = [
 			'first' => 2,
@@ -424,7 +424,7 @@ class UserConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->forwardPagination( $variables, $wp_variables );
 	}
 
-	public function testBackwardPaginationOrderedByEmailAscending() {
+	public function testBackwardPaginationOrderedByEmailAscending(): void {
 		// Set the variables to use in the GraphQL query.
 		$variables = [
 			'last'  => 2,
@@ -450,7 +450,7 @@ class UserConnectionPaginationTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTe
 		$this->backwardPagination( $variables, $wp_variables );
 	}
 
-	public function testQueryWithFirstAndLast() {
+	public function testQueryWithFirstAndLast(): void {
 		wp_set_current_user( $this->admin );
 
 		/**

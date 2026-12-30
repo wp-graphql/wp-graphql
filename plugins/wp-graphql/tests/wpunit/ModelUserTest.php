@@ -170,7 +170,7 @@ class ModelUserTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Admin should have access to all fields on users
 	 */
-	public function testQueryUserByAdmin() {
+	public function testQueryUserByAdmin(): void {
 
 		wp_set_current_user( $this->administrator );
 
@@ -189,7 +189,7 @@ class ModelUserTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Author shouldn't have access to email or roles
 	 */
-	public function testQueryUserByAuthor() {
+	public function testQueryUserByAuthor(): void {
 
 		wp_set_current_user( $this->author );
 
@@ -216,7 +216,7 @@ class ModelUserTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Contributors shouldn't have access to email or roles
 	 */
-	public function testQueryUserByContributor() {
+	public function testQueryUserByContributor(): void {
 
 		wp_set_current_user( $this->contributor );
 
@@ -239,7 +239,7 @@ class ModelUserTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Editors shouldn't have access to email or roles
 	 */
-	public function testQueryUserByEditor() {
+	public function testQueryUserByEditor(): void {
 
 		wp_set_current_user( $this->editor );
 
@@ -262,7 +262,7 @@ class ModelUserTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 	/**
 	 * Subscribers shouldn't have access to email or roles
 	 */
-	public function testQueryUserBySubscriber() {
+	public function testQueryUserBySubscriber(): void {
 
 		wp_set_current_user( $this->subscriber );
 

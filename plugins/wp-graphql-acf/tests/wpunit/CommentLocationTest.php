@@ -108,13 +108,13 @@ class CommentLocationTest extends \Codeception\TestCase\WPTestCase {
 	/**
 	 * @throws Exception
 	 */
-	public function testBasicQuery() {
+	public function testBasicQuery(): void {
 		$query  = '{ comments { nodes { id } } }';
 		$actual = graphql( [ 'query' => $query ] );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 	}
 
-	public function testAcfTextField() {
+	public function testAcfTextField(): void {
 
 		// There was a bug in some versions of WPGraphQL where databaseId wasn't exposed on comments
 		// this is a polyfill as we're not really interested in testing comments, just the ACF fields on comments

@@ -22,7 +22,7 @@ class RegisterInterfaceToTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 	 *
 	 * @throws \Exception
 	 */
-	public function testRegisterInterfaceToTypesAddsInterfacesToTypes() {
+	public function testRegisterInterfaceToTypesAddsInterfacesToTypes(): void {
 
 		register_graphql_object_type(
 			'TestType',
@@ -90,7 +90,7 @@ class RegisterInterfaceToTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 	 *
 	 * @throws \Exception
 	 */
-	public function testRegisterInterfaceToInterfaceAddsInterfacesToTypes() {
+	public function testRegisterInterfaceToInterfaceAddsInterfacesToTypes(): void {
 
 		register_graphql_object_type(
 			'TestType',

@@ -72,7 +72,7 @@ class CommentAuthorVisibilityTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 	 * @param string $viewer         'anonymous', or the property naming the user asking.
 	 * @param bool   $visible        Whether the author should be visible.
 	 */
-	public function testCommentAuthorIsVisibleOnlyWhereItsCommentIs( $comment_status, $post_status, $written_by, $viewer, $visible ) {
+	public function testCommentAuthorIsVisibleOnlyWhereItsCommentIs( $comment_status, $post_status, $written_by, $viewer, $visible ): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_status' => $post_status,

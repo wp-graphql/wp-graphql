@@ -55,7 +55,7 @@ class SettingsCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedD
 	 * A change to a mapped setting purges only the owning group's node key.
 	 * blogname is the `title` field of the general group.
 	 */
-	public function testMappedSettingUpdatePurgesOwningGroup() {
+	public function testMappedSettingUpdatePurgesOwningGroup(): void {
 
 		// all fixture queries are cached to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -79,7 +79,7 @@ class SettingsCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedD
 	 * Updating an option that is not a mapped setting is a no-op. This is the
 	 * primary gate that also covers Smart Cache's own option storage.
 	 */
-	public function testUnmappedOptionUpdateDoesNotPurge() {
+	public function testUnmappedOptionUpdateDoesNotPurge(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -94,7 +94,7 @@ class SettingsCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedD
 	 * Transient writes (stored as options) must never purge, or Smart Cache's own
 	 * transient churn would evict caches on unrelated activity / loop.
 	 */
-	public function testTransientUpdateDoesNotPurge() {
+	public function testTransientUpdateDoesNotPurge(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -115,7 +115,7 @@ class SettingsCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedD
 	 * map — the permalink shims) escalates to a full purge, evicting queries in
 	 * every group and unrelated content queries too.
 	 */
-	public function testBroadImpactSettingEscalatesToPurgeAll() {
+	public function testBroadImpactSettingEscalatesToPurgeAll(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -130,7 +130,7 @@ class SettingsCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedD
 	 * option key that is not itself a mapped setting (e.g. `gmt_offset`, which
 	 * backs the timezone field but is not registered as a setting).
 	 */
-	public function testPurgeAllOptionKeysFilterEscalatesRawKey() {
+	public function testPurgeAllOptionKeysFilterEscalatesRawKey(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -157,7 +157,7 @@ class SettingsCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedD
 	 * listener (it calls update_option under the hood) — no separate mutation
 	 * hook, no double purge.
 	 */
-	public function testUpdateSettingsMutationPurgesGroup() {
+	public function testUpdateSettingsMutationPurgesGroup(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -195,7 +195,7 @@ class SettingsCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedD
 	 * Invoked on a fresh Invalidation instance (bypassing the process-lifetime
 	 * memoized map) with the schema cleared, so the raw-registry path is exercised.
 	 */
-	public function testMappedSettingPurgesWithUninitializedRegistry() {
+	public function testMappedSettingPurgesWithUninitializedRegistry(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -216,7 +216,7 @@ class SettingsCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedD
 	 * permalink shims (which WordPress does not register via register_setting())
 	 * resolve from Smart Cache's shim fallback and escalate to purge_all.
 	 */
-	public function testPermalinkPurgesAllWithUninitializedRegistry() {
+	public function testPermalinkPurgesAllWithUninitializedRegistry(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -235,7 +235,7 @@ class SettingsCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedD
 	 * wp-cron and recovery mode make, threw ArgumentCountError and took the whole
 	 * site down. Against such a core the listener must degrade to a no-op.
 	 */
-	public function testSettingsMapRequiringTypeRegistryDegradesToNoOp() {
+	public function testSettingsMapRequiringTypeRegistryDegradesToNoOp(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -253,7 +253,7 @@ class SettingsCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedD
 	 * Reading the settings map runs on every option write, so a failure while
 	 * reading it must never escape the listener.
 	 */
-	public function testSettingsMapThatThrowsDegradesToNoOp() {
+	public function testSettingsMapThatThrowsDegradesToNoOp(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -269,7 +269,7 @@ class SettingsCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedD
 	 * The bundled core exposes the settings map without a schema, so settings
 	 * invalidation stays active against it.
 	 */
-	public function testBundledCoreSettingsMapIsReadableWithoutSchema() {
+	public function testBundledCoreSettingsMapIsReadableWithoutSchema(): void {
 		$this->assertTrue( Invalidation::can_read_settings_map_without_schema( \WPGraphQL\Data\DataSource::class ) );
 		$this->assertFalse( Invalidation::can_read_settings_map_without_schema( 'WPGraphQL\\Data\\ClassThatDoesNotExist' ) );
 	}

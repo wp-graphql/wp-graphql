@@ -93,7 +93,7 @@ class TaxonomyConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		';
 	}
 
-	public function testForwardPagination() {
+	public function testForwardPagination(): void {
 		$query    = $this->getQuery();
 		$wp_query = WPGraphQL::get_allowed_taxonomies( 'names' );
 		$wp_query = array_values( $wp_query );
@@ -169,7 +169,7 @@ class TaxonomyConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testBackwardPagination() {
+	public function testBackwardPagination(): void {
 		$query    = $this->getQuery();
 		$wp_query = WPGraphQL::get_allowed_taxonomies( 'names' );
 		$wp_query = array_values( $wp_query );
@@ -247,7 +247,7 @@ class TaxonomyConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertEqualSets( $expected, $actual );
 	}
 
-	public function testQueryWithFirstAndLast() {
+	public function testQueryWithFirstAndLast(): void {
 		$query = $this->getQuery();
 
 		$variables = [

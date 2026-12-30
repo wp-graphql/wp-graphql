@@ -13,12 +13,12 @@ class MediaItemCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeed
 		parent::tearDown();
 	}
 
-	public function testItWorks() {
+	public function testItWorks(): void {
 		$this->assertTrue( true );
 	}
 
 	// upload media item
-	public function testUploadMediaItemEvictsCache() {
+	public function testUploadMediaItemEvictsCache(): void {
 
 		// uploading a media item should evict cache for list of media items
 		$filename = WPGRAPHQL_SMART_CACHE_PLUGIN_DIR . '/tests/_data/images/test.png';
@@ -44,7 +44,7 @@ class MediaItemCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeed
 	}
 
 	// update media item
-	public function testUpdateMediaItemEvictsCache() {
+	public function testUpdateMediaItemEvictsCache(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -72,7 +72,7 @@ class MediaItemCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeed
 	}
 
 	// delete media item
-	public function testDeleteMediaItem() {
+	public function testDeleteMediaItem(): void {
 
 		// evict cache for single media item, list media item
 

@@ -74,7 +74,7 @@ class ThemeConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 	 * @dataProvider dataProviderUser
 	 * This tests querying for themes to ensure that we're getting back a proper connection
 	 */
-	public function testThemesQuery( $user ) {
+	public function testThemesQuery( $user ): void {
 		$query  = $this->getQuery();
 		$themes = wp_get_themes( [ 'allowed' => null ] );
 
@@ -115,7 +115,7 @@ class ThemeConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 		}
 	}
 
-	public function testForwardPagination() {
+	public function testForwardPagination(): void {
 		if ( is_multisite() ) {
 			grant_super_admin( $this->admin );
 		}
@@ -205,7 +205,7 @@ class ThemeConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 		$this->assertEqualSets( $expected, $actual['data']['themes'] );
 	}
 
-	public function testBackwardPagination() {
+	public function testBackwardPagination(): void {
 		if ( is_multisite() ) {
 			grant_super_admin( $this->admin );
 		}
@@ -294,7 +294,7 @@ class ThemeConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 		$this->assertEqualSets( $expected, $actual['data']['themes'] );
 	}
 
-	public function testQueryWithFirstAndLast() {
+	public function testQueryWithFirstAndLast(): void {
 		if ( is_multisite() ) {
 			grant_super_admin( $this->admin );
 		}

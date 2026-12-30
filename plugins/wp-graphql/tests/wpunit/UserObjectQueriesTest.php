@@ -67,7 +67,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testUserQuery() {
+	public function testUserQuery(): void {
 
 		/**
 		 * Create a user
@@ -212,7 +212,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testWithComments() {
+	public function testWithComments(): void {
 		/**
 		 * Create an admin user.
 		 */
@@ -298,7 +298,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testWithPosts() {
+	public function testWithPosts(): void {
 		$user_args = [
 			'description' => 'This is a test user.',
 			'first_name'  => 'Test',
@@ -409,7 +409,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testWithPages() {
+	public function testWithPages(): void {
 
 		/**
 		 * Create a user
@@ -483,7 +483,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testWithMedia() {
+	public function testWithMedia(): void {
 
 		/**
 		 * Create a user
@@ -557,7 +557,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @since 0.0.5
 	 */
-	public function testWhereUserDoesNotExist() {
+	public function testWhereUserDoesNotExist(): void {
 		/**
 		 * Create the global ID based on the user_type and the created $id
 		 */
@@ -603,7 +603,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	/**
 	 * @throws \Exception
 	 */
-	public function testGetUserByIdTypesAsAdmin() {
+	public function testGetUserByIdTypesAsAdmin(): void {
 
 		$user_data = [
 			'role'          => 'administrator',
@@ -737,7 +737,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	/**
 	 * @throws \Exception
 	 */
-	public function testGetUserByIdTypesAsPublicUser() {
+	public function testGetUserByIdTypesAsPublicUser(): void {
 
 		$user_data = [
 			'role'          => 'administrator',
@@ -847,7 +847,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	/**
 	 * @throws \Exception
 	 */
-	public function testGetUserByIdTypesAsSubscriber() {
+	public function testGetUserByIdTypesAsSubscriber(): void {
 
 		$subscriber_data = [
 			'role'          => 'subscriber',
@@ -946,7 +946,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	}
 
 
-	public function testQueryNonUserAsUserReturnsNull() {
+	public function testQueryNonUserAsUserReturnsNull(): void {
 		$query = '
 		query userByUri($uri: ID!) {
 			user(id: $uri, idType: URI) {
@@ -1033,7 +1033,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/479
 	 */
-	public function testUserAdminPreferencesFields() {
+	public function testUserAdminPreferencesFields(): void {
 		// Create a user
 		$user_id = $this->createUserObject(
 			[
@@ -1078,7 +1078,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/479
 	 */
-	public function testUserAdminPreferencesDefaultValues() {
+	public function testUserAdminPreferencesDefaultValues(): void {
 		// Create a user without setting any meta
 		$user_id = $this->createUserObject(
 			[
@@ -1127,7 +1127,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/479
 	 */
-	public function testUserAdminPreferencesExplicitFalseValues() {
+	public function testUserAdminPreferencesExplicitFalseValues(): void {
 		// Create a user
 		$user_id = $this->createUserObject(
 			[
@@ -1170,7 +1170,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/479
 	 */
-	public function testUserAdminPreferencesFieldVisibility() {
+	public function testUserAdminPreferencesFieldVisibility(): void {
 		// Create two users: one admin, one subscriber
 		$admin_id = $this->createUserObject(
 			[
@@ -1226,7 +1226,7 @@ class UserObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 	/**
 	 * Regression: malformed user global IDs must not reach UserLoader SQL using unquoted placeholders.
 	 */
-	public function testNodeQueryWithMalformedUserGlobalIdDoesNotTriggerSqlInjection() {
+	public function testNodeQueryWithMalformedUserGlobalIdDoesNotTriggerSqlInjection(): void {
 		wp_set_current_user( 0 );
 
 		$malicious_local_id = '0) OR (SELECT 1 FROM (SELECT SLEEP(5))X)--';

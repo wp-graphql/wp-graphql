@@ -413,7 +413,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetIs_Front_Page() {
+	public function testEnqueuedStylesheetIs_Front_Page(): void {
 
 		$handle = 'test-front-page';
 		$src    = 'test-front-page.css';
@@ -501,7 +501,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetIs_Page() {
+	public function testEnqueuedStylesheetIs_Page(): void {
 
 		$handle = 'test-is-page';
 		$src    = 'test-is-page.css';
@@ -562,7 +562,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetIs_Single() {
+	public function testEnqueuedStylesheetIs_Single(): void {
 
 		$handle = 'test-is-single';
 		$src    = 'test-is-single.css';
@@ -623,7 +623,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetIs_Singular() {
+	public function testEnqueuedStylesheetIs_Singular(): void {
 
 		$handle = 'test-is-singular';
 		$src    = 'test-is-singular.css';
@@ -700,7 +700,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetIs_Sticky() {
+	public function testEnqueuedStylesheetIs_Sticky(): void {
 
 		$handle = 'test-is-sticky';
 		$src    = 'test-is-sticky.css';
@@ -764,7 +764,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetIs_Post_Type_Hierarchical() {
+	public function testEnqueuedStylesheetIs_Post_Type_Hierarchical(): void {
 
 		$handle = 'test-is-post-type-hierarchical';
 		$src    = 'test-is-post-type-hierarchical.css';
@@ -831,7 +831,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetComments_Open() {
+	public function testEnqueuedStylesheetComments_Open(): void {
 
 		$handle = 'test-comments-open';
 		$src    = 'test-comments-open.css';
@@ -897,7 +897,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetPings_Open() {
+	public function testEnqueuedStylesheetPings_Open(): void {
 
 		$handle = 'test-pings-open';
 		$src    = 'test-pings-open.css';
@@ -963,7 +963,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetIs_Page_Template() {
+	public function testEnqueuedStylesheetIs_Page_Template(): void {
 
 		$page_template = 'test-page-template';
 		$page_handle   = 'test-is-page-template';
@@ -1044,7 +1044,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetIs_Category() {
+	public function testEnqueuedStylesheetIs_Category(): void {
 
 		$handle = 'test-is-category';
 		$src    = 'test-is-category.css';
@@ -1118,7 +1118,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetIs_Tag() {
+	public function testEnqueuedStylesheetIs_Tag(): void {
 
 		$handle = 'test-is-tag';
 		$src    = 'test-is-tag.css';
@@ -1192,7 +1192,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetIs_Tax() {
+	public function testEnqueuedStylesheetIs_Tax(): void {
 
 		$handle = 'test-is-tax';
 		$src    = 'test-is-tax.css';
@@ -1266,7 +1266,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetHas_Term() {
+	public function testEnqueuedStylesheetHas_Term(): void {
 
 		$handle = 'test-has-term';
 		$src    = 'test-has-term.css';
@@ -1340,7 +1340,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetIs_Author() {
+	public function testEnqueuedStylesheetIs_Author(): void {
 
 		$handle = 'test-is-author';
 		$src    = 'test-is-author.css';
@@ -1425,7 +1425,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetIs_Attachment() {
+	public function testEnqueuedStylesheetIs_Attachment(): void {
 
 		$handle = 'test-is-attachment';
 		$src    = 'test-is-attachment.css';
@@ -1521,7 +1521,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetWP_Attachment_Is_Image() {
+	public function testEnqueuedStylesheetWP_Attachment_Is_Image(): void {
 
 		$handle = 'test-is-wp-attachment-is-image';
 		$src    = 'test-is-wp-attachment-is-image.css';
@@ -1605,7 +1605,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetIs_Preview() {
+	public function testEnqueuedStylesheetIs_Preview(): void {
 		// @todo
 	}
 
@@ -1615,7 +1615,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @throws \Exception
 	 */
-	public function testEnqueuedStylesheetsHas_Excerpt() {
+	public function testEnqueuedStylesheetsHas_Excerpt(): void {
 
 		$handle = 'test-has-excerpt';
 		$src    = 'test-has-excerpt.css';
@@ -1675,7 +1675,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Test that enqueued stylesheets can be filtered by handle.
 	 */
-	public function testEnqueuedStylesheetsCanBeFilteredByHandle() {
+	public function testEnqueuedStylesheetsCanBeFilteredByHandle(): void {
 		$included_handle = 'test-filtered-stylesheet';
 		$excluded_handle = 'test-unfiltered-stylesheet';
 
@@ -1719,7 +1719,7 @@ class EnqueuedStylesheetsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * Test that the registeredStylesheets connection supports the same handlesIn
 	 * filter as the enqueued asset connections.
 	 */
-	public function testRegisteredStylesheetsCanBeFilteredByHandle() {
+	public function testRegisteredStylesheetsCanBeFilteredByHandle(): void {
 		$handle = 'test-registered-only-stylesheet';
 
 		wp_register_style( $handle, 'test-registered-only-stylesheet.css', [], '1.0.0' );

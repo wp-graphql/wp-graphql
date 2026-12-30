@@ -112,7 +112,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * This tests to make sure a user without proper capabilities cannot create a post
 	 */
-	public function testCreatePostObjectWithoutProperCapabilities() {
+	public function testCreatePostObjectWithoutProperCapabilities(): void {
 
 		/**
 		 * Set the current user as the subscriber role so we
@@ -138,7 +138,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * This tests a createPage mutation by an admin, to verify that a user WITH proper
 	 * capabilities can create a page
 	 */
-	public function testCreatePageObjectByAdmin() {
+	public function testCreatePageObjectByAdmin(): void {
 
 		/**
 		 * Set the current user as the admin role so we
@@ -164,7 +164,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( $expected, $actual['data'] );
 	}
 
-	public function testCreatePostWithNoInput() {
+	public function testCreatePostWithNoInput(): void {
 
 		$query = '
 		mutation {
@@ -184,7 +184,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertArrayHasKey( 'errors', $actual );
 	}
 
-	public function testCreatePostByAuthorCanHavePublishStatus() {
+	public function testCreatePostByAuthorCanHavePublishStatus(): void {
 
 		$query = '
 		mutation createPost($input:CreatePostInput!){
@@ -217,7 +217,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertSame( $variables['input']['title'], $actual['data']['createPost']['post']['title'] );
 	}
 
-	public function testCreatePostByContributorCannotHavePublishStatus() {
+	public function testCreatePostByContributorCannotHavePublishStatus(): void {
 
 		$query = '
 		mutation createPost($input:CreatePostInput!){
@@ -250,7 +250,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertSame( $variables['input']['title'], $actual['data']['createPost']['post']['title'] );
 	}
 
-	public function testCreatePageWithParent() {
+	public function testCreatePageWithParent(): void {
 		wp_set_current_user( $this->admin );
 
 		$parent_page_id = $this->factory()->post->create(
@@ -310,7 +310,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( $global_id, $actual['data']['createPage']['page']['parent']['node']['id'] );
 	}
 
-	public function testCreatePostWithPostAuthor() {
+	public function testCreatePostWithPostAuthor(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = '
@@ -398,7 +398,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		return graphql( compact( 'query', 'variables' ) );
 	}
 
-	public function testDateInputsForCreatePost() {
+	public function testDateInputsForCreatePost(): void {
 
 		/**
 		 * Set the current user as the admin role so we
@@ -437,7 +437,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertNotEquals( '0000-00-00 00:00:00', $results['data']['createPost']['post']['modifiedGmt'] );
 	}
 
-	public function testDateInputsWithSlashFormattingForCreatePost() {
+	public function testDateInputsWithSlashFormattingForCreatePost(): void {
 
 		/**
 		 * Set the current user as the admin role so we
@@ -476,7 +476,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertNotEquals( '0000-00-00 00:00:00', $results['data']['createPost']['post']['modifiedGmt'] );
 	}
 
-	public function testDateInputsWithStatusPendingAndDashesCreatePost() {
+	public function testDateInputsWithStatusPendingAndDashesCreatePost(): void {
 
 		/**
 		 * Set the current user as the admin role so we
@@ -516,7 +516,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertNotEquals( '0000-00-00 00:00:00', $results['data']['createPost']['post']['modifiedGmt'] );
 	}
 
-	public function testDateInputsWithDraftAndPublishUpdatePost() {
+	public function testDateInputsWithDraftAndPublishUpdatePost(): void {
 
 		/**
 		 * Set the current user as the admin role so we
@@ -609,7 +609,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertNotNull( $results['data']['post']['dateGmt'] );
 	}
 
-	public function testDeletePageMutation() {
+	public function testDeletePageMutation(): void {
 		wp_set_current_user( $this->admin );
 
 		$args = [
@@ -772,7 +772,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertArrayHasKey( 'errors', $actual );
 	}
 
-	public function testDeletePostOfAnotherType() {
+	public function testDeletePostOfAnotherType(): void {
 
 		$args = [
 			'post_type'    => 'page',
@@ -811,7 +811,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertArrayHasKey( 'errors', $actual );
 	}
 
-	public function testUpdatePageMutation() {
+	public function testUpdatePageMutation(): void {
 
 		$args = [
 			'post_type'    => 'page',
@@ -965,7 +965,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * own draft to a public status. Regression for GHSA-5mmc-8pc9-wggg. The REST API
 	 * rejects the equivalent operation.
 	 */
-	public function testContributorCannotPublishOwnDraftViaUpdatePost() {
+	public function testContributorCannotPublishOwnDraftViaUpdatePost(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_type'   => 'post',
@@ -1002,7 +1002,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * their own post after it has been published. Regression for GHSA-5mmc-8pc9-wggg.
 	 * The REST API returns 403 rest_cannot_edit for this.
 	 */
-	public function testContributorCannotEditOwnPublishedPostViaUpdatePost() {
+	public function testContributorCannotEditOwnPublishedPostViaUpdatePost(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_type'   => 'post',
@@ -1038,7 +1038,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * Guardrail: the GHSA-5mmc fix must not break the legitimate case. A Contributor
 	 * may still update their own draft (without changing it to a public status).
 	 */
-	public function testContributorCanUpdateOwnDraftViaUpdatePost() {
+	public function testContributorCanUpdateOwnDraftViaUpdatePost(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_type'   => 'post',
@@ -1075,7 +1075,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * Guardrail: an Author has `publish_posts`, so updatePost must still let them publish
 	 * their own draft. Ensures the GHSA-5mmc fix does not over-restrict.
 	 */
-	public function testAuthorCanPublishOwnDraftViaUpdatePost() {
+	public function testAuthorCanPublishOwnDraftViaUpdatePost(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_type'   => 'post',
@@ -1107,7 +1107,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( 'publish', get_post_status( $post_id ) );
 	}
 
-	public function testUpdatePostWithInvalidId() {
+	public function testUpdatePostWithInvalidId(): void {
 
 		$query = '
 		mutation updatePostWithInvalidId($input:UpdatePostInput!) {
@@ -1159,7 +1159,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * @throws \Exception
 	 */
-	public function testUserWithoutProperCapabilityCannotUpdateOthersPosts() {
+	public function testUserWithoutProperCapabilityCannotUpdateOthersPosts(): void {
 
 		$admin_created_post_id = $this->factory()->post->create(
 			[
@@ -1201,7 +1201,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * @throws \Exception
 	 */
-	public function testUserWithoutProperCapabilityCannotUpdateOthersPages() {
+	public function testUserWithoutProperCapabilityCannotUpdateOthersPages(): void {
 
 		$admin_created_page_id = $this->factory()->post->create(
 			[
@@ -1240,7 +1240,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertArrayHasKey( 'errors', $actual );
 	}
 
-	public function testUpdatingPostByOtherAuthorRequiresEditOtherPostCapability() {
+	public function testUpdatingPostByOtherAuthorRequiresEditOtherPostCapability(): void {
 
 		$post_id = $this->factory()->post->create(
 			[
@@ -1298,7 +1298,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertSame( $updated_title, $actual['data']['updatePost']['post']['title'] );
 	}
 
-	public function testUpdatePostWithLockFails() {
+	public function testUpdatePostWithLockFails(): void {
 
 		/**
 		 * Create a post to test against
@@ -1373,7 +1373,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( 'updated title', $actual['data']['updatePost']['post']['title'] );
 	}
 
-	public function testDeletePostWithLockFails() {
+	public function testDeletePostWithLockFails(): void {
 
 		/**
 		 * Create a post to test against
@@ -1446,7 +1446,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( \GraphQLRelay\Relay::toGlobalId( 'post', $post_id ), $actual['data']['deletePost']['post']['id'] );
 	}
 
-	public function testCreatePostMutationDoesNotAppendDefaultCategoryIfOtherCategoriesAreInput() {
+	public function testCreatePostMutationDoesNotAppendDefaultCategoryIfOtherCategoriesAreInput(): void {
 
 		// Create a category
 		$category_id = $this->factory()->category->create( [ 'name' => 'Test Category' ] );
@@ -1509,7 +1509,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/3135
 	 */
-	public function testAuthorCanAssignExistingPostFormatByName() {
+	public function testAuthorCanAssignExistingPostFormatByName(): void {
 		// Ensure the standard `video` post format term exists (the realistic case;
 		// native set_post_format() would otherwise create it).
 		if ( ! get_term_by( 'slug', 'post-format-video', 'post_format' ) ) {
@@ -1564,7 +1564,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * restricted taxonomy's terms must be skipped while the open taxonomy's
 	 * terms are still connected.
 	 */
-	public function testFailedAssignTermsCheckOnlySkipsThatTaxonomy() {
+	public function testFailedAssignTermsCheckOnlySkipsThatTaxonomy(): void {
 		register_taxonomy(
 			'restricted_tax',
 			'post',
@@ -1654,7 +1654,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/security/advisories/GHSA-5292-vhjr-6cwg
 	 */
-	public function testUpdatePostDoesNotDiscloseWhichIdsExist() {
+	public function testUpdatePostDoesNotDiscloseWhichIdsExist(): void {
 		$targets = [
 			'nonexistent' => 99999999,
 			'published'   => $this->factory()->post->create( [ 'post_author' => $this->admin, 'post_status' => 'publish' ] ),
@@ -1693,7 +1693,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * The uniform refusal above must not cost an authorized caller the more useful message.
 	 */
-	public function testUpdatePostStillReportsAMissingPostToAnAuthorizedCaller() {
+	public function testUpdatePostStillReportsAMissingPostToAnAuthorizedCaller(): void {
 		wp_set_current_user( $this->admin );
 
 		$actual = $this->graphql(
@@ -1737,7 +1737,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * An empty string is an explicit request to clear the field, the same as saving an empty
 	 * field in the editor. This is the only way to stop a post being password protected.
 	 */
-	public function testUpdatePostClearsFieldsGivenAnEmptyString() {
+	public function testUpdatePostClearsFieldsGivenAnEmptyString(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_author'   => $this->admin,
@@ -1773,7 +1773,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * A field that is omitted, or given an explicit null, keeps its stored value.
 	 */
-	public function testUpdatePostKeepsFieldsThatAreOmittedOrNull() {
+	public function testUpdatePostKeepsFieldsThatAreOmittedOrNull(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_author'   => $this->admin,
@@ -1809,7 +1809,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * Clearing everything still gets the error WordPress gives for a post with no content,
 	 * rather than saving an empty post.
 	 */
-	public function testUpdatePostCannotClearTitleContentAndExcerptTogether() {
+	public function testUpdatePostCannotClearTitleContentAndExcerptTogether(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_author'  => $this->admin,
@@ -1838,7 +1838,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * The string "0" is a value, even though PHP considers it empty.
 	 */
-	public function testUpdatePostSavesTheStringZero() {
+	public function testUpdatePostSavesTheStringZero(): void {
 		$post_id = $this->factory()->post->create(
 			[
 				'post_author' => $this->admin,
@@ -1863,7 +1863,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Zero is the first position in the menu order, and a parent of zero makes a page top-level.
 	 */
-	public function testUpdatePageResetsMenuOrderAndParentGivenZero() {
+	public function testUpdatePageResetsMenuOrderAndParentGivenZero(): void {
 		$parent_id = $this->factory()->post->create(
 			[
 				'post_type'   => 'page',
@@ -1901,7 +1901,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * An empty parent ID is the same as a parent of zero.
 	 */
-	public function testUpdatePageRemovesParentGivenAnEmptyId() {
+	public function testUpdatePageRemovesParentGivenAnEmptyId(): void {
 		$parent_id = $this->factory()->post->create(
 			[
 				'post_type'   => 'page',
@@ -1933,7 +1933,7 @@ class PostObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Leaving the menu order and parent out of an update keeps them.
 	 */
-	public function testUpdatePageKeepsMenuOrderAndParentWhenOmitted() {
+	public function testUpdatePageKeepsMenuOrderAndParentWhenOmitted(): void {
 		$parent_id = $this->factory()->post->create(
 			[
 				'post_type'   => 'page',

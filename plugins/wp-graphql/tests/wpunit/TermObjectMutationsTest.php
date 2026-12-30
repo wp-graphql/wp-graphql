@@ -226,7 +226,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Test creating a category
 	 */
-	public function testCategoryMutations() {
+	public function testCategoryMutations(): void {
 
 		/**
 		 * Set the current user as a subscriber, who doesn't have permission
@@ -324,7 +324,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertEquals( $category_id, $deleted_category['data']['deleteCategory']['category']['databaseId'] );
 	}
 
-	public function testCreateTagThatAlreadyExists() {
+	public function testCreateTagThatAlreadyExists(): void {
 
 		/**
 		 * Set the user as the admin
@@ -360,7 +360,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		$this->assertArrayHasKey( 'data', $actual2 );
 	}
 
-	public function testTermIdNotReturningAfterCreate() {
+	public function testTermIdNotReturningAfterCreate(): void {
 		$this->setExpectedIncorrectUsage( 'WP_Object_Cache::delete' );
 
 		/**
@@ -425,7 +425,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 		remove_all_filters( 'get_post_tag' );
 	}
 
-	public function testCreateTagWithNoName() {
+	public function testCreateTagWithNoName(): void {
 
 		$query = '
 		mutation createTag( $name:String!, $description:String ) {
@@ -457,7 +457,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Test creating a tag
 	 */
-	public function testTagMutations() {
+	public function testTagMutations(): void {
 
 		/**
 		 * Set the current user as a subscriber, who doesn't have permission
@@ -554,7 +554,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Test creating a tag without proper capabilitites
 	 */
-	public function testCreateTagWithoutProperCapabilities() {
+	public function testCreateTagWithoutProperCapabilities(): void {
 
 		/**
 		 * Set the current user as a subscriber, who deosn't have permission
@@ -578,7 +578,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Test creating a category without proper capabilitites
 	 */
-	public function testCreateCategoryWithoutProperCapabilities() {
+	public function testCreateCategoryWithoutProperCapabilities(): void {
 
 		/**
 		 * Set the current user as a subscriber, who deosn't have permission
@@ -602,7 +602,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Tests updating a category with bad id.
 	 */
-	public function testUpdateCategoryWithBadId() {
+	public function testUpdateCategoryWithBadId(): void {
 		$query =
 		'mutation updateCategory( $id:ID! $description:String ) {
 			updateCategory(
@@ -638,7 +638,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Tests category mutations with a parent category.
 	 */
-	public function testCategoryParent() {
+	public function testCategoryParent(): void {
 
 		wp_set_current_user( $this->admin );
 
@@ -757,7 +757,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 * @return void
 	 * @throws \Exception
 	 */
-	public function testCreateTermWithApostropheInNameDoesntStoreSlashInDatabase() {
+	public function testCreateTermWithApostropheInNameDoesntStoreSlashInDatabase(): void {
 
 		$mutation = '
 		mutation ($input: CreateTagInput!) {
@@ -806,7 +806,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Tests that a child category can be updated to have no parent
 	 */
-	public function testChildCategoryCanBeUpdatedWithNoParent() {
+	public function testChildCategoryCanBeUpdatedWithNoParent(): void {
 		wp_set_current_user( $this->admin );
 
 		// First create a parent category
@@ -871,7 +871,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Tests that a child category can be updated to have no parent using parentDatabaseId
 	 */
-	public function testChildCategoryCanBeUpdatedWithNoParentUsingDatabaseId() {
+	public function testChildCategoryCanBeUpdatedWithNoParentUsingDatabaseId(): void {
 		wp_set_current_user( $this->admin );
 
 		// First create a parent category
@@ -923,7 +923,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * Tests that an error is thrown when both parentId and parentDatabaseId are provided
 	 */
-	public function testErrorWhenBothParentIdAndParentDatabaseIdProvided() {
+	public function testErrorWhenBothParentIdAndParentDatabaseIdProvided(): void {
 		wp_set_current_user( $this->admin );
 
 		$child_term_id = $this->factory()->term->create([
@@ -967,7 +967,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @param string $mutation The mutation to exercise, either `update` or `delete`.
 	 */
-	public function testTermMutationsDoNotDiscloseWhichIdsExist( $mutation ) {
+	public function testTermMutationsDoNotDiscloseWhichIdsExist( $mutation ): void {
 		$targets = [
 			'nonexistent'     => 99999999,
 			'a category'      => $this->factory()->term->create( [ 'taxonomy' => 'category' ] ),
@@ -1009,7 +1009,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * An authorized caller keeps the more useful answer.
 	 */
-	public function testTermUpdateStillReportsAMissingTermToAnAuthorizedCaller() {
+	public function testTermUpdateStillReportsAMissingTermToAnAuthorizedCaller(): void {
 		wp_set_current_user( $this->admin );
 
 		$actual = $this->graphql(
@@ -1054,7 +1054,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/1429
 	 */
-	public function testCreateTermFiresUpdateAdditionalDataAction() {
+	public function testCreateTermFiresUpdateAdditionalDataAction(): void {
 		$calls = $this->recordUpdateAdditionalDataCalls();
 
 		wp_set_current_user( $this->admin );
@@ -1082,7 +1082,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/1429
 	 */
-	public function testUpdateTermFiresUpdateAdditionalDataAction() {
+	public function testUpdateTermFiresUpdateAdditionalDataAction(): void {
 		$tag_id = $this->factory()->term->create(
 			[
 				'taxonomy'    => 'post_tag',
@@ -1129,7 +1129,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/1429
 	 */
-	public function testUpdateAdditionalDataActionCanSaveTermMeta() {
+	public function testUpdateAdditionalDataActionCanSaveTermMeta(): void {
 		add_action(
 			'graphql_term_object_mutation_update_additional_data',
 			static function ( $term_id, $input, $taxonomy, $mutation_name ): void {
@@ -1158,7 +1158,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/1429
 	 */
-	public function testUpdateAdditionalDataActionDoesNotFireWhenTermIsNotSaved() {
+	public function testUpdateAdditionalDataActionDoesNotFireWhenTermIsNotSaved(): void {
 		$category_id = $this->factory()->term->create( [ 'taxonomy' => 'category' ] );
 
 		$calls = $this->recordUpdateAdditionalDataCalls();
@@ -1197,7 +1197,7 @@ class TermObjectMutationsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCas
 	/**
 	 * An empty description is an explicit request to clear it. Leaving it out keeps it.
 	 */
-	public function testUpdateTermDescription() {
+	public function testUpdateTermDescription(): void {
 		$term_id = $this->factory()->category->create(
 			[
 				'name'        => 'A category',

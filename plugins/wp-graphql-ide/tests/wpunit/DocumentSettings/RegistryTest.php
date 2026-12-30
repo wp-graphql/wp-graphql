@@ -19,7 +19,7 @@ class RegistryTest extends \Codeception\TestCase\WPTestCase {
 		\WPGraphQLIDE\DocumentSettings\register_built_in_fields();
 	}
 
-	public function test_built_in_fields_are_registered() {
+	public function test_built_in_fields_are_registered(): void {
 		$fields = Registry::instance()->get_fields();
 
 		$this->assertArrayHasKey( 'description', $fields );
@@ -28,7 +28,7 @@ class RegistryTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertArrayHasKey( 'grant', $fields );
 	}
 
-	public function test_register_field_through_public_api() {
+	public function test_register_field_through_public_api(): void {
 		register_graphql_document_setting_field(
 			'customField',
 			[
@@ -49,7 +49,7 @@ class RegistryTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'post_meta', $field['storage']['kind'] );
 	}
 
-	public function test_register_field_normalizes_missing_keys() {
+	public function test_register_field_normalizes_missing_keys(): void {
 		register_graphql_document_setting_field(
 			'sparseField',
 			[
@@ -65,7 +65,7 @@ class RegistryTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( [], $field['options'] );
 	}
 
-	public function test_duplicate_registration_overwrites() {
+	public function test_duplicate_registration_overwrites(): void {
 		register_graphql_document_setting_field( 'overwriteMe', [
 			'label' => 'First',
 			'type'  => 'text',
@@ -81,7 +81,7 @@ class RegistryTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'textarea', $field['type'] );
 	}
 
-	public function test_empty_field_name_is_ignored() {
+	public function test_empty_field_name_is_ignored(): void {
 		register_graphql_document_setting_field( '', [ 'label' => 'Nope' ] );
 
 		$this->assertNull( Registry::instance()->get_field( '' ) );

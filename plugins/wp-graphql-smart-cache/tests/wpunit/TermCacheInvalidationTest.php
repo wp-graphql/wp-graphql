@@ -13,12 +13,12 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 		parent::tearDown();
 	}
 
-	public function testItWorks() {
+	public function testItWorks(): void {
 		$this->assertTrue( true );
 	}
 
 	// category term is created
-	public function testCategoryTermIsCreated() {
+	public function testCategoryTermIsCreated(): void {
 
 		// evictions should be empty to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -36,7 +36,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 	}
 	// category term is updated
-	public function testCategoryTermIsUpdated() {
+	public function testCategoryTermIsUpdated(): void {
 
 		// evictions should be empty to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -58,7 +58,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 	}
 	// category term is deleted
-	public function testCategoryTermIsDeleted() {
+	public function testCategoryTermIsDeleted(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -84,7 +84,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 	}
 	// category term is added to a published post
-	public function testCategoryTermIsAddedToPublishedPost() {
+	public function testCategoryTermIsAddedToPublishedPost(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -109,7 +109,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// category term is added to a draft post
-	public function testCategoryTermIsAddedToDraftPost() {
+	public function testCategoryTermIsAddedToDraftPost(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -134,7 +134,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 	}
 	// category term is removed from a published post
-	public function testCategoryTermIsRemovedFromPublishedPost() {
+	public function testCategoryTermIsRemovedFromPublishedPost(): void {
 		$this->assertEmpty( $this->getEvictedCaches() );
 
 		// add the empty category to the published post
@@ -161,7 +161,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// category term is removed from a draft post
-	public function testCategoryTermIsRemovedFromDraftPost() {
+	public function testCategoryTermIsRemovedFromDraftPost(): void {
 
 		wp_set_object_terms( $this->draft_post->ID, [ $this->empty_category->term_id ], 'category' );
 
@@ -193,7 +193,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 
 	// update category meta
-	public function testUpdateTermMetaOnCategoryWithPosts() {
+	public function testUpdateTermMetaOnCategoryWithPosts(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -219,7 +219,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 	}
 
-	public function testUpdateTermMetaOnCategoryWithNoPosts() {
+	public function testUpdateTermMetaOnCategoryWithNoPosts(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -242,7 +242,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// delete category meta
-	public function testDeleteTermMetaOnCategoryWithPosts() {
+	public function testDeleteTermMetaOnCategoryWithPosts(): void {
 
 		// updating meta of a term as seed data
 		update_term_meta( $this->category->term_id, 'meta_key', uniqid( null, true ) );
@@ -274,7 +274,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 		], $evicted_caches );
 	}
 
-	public function testDeleteCategoryMetaOnCategoryWithNoPosts() {
+	public function testDeleteCategoryMetaOnCategoryWithNoPosts(): void {
 		// updating meta of a term as seed data
 		update_term_meta( $this->empty_category->term_id, 'meta_key', uniqid( null, true ) );
 
@@ -303,7 +303,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// create child category
-	public function testCreateChildCategory() {
+	public function testCreateChildCategory(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -331,7 +331,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 	}
 	// update child category
-	public function testUpdateChildCategory() {
+	public function testUpdateChildCategory(): void {
 
 		// creating a child category should evict the list of categories query
 		$child_category = self::factory()->category->create_and_get([
@@ -365,7 +365,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// delete child category
-	public function testDeleteChildCategory() {
+	public function testDeleteChildCategory(): void {
 
 		// creating a child category should evict the list of categories query
 		$child_category = self::factory()->category->create_and_get([
@@ -404,7 +404,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 
 	// tag term is created
-	public function testTagTermIsCreated() {
+	public function testTagTermIsCreated(): void {
 
 		// evictions should be empty to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -423,7 +423,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// tag term is updated
-	public function testTagTermIsUpdated() {
+	public function testTagTermIsUpdated(): void {
 
 		// evictions should be empty to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -446,7 +446,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// tag term is deleted
-	public function testTagTermIsDeleted() {
+	public function testTagTermIsDeleted(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -473,7 +473,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// tag term is added to a published post
-	public function testTagTermIsAddedToPublishedPost() {
+	public function testTagTermIsAddedToPublishedPost(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -498,7 +498,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// tag term is added to a draft post
-	public function testTagTermIsAddedToDraftPost() {
+	public function testTagTermIsAddedToDraftPost(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -524,7 +524,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// tag term is removed from a published post
-	public function testTagTermIsRemovedFromPublishedPost() {
+	public function testTagTermIsRemovedFromPublishedPost(): void {
 		$this->assertEmpty( $this->getEvictedCaches() );
 
 		// add the empty category to the published post
@@ -551,7 +551,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// tag term is removed from a draft post
-	public function testTagTermIsRemovedFromDraftPost() {
+	public function testTagTermIsRemovedFromDraftPost(): void {
 
 		wp_set_object_terms( $this->draft_post->ID, [ $this->empty_tag->term_id ], 'post_tag' );
 
@@ -582,7 +582,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// update tag meta
-	public function testUpdateTermMetaOnTag() {
+	public function testUpdateTermMetaOnTag(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -608,7 +608,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 	}
 	// delete tag meta
-	public function testDeleteTermMetaOnTag() {
+	public function testDeleteTermMetaOnTag(): void {
 		// updating meta of a term as seed data
 		update_term_meta( $this->tag->term_id, 'meta_key', uniqid( null, true ) );
 
@@ -641,7 +641,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 
 	// custom tax (show_in_graphql) term is created
-	public function testTermOfTestTaxonomyIsCreated() {
+	public function testTermOfTestTaxonomyIsCreated(): void {
 
 		// evictions should be empty to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -661,7 +661,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// custom tax (show_in_graphql) term is updated
-	public function testTermOfTestTaxonomyIsUpdated() {
+	public function testTermOfTestTaxonomyIsUpdated(): void {
 
 		// evictions should be empty to start
 		$this->assertEmpty( $this->getEvictedCaches() );
@@ -684,7 +684,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// custom tax (show_in_graphql) term is deleted
-	public function testTermOfTestTaxonomyIsDeleted() {
+	public function testTermOfTestTaxonomyIsDeleted(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -711,7 +711,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// custom tax (show_in_graphql) term is added to a published post of custom post type
-	public function testTermOfTestTaxonmoyIsAddedToPublishedPostOfTestPostType() {
+	public function testTermOfTestTaxonmoyIsAddedToPublishedPostOfTestPostType(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -736,7 +736,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// custom tax (show_in_graphql) term is added to a draft post
-	public function testTermOfTestTaxonomyIsAddedToDraftPost() {
+	public function testTermOfTestTaxonomyIsAddedToDraftPost(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -762,7 +762,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 	}
 
 	// custom tax (show_in_graphql) term is removed from a published post
-	public function testTermOfTestTaxonomyTypeIsRemovedFromPublishedPost() {
+	public function testTermOfTestTaxonomyTypeIsRemovedFromPublishedPost(): void {
 		$this->assertEmpty( $this->getEvictedCaches() );
 
 		// add the empty category to the published post
@@ -788,7 +788,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 		], $evicted_caches );
 	}
 	// custom tax (show_in_graphql) term is removed from a draft post
-	public function testTermOfTestTaxonomyIsRemovedFromDraftPost() {
+	public function testTermOfTestTaxonomyIsRemovedFromDraftPost(): void {
 
 		wp_set_object_terms( $this->draft_test_post_type->ID, [ $this->empty_test_taxonomy_term->term_id ], 'test_taxonomy' );
 
@@ -818,7 +818,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 		], $evicted_caches );
 	}
 	// update custom tax (show_in_graphql) term meta (of allowed meta key)
-	public function testUpdateTermMetaOnTermOfTestTaxonomyTypeWithPosts() {
+	public function testUpdateTermMetaOnTermOfTestTaxonomyTypeWithPosts(): void {
 
 		$this->assertEmpty( $this->getEvictedCaches() );
 
@@ -844,7 +844,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 	}
 	// delete custom tax (show_in_graphql) term meta (of allowed meta key)
-	public function testDeleteTermMetaOnTermOfTestTaxonomyWithPosts() {
+	public function testDeleteTermMetaOnTermOfTestTaxonomyWithPosts(): void {
 
 		// updating meta of a term as seed data
 		update_term_meta( $this->test_taxonomy_term->term_id, 'meta_key', uniqid( null, true ) );
@@ -877,7 +877,7 @@ class TermCacheInvalidationTest extends WPGraphQLSmartCacheTestCaseWithSeedDataA
 
 	}
 
-	public function testDeleteTermMetaOnTermOfTestTaxonomyWithNoPosts() {
+	public function testDeleteTermMetaOnTermOfTestTaxonomyWithNoPosts(): void {
 		// updating meta of a term as seed data
 		update_term_meta( $this->empty_test_taxonomy_term->term_id, 'meta_key', uniqid( null, true ) );
 

@@ -21,7 +21,7 @@ class CacheResultsTest extends \Codeception\TestCase\WPTestCase {
 		parent::tearDown();
 	}
 
-	public function testMutationNotAuthenticatedDoesNotCacheResults() {
+	public function testMutationNotAuthenticatedDoesNotCacheResults(): void {
 		$post_id = self::factory()->post->create([
 			'post_type' => 'post',
 			'post_status' => 'publish',

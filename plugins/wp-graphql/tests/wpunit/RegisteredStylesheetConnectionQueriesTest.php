@@ -52,7 +52,7 @@ class RegisteredStylesheetConnectionQueriesTest extends \Tests\WPGraphQL\TestCas
 		';
 	}
 
-	public function testForwardPagination() {
+	public function testForwardPagination(): void {
 		wp_set_current_user( $this->admin );
 		$query = $this->getQuery();
 
@@ -165,7 +165,7 @@ class RegisteredStylesheetConnectionQueriesTest extends \Tests\WPGraphQL\TestCas
 		$this->assertEquals( false, $actual['data']['registeredStylesheets']['pageInfo']['hasNextPage'] );
 	}
 
-	public function testBackwardPagination() {
+	public function testBackwardPagination(): void {
 		wp_set_current_user( $this->admin );
 		$query = $this->getQuery();
 
@@ -265,7 +265,7 @@ class RegisteredStylesheetConnectionQueriesTest extends \Tests\WPGraphQL\TestCas
 		$this->assertEquals( true, $actual['data']['registeredStylesheets']['pageInfo']['hasNextPage'] );
 	}
 
-	public function testQueryWithFirstAndLast() {
+	public function testQueryWithFirstAndLast(): void {
 		wp_set_current_user( $this->admin );
 
 		$query = $this->getQuery();

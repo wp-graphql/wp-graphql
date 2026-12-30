@@ -41,7 +41,7 @@ class PageByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		parent::tearDown();
 	}
 
-	function testPageByUriWithCustomPermalinks() {
+	function testPageByUriWithCustomPermalinks(): void {
 
 		$query = '
 		query GET_PAGE_BY_URI( $uri: ID! ) {
@@ -103,7 +103,7 @@ class PageByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @see https://github.com/wp-graphql/wp-graphql/issues/3042
 	 */
-	public function testTypedUriFieldIsConsistentWithNodeByUriForHierarchy() {
+	public function testTypedUriFieldIsConsistentWithNodeByUriForHierarchy(): void {
 		$parent_a = self::factory()->post->create(
 			[
 				'post_type'   => 'page',
@@ -184,7 +184,7 @@ class PageByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( $child_b, $resolve_node( $uri_b )['databaseId'] );
 	}
 
-	public function testQueryPageForPostsByUriReturnsNull() {
+	public function testQueryPageForPostsByUriReturnsNull(): void {
 
 		$query = '
 		query GetPageByUri($id:ID!) {

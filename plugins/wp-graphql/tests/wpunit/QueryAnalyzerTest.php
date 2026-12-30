@@ -94,7 +94,7 @@ class QueryAnalyzerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		remove_filter( 'graphql_debug_enabled', '__return_false' );
 	}
 
-	public function testListTypes() {
+	public function testListTypes(): void {
 
 		$query = '{ posts { nodes { id, title } } }';
 
@@ -120,7 +120,7 @@ class QueryAnalyzerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEqualSets( [ 'list:post' ], $list_types );
 	}
 
-	public function testListModels() {
+	public function testListModels(): void {
 		$query = '{ posts { nodes { id, title } } }';
 
 		$request = graphql(
@@ -143,7 +143,7 @@ class QueryAnalyzerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEqualSets( [ $node_id ], $nodes );
 	}
 
-	public function testQueryTypes() {
+	public function testQueryTypes(): void {
 
 		$query = '{ posts { nodes { id, title } } }';
 
@@ -164,7 +164,7 @@ class QueryAnalyzerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEqualSets( [ 'rootquery', 'rootquerytopostconnection', 'post' ], $types );
 	}
 
-	public function testQueryForListOfNonNodeInterfaceTypesDoesntAddKeys() {
+	public function testQueryForListOfNonNodeInterfaceTypesDoesntAddKeys(): void {
 
 		// types that do not implement the "Node" interface shouldn't be tracked as keys
 		// in the Query Analyzer
@@ -256,7 +256,7 @@ class QueryAnalyzerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @see: https://github.com/wp-graphql/wp-graphql/issues/2711
 	 * @return void
 	 */
-	public function testQueryOneToOneConnectionNodesNotShownInListTypes() {
+	public function testQueryOneToOneConnectionNodesNotShownInListTypes(): void {
 
 		$query = '
 		{
@@ -314,7 +314,7 @@ class QueryAnalyzerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @see: https://github.com/wp-graphql/wp-graphql/issues/2711
 	 * @return void
 	 */
-	public function testQueryContentNodesReturnsListOfDifferentTypes() {
+	public function testQueryContentNodesReturnsListOfDifferentTypes(): void {
 
 		$query = '
 		{
@@ -361,7 +361,7 @@ class QueryAnalyzerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertNotContains( 'list:user', $types );
 	}
 
-	public function testNestedConnectionDoesNotShowInListTypes() {
+	public function testNestedConnectionDoesNotShowInListTypes(): void {
 
 		$query = '
 		query getCategory( $id: ID! $postId: ID! ) {
@@ -417,7 +417,7 @@ class QueryAnalyzerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertSame( [ 'list:page' ], $types );
 	}
 
-	public function testNonNullListOfNonNullPostMapsToListOfPosts() {
+	public function testNonNullListOfNonNullPostMapsToListOfPosts(): void {
 
 		register_graphql_field(
 			'RootQuery',
@@ -455,7 +455,7 @@ class QueryAnalyzerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertContains( 'list:post', $types );
 	}
 
-	public function testListOfNonNullPostMapsToListOfPosts() {
+	public function testListOfNonNullPostMapsToListOfPosts(): void {
 
 		register_graphql_field(
 			'RootQuery',
@@ -491,7 +491,7 @@ class QueryAnalyzerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertContains( 'list:post', $types );
 	}
 
-	public function testNodeIdsAreInQueryAnalyzerWhenLoadManyIsUsed() {
+	public function testNodeIdsAreInQueryAnalyzerWhenLoadManyIsUsed(): void {
 
 		$post_id_1 = $this->factory()->post->create();
 		$post_id_2 = $this->factory()->post->create();

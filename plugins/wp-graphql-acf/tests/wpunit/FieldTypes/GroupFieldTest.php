@@ -91,7 +91,7 @@ class GroupFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 	 * @see: https://github.com/wp-graphql/wpgraphql-acf/issues/151
 	 * @return void
 	 */
-	public function testCloneGroupFieldResolvesDataAsExpected() {
+	public function testCloneGroupFieldResolvesDataAsExpected(): void {
 
 		// if ACF PRO is not active, skip the test
 		if ( ! defined( 'ACF_PRO' ) ) {

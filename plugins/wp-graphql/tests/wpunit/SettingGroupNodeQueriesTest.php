@@ -31,7 +31,7 @@ class SettingGroupNodeQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 	 *
 	 * @throws \Exception
 	 */
-	public function testGeneralSettingsExposesGlobalId() {
+	public function testGeneralSettingsExposesGlobalId(): void {
 		$global_id = \GraphQLRelay\Relay::toGlobalId( 'setting_group', 'general' );
 
 		$query = '
@@ -54,7 +54,7 @@ class SettingGroupNodeQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 	 *
 	 * @throws \Exception
 	 */
-	public function testPermalinkSettingsExposesGlobalId() {
+	public function testPermalinkSettingsExposesGlobalId(): void {
 		$global_id = \GraphQLRelay\Relay::toGlobalId( 'setting_group', 'permalink' );
 
 		$query = '
@@ -77,7 +77,7 @@ class SettingGroupNodeQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 	 *
 	 * @throws \Exception
 	 */
-	public function testSettingGroupResolvesThroughNodeField() {
+	public function testSettingGroupResolvesThroughNodeField(): void {
 		update_option( 'blogname', 'Setting Group Node Test' );
 
 		$global_id = \GraphQLRelay\Relay::toGlobalId( 'setting_group', 'general' );
@@ -114,7 +114,7 @@ class SettingGroupNodeQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 	 *
 	 * @throws \Exception
 	 */
-	public function testNodeQueryForUnknownSettingGroupReturnsNull() {
+	public function testNodeQueryForUnknownSettingGroupReturnsNull(): void {
 		$global_id = \GraphQLRelay\Relay::toGlobalId( 'setting_group', 'notARealGroup' );
 
 		$query = '
@@ -143,7 +143,7 @@ class SettingGroupNodeQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTes
 	 *
 	 * @throws \Exception
 	 */
-	public function testSettingGroupTypesImplementNodeInterface() {
+	public function testSettingGroupTypesImplementNodeInterface(): void {
 		$query = '
 			query {
 				general: __type( name: "GeneralSettings" ) {

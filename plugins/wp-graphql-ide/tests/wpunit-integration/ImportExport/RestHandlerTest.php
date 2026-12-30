@@ -86,7 +86,7 @@ class RestHandlerTest extends \Codeception\TestCase\WPTestCase {
 	// POST /documents/import
 	// ---------------------------------------------------------------
 
-	public function test_import_route_decodes_json_body_and_runs_the_handler() {
+	public function test_import_route_decodes_json_body_and_runs_the_handler(): void {
 		wp_set_current_user( $this->admin );
 		$response = $this->dispatch(
 			'POST',
@@ -101,7 +101,7 @@ class RestHandlerTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertCount( 1, $data['collections'] );
 	}
 
-	public function test_import_route_rejects_form_encoded_body_as_400() {
+	public function test_import_route_rejects_form_encoded_body_as_400(): void {
 		// `get_json_params()` returns null when the content-type isn't
 		// JSON. Handler then sees an empty `collections` field and 400s.
 		wp_set_current_user( $this->admin );
@@ -120,7 +120,7 @@ class RestHandlerTest extends \Codeception\TestCase\WPTestCase {
 		}
 	}
 
-	public function test_import_route_rejects_empty_collections_payload_as_400() {
+	public function test_import_route_rejects_empty_collections_payload_as_400(): void {
 		wp_set_current_user( $this->admin );
 		$response = $this->dispatch( 'POST', '/wpgraphql-ide/v1/documents/import', [
 			'version'     => \WPGraphQLIDE\ImportExport::IMPORT_SCHEMA_VERSION,
@@ -133,7 +133,7 @@ class RestHandlerTest extends \Codeception\TestCase\WPTestCase {
 	// GET /documents/export
 	// ---------------------------------------------------------------
 
-	public function test_export_route_returns_the_full_handler_payload_shape() {
+	public function test_export_route_returns_the_full_handler_payload_shape(): void {
 		wp_set_current_user( $this->admin );
 
 		// Seed via the same REST surface the UI uses, so the response
@@ -159,7 +159,7 @@ class RestHandlerTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertContains( 'Coll-export', $names );
 	}
 
-	public function test_round_trip_through_REST_dedups_on_re_import() {
+	public function test_round_trip_through_REST_dedups_on_re_import(): void {
 		wp_set_current_user( $this->admin );
 		$payload = $this->single_collection_payload( 'rt' );
 

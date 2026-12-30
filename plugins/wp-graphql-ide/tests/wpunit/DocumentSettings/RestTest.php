@@ -72,7 +72,7 @@ class RestTest extends \Codeception\TestCase\WPTestCase {
 		] );
 	}
 
-	public function test_get_returns_default_values_for_new_document() {
+	public function test_get_returns_default_values_for_new_document(): void {
 		wp_set_current_user( $this->admin_a );
 		$id       = $this->create_doc( $this->admin_a );
 		$response = $this->dispatch( 'GET', "/wp/v2/graphql_document/{$id}" );
@@ -87,7 +87,7 @@ class RestTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( '', $data['documentSettings']['grant'] );
 	}
 
-	public function test_post_persists_description_and_grant() {
+	public function test_post_persists_description_and_grant(): void {
 		wp_set_current_user( $this->admin_a );
 		$id = $this->create_doc( $this->admin_a );
 
@@ -114,7 +114,7 @@ class RestTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( 'allow', $reread['documentSettings']['grant'] );
 	}
 
-	public function test_post_persists_aliases() {
+	public function test_post_persists_aliases(): void {
 		wp_set_current_user( $this->admin_a );
 		$id = $this->create_doc( $this->admin_a );
 
@@ -136,7 +136,7 @@ class RestTest extends \Codeception\TestCase\WPTestCase {
 		);
 	}
 
-	public function test_post_persists_max_age_as_integer_string() {
+	public function test_post_persists_max_age_as_integer_string(): void {
 		wp_set_current_user( $this->admin_a );
 		$id = $this->create_doc( $this->admin_a );
 
@@ -153,7 +153,7 @@ class RestTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( '3600', $data['documentSettings']['maxAgeHeader'] );
 	}
 
-	public function test_negative_max_age_is_rejected_as_empty() {
+	public function test_negative_max_age_is_rejected_as_empty(): void {
 		wp_set_current_user( $this->admin_a );
 		$id = $this->create_doc( $this->admin_a );
 
@@ -167,7 +167,7 @@ class RestTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( '', $reread['documentSettings']['maxAgeHeader'] );
 	}
 
-	public function test_invalid_grant_value_is_dropped_to_empty_string() {
+	public function test_invalid_grant_value_is_dropped_to_empty_string(): void {
 		wp_set_current_user( $this->admin_a );
 		$id = $this->create_doc( $this->admin_a );
 
@@ -181,7 +181,7 @@ class RestTest extends \Codeception\TestCase\WPTestCase {
 		$this->assertSame( '', $reread['documentSettings']['grant'] );
 	}
 
-	public function test_admin_b_cannot_edit_admin_a_document_settings() {
+	public function test_admin_b_cannot_edit_admin_a_document_settings(): void {
 		$id = $this->create_doc( $this->admin_a );
 		wp_set_current_user( $this->admin_b );
 
