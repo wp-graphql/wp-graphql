@@ -10,6 +10,7 @@ import {
 } from '@wordpress/data';
 import { ShareDialog } from './dialogs/ShareDialog';
 import { SaveDialog } from './dialogs/SaveDialog';
+import { KeyboardShortcutsDialog } from './dialogs/KeyboardShortcutsDialog';
 import { DocumentTabs } from './DocumentTabs';
 import ActivityPanel from './ActivityPanel';
 import { useDialog } from './dialogs/DialogProvider';
@@ -23,6 +24,7 @@ import { useExecution } from '../hooks/useExecution';
 import { useAutoSave } from '../hooks/useAutoSave';
 import { useDocumentDirty } from '../hooks/useDocumentDirty';
 import { useNotices } from '../hooks/useNotices';
+import { useKeyboardShortcutsHotkey } from '../hooks/useKeyboardShortcutsHotkey';
 import { useLeftPanel } from '../hooks/useLeftPanel';
 import { useParsedQuery } from '../hooks/useParsedQuery';
 import { usePanelOrder } from '../hooks/usePanelOrder';
@@ -59,6 +61,7 @@ export function IDELayout({ fetcher, onClose }) {
 	const { choose } = useDialog();
 	const [shareDialogOpen, setShareDialogOpen] = useState(false);
 	const [saveDialogOpen, setSaveDialogOpen] = useState(false);
+	const [shortcutsDialogOpen, setShortcutsDialogOpen] = useState(false);
 	// Reused for both first-save (temp doc → server doc) and rename
 	// (existing doc → new title/collections). Mode controls the
 	// dialog's labels and which onSave path runs.
@@ -319,6 +322,9 @@ export function IDELayout({ fetcher, onClose }) {
 		setPreference('response_bottom_active_tab', next).catch(() => {});
 	}, []);
 	const { notices, addNotice, removeNotice } = useNotices();
+
+	// Shift+Alt+H (Ctrl+Option+H on Mac) opens the keyboard shortcuts dialog.
+	useKeyboardShortcutsHotkey(setShortcutsDialogOpen);
 
 	// ESC key closes the drawer when in drawer mode.
 	useEffect(() => {
@@ -1201,6 +1207,11 @@ export function IDELayout({ fetcher, onClose }) {
 					}))}
 					onRemove={removeNotice}
 					className="wpgraphql-ide-snackbar-list"
+				/>
+			)}
+			{shortcutsDialogOpen && (
+				<KeyboardShortcutsDialog
+					onClose={() => setShortcutsDialogOpen(false)}
 				/>
 			)}
 			{!endpointMode && shareDialogOpen && (
