@@ -23,8 +23,6 @@ abstract class AcfeProFieldCest extends AcfFieldCest {
 	/**
 	 * Override to use the ACF Extended PRO Kitchen Sink JSON file
 	 * which contains all ACFE field types
-	 *
-	 * @return string
 	 */
 	public function _getJsonToImport(): string {
 		return 'tests-acf-extended-pro-kitchen-sink.json';

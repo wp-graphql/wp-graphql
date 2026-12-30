@@ -48,8 +48,6 @@ class NestedDateTimeFieldsTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfT
 	 * Execute GraphQL query against published post.
 	 *
 	 * @param string $fragment The selection of fields on AcfTestGroup.
-	 *
-	 * @return array
 	 */
 	protected function query_post( string $fragment ): array {
 		return $this->graphql(

@@ -76,10 +76,6 @@ class RequireAuthentication extends QuerySecurityRule {
 		 */
 		$allowed_root_fields = apply_filters( 'graphql_require_authentication_allowed_fields', $allowed_root_fields, $context );
 
-		/**
-		 * @param \GraphQL\Language\AST\Node $node
-		 * @return void
-		 */
 		$field_validator = static function ( Node $node ) use ( $context, $allowed_root_fields ): void {
 			// If not a FieldNode, return early
 			if ( ! $node instanceof FieldNode ) {

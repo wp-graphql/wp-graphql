@@ -27,8 +27,6 @@ class ApplicationPasswordAuthenticationCest {
 
 	/**
 	 * Set up test fixtures before each test
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function _before( AcceptanceTester $I ) {
 		// Clear any existing session state
@@ -56,8 +54,6 @@ class ApplicationPasswordAuthenticationCest {
 
 	/**
 	 * Clean up after each test
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function _after( AcceptanceTester $I ) {
 		$I->resetCookie( 'wordpress_logged_in_' );
@@ -73,8 +69,6 @@ class ApplicationPasswordAuthenticationCest {
 	 *
 	 * In some CI environments (particularly wp-env on older WP versions), the Apache
 	 * SetEnvIf directive doesn't properly pass Authorization headers to PHP.
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	private function skipIfAuthorizationHeadersNotSupported( AcceptanceTester $I ): void {
 		if ( getenv( 'SKIP_AUTHORIZATION_HEADER_TESTS' ) === '1' ) {
@@ -85,7 +79,6 @@ class ApplicationPasswordAuthenticationCest {
 	/**
 	 * Helper to create an Application Password and return the Basic Auth header value.
 	 *
-	 * @param AcceptanceTester $I
 	 * @param int              $user_id The user ID to create the password for
 	 * @param string           $name    Optional name for the app password
 	 *
@@ -122,7 +115,6 @@ class ApplicationPasswordAuthenticationCest {
 	/**
 	 * Helper to prepare a clean request with Application Password auth.
 	 *
-	 * @param AcceptanceTester $I
 	 * @param string           $auth_header The Authorization header value
 	 */
 	private function prepareAppPasswordRequest( AcceptanceTester $I, string $auth_header ): void {
@@ -135,8 +127,6 @@ class ApplicationPasswordAuthenticationCest {
 
 	/**
 	 * Test: Application Password authentication works without nonce
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function applicationPasswordAuthWorksWithoutNonce( AcceptanceTester $I ) {
 		$I->wantTo( 'verify Application Password authentication works without nonce' );
@@ -184,8 +174,6 @@ class ApplicationPasswordAuthenticationCest {
 
 	/**
 	 * Test: Application Password can access private data (draft posts)
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function applicationPasswordCanAccessPrivateData( AcceptanceTester $I ) {
 		$I->wantTo( 'verify Application Password can access private data like draft posts' );
@@ -233,8 +221,6 @@ class ApplicationPasswordAuthenticationCest {
 
 	/**
 	 * Test: Application Password can execute mutations
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function applicationPasswordCanExecuteMutations( AcceptanceTester $I ) {
 		$I->wantTo( 'verify Application Password can execute mutations' );
@@ -292,8 +278,6 @@ class ApplicationPasswordAuthenticationCest {
 
 	/**
 	 * Test: Invalid Application Password is rejected
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function invalidApplicationPasswordIsRejected( AcceptanceTester $I ) {
 		$I->wantTo( 'verify invalid Application Password is rejected' );
@@ -338,8 +322,6 @@ class ApplicationPasswordAuthenticationCest {
 
 	/**
 	 * Test: Application Password works with GET requests
-	 *
-	 * @param AcceptanceTester $I
 	 */
 	public function applicationPasswordWorksWithGetRequests( AcceptanceTester $I ) {
 		$I->wantTo( 'verify Application Password works with GET requests' );

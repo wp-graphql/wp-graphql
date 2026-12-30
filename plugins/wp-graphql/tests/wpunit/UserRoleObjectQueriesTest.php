@@ -11,8 +11,6 @@ class UserRoleObjectQueriesTest extends \lucatume\WPBrowser\TestCase\WPTestCase 
 	}
 
 	/**
-	 * @param $request_data
-	 *
 	 * @return array
 	 * @throws \Exception
 	 */

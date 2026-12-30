@@ -17,9 +17,6 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 	 */
 	public $acf_plugin_version;
 
-	/**
-	 * @return void
-	 */
 	public function setUp(): void {
 		parent::setUp();
 		$this->acf_plugin_version = $_ENV['ACF_VERSION'] ?? 'latest';
@@ -27,9 +24,6 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 		\WPGraphQL\Acf\Utils::clear_field_type_registry();
 	}
 
-	/**
-	 * @return void
-	 */
 	public function tearDown(): void {
 		$this->clearSchema();
 		parent::tearDown();
@@ -64,7 +58,6 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	/**
 	 * Return the acf "field_type". ex. "text", "textarea", "flexible_content", etc
-	 * @return string
 	 */
 	abstract public function get_field_type(): string;
 
@@ -94,7 +87,6 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 	/**
 	 * @param string $acf_field_key
 	 * @param string $acf_field_name
-	 * @return array
 	 */
 	public function get_extra_block_data_to_store( $acf_field_key = '', $acf_field_name = '' ): array {
 			return [];
@@ -114,8 +106,6 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	/**
 	 * Test class should override this with the fragment to test with
-	 *
-	 * @return string
 	 */
 	public function get_query_fragment(): string {
 		return 'null';
@@ -140,9 +130,6 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 	}
 
 
-	/**
-	 * @return string
-	 */
 	public function get_cloned_field_query_fragment():string {
 		return '
 			fragment CloneFieldQueryFragment on AcfTestGroup {
@@ -160,7 +147,6 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	/**
 	 * Return the acf "field_name". This is the name that's used to store data in meta.
-	 * @return string
 	 */
 	public function get_field_name(): string {
 		return 'test_' . $this->get_field_type();
@@ -168,32 +154,19 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	/**
 	 * Return the expected GraphQL resolve type for the field in the schema. i.e. 'String' for text field or 'Int' for number field.
-	 * @return string|null
 	 */
 	public function get_expected_field_resolve_type(): ?string {
 		return 'undefined';
 	}
 
-	/**
-	 * @return string|null
-	 */
 	public function get_expected_field_resolve_kind(): ?string {
 		return 'SCALAR';
 	}
 
-	/**
-	 * @return array|null
-	 */
 	public function get_expected_field_of_type(): ?array {
 		return null;
 	}
 
-	/**
-	 * @param array $acf_field
-	 * @param array $acf_field_group
-	 *
-	 * @return string
-	 */
 	public function register_acf_field( array $acf_field = [], array $acf_field_group = [] ): string {
 
 		// set defaults on the acf field
@@ -213,8 +186,6 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 	 * @param array $acf_field Config array to override the defaults
 	 * @param array $acf_field_group Config array to override the defaults of the field group the field will be registered to
 	 * @param bool  $should_clone_field_only bool Weather to clone only the field instead of the entire field group
-	 *
-	 * @return string
 	 */
 	public function register_cloned_acf_field( array $acf_field = [], array $acf_field_group = [], $should_clone_field_only = false ): string {
 
@@ -237,8 +208,6 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 	 * Returns a GraphQL formatted version of the field name
 	 *
 	 * @param bool $allow_underscores Whether to allow underscores
-	 *
-	 * @return string
 	 */
 	public function get_formatted_field_name( bool $allow_underscores = false ): string {
 		return \WPGraphQL\Utils\Utils::format_field_name( $this->get_field_name(), $allow_underscores );
@@ -945,9 +914,6 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	}
 
-	/**
-	 * @return void
-	 */
 	public function testFieldDoesNotShowInSchemaIfGraphqlFieldNameStartsWithANumber():void {
 
 		$graphql_field_name = '123fieldName';
@@ -1266,9 +1232,6 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 
 	}
 
-	/**
-	 * @return string
-	 */
 	public function get_acf_clone_fragment(): string {
 		return '';
 	}
@@ -1287,9 +1250,6 @@ abstract class AcfFieldTestCase extends WPGraphQLAcfTestCase {
 		return $this->get_clone_value_to_save();
 	}
 
-	/**
-	 * @return void
-	 */
 	public function testQueryCloneFieldOnPost(): void {
 
 		// $this->markTestIncomplete( 'Clone Fields are being refactored...' );

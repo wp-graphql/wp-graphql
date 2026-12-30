@@ -452,9 +452,6 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	 *
 	 * @dataProvider dataProviderSwitchUser
 	 *
-	 * @param $user
-	 * @param $should_display
-	 *
 	 * @throws \Exception
 	 */
 	public function testCommentQueryHiddenFields( $user, $should_display ) {
@@ -610,8 +607,6 @@ class CommentObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCa
 	 * Assert that non-approved posts are hidden from users without proper caps
 	 *
 	 * @dataProvider dataProviderSwitchUser
-	 * @param $user
-	 * @param $should_display
 	 * @throws \Exception
 	 */
 	public function testUnapprovedCommentsNotQueryableWithoutAuth( $user, $should_display ) {
