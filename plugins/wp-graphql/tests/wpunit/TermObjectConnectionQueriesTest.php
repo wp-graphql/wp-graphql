@@ -718,7 +718,7 @@ class TermObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		);
 
 		$this->assertArrayNotHasKey( 'errors', $actual );
-		$this->assertTrue( $category_id !== $actual['data']['categories']['nodes'][0]['databaseId'] );
+		$this->assertNotSame( $actual['data']['categories']['nodes'][0]['databaseId'], $category_id );
 	}
 
 

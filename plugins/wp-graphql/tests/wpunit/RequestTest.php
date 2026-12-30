@@ -124,6 +124,6 @@ class RequestTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 		$request->execute();
 
 		$operation_params = $request->get_params();
-		$this->assertEquals( 'GraphQL\Server\OperationParams', get_class( $operation_params ) );
+		$this->assertInstanceOf( 'GraphQL\Server\OperationParams', $operation_params );
 	}
 }

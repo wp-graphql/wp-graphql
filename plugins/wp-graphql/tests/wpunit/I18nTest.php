@@ -86,8 +86,9 @@ class I18nTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		// The textdomain should be registered (even if empty due to no .mo files)
 		// We verify the load_plugin_textdomain was called by checking the hook ran
-		$this->assertTrue(
-			did_action( 'init' ) > 0,
+		$this->assertGreaterThan(
+			0,
+			did_action( 'init' ),
 			'init action should have fired'
 		);
 	}

@@ -1375,7 +1375,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 
 		// Assert the same number of created posts are returned when queried for.
-		$this->assertTrue( count( $created_posts ) === count( $actual['data']['allCursorTest']['edges'] ) );
+		$this->assertCount( count( $created_posts ), $actual['data']['allCursorTest']['edges'] );
 
 		$where = [
 			'orderby' => [

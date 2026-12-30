@@ -45,7 +45,7 @@ class ShouldShowAdminToolbarQueryTest extends \lucatume\WPBrowser\TestCase\WPTes
 
 		$this->assertArrayNotHasKey( 'errors', $actual );
 		$this->assertEquals( $user_id, $actual['data']['viewer']['userId'] );
-		$this->assertSame( true, $actual['data']['viewer']['shouldShowAdminToolbar'] );
+		$this->assertTrue( $actual['data']['viewer']['shouldShowAdminToolbar'] );
 
 		// Update the user's preference to not show admin bar.
 		update_user_meta( $user_id, 'show_admin_bar_front', 'false' );
@@ -56,6 +56,6 @@ class ShouldShowAdminToolbarQueryTest extends \lucatume\WPBrowser\TestCase\WPTes
 
 		$this->assertArrayNotHasKey( 'errors', $actual );
 		$this->assertEquals( $user_id, $actual['data']['viewer']['userId'] );
-		$this->assertSame( false, $actual['data']['viewer']['shouldShowAdminToolbar'] );
+		$this->assertFalse( $actual['data']['viewer']['shouldShowAdminToolbar'] );
 	}
 }

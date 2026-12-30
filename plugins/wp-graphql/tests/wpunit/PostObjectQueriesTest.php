@@ -1409,9 +1409,9 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		 */
 		$response = $this->graphql( compact( 'query' ) );
 
-		$this->assertNotFalse( strpos( $response['data']['post']['content'], 'Some content before the shortcode' ) );
-		$this->assertNotFalse( strpos( $response['data']['post']['content'], 'overridden content' ) );
-		$this->assertNotFalse( strpos( $response['data']['post']['content'], 'Some content after the shortcode' ) );
+		$this->assertStringContainsString( 'Some content before the shortcode', $response['data']['post']['content'] );
+		$this->assertStringContainsString( 'overridden content', $response['data']['post']['content'] );
+		$this->assertStringContainsString( 'Some content after the shortcode', $response['data']['post']['content'] );
 
 		/**
 		 * Asset that the query has been reset to the main query.
@@ -1462,9 +1462,9 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		 */
 		$response = $this->graphql( compact( 'query' ) );
 
-		$this->assertNotFalse( strpos( $response['data']['page']['content'], 'Some content before the shortcode' ) );
-		$this->assertNotFalse( strpos( $response['data']['page']['content'], 'some test content' ) );
-		$this->assertNotFalse( strpos( $response['data']['page']['content'], 'Some content after the shortcode' ) );
+		$this->assertStringContainsString( 'Some content before the shortcode', $response['data']['page']['content'] );
+		$this->assertStringContainsString( 'some test content', $response['data']['page']['content'] );
+		$this->assertStringContainsString( 'Some content after the shortcode', $response['data']['page']['content'] );
 
 		/**
 		 * Asset that the query has been reset to the main query.
@@ -1529,9 +1529,9 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		 * Here we're asserting that the shortcode is showing up (rendered) in the middle of the content, but that the content before and after
 		 * is in place as expected as well.
 		 */
-		$this->assertNotFalse( strpos( $response['data']['page']['content'], 'Some content before the shortcode' ) );
-		$this->assertNotFalse( strpos( $response['data']['page']['content'], '<ul class="gql-test-shortcode-list">' ) );
-		$this->assertNotFalse( strpos( $response['data']['page']['content'], 'Some content after the shortcode' ) );
+		$this->assertStringContainsString( 'Some content before the shortcode', $response['data']['page']['content'] );
+		$this->assertStringContainsString( '<ul class="gql-test-shortcode-list">', $response['data']['page']['content'] );
+		$this->assertStringContainsString( 'Some content after the shortcode', $response['data']['page']['content'] );
 
 		/**
 		 * Asset that the query has been reset to the main query.
@@ -2185,7 +2185,7 @@ class PostObjectQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		);
 
 		$this->assertArrayNotHasKey( 'errors', $actual );
-		$this->assertSame( null, $actual['data']['page'] );
+		$this->assertNull( $actual['data']['page'] );
 
 		$global_page_id = \GraphQLRelay\Relay::toGlobalId( 'post', $page_id );
 
