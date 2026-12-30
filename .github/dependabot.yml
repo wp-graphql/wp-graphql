@@ -162,6 +162,20 @@ updates:
       - dependency-name: 'react-dom'
         update-types: ['version-update:semver-major']
     groups:
+      # The @wordpress/* packages core and the IDE use at runtime (components,
+      # data, element, hooks, i18n, icons and so on). WordPress loads its own
+      # copies, since the builds turn these imports into script dependencies,
+      # so the npm versions only decide what the unit tests run against. The
+      # packages share internals, @wordpress/private-apis among them, and
+      # bumping one on its own can leave two copies of those in the install
+      # that refuse each other ("Cannot unlock an object that was not locked
+      # before"). So they move together, majors included. Dependabot puts a
+      # dependency in the first group it matches, so this has to stay above
+      # npm-prod-minor-patch. Dev tooling such as @wordpress/scripts and
+      # @wordpress/env is a dev dependency, so it isn't in this group.
+      wordpress-runtime:
+        dependency-type: 'production'
+        patterns: ['@wordpress/*']
       npm-dev-minor-patch:
         dependency-type: 'development'
         update-types: [minor, patch]
