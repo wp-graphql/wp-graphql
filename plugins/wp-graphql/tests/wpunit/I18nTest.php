@@ -167,7 +167,7 @@ class I18nTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			__( 'Test %s', 'wp-graphql' ),
 			'value'
 		);
-		$this->assertEquals( 'Test value', $translated );
+		$this->assertSame( 'Test value', $translated );
 	}
 
 	/**
@@ -243,7 +243,7 @@ class I18nTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// verify the parameters were correct
 		// Note: The action may not fire if no .mo files exist, but load_plugin_textdomain still executes
 		if ( $called ) {
-			$this->assertEquals( 'wp-graphql', $called_domain, 'Text domain should be wp-graphql' );
+			$this->assertSame( 'wp-graphql', $called_domain, 'Text domain should be wp-graphql' );
 			$this->assertStringEndsWith( 'languages', $called_path, 'Path should end with languages directory' );
 		}
 

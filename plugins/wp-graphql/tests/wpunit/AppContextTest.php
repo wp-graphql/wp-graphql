@@ -189,8 +189,8 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$context->config  = [ 'test' => 'config' ];
 
 		// Verify they're set correctly
-		$this->assertEquals( 'test_viewer', $context->viewer );
-		$this->assertEquals( 'test_request', $context->request );
+		$this->assertSame( 'test_viewer', $context->viewer );
+		$this->assertSame( 'test_request', $context->request );
 		$this->assertIsArray( $context->config );
 		$this->assertEquals( [ 'test' => 'config' ], $context->config );
 	}
@@ -478,8 +478,8 @@ class AppContextTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$context->request = 'test_request';
 		$context->config  = [ 'test' => 'value' ];
 
-		$this->assertEquals( 'test_viewer', $context->viewer );
-		$this->assertEquals( 'test_request', $context->request );
+		$this->assertSame( 'test_viewer', $context->viewer );
+		$this->assertSame( 'test_request', $context->request );
 		$this->assertEquals( [ 'test' => 'value' ], $context->config );
 	}
 
