@@ -91,17 +91,17 @@
 		"vaul": "^1.1.2"
 	},
 	"devDependencies": {
-		"@babel/preset-env": "^7.29.17",
+		"@babel/preset-env": "^7.29.20",
 		"@babel/preset-react": "^8.1.5",
-		"@playwright/test": "^1.65.2",
+		"@playwright/test": "^1.66.1",
 		"@testing-library/jest-dom": "^7.0.1",
 		"@testing-library/react": "^16.3.3",
 		"@types/node": "^26.6.11",
 		"@typescript-eslint/eslint-plugin": "^8.74.0",
 		"@typescript-eslint/parser": "^8.66.0",
-		"@wordpress/e2e-test-utils-playwright": "^3.2.0",
-		"@wordpress/env": "^12.3.0",
-		"@wordpress/prettier-config": "^5.2.0",
+		"@wordpress/e2e-test-utils-playwright": "^3.5.1",
+		"@wordpress/env": "^12.4.1",
+		"@wordpress/prettier-config": "^5.4.1",
 		"@wordpress/scripts": "^37.3.0",
 		"adm-zip": "^0.6.1",
 		"babel-jest": "^30.5.2",
@@ -114,9 +114,9 @@
 		"husky": "^9.1.7",
 		"jest": "^30.5.2",
 		"jest-environment-jsdom": "^30.5.2",
-		"lint-staged": "^17.7.0",
-		"rimraf": "^6.1.5",
-		"sort-package-json": "^4.1.0"
+		"lint-staged": "^17.7.1",
+		"rimraf": "^6.1.6",
+		"sort-package-json": "^4.2.0"
 	},
 	"engines": {
 		"node": ">=22.22.2",
