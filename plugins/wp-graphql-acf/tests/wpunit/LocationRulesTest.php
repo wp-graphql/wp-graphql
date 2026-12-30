@@ -574,10 +574,10 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 			'$interfaces' => $interfaces,
 		]);
 
-		$this->assertTrue( ! array_key_exists( 'AcfOptionsPage', $interfaces ) );
+		$this->assertArrayNotHasKey( 'AcfOptionsPage', $interfaces );
 
 		// Assert there is no options page
-		$this->assertTrue( empty( $options_pages ) );
+		$this->assertEmpty( $options_pages );
 
 		// Assert that we get an array of graphql_types even if options pages aren't registered
 		$this->assertTrue( is_array( $all_graphql_types ) && ! empty( $all_graphql_types ) );
@@ -595,10 +595,10 @@ class LocationRulesTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase
 		$options_pages = acf_get_options_pages();
 		$all_graphql_types = \WPGraphQL\Acf\Utils::get_all_graphql_types();
 
-		$this->assertTrue( array_key_exists( 'AcfOptionsPage', $interfaces ) );
+		$this->assertArrayHasKey( 'AcfOptionsPage', $interfaces );
 
 		// Assert there is no options page
-		$this->assertTrue( ! empty( $options_pages ) );
+		$this->assertNotEmpty( $options_pages );
 
 		// Assert that we get an array of graphql_types even if options pages aren't registered
 		$this->assertTrue( is_array( $all_graphql_types ) && ! empty( $all_graphql_types ) );

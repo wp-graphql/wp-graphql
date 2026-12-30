@@ -2092,8 +2092,8 @@ class CustomPostTypeTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$map = array_keys( $schema->getTypeMap() );
 
-		$this->assertTrue( in_array( 'BootstrapPost', $map, true ) );
-		$this->assertTrue( ! in_array( 'CptNoSinglePlural', $map, true ) );
+		$this->assertContains( 'BootstrapPost', $map );
+		$this->assertNotContains( 'CptNoSinglePlural', $map );
 
 		// Cleanup
 		unregister_post_type( 'cpt_no_single_plural' );

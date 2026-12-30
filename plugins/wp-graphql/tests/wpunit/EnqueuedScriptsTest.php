@@ -439,9 +439,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertTrue( in_array( $handle, $handles, true ) );
+		$this->assertContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $src, $sources );
 
 		// Make sure the script is NOT connected to another page
 		$another_page_id = $this->factory()->post->create(
@@ -459,9 +459,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
+		$this->assertNotContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on POSTS
 		$actual = $this->get_post_query( $this->post_id );
@@ -476,8 +476,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -487,8 +487,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		wp_delete_post( $another_page_id, true );
 	}
@@ -521,9 +521,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertTrue( in_array( $handle, $handles, true ) );
+		$this->assertContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on POSTS
 		$actual = $this->get_post_query( $this->post_id );
@@ -538,8 +538,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -549,8 +549,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 	}
 
 
@@ -583,9 +583,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
+		$this->assertNotContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script IS enqueued on posts
 		$actual = $this->get_post_query( $this->post_id );
@@ -600,8 +600,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -611,8 +611,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 	}
 
 	/**
@@ -644,9 +644,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
+		$this->assertNotContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script IS enqueued on posts
 		$actual = $this->get_post_query( $this->post_id );
@@ -661,8 +661,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 
 		// Make sure the script IS enqueued on posts
 		$actual = $this->get_custom_post_query( $this->custom_post_id );
@@ -677,8 +677,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -688,8 +688,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 	}
 
 	/**
@@ -721,9 +721,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
+		$this->assertNotContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $src, $sources );
 
 		// SET THE POST AS STICKY
 		update_option( 'sticky_posts', [ $this->post_id ] );
@@ -741,8 +741,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -752,8 +752,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 	}
 
 	/**
@@ -791,8 +791,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		// codecept_debug( $handles );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Test that the script IS enqueued on pages
 		$actual = $this->get_page_query( $this->page_id );
@@ -802,9 +802,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertTrue( in_array( $handle, $handles, true ) );
+		$this->assertContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on posts
 		$actual = $this->get_post_query( $this->post_id );
@@ -819,8 +819,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 	}
 
 	/**
@@ -855,9 +855,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
+		$this->assertNotContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on posts
 		$actual = $this->get_post_query( $this->post_id );
@@ -873,8 +873,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -885,8 +885,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 	}
 
 	/**
@@ -922,9 +922,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
+		$this->assertNotContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on posts
 		$actual = $this->get_post_query( $this->post_id );
@@ -940,8 +940,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -951,8 +951,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 	}
 
 	/**
@@ -999,11 +999,11 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertTrue( in_array( $page_handle, $handles, true ) );
-		$this->assertTrue( in_array( $page_src, $sources, true ) );
+		$this->assertContains( $page_handle, $handles );
+		$this->assertContains( $page_src, $sources );
 
-		$this->assertFalse( in_array( $post_handle, $handles, true ) );
-		$this->assertFalse( in_array( $post_src, $sources, true ) );
+		$this->assertNotContains( $post_handle, $handles );
+		$this->assertNotContains( $post_src, $sources );
 		// Make sure the script is NOT enqueued on posts
 		$actual = $this->get_post_query( $this->post_id );
 
@@ -1017,10 +1017,10 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertTrue( in_array( $post_handle, $handles, true ) );
-		$this->assertTrue( in_array( $post_src, $sources, true ) );
-		$this->assertFalse( in_array( $page_handle, $handles, true ) );
-		$this->assertFalse( in_array( $page_src, $sources, true ) );
+		$this->assertContains( $post_handle, $handles );
+		$this->assertContains( $post_src, $sources );
+		$this->assertNotContains( $page_handle, $handles );
+		$this->assertNotContains( $page_src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -1030,10 +1030,10 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $page_handle, $handles, true ) );
-		$this->assertFalse( in_array( $page_src, $sources, true ) );
-		$this->assertFalse( in_array( $post_handle, $handles, true ) );
-		$this->assertFalse( in_array( $post_src, $sources, true ) );
+		$this->assertNotContains( $page_handle, $handles );
+		$this->assertNotContains( $page_src, $sources );
+		$this->assertNotContains( $post_handle, $handles );
+		$this->assertNotContains( $post_src, $sources );
 	}
 
 	/**
@@ -1066,9 +1066,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
+		$this->assertNotContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on posts
 		$actual = $this->get_post_query( $this->post_id );
@@ -1084,8 +1084,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -1095,8 +1095,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_category_query( $this->category_id );
@@ -1106,8 +1106,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 	}
 
 	/**
@@ -1140,9 +1140,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
+		$this->assertNotContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on posts
 		$actual = $this->get_post_query( $this->post_id );
@@ -1158,8 +1158,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -1169,8 +1169,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_category_query( $this->category_id );
@@ -1180,8 +1180,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 	}
 
 	/**
@@ -1214,9 +1214,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
+		$this->assertNotContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on posts
 		$actual = $this->get_post_query( $this->post_id );
@@ -1232,8 +1232,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -1243,8 +1243,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_category_query( $this->category_id );
@@ -1254,8 +1254,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 	}
 
 	/**
@@ -1288,9 +1288,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
+		$this->assertNotContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on posts
 		$actual = $this->get_post_query( $this->post_id );
@@ -1306,8 +1306,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -1317,8 +1317,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_category_query( $this->category_id );
@@ -1328,8 +1328,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 	}
 
 	/**
@@ -1362,9 +1362,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
+		$this->assertNotContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on posts
 		$actual = $this->get_post_query( $this->post_id );
@@ -1379,8 +1379,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -1390,8 +1390,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_category_query( $this->category_id );
@@ -1401,8 +1401,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script IS enqueued on Tags
 		$actual = $this->get_user_query( $this->author_id );
@@ -1413,8 +1413,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 	}
 
 	/**
@@ -1446,9 +1446,9 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$scripts = $actual['data']['page']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
+		$this->assertNotContains( $handle, $handles );
 		// codecept_debug( $sources );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on posts
 		$actual = $this->get_post_query( $this->post_id );
@@ -1463,8 +1463,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -1474,8 +1474,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_category_query( $this->category_id );
@@ -1485,8 +1485,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script IS enqueued on Tags
 		$actual = $this->get_user_query( $this->author_id );
@@ -1497,8 +1497,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script IS enqueued on Tags
 		$actual = $this->get_media_query( $this->media_id );
@@ -1509,8 +1509,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 	}
 
 	/**
@@ -1547,8 +1547,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_tag_query( $this->tag_id );
@@ -1558,8 +1558,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_category_query( $this->category_id );
@@ -1569,8 +1569,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script IS enqueued on Tags
 		$actual = $this->get_user_query( $this->author_id );
@@ -1581,8 +1581,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script IS enqueued on Tags
 		$actual = $this->get_media_query( $this->media_id );
@@ -1593,8 +1593,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 	}
 
 	/**
@@ -1644,8 +1644,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_page_query( $this->page_id );
@@ -1655,8 +1655,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertFalse( in_array( $handle, $handles, true ) );
-		$this->assertFalse( in_array( $src, $sources, true ) );
+		$this->assertNotContains( $handle, $handles );
+		$this->assertNotContains( $src, $sources );
 
 		// Make sure the script is NOT enqueued on Tags
 		$actual = $this->get_custom_post_query( $this->custom_post_id );
@@ -1666,8 +1666,8 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$handles = wp_list_pluck( $scripts, 'handle' );
 		$sources = wp_list_pluck( $scripts, 'src' );
 
-		$this->assertTrue( in_array( $handle, $handles, true ) );
-		$this->assertTrue( in_array( $src, $sources, true ) );
+		$this->assertContains( $handle, $handles );
+		$this->assertContains( $src, $sources );
 	}
 
 	/**
@@ -1819,7 +1819,7 @@ class EnqueuedScriptsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// Verify the script was properly enqueued despite the inline script output
 		$scripts = $actual['data']['post']['enqueuedScripts']['nodes'];
 		$handles = wp_list_pluck( $scripts, 'handle' );
-		$this->assertTrue( in_array( $handle, $handles, true ), 'The test script should be properly enqueued' );
+		$this->assertContains( $handle, $handles, 'The test script should be properly enqueued' );
 
 		// The key test: we get a valid GraphQL response despite plugins outputting HTML during wp_enqueue_scripts
 		$this->assertIsArray( $actual, 'GraphQL should return a valid array response' );

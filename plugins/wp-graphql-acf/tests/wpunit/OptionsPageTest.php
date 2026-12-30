@@ -137,7 +137,7 @@ class OptionsPageTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase {
 		]);
 
 		// Ensure the options page was registered to ACF Options Pages properly
-		$this->assertTrue( array_key_exists( 'show-in-graphql-false', $options_pages ) );
+		$this->assertArrayHasKey( 'show-in-graphql-false', $options_pages );
 
 		$query = '
 		{

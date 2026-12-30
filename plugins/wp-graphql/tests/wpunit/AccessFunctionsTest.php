@@ -295,7 +295,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		/**
 		 * Assert that `testTest` exists in the $names (the field was properly registered)
 		 */
-		$this->assertTrue( in_array( 'testTest', $names, true ) );
+		$this->assertContains( 'testTest', $names );
 
 		/**
 		 * Cleanup
@@ -464,8 +464,8 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		/**
 		 * Assert that `testTest` exists in the $names (the field was properly registered)
 		 */
-		$this->assertTrue( in_array( 'firstTestField', $names, true ) );
-		$this->assertTrue( in_array( 'secondTestField', $names, true ) );
+		$this->assertContains( 'firstTestField', $names );
+		$this->assertContains( 'secondTestField', $names );
 
 		/**
 		 * Cleanup
@@ -990,10 +990,10 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			]
 		);
 
-		$this->assertTrue( is_array( $actual ) );
+		$this->assertIsArray( $actual );
 
 		foreach ( $actual as $response ) {
-			$this->assertTrue( is_array( $response ) );
+			$this->assertIsArray( $response );
 			$this->assertQuerySuccessful(
 				$response,
 				[

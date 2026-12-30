@@ -110,7 +110,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 
 		$messages = wp_list_pluck( $response['extensions']['debug'], 'message' );
-		$this->assertTrue( in_array( 'The registered field \'newFieldWithoutTypeDefined\' does not have a Type defined. Make sure to define a type for all fields.', $messages, true ) );
+		$this->assertContains( 'The registered field \'newFieldWithoutTypeDefined\' does not have a Type defined. Make sure to define a type for all fields.', $messages );
 	}
 
 	public function testMapInput() {
