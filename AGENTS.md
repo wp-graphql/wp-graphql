@@ -101,6 +101,10 @@ The pattern the release scripts follow (`scripts/update-*.js`, `scripts/reconcil
 - **When extracting existing logic, preserve its edge-case behavior — and prove it.** Reproduce the fallbacks and fail-fast semantics of the code you're replacing (a `sed` that returns the whole branch on no match is safer than an empty string that resolves to `plugins/`); don't "tidy" an edge case into different behavior. Back the parity claim with a test or a side-by-side check, and flag any intentional divergence.
 - **Small correctness traps:** parse `--key=value` by splitting on the *first* `=` only (values can contain `=`); build dynamic string replacements with `split(x).join(v)` or a replacer function, not `String.replace(/x/g, v)` (a `$&`/`$1` in `v` would be interpreted).
 
+### Upgrade guides
+
+When a release needs migration instructions, author `docs/upgrade-guides/next.md` in the affected plugin. Follow the [upgrade guide frontmatter format](.github/CONTRIBUTING.md#breaking-changes--upgrade-notices). The release PR renames the guide to `vX-Y-Z.md` and validates the generated notice with the bare URL against the 300-byte limit. Keep the full migration instructions in the guide body.
+
 ### Hook conventions
 
 - Prefer canonical `graphql_*` hook names for new actions/filters. The exception is a plugin with its own established prefix, which keeps using it so its hooks stay consistent: WPGraphQL for ACF names every hook `wpgraphql/acf/...` (see [its `AGENTS.md`](plugins/wp-graphql-acf/AGENTS.md#hooks)).

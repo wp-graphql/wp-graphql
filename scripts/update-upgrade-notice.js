@@ -1,11 +1,8 @@
 #!/usr/bin/env node
 
 /**
- * Script to update the Upgrade Notice section in readme.txt based on breaking changes
- *
- * This script is designed to work with release-please's CHANGELOG.md format.
- * It extracts breaking changes for a specific version and adds them to the
- * Upgrade Notice section in readme.txt.
+ * Publishes a release's upgrade guide and updates its notice in readme.txt.
+ * Without a guide, breaking changes get a short link to the GitHub release.
  *
  * Usage:
  *   node scripts/update-upgrade-notice.js --version=1.0.0 --plugin-dir=plugins/wp-graphql
@@ -17,29 +14,13 @@
 
 const fs = require('fs');
 const path = require('path');
+const { VERSION_HEADING, extractUpgradeNotice, findNoticeEntry, findNoticeSection, parseArgs } = require('./extract-upgrade-notice');
+const { guidePaths, readGuide, validateNotice } = require('./upgrade-guides');
 
-/**
- * The sentence every notice this script generates contains.
- *
- * It doubles as a provenance marker: a `= X.Y.Z =` block that includes it is
- * one we wrote and may safely regenerate, while a block without it was
- * written by hand and must be left alone (#4464).
- */
-const GENERATED_NOTICE_MARKER =
+// Keep recognizing the old boilerplate on release PRs created before guides.
+const LEGACY_GENERATED_MARKER =
 	'**⚠️ BREAKING CHANGES**: This release contains breaking changes that may require updates to your code.';
-
-/**
- * Parse command line arguments
- * @returns {Object} Parsed arguments
- */
-function parseArgs() {
-	const args = {};
-	process.argv.slice(2).forEach((arg) => {
-		const [key, value] = arg.replace(/^--/, '').split('=');
-		args[key] = value;
-	});
-	return args;
-}
+const BREAKING_NOTICE = 'This release contains breaking changes. Review the changelog before upgrading:';
 
 /**
  * Escape special characters in a string for use in a regular expression
@@ -63,13 +44,13 @@ function extractBreakingChanges(changelogPath, version) {
 		return [];
 	}
 
-	const content = fs.readFileSync(changelogPath, 'utf8');
+	const content = fs.readFileSync(changelogPath, 'utf8').replace(/\r\n?/g, '\n');
 
 	// Find the section for this version
 	// Release-please format: ## [1.0.0](url) (date) or ## 1.0.0 (date)
 	const escapedVersion = escapeRegExp(version);
 	const versionPattern = new RegExp(
-		`## \\[?${escapedVersion}\\]?[^\\n]*\\n([\\s\\S]*?)(?=\\n## |$)`,
+		`(?:^|\\n)## (?:\\[${escapedVersion}\\]|${escapedVersion}(?=[ \\t\\n]))[^\\n]*\\n([\\s\\S]*?)(?=\\n## |$)`,
 		'i'
 	);
 
@@ -124,179 +105,87 @@ function extractBreakingChanges(changelogPath, version) {
 	return breakingChanges;
 }
 
-/**
- * Update the Upgrade Notice section in readme.txt
- *
- * @param {string} readmePath Path to readme.txt
- * @param {string} version Version number
- * @param {Array} breakingChanges Array of breaking change descriptions
- * @returns {string} `changed` when the file was modified, `hand-written` when
- *   an existing hand-written notice for the version was left untouched,
- *   `nothing-to-add` when there were no breaking changes to write, or `error`
- *   when the notice could not be written.
- */
-function updateUpgradeNotice(readmePath, version, breakingChanges) {
-	if (!fs.existsSync(readmePath)) {
-		console.error('readme.txt not found:', readmePath);
-		return 'error';
-	}
-
-	if (breakingChanges.length === 0) {
-		console.log('No breaking changes to add to upgrade notice.');
-		return 'nothing-to-add';
-	}
-
-	let content = fs.readFileSync(readmePath, 'utf8');
-
-	// Format the upgrade notice. The marker sentence is what identifies a
-	// notice as ours on the next run.
-	let upgradeNotice = `= ${version} =\n\n`;
-	upgradeNotice += `${GENERATED_NOTICE_MARKER}\n\n`;
-
-	breakingChanges.forEach((change) => {
-		upgradeNotice += `* ${change}\n`;
-	});
-
-	upgradeNotice += '\nPlease review these changes before upgrading.\n';
-
-	// Find the Upgrade Notice body. The outer regex bounds the slice at
-	// the next `\n==` heading (or EOF); inner mutations operate on
-	// `sectionBody` and are spliced back, so they cannot escape the section.
-	const upgradeNoticeMatch = content.match(
-		/(== Upgrade Notice ==\n\n?)([\s\S]*?)(?=\n==|$)/
-	);
-	const escapedVersion = escapeRegExp(version);
-
-	if (upgradeNoticeMatch) {
-		const sectionPrefix = upgradeNoticeMatch[1];
-		let sectionBody = upgradeNoticeMatch[2];
-
-		// Anchor `= X.Y.Z =` to a line start so prose mentions don't
-		// false-positive into the replace branch.
-		const versionNoticeRegex = new RegExp(
-			`(^|\\n)= ${escapedVersion} =`
-		);
-		const hasVersionNotice = versionNoticeRegex.test(sectionBody);
-
-		if (hasVersionNotice) {
-			// Replace within the body slice only. `$` is end-of-slice
-			// (the outer regex bounded the section).
-			const existingNoticeRegex = new RegExp(
-				`(^|\\n)= ${escapedVersion} =[\\s\\S]*?(?=\\n= \\d|$)`
-			);
-
-			// Only regenerate a notice this script produced. A `= X.Y.Z =`
-			// block that does not carry our marker was written by hand, and
-			// overwriting it would silently discard the author's prose
-			// (#4464). Leaving it untouched also keeps regeneration
-			// idempotent: generated blocks still round-trip.
-			const existingNotice = sectionBody.match(existingNoticeRegex);
-			if (
-				existingNotice &&
-				! existingNotice[0].includes(GENERATED_NOTICE_MARKER)
-			) {
-				console.log(
-					`Existing upgrade notice for version ${version} appears hand-written; leaving it untouched.`
-				);
-				return 'hand-written';
-			}
-
-			sectionBody = sectionBody.replace(
-				existingNoticeRegex,
-				(match) => {
-					const leadingNewline = match.startsWith('\n') ? '\n' : '';
-					return `${leadingNewline}${upgradeNotice}`;
-				}
-			);
-			console.log(
-				`Updated existing upgrade notice for version ${version}`
-			);
-		} else {
-			// Prepend a fresh notice at the top of the body.
-			sectionBody = `${upgradeNotice}\n${sectionBody.replace(/^\n+/, '')}`;
-			console.log(`Added new upgrade notice for version ${version}`);
+function upsertNotice(content, version, notice) {
+	const section = findNoticeSection(content);
+	const block = `= ${version} =\n\n${notice}`;
+	if (!section) {
+		const changelog = content.search(/(?:^|\n)==[ \t]*Changelog[ \t]*==/i);
+		if (changelog === -1) {
+			throw new Error('Could not find Changelog section to insert Upgrade Notice before.');
 		}
-
-		// Splice the modified body back, leaving everything before/after the
-		// section untouched.
-		const sectionStart = upgradeNoticeMatch.index;
-		const sectionEnd = sectionStart + upgradeNoticeMatch[0].length;
-		content =
-			content.slice(0, sectionStart) +
-			sectionPrefix +
-			sectionBody +
-			content.slice(sectionEnd);
-	} else {
-		// Add Upgrade Notice section before Changelog
-		const changelogMatch = content.match(/\n== Changelog ==/);
-		if (changelogMatch) {
-			const insertPos = changelogMatch.index;
-			content =
-				content.slice(0, insertPos) +
-				`\n== Upgrade Notice ==\n\n${upgradeNotice}\n` +
-				content.slice(insertPos);
-			console.log(
-				`Created Upgrade Notice section with notice for version ${version}`
-			);
-		} else {
-			console.error(
-				'Could not find Changelog section to insert Upgrade Notice before.'
-			);
-			return 'error';
-		}
+		const start = content[changelog] === '\n' ? changelog + 1 : changelog;
+		return content.slice(0, start) + `== Upgrade Notice ==\n\n${block}\n\n` + content.slice(start);
 	}
 
-	fs.writeFileSync(readmePath, content);
-	return 'changed';
+	const originalBody = section[1];
+	const entry = findNoticeEntry(originalBody, version);
+	// A versionless preamble must stay outside the first version entry.
+	const firstHeading = originalBody.search(VERSION_HEADING);
+	const insertAt = firstHeading === -1 ? originalBody.length : firstHeading;
+	const updatedBody = entry
+		? originalBody.slice(0, entry.start) + block + '\n\n' + originalBody.slice(entry.end)
+		: `${originalBody.slice(0, insertAt)}\n${block}\n\n${originalBody.slice(insertAt)}`;
+	const bodyStart = section.index + section[0].length - originalBody.length;
+	console.log(`${entry ? 'Updated existing' : 'Added new'} upgrade notice for version ${version}`);
+	return content.slice(0, bodyStart) + updatedBody + content.slice(bodyStart + originalBody.length);
 }
 
-/**
- * Main function
- */
 function main() {
-	const args = parseArgs();
-
-	if (!args.version) {
-		console.error('Error: --version is required');
-		process.exit(1);
+	const args = parseArgs(process.argv.slice(2));
+	if (typeof args.version !== 'string' || !args.version) {
+		throw new Error('--version is required.');
+	}
+	const version = args.version.replace(/^v/i, '');
+	const pluginDir = path.resolve(String(args['plugin-dir'] || 'plugins/wp-graphql'));
+	const paths = guidePaths(pluginDir, version);
+	const readmePath = path.join(pluginDir, 'readme.txt');
+	const original = fs.readFileSync(readmePath, 'utf8');
+	const readme = original.replace(/\r\n?/g, '\n');
+	const currentSection = findNoticeSection(readme);
+	const current = currentSection && findNoticeEntry(currentSection[1], version, true);
+	const existing = current ? current.body.trim() : '';
+	const hasDraft = fs.existsSync(paths.draft);
+	const hasPublished = fs.existsSync(paths.published);
+	if (hasDraft && hasPublished) {
+		throw new Error(`Both ${paths.draft} and ${paths.published} exist. Resolve the duplicate upgrade guides.`);
 	}
 
-	const pluginDir = args['plugin-dir'] || 'plugins/wp-graphql';
-	const repoRoot = process.cwd();
-
-	const changelogPath = path.join(repoRoot, pluginDir, 'CHANGELOG.md');
-	const readmePath = path.join(repoRoot, pluginDir, 'readme.txt');
-
-	console.log(`Checking for breaking changes in version ${args.version}...`);
-	console.log(`Changelog: ${changelogPath}`);
-	console.log(`Readme: ${readmePath}`);
-
-	// Extract breaking changes from changelog
-	const breakingChanges = extractBreakingChanges(changelogPath, args.version);
-
-	// Update upgrade notice if there are breaking changes
-	if (breakingChanges.length > 0) {
-		const result = updateUpgradeNotice(
-			readmePath,
-			args.version,
-			breakingChanges
-		);
-		if (result === 'changed') {
-			console.log('✅ Upgrade notice updated successfully!');
-		} else if (result === 'hand-written') {
-			console.log(
-				'ℹ️ Left the existing hand-written upgrade notice untouched.'
-			);
-		} else if (result === 'nothing-to-add') {
-			console.log('ℹ️ No breaking changes to add - upgrade notice unchanged.');
-		} else {
-			console.log('⚠️ Failed to update upgrade notice.');
-			process.exit(1);
-		}
+	let notice;
+	if (hasDraft || hasPublished) {
+		const guide = readGuide(hasDraft ? paths.draft : paths.published);
+		notice = `${guide.notice} ${paths.url}`;
 	} else {
-		console.log('ℹ️ No breaking changes found - no upgrade notice needed.');
+		const breaking = extractBreakingChanges(path.join(pluginDir, 'CHANGELOG.md'), version);
+		if (breaking.length === 0) {
+			console.log('No breaking changes found for this release.');
+		}
+		if (existing && !existing.startsWith(BREAKING_NOTICE) && !existing.startsWith(LEGACY_GENERATED_MARKER)) {
+			console.log(`Existing upgrade notice for version ${version} appears hand-written; leaving it untouched.`);
+		} else if (breaking.length > 0) {
+			notice = `${BREAKING_NOTICE} https://github.com/wp-graphql/wp-graphql/releases/tag/${paths.component}/v${version}`;
+		}
+	}
+
+	// Check the current release even if there is only a manual notice.
+	validateNotice(notice ?? existing, version, readmePath, Boolean(notice));
+	if (notice && notice !== existing) {
+		const updated = upsertNotice(readme, version, notice);
+		if (extractUpgradeNotice(updated, version) !== notice) {
+			throw new Error(`${readmePath}: generated notice for ${version} does not parse as a single notice.`);
+		}
+		fs.writeFileSync(readmePath, original.includes('\r\n') ? updated.replaceAll('\n', '\r\n') : updated);
+	}
+	if (hasDraft) {
+		fs.renameSync(paths.draft, paths.published);
+		console.log(`Published upgrade guide ${paths.published}`);
 	}
 }
 
-// Run the script
-main();
+if (require.main === module) {
+	try {
+		main();
+	} catch (error) {
+		console.error(error.message);
+		process.exitCode = 1;
+	}
+}

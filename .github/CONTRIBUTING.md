@@ -71,15 +71,19 @@ The following are handled automatically by our CI/CD workflows. **Please do not 
 
 ### Breaking Changes & Upgrade Notices
 
-When a release contains breaking changes (commits with `feat!:`, `fix!:`, or `perf!:` prefix):
+When an upgrade needs an explanation, add `docs/upgrade-guides/next.md` inside the affected plugin in your feature or fix PR. The guide should explain the change, who it affects, and what they should do.
 
-1. **release-please** detects the breaking changes and adds them to `CHANGELOG.md` under `### ⚠ BREAKING CHANGES`
-2. **update-release-pr.yml** workflow automatically updates the `== Upgrade Notice ==` section in `readme.txt`
-3. **The release workflow** adds the release's upgrade notice to the top of its GitHub release notes
-4. WordPress.org displays this notice to users before they update
+```md
+---
+title: "Upgrading WPGraphQL"
+notice: "Custom resolvers must update their callback signatures before upgrading."
+---
 
-**Fixes that change behavior someone may rely on** are not breaking changes, so they use `fix:`, not `fix!:`, and no notice is generated for them. Write one by hand in the fix PR instead: add a `= X.Y.Z =` entry under `== Upgrade Notice ==` in the plugin's `readme.txt`, using the version from the plugin's open release PR, and say in the PR description which version it targets, since it has to move if that release goes out first. Add it on `main`, never on the release-please branch, which is force-pushed. The automation leaves hand-written notices alone, and they are added to the GitHub release notes the same way.
+Explain how to update the callback signatures here.
+```
 
-**⚠️ Don't hand-write notices for breaking changes** - those are generated from the changelog.
+Use two frontmatter fields, `title` and `notice`, each on a single line with a JSON-style double-quoted value. Write the notice in plain prose and keep Markdown, HTML, and literal HTML entities in the guide body. The release PR renames the guide to `vX-Y-Z.md` and adds the summary and the bare guide URL to the version's Upgrade Notice in `readme.txt`. The complete notice must fit within Plugin Check's 300-byte budget, including the URL, HTML escaping, and WordPress.org's paragraph tags. GitHub release notes include the full guide.
+
+If a breaking release has no guide, the release PR adds a brief notice linking to the GitHub release, where the changelog lists the breaking changes. A release with neither a guide nor breaking changes needs no generated notice.
 
 > **NOTE:** This CONTRIBUTING.md file was forked from [Easy Digital Downloads](https://github.com/easydigitaldownloads/easy-digital-downloads/blob/main/CONTRIBUTING.md)

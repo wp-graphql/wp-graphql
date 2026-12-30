@@ -185,7 +185,7 @@ We use [release-please](https://github.com/googleapis/release-please) for automa
 - Version numbers are updated automatically by release-please
 - `@since x-release-please-version` placeholders are replaced with the actual version during the release PR
 - Changelogs are generated from PR titles (via squash merge commits)
-- **Upgrade Notices** are added to `readme.txt` automatically for breaking changes (`feat!:`, `fix!:`, `perf!:`). A fix that changes behavior someone may rely on gets a hand-written notice in the fix PR instead (see [Breaking Changes & Upgrade Notices](../.github/CONTRIBUTING.md#breaking-changes--upgrade-notices)). Either kind is also added to the top of the release's GitHub release notes.
+- **Upgrade Notices** are generated from the plugin's upgrade guide or linked to the GitHub release for breaking changes. Add an upgrade guide when users need migration instructions. See [Breaking Changes & Upgrade Notices](../.github/CONTRIBUTING.md#breaking-changes--upgrade-notices).
 - Hook docs are regenerated on release PR updates for supported components (`update-release-pr.yml`)
 - Function docs are regenerated on release PR updates for supported components (`update-release-pr.yml`)
 - `x-release-please-version` placeholders in `scripts/hooks/legacy-hooks.json` are automatically replaced for the releasing component (`update-release-pr.yml`)
