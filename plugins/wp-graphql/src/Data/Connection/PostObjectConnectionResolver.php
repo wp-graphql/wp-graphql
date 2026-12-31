@@ -652,38 +652,25 @@ class PostObjectConnectionResolver extends AbstractConnectionResolver {
 	protected function prepare_args( array $args ): array {
 		if ( ! empty( $args['where'] ) ) {
 			// Ensure all IDs are converted to database IDs.
-			foreach ( $args['where'] as $input_key => $input_value ) {
-				if ( empty( $input_value ) ) {
-					continue;
-				}
-
-				switch ( $input_key ) {
-					case 'in':
-					case 'notIn':
-					case 'parent':
-					case 'parentIn':
-					case 'parentNotIn':
-					case 'authorIn':
-					case 'authorNotIn':
-					case 'categoryIn':
-					case 'categoryNotIn':
-					case 'tagId':
-					case 'tagIn':
-					case 'tagNotIn':
-						if ( is_array( $input_value ) ) {
-							$args['where'][ $input_key ] = array_map(
-								static function ( $id ) {
-									return Utils::get_database_id_from_id( $id );
-								},
-								$input_value
-							);
-							break;
-						}
-
-						$args['where'][ $input_key ] = Utils::get_database_id_from_id( $input_value );
-						break;
-				}
-			}
+			$args['where'] = $this->prepare_id_args(
+				$args['where'],
+				[
+					'in'         => 'post',
+					'parent'     => 'post',
+					'parentIn'   => 'post',
+					'authorIn'   => 'user',
+					'categoryIn' => 'term',
+					'tagId'      => 'term',
+					'tagIn'      => 'term',
+				],
+				[
+					'notIn'         => 'post',
+					'parentNotIn'   => 'post',
+					'authorNotIn'   => 'user',
+					'categoryNotIn' => 'term',
+					'tagNotIn'      => 'term',
+				]
+			);
 		}
 
 		/**
