@@ -143,6 +143,24 @@ body {
 	margin-top: 16px;
 }
 
+/* Keyboard shortcuts dialog: a two-column definition grid. The row wrapper
+   is flattened so its dt/dd become grid items. */
+.wpgraphql-ide-keyboard-shortcuts-list {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: var(--wpgraphql-ide-space-8, 8px);
+	margin: 0;
+}
+
+.wpgraphql-ide-keyboard-shortcuts-row {
+	display: contents;
+}
+
+.wpgraphql-ide-keyboard-shortcuts-list dt,
+.wpgraphql-ide-keyboard-shortcuts-list dd {
+	margin: 0;
+}
+
 /* Vertical-rhythm helper for dialog bodies. Each direct child is a control
    group (a label-and-control pair). Uses a consistent 20px gap between
    groups so labels never crash into the field above — matches WP admin's

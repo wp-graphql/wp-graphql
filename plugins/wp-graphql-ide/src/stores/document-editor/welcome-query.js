@@ -20,6 +20,7 @@ import {
 	RUN_QUERY_LABEL,
 	PRETTIFY_LABEL,
 	MERGE_LABEL,
+	SHORTCUTS_DIALOG_LABEL,
 } from '../../utils/shortcut-labels';
 
 // Pad the key column so the description column lines up regardless
@@ -46,6 +47,7 @@ export const WELCOME_QUERY = `# Welcome to the WPGraphQL IDE
 #   ${col(RUN_QUERY_LABEL)} Run query
 #   ${col(PRETTIFY_LABEL)} Prettify query
 #   ${col(MERGE_LABEL)} Merge fragments into query
+#   ${col(SHORTCUTS_DIALOG_LABEL)} Keyboard shortcuts dialog
 #   ${col('Ctrl+Space')} Autocomplete
 #   ${col('Tab')} Indent (Shift+Tab to outdent)
 `;
