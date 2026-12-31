@@ -10,7 +10,7 @@ import {
 	memoizeParseQuery,
 	operationKey,
 } from '../utils';
-import { GraphQLObjectType, print } from 'graphql';
+import { isInterfaceType, isObjectType, print } from 'graphql';
 import RootView from './RootView';
 import { defaultCheckboxChecked, defaultCheckboxUnchecked } from './Checkbox';
 import ArrowOpen from './ArrowOpen';
@@ -42,9 +42,25 @@ class ExplorerView extends React.PureComponent {
 		// Tracks the last cursor field-path key we revealed, so typing within
 		// the same field doesn't re-trigger scroll/highlight on every keystroke.
 		lastFieldPathKey: null,
+		// Key of the op the cursor is in, or null when it is outside every op.
+		cursorOpKey: null,
+		// Set while the cursor offset is only a side effect of an edit made
+		// here, see `_keepExpanded`.
+		ownEdit: null,
 	};
 
 	static getDerivedStateFromProps(props, state) {
+		const { ownEdit } = state;
+		if (ownEdit) {
+			const isPending =
+				props.query === ownEdit.from || props.query === ownEdit.to;
+			if (isPending && props.cursorOffset === ownEdit.cursorOffset) {
+				return null;
+			}
+			if (props.query === ownEdit.to && props.cursorOffset === 0) {
+				return { ownEdit: { ...ownEdit, cursorOffset: 0 } };
+			}
+		}
 		const ops = (() => {
 			try {
 				return memoizeParseQuery(props.query).definitions.filter(
@@ -60,6 +76,12 @@ class ExplorerView extends React.PureComponent {
 		const cursorOpKey = cursor ? cursor.opKey : null;
 		const nextFieldPathKey = fieldPathKey(cursor);
 		const patch = {};
+		if (ownEdit) {
+			patch.ownEdit = null;
+		}
+		if (cursorOpKey !== state.cursorOpKey) {
+			patch.cursorOpKey = cursorOpKey;
+		}
 		// When the cursor enters a new operation, drop user toggles so the
 		// composer refocuses on the active op.
 		if (cursorOpKey && cursorOpKey !== state.lastCursorOpKey) {
@@ -71,6 +93,22 @@ class ExplorerView extends React.PureComponent {
 		}
 		return Object.keys(patch).length ? patch : null;
 	}
+
+	// Keep the same operations expanded while the editor takes over `query`.
+	// Until it does, the known cursor offset belongs to the old text and can
+	// fall in any operation of the new one. Then the editor moves its cursor to
+	// the start. Neither is the user moving to another operation, and following
+	// them would unmount the row that has focus. This ends as soon as the
+	// cursor or the query changes again.
+	_keepExpanded = (query) => {
+		this.setState({
+			ownEdit: {
+				from: this.props.query,
+				to: query,
+				cursorOffset: this.props.cursorOffset,
+			},
+		});
+	};
 
 	_setCollapsed = (key, collapsed) => {
 		this.setState((prev) => ({
@@ -255,11 +293,7 @@ class ExplorerView extends React.PureComponent {
 				? DEFAULT_DOCUMENT.definitions
 				: _relevantOperations;
 
-		const cursor = findCursorPath(
-			_relevantOperations,
-			this.props.cursorOffset
-		);
-		const cursorOpKey = cursor ? cursor.opKey : null;
+		const { cursorOpKey } = this.state;
 
 		const renameOperation = (targetOperation, name) => {
 			const newName =
@@ -555,7 +589,8 @@ class ExplorerView extends React.PureComponent {
 							schema.getType(operation.typeCondition.name.value);
 
 						const fragmentFields =
-							fragmentType instanceof GraphQLObjectType
+							isObjectType(fragmentType) ||
+							isInterfaceType(fragmentType)
 								? fragmentType.getFields()
 								: null;
 
@@ -575,8 +610,11 @@ class ExplorerView extends React.PureComponent {
 								? operation.typeCondition.name.value
 								: null;
 
-						const onCommit = (parsedDocument) => {
+						const onCommit = (parsedDocument, options) => {
 							const textualNewDocument = print(parsedDocument);
+							if (options?.keepExpanded) {
+								this._keepExpanded(textualNewDocument);
+							}
 
 							this.props.onEdit(textualNewDocument);
 						};

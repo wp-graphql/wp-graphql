@@ -1,6 +1,8 @@
 import React from 'react';
 import ErrorBoundary from './ErrorBoundary';
 import ExplorerView from './ExplorerView';
+import { IsQueryCurrentContext } from './ExtractFragmentButton';
+import { isParsedQueryCurrent } from '../utils';
 
 class ExplorerWrapper extends React.PureComponent {
 	render() {
@@ -8,7 +10,11 @@ class ExplorerWrapper extends React.PureComponent {
 			<div className="docExplorerWrap" aria-label="Query Composer">
 				<div className="doc-explorer-contents">
 					<ErrorBoundary>
-						<ExplorerView {...this.props} />
+						<IsQueryCurrentContext.Provider
+							value={isParsedQueryCurrent(this.props.query)}
+						>
+							<ExplorerView {...this.props} />
+						</IsQueryCurrentContext.Provider>
 					</ErrorBoundary>
 				</div>
 			</div>
