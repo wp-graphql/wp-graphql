@@ -28,8 +28,9 @@ Instead, report them privately through either of the following:
   [Security Advisories](https://github.com/wp-graphql/wp-graphql/security/advisories/new)
   page (GitHub Private Vulnerability Reporting).
 - **Patchstack:** through the Patchstack Vulnerability Disclosure Program for
-  [WPGraphQL](https://patchstack.com/database/vdp/9e5fb4ba-48d2-4a54-8c1d-75e81e8a6090) or
-  [WPGraphQL for ACF](https://patchstack.com/database/vdp/9e5fbc21-541a-4ba1-804d-95b2f9727229). Patchstack verifies
+  [WPGraphQL](https://patchstack.com/database/vdp/9e5fb4ba-48d2-4a54-8c1d-75e81e8a6090),
+  [WPGraphQL for ACF](https://patchstack.com/database/vdp/9e5fbc21-541a-4ba1-804d-95b2f9727229) or
+  [WPGraphQL Smart Cache](https://patchstack.com/database/vdp/9e5fbc20-f0a4-4bfc-9031-55253b09b316). Patchstack verifies
   the report, assigns a CVE and passes it on to us. We then fix it the same way
   as any other report, described below, and Patchstack keeps its own database
   entry for the issue.
