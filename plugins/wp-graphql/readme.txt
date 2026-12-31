@@ -65,7 +65,7 @@ WPGraphQL uses the [Appsero SDK](https://appsero.com/privacy-policy) to collect 
 
 Please report security bugs found in the source code of the WPGraphQL plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb4ba-48d2-4a54-8c1d-75e81e8a6090). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
-You can also report privately through [GitHub](https://github.com/wp-graphql/wp-graphql/security/advisories/new) or by emailing info@wpgraphql.com. Our [security policy](https://github.com/wp-graphql/wp-graphql/security/policy) explains how we handle reports.
+You can also report privately through [GitHub](https://github.com/wp-graphql/wp-graphql/security/advisories/new). If neither works for you, email info@wpgraphql.com. Our [security policy](https://github.com/wp-graphql/wp-graphql/security/policy) explains how we handle reports.
 
 == Privacy Policy ==
 

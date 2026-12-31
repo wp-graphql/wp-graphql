@@ -34,4 +34,4 @@ If you have an idea for a feature that would make WPGraphQL for ACF better, you 
 
 ## Reporting Security Vulnerabilities
 
-If you believe you’ve identified a security vulnerability with the WPGraphQL for ACF plugin, please report it privately, through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc21-541a-4ba1-804d-95b2f9727229), by [opening a private advisory on GitHub](https://github.com/wp-graphql/wp-graphql/security/advisories/new), or by emailing info@wpgraphql.com. Our [security policy](https://github.com/wp-graphql/wp-graphql/security/policy) explains how we handle reports.
+If you believe you’ve identified a security vulnerability with the WPGraphQL for ACF plugin, please report it privately, through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc21-541a-4ba1-804d-95b2f9727229) or by [opening a private advisory on GitHub](https://github.com/wp-graphql/wp-graphql/security/advisories/new). If neither works for you, email info@wpgraphql.com. Our [security policy](https://github.com/wp-graphql/wp-graphql/security/policy) explains how we handle reports.

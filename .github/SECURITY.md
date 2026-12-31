@@ -22,9 +22,8 @@ version and keep automatic updates enabled.
 **Please do not report security vulnerabilities through public GitHub issues,
 discussions, or pull requests.**
 
-Instead, report them privately using any of the following:
+Instead, report them privately through either of the following:
 
-- **Email:** [info@wpgraphql.com](mailto:info@wpgraphql.com)
 - **GitHub:** open a private advisory via the repository's
   [Security Advisories](https://github.com/wp-graphql/wp-graphql/security/advisories/new)
   page (GitHub Private Vulnerability Reporting).
@@ -34,6 +33,8 @@ Instead, report them privately using any of the following:
   the report, assigns a CVE and passes it on to us. We then fix it the same way
   as any other report, described below, and Patchstack keeps its own database
   entry for the issue.
+
+If neither works for you, email [info@wpgraphql.com](mailto:info@wpgraphql.com).
 
 To help us triage and resolve the issue quickly, please include as much of the
 following as you can:
