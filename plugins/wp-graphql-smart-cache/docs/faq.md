@@ -26,3 +26,6 @@ We have a [hosting guide](./network-cache.md#hosting-guide) for hosts that are i
 
 ## How do I configure my GraphQL Client to work with WPGraphQL Smart Cache?
 
+## Where do I report security bugs found in this plugin?
+
+Please report security bugs privately, through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc20-f0a4-4bfc-9031-55253b09b316) or by [opening a private advisory on GitHub](https://github.com/wp-graphql/wp-graphql/security/advisories/new). If neither works for you, email info@wpgraphql.com. Please don't report them through a public issue, discussion or pull request. Our [security policy](https://github.com/wp-graphql/wp-graphql/security/policy) explains how we handle reports.

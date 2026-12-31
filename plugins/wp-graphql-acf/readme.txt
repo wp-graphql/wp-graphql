@@ -48,55 +48,60 @@ Learn more about Semver at [semver.org](https://semver.org).
 - [Discord Community](https://www.wpgraphql.com/discord): The WPGraphQL Discord is a great place to communicate in real-time. Ask questions, discuss features, get to know other folks using WPGraphQL.
 - [Bug Reports](https://github.com/wp-graphql/wp-graphql/issues/new?assignees=&labels=&projects=&template=bug_report.yml): Report a bug in WPGraphQL
 - [Feature Requests](https://github.com/wp-graphql/wp-graphql/issues/new?assignees=&labels=&projects=&template=feature_request.yml): Suggest an idea, feature, or enhancement for WPGraphQL.
-- [Report a Security Vulnerability](https://github.com/wp-graphql/wp-graphql/security/advisories/new): Report a security vulnerability.
+- [Report a Security Vulnerability](https://github.com/wp-graphql/wp-graphql/security/policy): Report a security vulnerability privately, through Patchstack or GitHub (or email, if neither works for you).
 
 
-== FAQs ==
+== Frequently Asked Questions ==
 
-**Does this work with ACF Extended?**
+= Does this work with ACF Extended? =
 
 Yes! WPGraphQL for ACF allows you to query for (most) fields created with ACF Extended.
 
-**Can I filter and sort queries by ACF Fields using WPGraphQL for ACF?**
+= Can I filter and sort queries by ACF Fields using WPGraphQL for ACF? =
 
 At this time WPGraphQL for ACF does not support filtering or sorting queries by ACF Fields. "Meta Queries" are often very expensive to execute, so we currently do not support filtering by ACF fields out of the box, but are exploring options for supporting it without the performance penalty.
 
-**I think I found a bug, where do I report it?**
+= I think I found a bug, where do I report it? =
 
 If you think you found a bug, please [open a bug report](https://github.com/wp-graphql/wp-graphql/issues/new?template=bug_report.yml) in the WPGraphQL monorepo and pick "WPGraphQL for ACF" from the plugin dropdown. The more details you provide in the issue, and the more clear your steps to reproduce are, the higher chances we will be able to help.
 
-**Can I use ACF Free or Pro with WPGraphQL for ACF?**
+= Can I use ACF Free or Pro with WPGraphQL for ACF? =
 
 Yes! WPGraphQL for ACF works great with ACF Free and Pro. The Pro version of ACF has some additional features, such as Flexible Content Fields, Repeater Fields and Options Pages that are supported by WPGraphQL for ACF.
 
-**Does WPGraphQL for ACF work with Secure Custom Fields?**
+= Does WPGraphQL for ACF work with Secure Custom Fields? =
 
 Yes. [Secure Custom Fields](https://wordpress.org/plugins/secure-custom-fields/) (SCF), the WordPress.org fork of ACF, is supported the same way as ACF Pro: it includes the Pro field types (such as Repeater, Flexible Content and Clone fields), Options Pages and ACF Blocks, and WPGraphQL for ACF exposes them all. The full test suite runs against SCF in CI. Install either ACF or SCF, not both.
 
-**Do I have to use Faust.js to use WPGraphQL for ACF?**
+= Do I have to use Faust.js to use WPGraphQL for ACF? =
 
 No! You can use WPGraphQL for ACF with any GraphQL client, including Apollo, Relay, Urql, [Faust.js](https://faustjs.org/), etc.
 
-**I have an ACF Extension that adds a new field type, will it work with WPGraphQL for ACF?**
+= I have an ACF Extension that adds a new field type, will it work with WPGraphQL for ACF? =
 
 WPGraphQL for ACF supports the field types that come with ACF (Free and PRO) as well as the field types in ACF Extended (Free and PRO). Support for additional field types can be added by using the "register_graphql_acf_field_type" API.
 
-**Do I need WPGraphQL and ACF to be active to use this?**
+= Do I need WPGraphQL and ACF to be active to use this? =
 
 This plugin is a "bridge" plugin that brings functionality of ACF to WPGraphQL. Both WPGraphQL and ACF need to be installed and active in your WordPress installation for this plugin to work.
 
-**How much does WPGraphQL for ACF cost?**
+= How much does WPGraphQL for ACF cost? =
 
 WPGraphQL for ACF is a FREE open-source plugin. The development is sponsored by [WP Engine Atlas](https://wpengine.com/atlas).
 
-**Does WPGraphQL for ACF support GraphQL Mutations?**
+= Does WPGraphQL for ACF support GraphQL Mutations? =
 
 Not yet. WPGraphQL for ACF exposes ACF fields for reading today, but creating and updating field values through GraphQL mutations isn't built yet. Follow the [mutation support feature request](https://github.com/wp-graphql/wp-graphql/issues/4551) for progress.
 
-**Does this work with Field Groups registered in PHP or JSON?**
+= Does this work with Field Groups registered in PHP or JSON? =
 
 Yes! You can register ACF Field Groups and Fields using the Admin UI, PHP or JSON. WPGraphQL for ACF will detect the Field Groups and Fields and add them to the GraphQL Schema. If using PHP or JSON, you will need to set the "show_in_graphql" setting to "true" to expose the Field Group and Fields to the GraphQL Schema. There might be other settings that need attention at the field group or field level that might impact the schema or field resolution.
 
+= Where do I report security bugs found in this plugin? =
+
+Please report security bugs found in the source code of the WPGraphQL for ACF plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc21-541a-4ba1-804d-95b2f9727229). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+
+You can also report privately through [GitHub](https://github.com/wp-graphql/wp-graphql/security/advisories/new). If neither works for you, email info@wpgraphql.com. Our [security policy](https://github.com/wp-graphql/wp-graphql/security/policy) explains how we handle reports.
 
 == Privacy Policy ==
 

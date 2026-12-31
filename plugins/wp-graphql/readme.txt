@@ -61,6 +61,12 @@ You can join the WPGraphQL [Discord community](https://discord.gg/AGVBqqyaUY) fo
 = How does WPGraphQL handle privacy and telemetry? =
 WPGraphQL uses the [Appsero SDK](https://appsero.com/privacy-policy) to collect telemetry data **only after user consent**. This helps improve the plugin while respecting user privacy. When telemetry is enabled, a copy of each payload, without this site's admin email address and an administrator's name, is also sent to WPGraphQL-operated infrastructure at https://telemetry.wpgraphql.com. You can opt out at any time under **GraphQL → Settings → Data Sharing**. Sharing usage data doesn't sign anyone up for email. Email updates are a separate choice on the same tab.
 
+= Where do I report security bugs found in this plugin? =
+
+Please report security bugs found in the source code of the WPGraphQL plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb4ba-48d2-4a54-8c1d-75e81e8a6090). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+
+You can also report privately through [GitHub](https://github.com/wp-graphql/wp-graphql/security/advisories/new). If neither works for you, email info@wpgraphql.com. Our [security policy](https://github.com/wp-graphql/wp-graphql/security/policy) explains how we handle reports.
+
 == Privacy Policy ==
 
 WPGraphQL uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster and make product improvements.

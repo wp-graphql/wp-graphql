@@ -58,6 +58,14 @@ The summary of Semver versioning is as follows:
 
 You can read more about the details of Semver at [semver.org](https://semver.org)
 
+== Frequently Asked Questions ==
+
+= Where do I report security bugs found in this plugin? =
+
+Please report security bugs found in the source code of the WPGraphQL Smart Cache plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc20-f0a4-4bfc-9031-55253b09b316). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+
+You can also report privately through [GitHub](https://github.com/wp-graphql/wp-graphql/security/advisories/new). If neither works for you, email info@wpgraphql.com. Our [security policy](https://github.com/wp-graphql/wp-graphql/security/policy) explains how we handle reports.
+
 == Privacy Policy ==
 
 WPGraphQL Smart Cache uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.

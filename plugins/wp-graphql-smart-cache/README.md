@@ -257,7 +257,7 @@ For general discussion about the plugin, you can visit the WPGraphQL Slack ([joi
 
 ### Security Concerns
 
-If you believe you’ve found something in the WPGraphQL Smart Cache codebase that could be a security concern, please report it privately through the [WPGraphQL security policy](https://github.com/wp-graphql/wp-graphql/security/policy) or by emailing us directly at [info@wpgraphql.com](mailto:info@wpgraphql.com).
+If you believe you’ve found something in the WPGraphQL Smart Cache codebase that could be a security concern, please report it privately, through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc20-f0a4-4bfc-9031-55253b09b316) or by [opening a private advisory on GitHub](https://github.com/wp-graphql/wp-graphql/security/advisories/new). If neither works for you, email us at [info@wpgraphql.com](mailto:info@wpgraphql.com). Our [security policy](https://github.com/wp-graphql/wp-graphql/security/policy) explains how we handle reports.
 
 Please do not email other bug reports, feature requests or support questions to this email address.
 
