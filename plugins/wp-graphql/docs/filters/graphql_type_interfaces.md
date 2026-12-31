@@ -15,7 +15,7 @@ plugin: wp-graphql
 apply_filters( 'graphql_type_interfaces', $interfaces, $this->config, $this );
 ```
 
-Filters the interfaces applied to an object type
+Filters the interfaces an object type or interface type implements. Runs once for each type, when the type is built, and the result is kept for the rest of the request. Add callbacks on `graphql_register_types` or earlier: one added after a type is built doesn't change that type's interfaces.
 
 - **Type:** filter
 - **Group:** Schema Registration
@@ -24,13 +24,13 @@ Filters the interfaces applied to an object type
 
 ## Parameters
 
-- `$interfaces` (`array<string|object|callable():\GraphQL\Type\Definition\InterfaceType>`): List of interfaces applied to the Object Type. Each entry may be an interface name, an InterfaceType instance, or a callable that returns one.
-- `$config` (`array<string,mixed>`): The config for the Object Type
+- `$interfaces` (`array<string|object|callable():\GraphQL\Type\Definition\InterfaceType>`): List of interfaces applied to the type. Each entry may be an interface name, an InterfaceType instance, or a callable that returns one.
+- `$config` (`array<string,mixed>`): The config for the type
 - `$type` (`mixed|\WPGraphQL\Type\WPInterfaceType|\WPGraphQL\Type\WPObjectType`): The Type instance
 
 ## Source
 
-- [`plugins/wp-graphql/src/Type/WPInterfaceTrait.php:61`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceTrait.php#L61)
+- [`plugins/wp-graphql/src/Type/WPInterfaceTrait.php:67`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceTrait.php#L67)
 
 ```php
 apply_filters( 'graphql_type_interfaces', $interfaces, $this->config, $this );
@@ -38,4 +38,4 @@ apply_filters( 'graphql_type_interfaces', $interfaces, $this->config, $this );
 
 ## Related
 
-- `WPInterfaceTrait::get_implemented_interfaces()` in [`plugins/wp-graphql/src/Type/WPInterfaceTrait.php:61`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceTrait.php#L61)
+- `WPInterfaceTrait::get_implemented_interfaces()` in [`plugins/wp-graphql/src/Type/WPInterfaceTrait.php:67`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Type/WPInterfaceTrait.php#L67)

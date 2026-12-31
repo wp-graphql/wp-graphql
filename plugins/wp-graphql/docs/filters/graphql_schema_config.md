@@ -29,7 +29,7 @@ Set the $filterable_config as the $config that was passed to the WPSchema when i
 
 ## Source
 
-- [`plugins/wp-graphql/src/WPSchema.php:53`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/WPSchema.php#L53)
+- [`plugins/wp-graphql/src/WPSchema.php:51`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/WPSchema.php#L51)
 
 ```php
 apply_filters( 'graphql_schema_config', $config, $type_registry );
@@ -37,4 +37,4 @@ apply_filters( 'graphql_schema_config', $config, $type_registry );
 
 ## Related
 
-- `WPSchema::__construct()` in [`plugins/wp-graphql/src/WPSchema.php:53`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/WPSchema.php#L53)
+- `WPSchema::__construct()` in [`plugins/wp-graphql/src/WPSchema.php:51`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/WPSchema.php#L51)

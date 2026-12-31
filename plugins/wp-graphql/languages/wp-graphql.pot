@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-18T19:23:36+00:00\n"
-"Project-Id-Version: WPGraphQL 2.32.0\n"
+"POT-Creation-Date: 2026-12-31T20:06:40+00:00\n"
+"Project-Id-Version: WPGraphQL 2.33.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-graphql\n"
 "X-Domain: wp-graphql\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -37,21 +37,21 @@ msgid "http://www.wpgraphql.com"
 msgstr ""
 
 #. translators: %s is the current class name, %s is the new class name
-#: deprecated/Comments.php:20
-#: deprecated/MenuItems.php:20
-#: deprecated/PostObjects.php:20
+#: deprecated/Comments.php:18
+#: deprecated/MenuItems.php:18
+#: deprecated/PostObjects.php:18
 #: deprecated/Taxonomies.php:20
-#: deprecated/TermObjects.php:20
-#: deprecated/Users.php:20
+#: deprecated/TermObjects.php:18
+#: deprecated/Users.php:18
 #, php-format
 msgid "The %1$s class is deprecated and will be removed in the next major version of WPGraphQL. Use %2$s instead."
 msgstr ""
 
-#: deprecated/MenuItemObjectUnion.php:32
+#: deprecated/MenuItemObjectUnion.php:30
 msgid "Deprecated in favor of MenuItemLinkable Interface"
 msgstr ""
 
-#: deprecated/MenuItemObjectUnion.php:37
+#: deprecated/MenuItemObjectUnion.php:35
 msgid "The MenuItemObjectUnion GraphQL type is deprecated in favor of MenuItemLinkable Interface and will be removed in a future version of WPGraphQL"
 msgstr ""
 
@@ -63,19 +63,19 @@ msgstr ""
 msgid "This function will be removed in the next major version of WPGraphQL. Use %s instead."
 msgstr ""
 
-#: deprecated/PostObjectUnion.php:28
+#: deprecated/PostObjectUnion.php:26
 msgid "Union between the post, page and media item types"
 msgstr ""
 
-#: deprecated/PostObjectUnion.php:33
+#: deprecated/PostObjectUnion.php:31
 msgid "The PostObjectUnion GraphQL type is deprecated. Use the ContentNode interface instead."
 msgstr ""
 
-#: deprecated/TermObjectUnion.php:27
+#: deprecated/TermObjectUnion.php:25
 msgid "Union between the Category, Tag and PostFormatPost types"
 msgstr ""
 
-#: deprecated/TermObjectUnion.php:32
+#: deprecated/TermObjectUnion.php:30
 msgid "The TermObjectUnion GraphQL type is deprecated and will be removed in the next version of WordPress. Use the TermNode interface instead."
 msgstr ""
 
@@ -3023,7 +3023,7 @@ msgid "The query contained __schema or __type, however GraphQL introspection is 
 msgstr ""
 
 #. translators: %s is the field name
-#: src/Server/ValidationRules/RequireAuthentication.php:104
+#: src/Server/ValidationRules/RequireAuthentication.php:100
 #, php-format
 msgid "The field \"%s\" cannot be accessed without authentication."
 msgstr ""
@@ -4383,7 +4383,7 @@ msgstr ""
 #: src/Type/InterfaceType/TermNode.php:127
 #: src/Type/ObjectType/Avatar.php:87
 #: src/Type/ObjectType/Comment.php:170
-#: src/Type/ObjectType/CommentAuthor.php:52
+#: src/Type/ObjectType/CommentAuthor.php:53
 #: src/Type/ObjectType/ContentType.php:173
 #: src/Type/ObjectType/Menu.php:60
 #: src/Type/ObjectType/MenuItem.php:193
@@ -4838,37 +4838,37 @@ msgstr ""
 msgid "The database id of the parent comment node or null if it is the root comment"
 msgstr ""
 
-#: src/Type/ObjectType/CommentAuthor.php:19
+#: src/Type/ObjectType/CommentAuthor.php:20
 msgid "A Comment Author object"
 msgstr ""
 
-#: src/Type/ObjectType/CommentAuthor.php:28
+#: src/Type/ObjectType/CommentAuthor.php:29
 msgid "The globally unique identifier for the comment author object"
 msgstr ""
 
-#: src/Type/ObjectType/CommentAuthor.php:34
+#: src/Type/ObjectType/CommentAuthor.php:35
 msgid "The name for the comment author."
 msgstr ""
 
-#: src/Type/ObjectType/CommentAuthor.php:40
+#: src/Type/ObjectType/CommentAuthor.php:41
 msgid "The email for the comment author."
 msgstr ""
 
-#: src/Type/ObjectType/CommentAuthor.php:46
+#: src/Type/ObjectType/CommentAuthor.php:47
 msgid "The url the comment author."
 msgstr ""
 
-#: src/Type/ObjectType/CommentAuthor.php:60
+#: src/Type/ObjectType/CommentAuthor.php:61
 #: src/Type/ObjectType/User.php:246
 msgid "The size attribute of the avatar field can be used to fetch avatars of different sizes. The value corresponds to the dimension in pixels to fetch. The default is 96 pixels."
 msgstr ""
 
-#: src/Type/ObjectType/CommentAuthor.php:67
+#: src/Type/ObjectType/CommentAuthor.php:68
 #: src/Type/ObjectType/User.php:253
 msgid "Whether to always show the default image, never the Gravatar. Default false"
 msgstr ""
 
-#: src/Type/ObjectType/CommentAuthor.php:73
+#: src/Type/ObjectType/CommentAuthor.php:74
 #: src/Type/ObjectType/User.php:259
 msgid "The rating level of the avatar."
 msgstr ""
@@ -6039,31 +6039,31 @@ msgid "%1$s fields must be an array, an iterable, or an InputObjectField instanc
 msgstr ""
 
 #. translators: %s is the name of the interface.
-#: src/Type/WPInterfaceTrait.php:106
+#: src/Type/WPInterfaceTrait.php:112
 #, php-format
 msgid "The \"%s\" Interface attempted to implement itself, which is not allowed"
 msgstr ""
 
 #. translators: %s is the name of the GraphQL type.
-#: src/Type/WPInterfaceTrait.php:123
+#: src/Type/WPInterfaceTrait.php:129
 #, php-format
 msgid "Invalid Interface registered to the \"%s\" Type. Interfaces can only be registered with an interface name or a valid instance of an InterfaceType"
 msgstr ""
 
 #. translators: %1$s is the name of the interface, %2$s is the name of the type.
-#: src/Type/WPInterfaceTrait.php:139
+#: src/Type/WPInterfaceTrait.php:145
 #, php-format
 msgid "\"%1$s\" is not a valid Interface Type and cannot be implemented as an Interface on the \"%2$s\" Type"
 msgstr ""
 
 #. translators: %1$s is the field name, %2$s is the type name.
-#: src/Type/WPInterfaceTrait.php:310
+#: src/Type/WPInterfaceTrait.php:316
 #, php-format
 msgid "Invalid Interface field %1$s registered to the \"%2$s\" Type. Fields must be registered a valid GraphQL `type`."
 msgstr ""
 
 #. translators: 1: Object type name, 2: Field name, 3: Argument name, 4: Expected argument type, 5: Actual argument type.
-#: src/Type/WPInterfaceTrait.php:366
+#: src/Type/WPInterfaceTrait.php:372
 #, php-format
 msgid "Interface field argument \"%1$s.%2$s(%3$s:)\" expected to be of type \"%4$s\" but got \"%5$s\". Please ensure the field arguments match the interface field arguments or rename the argument."
 msgstr ""

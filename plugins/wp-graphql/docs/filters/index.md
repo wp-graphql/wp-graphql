@@ -640,7 +640,7 @@ Filters let your code modify a value as it passes through WPGraphQL — the sche
 
 - [`graphql_type_interfaces`](/filters/graphql_type_interfaces)
 
-  Filters the interfaces applied to an object type
+  Filters the interfaces an object type or interface type implements.
 
 - [`graphql_type_name`](/filters/graphql_type_name)
 

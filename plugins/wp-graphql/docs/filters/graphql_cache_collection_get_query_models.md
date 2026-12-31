@@ -31,7 +31,7 @@ Filters query model cache keys derived by QueryAnalyzer.
 
 ## Source
 
-- [`plugins/wp-graphql/src/Utils/QueryAnalyzer.php:800`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Utils/QueryAnalyzer.php#L800)
+- [`plugins/wp-graphql/src/Utils/QueryAnalyzer.php:804`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Utils/QueryAnalyzer.php#L804)
 
 ```php
 apply_filters( 'graphql_cache_collection_get_query_models', $map, $schema, $query, $type_info );
@@ -39,4 +39,4 @@ apply_filters( 'graphql_cache_collection_get_query_models', $map, $schema, $quer
 
 ## Related
 
-- `QueryAnalyzer::set_query_models()` in [`plugins/wp-graphql/src/Utils/QueryAnalyzer.php:800`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Utils/QueryAnalyzer.php#L800)
+- `QueryAnalyzer::set_query_models()` in [`plugins/wp-graphql/src/Utils/QueryAnalyzer.php:804`](https://github.com/wp-graphql/wp-graphql/blob/main/plugins/wp-graphql/src/Utils/QueryAnalyzer.php#L804)
