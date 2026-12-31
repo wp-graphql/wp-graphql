@@ -3,7 +3,7 @@ Contributors: jasonbahl, joefusco
 Tags: headless, decoupled, graphql, devtools
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 5.11.0
+Stable tag: 5.12.0
 Requires PHP: 7.4
 License: GPL-3.0
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -129,6 +129,21 @@ Major rebuild on `@wordpress/components` + CodeMirror 6. Saved-document storage 
 WPGraphQL IDE follows Semver versioning. Breaking changes will be documented in the Upgrade Notice section above.
 
 == Changelog ==
+
+= 5.12.0 =
+
+**New Features**
+
+* **deps:** bump @wordpress/keycodes from 4.57.0 to 5.2.0 ([#4855](https://github.com/wp-graphql/wp-graphql/issues/4855))
+* **deps:** bump the npm-prod-minor-patch group with 4 updates ([#4853](https://github.com/wp-graphql/wp-graphql/issues/4853))
+
+**Bug Fixes**
+
+* **deps-dev:** bump @wordpress/prettier-config from 4.57.0 to 5.2.0 ([#4856](https://github.com/wp-graphql/wp-graphql/issues/4856))
+* **deps-dev:** bump rimraf from 6.1.4 to 6.1.5 in the npm-dev-minor-patch group ([#4852](https://github.com/wp-graphql/wp-graphql/issues/4852))
+* **ide:** keep comments when prettifying, and format variables and headers ([#4867](https://github.com/wp-graphql/wp-graphql/issues/4867))
+* **ide:** keep request headers out of browser storage unless enabled ([#4831](https://github.com/wp-graphql/wp-graphql/issues/4831)) ([#4869](https://github.com/wp-graphql/wp-graphql/issues/4869))
+* **ide:** recognize Smart Cache's duplicate query errors when they use curly quotes ([#4858](https://github.com/wp-graphql/wp-graphql/issues/4858))
 
 = 5.11.0 =
 
