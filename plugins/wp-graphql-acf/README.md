@@ -186,7 +186,7 @@ Yes! You can register ACF Field Groups and Fields using the Admin UI, PHP or JSO
 - [Discord Community](https://www.wpgraphql.com/discord): The WPGraphQL Discord is a great place to communicate in real-time. Ask questions, discuss features, get to know other folks using WPGraphQL.
 - [Bug Reports](https://github.com/wp-graphql/wp-graphql/issues/new?assignees=&labels=&projects=&template=bug_report.yml): Report a bug in WPGraphQL
 - [Feature Requests](https://github.com/wp-graphql/wp-graphql/issues/new?assignees=&labels=&projects=&template=feature_request.yml): Suggest an idea, feature, or enhancement for WPGraphQL.
-- [Report a Security Vulnerability](https://github.com/wp-graphql/wp-graphql/security/advisories/new): Report a security vulnerability.
+- [Report a Security Vulnerability](https://github.com/wp-graphql/wp-graphql/security/policy): Report a security vulnerability privately, through Patchstack, GitHub or email.
 
 ## Privacy Policy
 

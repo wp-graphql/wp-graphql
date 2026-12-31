@@ -48,7 +48,7 @@ Learn more about Semver at [semver.org](https://semver.org).
 - [Discord Community](https://www.wpgraphql.com/discord): The WPGraphQL Discord is a great place to communicate in real-time. Ask questions, discuss features, get to know other folks using WPGraphQL.
 - [Bug Reports](https://github.com/wp-graphql/wp-graphql/issues/new?assignees=&labels=&projects=&template=bug_report.yml): Report a bug in WPGraphQL
 - [Feature Requests](https://github.com/wp-graphql/wp-graphql/issues/new?assignees=&labels=&projects=&template=feature_request.yml): Suggest an idea, feature, or enhancement for WPGraphQL.
-- [Report a Security Vulnerability](https://github.com/wp-graphql/wp-graphql/security/advisories/new): Report a security vulnerability.
+- [Report a Security Vulnerability](https://github.com/wp-graphql/wp-graphql/security/policy): Report a security vulnerability privately, through Patchstack, GitHub or email.
 
 
 == FAQs ==
@@ -97,6 +97,11 @@ Not yet. WPGraphQL for ACF exposes ACF fields for reading today, but creating an
 
 Yes! You can register ACF Field Groups and Fields using the Admin UI, PHP or JSON. WPGraphQL for ACF will detect the Field Groups and Fields and add them to the GraphQL Schema. If using PHP or JSON, you will need to set the "show_in_graphql" setting to "true" to expose the Field Group and Fields to the GraphQL Schema. There might be other settings that need attention at the field group or field level that might impact the schema or field resolution.
 
+**Where do I report security bugs found in this plugin?**
+
+Please report security bugs found in the source code of the WPGraphQL for ACF plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc21-541a-4ba1-804d-95b2f9727229). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+
+You can also report privately through [GitHub](https://github.com/wp-graphql/wp-graphql/security/advisories/new) or by emailing info@wpgraphql.com. Our [security policy](https://github.com/wp-graphql/wp-graphql/security/policy) explains how we handle reports.
 
 == Privacy Policy ==
 
