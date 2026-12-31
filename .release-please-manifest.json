@@ -1,5 +1,5 @@
 {
-  "plugins/wp-graphql": "2.32.0",
+  "plugins/wp-graphql": "2.33.0",
   "plugins/wp-graphql-smart-cache": "2.6.1",
   "plugins/wp-graphql-ide": "5.11.0",
   "plugins/wp-graphql-acf": "3.3.1"

@@ -26,7 +26,7 @@ Filter the $insert_post_args
 
 - `$output_args` (`array<string,mixed>`): The array of $input_post_args that will be passed to wp_new_comment
 - `$input` (`array<string,mixed>`): The data that was entered as input for the mutation
-- `$mutation_name` (`string`): The type of mutation being performed ( create, edit, etc )
+- `$mutation_name` (`string`): The name of the mutation (createComment or updateComment)
 
 ## Source
 

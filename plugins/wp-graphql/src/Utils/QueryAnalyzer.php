@@ -831,7 +831,7 @@ class QueryAnalyzer {
 	 * purges when a term is created. The taxonomy's object types are picked by
 	 * graphql_resolve_type, so on a normal request they are often not in the schema.
 	 *
-	 * @since x-release-please-version
+	 * @since 2.33.0
 	 *
 	 * @param \GraphQL\Type\Schema                                                      $schema     The WPGraphQL Schema.
 	 * @param \GraphQL\Type\Definition\InterfaceType|\GraphQL\Type\Definition\UnionType $field_type The interface or union type the list returns.
