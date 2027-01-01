@@ -6,12 +6,12 @@
 
 class AdminEditorDocumentCest {
 
-	public function _before( FunctionalTester $I ) {
+	public function _before( FunctionalTester $I ): void {
 		// Enable the show-in-ui for these tests.  This allows testing of the admin editor page for our post type.
 		$I->haveOptionInDatabase( 'graphql_persisted_queries_section', [ 'editor_display' => 'on' ] );
 	}
 
-	public function _after( FunctionalTester $I ) {
+	public function _after( FunctionalTester $I ): void {
 		$I->dontHaveOptionInDatabase( 'graphql_persisted_queries_section'  );
 
 		// Clean up any saved query documents
@@ -27,7 +27,7 @@ class AdminEditorDocumentCest {
 	 * slug set to the hash of that stored content. Form submissions arrive
 	 * slashed (wp_magic_quotes), which is exactly the path this exercises.
 	 */
-	public function saveDocumentWithEscapedStringsPreservesContentAndSlugTest( FunctionalTester $I ) {
+	public function saveDocumentWithEscapedStringsPreservesContentAndSlugTest( FunctionalTester $I ): void {
 		$query = 'query EscapedStrings { contentNodes( where: { search: "say \"hi\" to \\\\ backslash" } ) { nodes { __typename } } }';
 
 		$I->loginAsAdmin();
@@ -56,7 +56,7 @@ class AdminEditorDocumentCest {
 	 *   true - the WP 404 page
 	 *   false - the hello world page
 	 */
-	public function postTypeShouldNotBePublicQueryableTest( FunctionalTester $I ) {
+	public function postTypeShouldNotBePublicQueryableTest( FunctionalTester $I ): void {
 
 		// Create a query in the admin editor
 		$I->loginAsAdmin();
@@ -122,7 +122,7 @@ class AdminEditorDocumentCest {
 		$I->dontSee('XML Sitemap');
 	}
 
-	public function createNewQueryWithoutErrorWhenSaveDraftSavesAsDraftTest( FunctionalTester $I ) {
+	public function createNewQueryWithoutErrorWhenSaveDraftSavesAsDraftTest( FunctionalTester $I ): void {
 		$post_title = 'test-post';
 		$normalized_query_string = "{\n  __typename\n}\n";
 
@@ -151,7 +151,7 @@ class AdminEditorDocumentCest {
 		$I->see('Publish immediately'); // does not have a publish date
 	}
 
-	public function createNewQueryWithEmptyContentWhenSaveDraftSavesAsDraftTest( FunctionalTester $I ) {
+	public function createNewQueryWithEmptyContentWhenSaveDraftSavesAsDraftTest( FunctionalTester $I ): void {
 		$post_title = 'test-post';
 
 		// Create a new query in the admin editor
@@ -177,7 +177,7 @@ class AdminEditorDocumentCest {
 		$I->see('Publish immediately'); // does not have a publish date
 	}
 
-	public function createNewQueryWithEmptyContentWhenPublishSavesAsDraftTest( FunctionalTester $I ) {
+	public function createNewQueryWithEmptyContentWhenPublishSavesAsDraftTest( FunctionalTester $I ): void {
 		$post_title = 'test-post';
 
 		// Create a new query in the admin editor
@@ -206,7 +206,7 @@ class AdminEditorDocumentCest {
 		$I->see('Publish immediately'); // does not have a publish date
 	}
 
-	public function createNewQueryWithInvalidContentWhenPublishSavesAsDraftTest( FunctionalTester $I ) {
+	public function createNewQueryWithInvalidContentWhenPublishSavesAsDraftTest( FunctionalTester $I ): void {
 		$post_title = 'test-post';
 
 		// Create a new query in the admin editor
@@ -235,7 +235,7 @@ class AdminEditorDocumentCest {
 		$I->see('Publish immediately'); // does not have publish date
 	}
 
-	public function createNewQueryWithoutErrorWhenPublishSavesAsPublishedTest( FunctionalTester $I ) {
+	public function createNewQueryWithoutErrorWhenPublishSavesAsPublishedTest( FunctionalTester $I ): void {
 		$post_title = 'test-post';
 		$normalized_query_string = "{\n  __typename\n}\n";
 
@@ -264,7 +264,7 @@ class AdminEditorDocumentCest {
 		$I->dontSee('Publish immediately'); // has publish date
 	}
 
-	public function haveDraftQueryWithInvalidQueryWhenPublishSavesAsDraftTest( FunctionalTester $I ) {
+	public function haveDraftQueryWithInvalidQueryWhenPublishSavesAsDraftTest( FunctionalTester $I ): void {
 		$post_title = 'test-post';
 		$normalized_query_string = "{\n  __typename\n}\n";
 
@@ -303,7 +303,7 @@ class AdminEditorDocumentCest {
 		$I->see('Publish immediately'); // does not have publish date
 	}
 
-	public function haveDraftQueryWithValidQueryWhenPublishSavesAsPublishedTest( FunctionalTester $I ) {
+	public function haveDraftQueryWithValidQueryWhenPublishSavesAsPublishedTest( FunctionalTester $I ): void {
 		$post_title = 'test-post';
 		$normalized_query_string = "{\n  __typename\n}\n";
 
@@ -341,7 +341,7 @@ class AdminEditorDocumentCest {
 		$I->dontSee('Publish immediately'); // has publish date
 	}
 
-	public function havePublishedQueryWhenSaveDraftWithInvalidQuerySavesAsDraftTest( FunctionalTester $I ) {
+	public function havePublishedQueryWhenSaveDraftWithInvalidQuerySavesAsDraftTest( FunctionalTester $I ): void {
 		$post_title = 'test-post';
 		$normalized_query_string = "{\n  __typename\n}\n";
 
@@ -384,7 +384,7 @@ class AdminEditorDocumentCest {
 		$I->dontSee('Publish immediately'); // has date because already published
 	}
 
-	public function havePublishedQueryWhenSaveDraftWithValidQuerySavesAsDraftTest( FunctionalTester $I ) {
+	public function havePublishedQueryWhenSaveDraftWithValidQuerySavesAsDraftTest( FunctionalTester $I ): void {
 		$post_title = 'test-post';
 		$normalized_query_string = "{\n  __typename\n}\n";
 
@@ -425,7 +425,7 @@ class AdminEditorDocumentCest {
 		$I->dontSee('Publish immediately'); // has date because already published
 	}
 
-	public function havePublishedQueryWithInvalidQueryWhenPublishItShowsPreviousQueryContentTest( FunctionalTester $I ) {
+	public function havePublishedQueryWithInvalidQueryWhenPublishItShowsPreviousQueryContentTest( FunctionalTester $I ): void {
 		$post_title = 'test-post';
 		$original_query = '{ __typename }';
 		$normalized_query_string = "{\n  __typename\n}\n";
@@ -468,7 +468,7 @@ class AdminEditorDocumentCest {
 		$I->dontSee('Publish immediately'); // has date because already published
 	}
 
-	public function createNewQueryWithInvalidContentThenTrashItTest( FunctionalTester $I ) {
+	public function createNewQueryWithInvalidContentThenTrashItTest( FunctionalTester $I ): void {
 		$post_title = 'test-post';
 
 		// Create a new query in the admin editor

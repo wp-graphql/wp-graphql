@@ -62,7 +62,7 @@ class GroupFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		return 'AcfTestGroupTestGroup';
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testGroup {
@@ -72,7 +72,7 @@ class GroupFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		';
 	}
 
-	public function get_block_data_to_store() {
+	public function get_block_data_to_store(): string {
 		return '';
 	}
 
@@ -80,7 +80,7 @@ class GroupFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		return [ 'test_group_nested_text_field' => 'nested text field value...' ];
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): array {
 		return [
 			'nestedTextField' => 'nested text field value...',
 		];

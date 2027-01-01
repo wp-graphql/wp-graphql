@@ -22,7 +22,7 @@ class AcfeDateRangePickerFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeField
 		return 'ACFE_Date_Range';
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testAcfeDateRangePicker {
@@ -33,7 +33,7 @@ class AcfeDateRangePickerFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeField
 		';
 	}
 
-	public function get_block_data_to_store() {
+	public function get_block_data_to_store(): bool {
 		return false;
 	}
 
@@ -46,7 +46,7 @@ class AcfeDateRangePickerFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeField
 		];
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): array {
 		return [
 			'startDate' => '2023-09-27T00:00:00+00:00',
 			'endDate' => '2023-09-29T00:00:00+00:00',

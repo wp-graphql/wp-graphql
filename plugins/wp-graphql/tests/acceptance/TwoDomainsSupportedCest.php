@@ -2,7 +2,7 @@
 
 class DifferentLocalDomainsSupportedCest {
 
-	public function queryDifferentLocalDomainsTest( AcceptanceTester $I ) {
+	public function queryDifferentLocalDomainsTest( AcceptanceTester $I ): void {
 		$domains = [
 			'localhost',
 			'wp.localhost',

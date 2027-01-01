@@ -5,7 +5,7 @@
  */
 class DocumentAuditCest {
 
-	public function _before( FunctionalTester $I ) {
+	public function _before( FunctionalTester $I ): void {
 		$I->dontHavePostInDatabase( [ 'post_type' => 'graphql_document' ] );
 		$I->dontHaveTermInDatabase( [ 'taxonomy' => 'graphql_query_alias' ] );
 		$I->dontHaveOptionInDatabase( 'graphql_persisted_queries_section' );
@@ -29,7 +29,7 @@ class DocumentAuditCest {
 		] );
 	}
 
-	public function adminSeesNoticeAndCanReviewWithoutEnablingTheDisplaySettingTest( FunctionalTester $I ) {
+	public function adminSeesNoticeAndCanReviewWithoutEnablingTheDisplaySettingTest( FunctionalTester $I ): void {
 		$I->wantTo( 'See the audit notice and reach the filtered document list while the admin display setting is off' );
 
 		$this->haveSquattedDocument( $I, 'homepage-posts' );
@@ -46,7 +46,7 @@ class DocumentAuditCest {
 		$I->see( 'homepage-posts' );
 	}
 
-	public function purgeFromSettingsPanelDeletesAutomaticDocumentsTest( FunctionalTester $I ) {
+	public function purgeFromSettingsPanelDeletesAutomaticDocumentsTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Delete automatically registered documents from the settings panel' );
 
 		$this->haveSquattedDocument( $I, 'homepage-posts' );
@@ -64,7 +64,7 @@ class DocumentAuditCest {
 		$I->dontSeeTermInDatabase( [ 'name' => 'homepage-posts' ] );
 	}
 
-	public function purgeRequiresManageOptionsTest( FunctionalTester $I ) {
+	public function purgeRequiresManageOptionsTest( FunctionalTester $I ): void {
 		$I->wantTo( 'Refuse the purge for a user without manage_options' );
 
 		$this->haveSquattedDocument( $I, 'homepage-posts' );

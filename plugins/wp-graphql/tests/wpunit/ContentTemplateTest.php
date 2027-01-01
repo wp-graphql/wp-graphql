@@ -138,7 +138,7 @@ class ContentTemplateTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		';
 	}
 
-	public function runContentTemplateTest( $post_id, $expected_type_name, $expected_template_name ) {
+	public function runContentTemplateTest( $post_id, $expected_type_name, $expected_template_name ): void {
 		$query = $this->getQuery();
 
 		$variables = [

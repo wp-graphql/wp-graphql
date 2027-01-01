@@ -6,11 +6,11 @@
 
 class AdminSettingsMaxAgeCest
 {
-	public function _after( FunctionalTester $I ) {
+	public function _after( FunctionalTester $I ): void {
 		$I->dontHaveOptionInDatabase( 'graphql_cache_section'  );
 	}
 
-	public function saveMaxAgeSettingsTest( FunctionalTester $I ) {
+	public function saveMaxAgeSettingsTest( FunctionalTester $I ): void {
 			$I->loginAsAdmin();
 
 			$I->amOnPage('/wp-admin/admin.php?page=graphql-settings#graphql_cache_section');

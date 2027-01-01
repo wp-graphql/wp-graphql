@@ -80,7 +80,7 @@ class UpdatesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		parent::tearDown();
 	}
 
-	private function install_test_plugin( string $plugin ) {
+	private function install_test_plugin( string $plugin ): void {
 		$plugin_dir = WP_PLUGIN_DIR . '/' . $plugin;
 		mkdir( $plugin_dir );
 
@@ -88,7 +88,7 @@ class UpdatesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		copy( codecept_data_dir() . 'plugins/' . $plugin . '.php', $plugin_file );
 	}
 
-	private function cleanup_test_plugin( string $plugin ) {
+	private function cleanup_test_plugin( string $plugin ): void {
 		$plugin_dir = WP_PLUGIN_DIR . '/' . $plugin;
 
 		@unlink( $plugin_dir . '/' . $plugin . '.php' );

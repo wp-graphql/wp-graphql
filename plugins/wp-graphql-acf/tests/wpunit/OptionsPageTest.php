@@ -19,7 +19,7 @@ class OptionsPageTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase {
 
 
 
-	public function registerOptionsPage( $config = [] ) {
+	public function registerOptionsPage( $config = [] ): void {
 
 		// register options page
 		acf_add_options_page(

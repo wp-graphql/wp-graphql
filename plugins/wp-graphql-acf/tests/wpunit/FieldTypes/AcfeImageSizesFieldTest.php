@@ -29,7 +29,7 @@ class AcfeImageSizesFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTestC
 		];
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testAcfeImageSizes {
@@ -39,11 +39,11 @@ class AcfeImageSizesFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTestC
 		';
 	}
 
-	public function get_block_data_to_store() {
+	public function get_block_data_to_store(): string {
 		return 'thumbnail';
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): array {
 		return [
 			[
 				'name' => 'thumbnail'

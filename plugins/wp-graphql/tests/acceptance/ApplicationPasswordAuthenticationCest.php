@@ -28,7 +28,7 @@ class ApplicationPasswordAuthenticationCest {
 	/**
 	 * Set up test fixtures before each test
 	 */
-	public function _before( AcceptanceTester $I ) {
+	public function _before( AcceptanceTester $I ): void {
 		// Clear any existing session state
 		$I->resetCookie( 'wordpress_logged_in_' );
 		$I->resetCookie( 'wordpress_sec_' );
@@ -55,7 +55,7 @@ class ApplicationPasswordAuthenticationCest {
 	/**
 	 * Clean up after each test
 	 */
-	public function _after( AcceptanceTester $I ) {
+	public function _after( AcceptanceTester $I ): void {
 		$I->resetCookie( 'wordpress_logged_in_' );
 		$I->resetCookie( 'wordpress_sec_' );
 		$I->resetCookie( 'wordpress_' );
@@ -128,7 +128,7 @@ class ApplicationPasswordAuthenticationCest {
 	/**
 	 * Test: Application Password authentication works without nonce
 	 */
-	public function applicationPasswordAuthWorksWithoutNonce( AcceptanceTester $I ) {
+	public function applicationPasswordAuthWorksWithoutNonce( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify Application Password authentication works without nonce' );
 
 		$this->skipIfAuthorizationHeadersNotSupported( $I );
@@ -175,7 +175,7 @@ class ApplicationPasswordAuthenticationCest {
 	/**
 	 * Test: Application Password can access private data (draft posts)
 	 */
-	public function applicationPasswordCanAccessPrivateData( AcceptanceTester $I ) {
+	public function applicationPasswordCanAccessPrivateData( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify Application Password can access private data like draft posts' );
 
 		$this->skipIfAuthorizationHeadersNotSupported( $I );
@@ -222,7 +222,7 @@ class ApplicationPasswordAuthenticationCest {
 	/**
 	 * Test: Application Password can execute mutations
 	 */
-	public function applicationPasswordCanExecuteMutations( AcceptanceTester $I ) {
+	public function applicationPasswordCanExecuteMutations( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify Application Password can execute mutations' );
 
 		$this->skipIfAuthorizationHeadersNotSupported( $I );
@@ -279,7 +279,7 @@ class ApplicationPasswordAuthenticationCest {
 	/**
 	 * Test: Invalid Application Password is rejected
 	 */
-	public function invalidApplicationPasswordIsRejected( AcceptanceTester $I ) {
+	public function invalidApplicationPasswordIsRejected( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify invalid Application Password is rejected' );
 
 		$this->skipIfAuthorizationHeadersNotSupported( $I );
@@ -323,7 +323,7 @@ class ApplicationPasswordAuthenticationCest {
 	/**
 	 * Test: Application Password works with GET requests
 	 */
-	public function applicationPasswordWorksWithGetRequests( AcceptanceTester $I ) {
+	public function applicationPasswordWorksWithGetRequests( AcceptanceTester $I ): void {
 		$I->wantTo( 'verify Application Password works with GET requests' );
 
 		$this->skipIfAuthorizationHeadersNotSupported( $I );

@@ -13,7 +13,7 @@ class DocumentSaveGuardTest extends \Codeception\TestCase\WPTestCase {
 
 	const RAW_QUERY = '{ posts { nodes { title } } }';
 
-	public function _before() {
+	public function _before(): void {
 		$posts = get_posts( [ 'post_type' => Document::TYPE_NAME, 'post_status' => 'any', 'numberposts' => -1 ] );
 		foreach ( $posts as $post ) {
 			wp_delete_post( $post->ID, true );

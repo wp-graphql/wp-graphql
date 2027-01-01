@@ -4,11 +4,11 @@ class MutationsCest {
 
 	public $post_id;
 
-	public function _before( FunctionalTester $I ) {
+	public function _before( FunctionalTester $I ): void {
 		$this->post_id = $I->havePostInDatabase( [ 'post_title' => 'test post' ] );
 	}
 
-	public function mutationShouldNotBeCachedTest( FunctionalTester $I ) {
+	public function mutationShouldNotBeCachedTest( FunctionalTester $I ): void {
 
 		$I->wantTo( 'Execute a mutation without it being cached' );
 

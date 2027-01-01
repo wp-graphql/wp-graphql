@@ -5,11 +5,11 @@
  */
 
 class DocumentMaxAgeCest {
-	public function _before( FunctionalTester $I ) {
+	public function _before( FunctionalTester $I ): void {
 		$I->dontHaveOptionInDatabase( 'graphql_cache_section'  );
 	}
 
-	public function _runQuery( FunctionalTester $I ) {
+	public function _runQuery( FunctionalTester $I ): void {
 		$query = "query { __typename }";
 		$I->haveHttpHeader( 'Content-Type', 'application/json' );
 		$I->sendPost('graphql', json_encode( [
@@ -22,7 +22,7 @@ class DocumentMaxAgeCest {
 		]);
 	}
 
-	public function queryShowsMaxAgeTest( FunctionalTester $I ) {
+	public function queryShowsMaxAgeTest( FunctionalTester $I ): void {
 		$I->wantTo( 'See my custom max-age directive in response for a graphql query' );
 
 		$I->dontHaveOptionInDatabase( 'graphql_cache_section'  );
@@ -50,7 +50,7 @@ class DocumentMaxAgeCest {
 		$I->seeHttpHeader( 'Cache-Control', 'no-store' );
 	}
 
-	public function batchQueryDefaultMaxAgeTest( FunctionalTester $I ) {
+	public function batchQueryDefaultMaxAgeTest( FunctionalTester $I ): void {
 		$I->haveOptionInDatabase( 'graphql_cache_section', [ 'global_max_age' => 444 ] );
 
 		$query =

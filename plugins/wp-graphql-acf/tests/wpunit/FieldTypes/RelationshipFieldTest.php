@@ -51,7 +51,7 @@ class RelationshipFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase
 		];
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testRelationship {
@@ -68,7 +68,7 @@ class RelationshipFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase
 		return $this->published_post->ID;
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): array {
 		return [
 			'nodes' => [
 				[

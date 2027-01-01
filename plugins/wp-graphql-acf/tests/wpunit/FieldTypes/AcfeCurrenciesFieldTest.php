@@ -29,7 +29,7 @@ class AcfeCurrenciesFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTestC
 		];
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testAcfeCurrencies {
@@ -40,11 +40,11 @@ class AcfeCurrenciesFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTestC
 		';
 	}
 
-	public function get_block_data_to_store() {
+	public function get_block_data_to_store(): array {
 		return [ 'LRD' ];
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): array {
 		return [
 			[
 				'__typename' => 'ACFE_Currency',

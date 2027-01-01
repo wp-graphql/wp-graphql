@@ -19,7 +19,7 @@ class DocumentConcurrentSaveTest extends \Codeception\TestCase\WPTestCase {
 
 	const RAW_QUERY = '{ posts { nodes { title } } }';
 
-	public function _before() {
+	public function _before(): void {
 		// Each test runs in a rolled-back transaction while the in-process object
 		// cache survives, so flush it before querying documents.
 		wp_cache_flush();

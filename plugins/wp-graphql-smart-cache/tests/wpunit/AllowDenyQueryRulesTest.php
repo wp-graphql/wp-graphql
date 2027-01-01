@@ -14,11 +14,11 @@ use WPGraphQL\SmartCache\Document\Grant;
 
 class AllowDenyQueryRulesTest extends \Codeception\TestCase\WPTestCase {
 
-	public function _before() {
+	public function _before(): void {
 		delete_option( 'graphql_persisted_queries_section' );
 	}
 
-	public function _after() {
+	public function _after(): void {
 		delete_option( 'graphql_persisted_queries_section' );
 		wp_set_current_user( 0 );
 	}
@@ -45,7 +45,7 @@ class AllowDenyQueryRulesTest extends \Codeception\TestCase\WPTestCase {
 		return $query_id;
 	}
 
-	public function _assertError( $response, $message ) {
+	public function _assertError( $response, $message ): void {
 		$this->assertArrayNotHasKey( 'data', $response, 'Response has data but should have error instead' );
 		$this->assertEquals( $response['errors'][0]['message'], $message, 'Response should have an error' );
 	}

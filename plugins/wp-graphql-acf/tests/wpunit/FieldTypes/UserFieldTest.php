@@ -22,11 +22,11 @@ class UserFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		return 'OBJECT';
 	}
 
-	public function get_data_to_store() {
+	public function get_data_to_store(): array {
 		return [ $this->admin->ID ];
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testUser {
@@ -43,7 +43,7 @@ class UserFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		return $this->admin->ID;
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): array {
 		return [
 			'nodes' => [
 				[
@@ -66,7 +66,7 @@ class UserFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		}';
 	}
 
-	public function get_expected_value() {
+	public function get_expected_value(): array {
 		return [
 			'nodes' => [
 				[
@@ -81,7 +81,7 @@ class UserFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfFieldTestCase {
 		return $this->get_data_to_store();
 	}
 
-	public function get_expected_clone_value() {
+	public function get_expected_clone_value(): array {
 		return [
 			'nodes' => [
 				[

@@ -81,7 +81,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Creates several users (with different emails) for use in cursor query tests
 	 */
-	public function create_users() {
+	public function create_users(): void {
 
 		// Use lowercase to ensure consistency between single-site and multisite
 		// (multisite sanitizes usernames to lowercase)
@@ -106,7 +106,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	/**
 	 * Deletes all users that were created using create_users()
 	 */
-	public function delete_users() {
+	public function delete_users(): void {
 		global $wpdb;
 		$wpdb->query(
 			$wpdb->prepare(
@@ -260,15 +260,15 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$this->assertEquals( true, $actual['data']['users']['pageInfo']['hasNextPage'] );
 	}
 
-	private function formatNumber( $num ) {
+	private function formatNumber( $num ): string {
 		return sprintf( '%08d', $num );
 	}
 
-	private function numberToMysqlDate( $num ) {
+	private function numberToMysqlDate( $num ): string {
 		return sprintf( '2019-03-%02d', $num );
 	}
 
-	private function deleteByMetaKey( $key, $value ) {
+	private function deleteByMetaKey( $key, $value ): void {
 		$args = [
 			'meta_query' => [
 				[
@@ -291,7 +291,7 @@ class UserObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 *
 	 * @throws \Exception
 	 */
-	public function assertQueryInCursor( $graphql_args, $wp_user_query_args, $order_by_meta_field = false ) {
+	public function assertQueryInCursor( $graphql_args, $wp_user_query_args, $order_by_meta_field = false ): void {
 
 		$graphql_args = ! empty( $graphql_args ) ? $graphql_args : [];
 

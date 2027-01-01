@@ -29,7 +29,7 @@ class AuthenticatedRequestCacheCest {
 	 */
 	protected $test_run_id;
 
-	public function _before( AcceptanceTester $I ) {
+	public function _before( AcceptanceTester $I ): void {
 		$this->test_run_id = uniqid( 'test_', true );
 		$this->draft_post_title = 'Secret Draft ' . $this->test_run_id;
 	}
@@ -92,7 +92,7 @@ class AuthenticatedRequestCacheCest {
 	 * 5. Makes same request via REST module (clean session, no cookies)
 	 * 6. Verifies public user does NOT see the draft
 	 */
-	public function testDraftContentDoesNotLeakToPublicUsers( AcceptanceTester $I ) {
+	public function testDraftContentDoesNotLeakToPublicUsers( AcceptanceTester $I ): void {
 		// Enable object cache
 		$I->haveOptionInDatabase( 'graphql_cache_section', [ 'cache_toggle' => 'on' ] );
 
@@ -228,7 +228,7 @@ class AuthenticatedRequestCacheCest {
 	 * 2. Makes second public request - SHOULD be from cache
 	 * 3. Logs in as admin and makes same request - should NOT be from cache
 	 */
-	public function testPublicRequestsAreCached( AcceptanceTester $I ) {
+	public function testPublicRequestsAreCached( AcceptanceTester $I ): void {
 		// Enable object cache
 		$I->haveOptionInDatabase( 'graphql_cache_section', [ 'cache_toggle' => 'on' ] );
 

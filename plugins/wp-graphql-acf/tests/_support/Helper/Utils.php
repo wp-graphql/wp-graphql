@@ -24,7 +24,7 @@ class Utils extends \Codeception\Module
 		return $this->getModule(\lucatume\WPBrowser\Module\WPDb::class);
 	}
 
-    public function importJson( $json_file ) {
+    public function importJson( $json_file ): void {
         // Import the json file Save and see the selection after form submit
         $this->getWPBrowser()->loginAsAdmin();
         $this->getWPBrowser()->amOnPage('/wp-admin/edit.php?post_type=acf-field-group&page=acf-tools');

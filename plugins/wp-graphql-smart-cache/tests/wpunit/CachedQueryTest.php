@@ -12,11 +12,11 @@ use WPGraphQL\SmartCache\Utils;
  */
 class CachedQueryTest extends \Codeception\TestCase\WPTestCase {
 
-	public function _before() {
+	public function _before(): void {
 		delete_option( 'graphql_cache_section' );
 	}
 
-	public function _after() {
+	public function _after(): void {
 		delete_option( 'graphql_cache_section' );
 	}
 

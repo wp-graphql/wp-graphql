@@ -19,7 +19,7 @@ class AcfePhoneNumberFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTest
 		return 'String';
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testAcfePhoneNumber
@@ -27,11 +27,11 @@ class AcfePhoneNumberFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTest
 		';
 	}
 
-	public function get_block_data_to_store() {
+	public function get_block_data_to_store(): string {
 		return '+1234567890';
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): string {
 		return '+1234567890';
 	}
 

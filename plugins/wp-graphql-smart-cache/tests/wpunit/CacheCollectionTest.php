@@ -8,7 +8,7 @@ use GraphQLRelay\Relay;
 
 class CacheCollectionTest extends \Codeception\TestCase\WPTestCase {
 
-	public function _setUp() {
+	public function _setUp(): void {
 
 		// enable graphql cache maps
 		add_filter( 'wpgraphql_cache_enable_cache_maps', '__return_true' );

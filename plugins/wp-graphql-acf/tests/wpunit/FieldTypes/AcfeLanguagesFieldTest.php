@@ -29,7 +29,7 @@ class AcfeLanguagesFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTestCa
 		];
 	}
 
-	public function get_block_query_fragment() {
+	public function get_block_query_fragment(): string {
 		return '
 		fragment BlockQueryFragment on AcfTestGroup {
 		  testAcfeLanguages {
@@ -40,11 +40,11 @@ class AcfeLanguagesFieldTest extends \Tests\WPGraphQL\Acf\WPUnit\AcfeFieldTestCa
 		';
 	}
 
-	public function get_block_data_to_store() {
+	public function get_block_data_to_store(): string {
 		return 'pt_AO';
 	}
 
-	public function get_expected_block_fragment_response() {
+	public function get_expected_block_fragment_response(): array {
 		return [
 			[
 				'__typename' => 'ACFE_Language',

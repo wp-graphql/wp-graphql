@@ -308,7 +308,7 @@ class ContentTypeConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraph
 	 * @param array $expected An array of the results from WordPress. When testing backwards pagination, the order of this array should be reversed.
 	 * @param array $actual The GraphQL results.
 	 */
-	public function assertValidPagination( $expected, $actual ) {
+	public function assertValidPagination( $expected, $actual ): void {
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
