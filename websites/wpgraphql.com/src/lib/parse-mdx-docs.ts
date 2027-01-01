@@ -36,6 +36,7 @@ const DOCS_OWNER = "wp-graphql"
 // Using main branch now that docs are in monorepo
 const DOCS_BRANCH = "main"
 const IMG_PATH_REG = /^(\.\/)?(?<slug>.+)$/i
+const DRAFT_UPGRADE_GUIDE_SLUG = "upgrade-guides/next"
 
 // The docs pipeline serves every product in the portal registry; all
 // per-product paths derive from the product's monorepo docs folder. Every
@@ -119,9 +120,9 @@ function normalizeSlug(rawSlug: unknown): string {
     throw { notFound: true }
   }
 
-  // Allow only expected characters in slugs: lowercase letters, numbers,
-  // forward slashes, underscores, and dashes.
-  if (!/^[a-z0-9\/_-]+$/.test(slug)) {
+  // Require a nonempty segment on each side of a slash. The filesystem
+  // collapses empty segments, so validate the decoded path before resolution.
+  if (!/^[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/.test(slug)) {
     throw { notFound: true }
   }
 
@@ -240,6 +241,9 @@ async function getLocalDocUris(
       }
 
       const slug = uriSlugFromDocFileSlug(nextRelative.replace(/\.md$/, ""))
+      if (slug === DRAFT_UPGRADE_GUIDE_SLUG) {
+        continue
+      }
       uris.push(slug ? `${product.basePath}/${slug}` : product.basePath)
     }
   }
@@ -366,7 +370,9 @@ export async function getAllDocUri(
       const match = file.path.match(docsExtReg)
       if (match && match.groups?.slug) {
         const slug = uriSlugFromDocFileSlug(match.groups.slug)
-        acc.push(slug ? `${product.basePath}/${slug}` : product.basePath)
+        if (slug !== DRAFT_UPGRADE_GUIDE_SLUG) {
+          acc.push(slug ? `${product.basePath}/${slug}` : product.basePath)
+        }
       }
     }
 
@@ -385,6 +391,9 @@ async function getDocContentWithFileSlug(
 ): Promise<{ content: string; fileSlug: string }> {
   // Normalize and validate the incoming slug before constructing the URL
   const safeSlug = normalizeSlug(slug)
+  if (uriSlugFromDocFileSlug(safeSlug) === DRAFT_UPGRADE_GUIDE_SLUG) {
+    throw { notFound: true }
+  }
 
   // A directory's landing page is stored as its index file (e.g. the ACF
   // field-types overview lives at field-types/index.md but is served at

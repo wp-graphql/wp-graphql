@@ -7,20 +7,21 @@
  */
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 const assert = require('assert');
 
 const SCRIPT_PATH = path.join(__dirname, 'update-upgrade-notice.js');
-const TEST_DIR = path.join(__dirname, '..', '.test-upgrade-notice');
+let TEST_ROOT;
+let TEST_DIR;
 
 /**
  * Setup test directory with test files
  */
 function setup() {
-	if (fs.existsSync(TEST_DIR)) {
-		fs.rmSync(TEST_DIR, { recursive: true });
-	}
+	TEST_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'wpgraphql-notice-'));
+	TEST_DIR = path.join(TEST_ROOT, 'plugins', 'wp-graphql');
 	fs.mkdirSync(TEST_DIR, { recursive: true });
 }
 
@@ -28,9 +29,7 @@ function setup() {
  * Cleanup test directory
  */
 function cleanup() {
-	if (fs.existsSync(TEST_DIR)) {
-		fs.rmSync(TEST_DIR, { recursive: true });
-	}
+	fs.rmSync(TEST_ROOT, { recursive: true, force: true });
 }
 
 /**
@@ -58,10 +57,9 @@ function readReadme() {
  * Run the script with given arguments
  */
 function runScript(version) {
-	const cmd = `node "${SCRIPT_PATH}" --version=${version} --plugin-dir=.test-upgrade-notice`;
 	try {
-		const output = execSync(cmd, {
-			cwd: path.join(__dirname, '..'),
+		const output = execFileSync(process.execPath, [SCRIPT_PATH, `--version=${version}`], {
+			cwd: TEST_ROOT,
 			encoding: 'utf8',
 			stdio: ['pipe', 'pipe', 'pipe'],
 		});
@@ -137,14 +135,13 @@ Stable tag: 2.0.0
 				'Should include version header'
 			);
 			assert(
-				readme.includes('Remove deprecated query'),
-				'Should include first breaking change'
+				readme.includes('/releases/tag/wp-graphql/v3.0.0'),
+				'Should include the component release link'
 			);
 			assert(
-				readme.includes('Change default behavior'),
-				'Should include second breaking change'
+				!readme.includes('Change default behavior'),
+				'Should leave change details in the changelog'
 			);
-			assert(readme.includes('#123'), 'Should preserve PR link');
 		}),
 
 	// Test 2: No breaking changes
@@ -255,8 +252,8 @@ Please review these changes before upgrading.
 
 			const readme = readReadme();
 			assert(
-				readme.includes('New breaking change'),
-				'Should contain new breaking change'
+				readme.includes('/releases/tag/wp-graphql/v3.0.0'),
+				'Should replace old boilerplate with the release link'
 			);
 			// Count occurrences of "= 3.0.0 =" to ensure no duplicates
 			const matches = readme.match(/= 3\.0\.0 =/g);
@@ -479,14 +476,13 @@ Stable tag: 2.0.0
 
 			const readme = readReadme();
 			assert(
-				readme.includes('Version 3 breaking change'),
-				'Should include v3 breaking change'
+				readme.includes('/releases/tag/wp-graphql/v3.0.0'),
+				'Should use the v3 release link'
 			);
 			assert(
 				!readme.includes('Version 4 breaking change'),
 				'Should NOT include v4 breaking change'
 			);
-			assert(readme.includes('#100'), 'Should include correct PR link');
 			assert(!readme.includes('#200'), 'Should NOT include v4 PR link');
 		}),
 
@@ -545,8 +541,8 @@ Please review these changes before upgrading.
 			);
 			// New upgrade-notice content for 5.0.0 should be present.
 			assert(
-				readme.includes('Rebuild IDE UI on @wordpress/components'),
-				'Should write the new breaking change into the upgrade notice'
+				readme.includes('/releases/tag/wp-graphql/v5.0.0'),
+				'Should write the release link into the upgrade notice'
 			);
 			// The pre-existing 5.0.0 Changelog body should still be there.
 			assert(
@@ -618,8 +614,8 @@ Please review these changes before upgrading.
 				'Must preserve earlier changelog entries'
 			);
 			assert(
-				readme.includes('Big change'),
-				'Should write the new breaking change into the upgrade notice'
+				readme.includes('/releases/tag/wp-graphql/v3.0.0'),
+				'Should write the release link into the upgrade notice'
 			);
 			// `= 3.0.0 =` appears once in Upgrade Notice + once in Changelog = 2.
 			const threeZero = readme.match(/= 3\.0\.0 =/g) || [];
@@ -678,8 +674,8 @@ Existing intro: upgraded from = 2.0.0 = to a newer release.
 				'Should prepend the new 3.0.0 notice'
 			);
 			assert(
-				readme.includes('Migration required'),
-				'Should include the new breaking change'
+				readme.includes('/releases/tag/wp-graphql/v3.0.0'),
+				'Should include the release link'
 			);
 			// Changelog section must be intact.
 			assert(
@@ -690,7 +686,7 @@ Existing intro: upgraded from = 2.0.0 = to a newer release.
 
 	// Test 8: Scoped breaking changes (e.g., **resolver:**)
 	() =>
-		test('preserves scope prefix in breaking changes', () => {
+		test('leaves scoped breaking change details in the changelog', () => {
 			createChangelog(`# Changelog
 
 ## [3.0.0](https://github.com/wp-graphql/wp-graphql/compare/v2.0.0...v3.0.0) (2026-01-20)
@@ -715,12 +711,12 @@ Stable tag: 2.0.0
 
 			const readme = readReadme();
 			assert(
-				readme.includes('**resolver:**'),
-				'Should preserve resolver scope'
+				!readme.includes('**resolver:**'),
+				'Should omit the resolver detail from the notice'
 			);
 			assert(
-				readme.includes('**types:**'),
-				'Should preserve types scope'
+				!readme.includes('**types:**'),
+				'Should omit the types detail from the notice'
 			);
 		}),
 ];

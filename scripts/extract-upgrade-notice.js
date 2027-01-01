@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 /**
- * Extracts a release's upgrade notice from a plugin's readme.txt, and optionally adds it to the
- * top of that release's GitHub release notes.
+ * Reads a release's upgrade guide, falling back to its readme notice.
+ * Optionally adds the result to the top of that release's GitHub release notes.
  *
  * Usage:
  *   node scripts/extract-upgrade-notice.js --version=2.1.0 --plugin-dir=plugins/wp-graphql
@@ -18,7 +18,7 @@
  *                    no notice or the notes already include it.
  *   --output         Where to write the updated release notes (requires --release-notes)
  *
- * Without --release-notes, prints the notice to stdout, or nothing when there isn't one.
+ * Without --release-notes, prints the guide or notice to stdout when available.
  *
  * The notices in our readme.txt files use Markdown that GitHub renders the same way (bold, code,
  * links, lists and `#1234` issue references), so the text is used as written.
@@ -26,8 +26,10 @@
 
 const fs = require('fs');
 const path = require('path');
+const { guidePaths, readGuide } = require('./upgrade-guides');
 
 const NOTICE_HEADING = '### ⚠️ Upgrade Notice';
+const VERSION_HEADING = /^[ \t]*=[ \t]*\d+\.\d+\.\d+(?:-[\w.-]+)?[ \t]*=[ \t]*$/m;
 
 /**
  * Parses `--key=value` arguments, splitting on the first `=` only, since values can contain one.
@@ -70,15 +72,38 @@ function extractUpgradeNotice(readmeContent, version) {
 	}
 
 	const content = readmeContent.replace(/\r\n/g, '\n');
-	const section = content.match(/(?:^|\n)== Upgrade Notice ==\n([\s\S]*?)(?=\n== |$)/);
+	const section = findNoticeSection(content);
 	if (!section) {
 		return '';
 	}
 
-	const escapedVersion = escapeRegExp(String(version).replace(/^v/i, ''));
-	const entry = section[1].match(new RegExp(`(?:^|\\n)=\\s*${escapedVersion}\\s*=\\n([\\s\\S]*?)(?=\\n=\\s*\\d+\\.\\d+\\.\\d+(?:-[\\w.-]+)?\\s*=|$)`));
+	const entry = findNoticeEntry(section[1], String(version).replace(/^v/i, ''));
+	return entry ? entry.body.trim() : '';
+}
 
-	return entry ? entry[1].trim() : '';
+function findNoticeSection(content) {
+	return content.match(/(?:^|\n)==[ \t]*Upgrade Notice[ \t]*==[ \t]*\n([\s\S]*?)(?=\n[ \t]*==[^=\n]+==[ \t]*(?:\n|$)|$)/i);
+}
+
+function findNoticeEntry(section, version, rejectDuplicates = false) {
+	const escapedVersion = escapeRegExp(version);
+	const pattern = new RegExp(
+		`^[ \\t]*=[ \\t]*${escapedVersion}[ \\t]*=[ \\t]*$`,
+		'm'
+	);
+	const heading = section.match(pattern);
+	if (!heading) {
+		return null;
+	}
+	const bodyStart = heading.index + heading[0].length;
+	const remaining = section.slice(bodyStart);
+	if (rejectDuplicates && pattern.test(remaining)) {
+		throw new Error(`Multiple Upgrade Notice headings for ${version}. Combine the notices under one heading.`);
+	}
+	// Markdown headings and equals-prefixed prose belong to the notice body.
+	const next = remaining.search(VERSION_HEADING);
+	const end = next === -1 ? section.length : bodyStart + next;
+	return { start: heading.index, end, body: section.slice(bodyStart, end) };
 }
 
 /**
@@ -120,9 +145,11 @@ function main() {
 		process.exit(1);
 	}
 
+	const pluginDir = String(args['plugin-dir'] || 'plugins/wp-graphql');
+	const version = String(args.version).replace(/^v/i, '');
 	const readmePath = args.readme
 		? path.resolve(process.cwd(), String(args.readme))
-		: path.resolve(process.cwd(), String(args['plugin-dir'] || 'plugins/wp-graphql'), 'readme.txt');
+		: path.resolve(process.cwd(), pluginDir, 'readme.txt');
 
 	// Every plugin we release has a readme.txt, so a missing one means a wrong path, not "no
 	// notice". Say so on its own line, but exit 0: the caller treats the notice as best-effort.
@@ -131,7 +158,13 @@ function main() {
 		process.exit(0);
 	}
 
-	const notice = extractUpgradeNotice(fs.readFileSync(readmePath, 'utf8'), String(args.version));
+	const guideDirectory = path.resolve(pluginDir, 'docs', 'upgrade-guides');
+	const publishedGuide = !args.readme && fs.existsSync(guideDirectory)
+		? guidePaths(pluginDir, version).published
+		: null;
+	const notice = publishedGuide && fs.existsSync(publishedGuide)
+		? readGuide(publishedGuide).body
+		: extractUpgradeNotice(fs.readFileSync(readmePath, 'utf8'), version);
 
 	if (!args['release-notes']) {
 		if (notice) {
@@ -163,7 +196,10 @@ if (require.main === module) {
 
 module.exports = {
 	NOTICE_HEADING,
+	VERSION_HEADING,
 	buildReleaseNotes,
 	extractUpgradeNotice,
+	findNoticeEntry,
+	findNoticeSection,
 	parseArgs,
 };

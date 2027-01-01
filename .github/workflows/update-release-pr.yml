@@ -6,7 +6,7 @@
 # It handles tasks that release-please doesn't do natively:
 #
 # 1. Replaces x-release-please-version placeholders with actual version
-# 2. Updates the Upgrade Notice section in readme.txt if there are breaking changes
+# 2. Publishes upgrade guides and checks the release's Upgrade Notice in readme.txt
 # 3. Regenerates hook docs/audits and updates legacy hook placeholders
 # 4. Regenerates the POT file for translations (if languages/ directory exists)
 # 5. Reconciles the shared .release-please-manifest.json against main so a
@@ -141,7 +141,7 @@ jobs:
             --component="$COMPONENT" \
             --plugin-dir="$PLUGIN_DIR"
 
-      - name: Update Upgrade Notice
+      - name: Publish upgrade guide and validate Upgrade Notice
         if: steps.version_info.outputs.version != ''
         env:
           VERSION: ${{ steps.version_info.outputs.version }}
