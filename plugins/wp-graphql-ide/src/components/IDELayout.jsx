@@ -9,6 +9,7 @@ import {
 	dispatch as wpDispatch,
 } from '@wordpress/data';
 import { ShareDialog } from './dialogs/ShareDialog';
+import { CopyAsDialog } from './dialogs/CopyAsDialog';
 import { SaveDialog } from './dialogs/SaveDialog';
 import { DocumentTabs } from './DocumentTabs';
 import ActivityPanel from './ActivityPanel';
@@ -41,6 +42,7 @@ import {
 	isAutoTitle,
 } from '../utils/derive-doc-title';
 import { parseAliasInUseError } from '../utils/parse-publish-error';
+import { resolveCopyOperationName } from '../utils/copy-as-code';
 import { WELCOME_QUERY } from '../stores/document-editor/welcome-query';
 
 /**
@@ -58,6 +60,8 @@ import { WELCOME_QUERY } from '../stores/document-editor/welcome-query';
 export function IDELayout({ fetcher, onClose }) {
 	const { choose } = useDialog();
 	const [shareDialogOpen, setShareDialogOpen] = useState(false);
+	const [copyAsDialogOpen, setCopyAsDialogOpen] = useState(false);
+	const [copyAsOperationName, setCopyAsOperationName] = useState('');
 	const [saveDialogOpen, setSaveDialogOpen] = useState(false);
 	// Reused for both first-save (temp doc → server doc) and rename
 	// (existing doc → new title/collections). Mode controls the
@@ -90,6 +94,10 @@ export function IDELayout({ fetcher, onClose }) {
 	);
 	const variables = useSelect(
 		(select) => select('wpgraphql-ide/app').getVariables(),
+		[]
+	);
+	const lastExecutedOperation = useSelect(
+		(select) => select('wpgraphql-ide/app').getLastExecutedOperation(),
 		[]
 	);
 	const headers = useSelect(
@@ -922,6 +930,25 @@ export function IDELayout({ fetcher, onClose }) {
 		}
 	}, [visiblePanel]);
 
+	// Cursor-driven selection is read when the dialog opens so IDELayout
+	// does not re-render on every editor cursor move.
+	const openCopyAsDialog = () => {
+		const currentCursorOffset =
+			wpSelect('wpgraphql-ide/app').getCursorOffset();
+		const lastOpForCurrentDoc =
+			executingDocIdRef.current === activeDocument?.id
+				? lastExecutedOperation || ''
+				: '';
+		setCopyAsOperationName(
+			resolveCopyOperationName({
+				operationAtCursor: resolveOpAtOffset(currentCursorOffset),
+				lastExecutedOperation: lastOpForCurrentDoc,
+				operationNames,
+			})
+		);
+		setCopyAsDialogOpen(true);
+	};
+
 	const handleSidebarToggle = () => {
 		if (visiblePanel) {
 			toggleActivityPanelVisibility(visiblePanel.name);
@@ -1077,6 +1104,7 @@ export function IDELayout({ fetcher, onClose }) {
 										onOpenShareDialog={() =>
 											setShareDialogOpen(true)
 										}
+										onOpenCopyAsDialog={openCopyAsDialog}
 										onOpenRenameDialog={() => {
 											setSaveDialogMode('rename');
 											setSaveDialogOpen(true);
@@ -1201,6 +1229,22 @@ export function IDELayout({ fetcher, onClose }) {
 					}))}
 					onRemove={removeNotice}
 					className="wpgraphql-ide-snackbar-list"
+				/>
+			)}
+			{copyAsDialogOpen && (
+				<CopyAsDialog
+					query={query}
+					variables={variables}
+					headers={headers}
+					httpMethod={httpMethod}
+					operationName={copyAsOperationName}
+					isAuthenticated={isAuthenticated}
+					onClose={() => setCopyAsDialogOpen(false)}
+					onCopy={() =>
+						addNotice(
+							__('Code copied to clipboard', 'wpgraphql-ide')
+						)
+					}
 				/>
 			)}
 			{!endpointMode && shareDialogOpen && (
