@@ -6,7 +6,8 @@
 	<config name="testVersion" value="7.1-" />
 
 	<!-- Check against minimum WP version. -->
-	<config name="minimum_supported_wp_version" value="5.0" />
+	<!-- WPCS 3 renamed this from minimum_supported_wp_version. -->
+	<config name="minimum_wp_version" value="5.0" />
 
 	<!--
 	Pass some flags to PHPCS:
@@ -73,7 +74,8 @@
 	<rule ref="Squiz.Functions.MultiLineFunctionDeclaration.SpaceAfterFunction"/>
 
 	<rule ref="WordPress-Core">
-		<exclude name="Generic.Arrays.DisallowShortArraySyntax"/>
+		<!-- WPCS 3 replaced Generic.Arrays.DisallowShortArraySyntax with this sniff. -->
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
 
 		<!-- Should probably not be added back -->
 		<exclude name="PHPCompatibility.Keywords.ForbiddenNamesAsDeclared.objectFound"/>
@@ -91,12 +93,16 @@
 		<exclude name="WordPress.Files.FileName"/>
 
 		<!-- Definitely should not be added back -->
-		<exclude name="WordPress.PHP.DisallowShortTernary.Found"/>
-		<exclude name="WordPress.CodeAnalysis.AssignmentInCondition.Found"/>
+		<!-- WPCS 3 moved these from WordPress.PHP.DisallowShortTernary and WordPress.CodeAnalysis.AssignmentInCondition. -->
+		<exclude name="Universal.Operators.DisallowShortTernary.Found"/>
+		<exclude name="Generic.CodeAnalysis.AssignmentInCondition.Found"/>
 
 		<!-- Should probably not be added back -->
 		<exclude name="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"/>
 		<exclude name="WordPress.DateTime.RestrictedFunctions.date_date"/>
+
+		<!-- Added to WordPress-Extra in WPCS 3. Hook callbacks must accept the arguments the hook passes, and dropping a parameter from a public method would be a breaking change. -->
+		<exclude name="Generic.CodeAnalysis.UnusedFunctionParameter"/>
 	</rule>
 
 	<!-- Tests for inline documentation of code -->

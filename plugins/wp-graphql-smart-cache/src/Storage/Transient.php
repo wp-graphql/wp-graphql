@@ -82,5 +82,4 @@ class Transient {
 	public function delete( $key ) {
 		return delete_transient( $this->group_name . '_' . $key );
 	}
-
 }

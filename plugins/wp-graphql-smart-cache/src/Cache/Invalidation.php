@@ -188,7 +188,7 @@ class Invalidation {
 	 *
 	 * @return bool
 	 */
-	public function should_track_meta( $meta_key, $meta_value, $object ) {
+	public function should_track_meta( $meta_key, $meta_value, $object ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.objectFound -- renaming a public method's parameter breaks callers that pass it by name.
 
 		/**
 		 * This filter allows plugins to opt-in or out of tracking for meta.
@@ -942,7 +942,6 @@ class Invalidation {
 		}
 
 		$this->purge( 'list:menuitem', 'nav_menu_item_added' );
-
 	}
 
 	/**
@@ -964,7 +963,6 @@ class Invalidation {
 		}
 
 		$this->purge_nodes( 'post', $menu_item_db_id, 'update_menu_item' );
-
 	}
 
 	/**
@@ -984,7 +982,6 @@ class Invalidation {
 		}
 
 		$this->purge_nodes( 'post', $post->ID, 'nav_menu_item_deleted' );
-
 	}
 
 
