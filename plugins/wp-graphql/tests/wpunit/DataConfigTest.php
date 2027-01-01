@@ -88,7 +88,7 @@ class DataConfigTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 		WPGraphQL::set_is_graphql_request( true );
 
 		$this->assertTrue( $query->have_posts() );
-		$this->assertEquals( 5, count( $query->posts ) );
+		$this->assertCount( 5, $query->posts );
 
 		// Make sure each of the returned posts matches the expected "second page"
 		// of the posts we created (indexes 10-14).

@@ -288,7 +288,7 @@ class FiltersTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		codecept_debug( 'Batch GraphQL Response:', $actual );
 
 		// Assert that the filter was called for each request in the batch
-		$this->assertEquals( 2, $filter_call_count, 'Filter should be called twice for batch query' );
+		$this->assertSame( 2, $filter_call_count, 'Filter should be called twice for batch query' );
 		$this->assertCount( 2, $captured_requests, 'Should capture 2 requests for batch query' );
 		$this->assertCount( 2, $captured_params, 'Should capture 2 sets of params for batch query' );
 

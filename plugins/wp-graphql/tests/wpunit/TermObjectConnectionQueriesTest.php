@@ -718,7 +718,7 @@ class TermObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		);
 
 		$this->assertArrayNotHasKey( 'errors', $actual );
-		$this->assertTrue( $category_id !== $actual['data']['categories']['nodes'][0]['databaseId'] );
+		$this->assertNotSame( $actual['data']['categories']['nodes'][0]['databaseId'], $category_id );
 	}
 
 
@@ -733,7 +733,7 @@ class TermObjectConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQ
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
 		$expected_count = count( $expected ) ?? 2;
-		$this->assertEquals( $expected_count, count( $actual['data']['categories']['edges'] ) );
+		$this->assertCount( $expected_count, $actual['data']['categories']['edges'] );
 		$expected = array_values( $expected );
 
 		$first  = $expected[0];

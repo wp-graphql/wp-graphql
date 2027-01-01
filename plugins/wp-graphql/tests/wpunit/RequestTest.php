@@ -61,7 +61,7 @@ class RequestTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 
 		$this->assertArrayHasKey( 'data', $results );
 		$this->assertArrayNotHasKey( 'errors', $results );
-		$this->assertEquals( 1, count( $results['data']['posts']['nodes'] ) );
+		$this->assertCount( 1, $results['data']['posts']['nodes'] );
 
 		$this->assertEquals( 1, did_action( 'do_graphql_request' ) );
 		$this->assertEquals( 1, did_action( 'graphql_execute' ) );
@@ -124,6 +124,6 @@ class RequestTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 		$request->execute();
 
 		$operation_params = $request->get_params();
-		$this->assertEquals( 'GraphQL\Server\OperationParams', get_class( $operation_params ) );
+		$this->assertInstanceOf( 'GraphQL\Server\OperationParams', $operation_params );
 	}
 }

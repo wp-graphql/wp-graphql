@@ -107,22 +107,22 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// Test empty.
 		$actual   = graphql_format_name( '' );
 		$expected = '';
-		$this->assertEquals( $expected, $actual );
+		$this->assertSame( $expected, $actual );
 
 		// Test default regex.
 		$actual   = graphql_format_name( '^&This Is-some name123%$!' );
 		$expected = '_This_Is_some_name123___';
-		$this->assertEquals( $expected, $actual );
+		$this->assertSame( $expected, $actual );
 
 		// Test custom replacement chars.
 		$actual   = graphql_format_name( '^&This Is-some name123%$!', '' );
 		$expected = 'ThisIssomename123';
-		$this->assertEquals( $expected, $actual );
+		$this->assertSame( $expected, $actual );
 
 		// Test custom regex. only letters.
 		$actual   = graphql_format_name( '^&This Is-some name123%$!', '', '/[^a-zA-Z]/' );
 		$expected = 'ThisIssomename';
-		$this->assertEquals( $expected, $actual );
+		$this->assertSame( $expected, $actual );
 
 		// Test with filter.
 		add_filter(
@@ -147,7 +147,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// Use a name with those special chars.
 		$actual   = graphql_format_name( '_#ä_ö ü-ß', '' );
 		$expected = '_ae_oeuess';
-		$this->assertEquals( $expected, $actual );
+		$this->assertSame( $expected, $actual );
 
 		// Cleanup
 		remove_all_filters( 'graphql_pre_format_name' );
@@ -200,7 +200,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testFormatFieldName(): void {
 		$actual   = graphql_format_field_name( 'This is some field name' );
 		$expected = 'thisIsSomeFieldName';
-		self::assertEquals( $expected, $actual );
+		self::assertSame( $expected, $actual );
 	}
 
 	public function testRegisterFieldStartingWithNumberOutputsDebugMessage(): void {

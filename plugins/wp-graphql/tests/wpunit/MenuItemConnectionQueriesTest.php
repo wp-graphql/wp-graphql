@@ -75,8 +75,8 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		}
 
 		// Make sure menu items were created.
-		$this->assertEquals( $count, count( $menu_item_ids ) );
-		$this->assertEquals( $count, count( $post_ids ) );
+		$this->assertCount( $count, $menu_item_ids );
+		$this->assertCount( $count, $post_ids );
 
 		return [
 			'menu_id'       => $menu_id,
@@ -420,7 +420,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 
 		$this->assertResponseIsValid( $actual );
 
-		$this->assertEquals( 1, count( $actual['data']['menuItems']['edges'] ) );
+		$this->assertCount( 1, $actual['data']['menuItems']['edges'] );
 		$this->compareResults( [ $menu_item_id ], [ $post_id ], $actual );
 	}
 
@@ -457,7 +457,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$actual = $this->graphql( compact( 'query', 'variables' ) );
 
 		// The returned menu items have the expected number.
-		$this->assertEquals( 1, count( $actual['data']['menuItems']['edges'] ), 'The menu items should only return for the location' );
+		$this->assertCount( 1, $actual['data']['menuItems']['edges'], 'The menu items should only return for the location' );
 
 		// Perform some common assertions.
 		$this->compareResults( $created['menu_item_ids'], $created['post_ids'], $actual );
@@ -468,7 +468,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$actual = $this->graphql( compact( 'query', 'variables' ) );
 
 		// The returned menu items have the expected number.
-		$this->assertEquals( 1, count( $actual['data']['menuItems']['edges'] ), 'The menu items should only return for the location' );
+		$this->assertCount( 1, $actual['data']['menuItems']['edges'], 'The menu items should only return for the location' );
 
 		// Perform some common assertions.
 		$this->compareResults( $created['menu_item_ids'], $created['post_ids'], $actual );
@@ -495,7 +495,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 
 		$actual = $this->graphql( compact( 'query', 'variables' ) );
 
-		$this->assertEquals( 13, count( $actual['data']['menuItems']['edges'] ) );
+		$this->assertCount( 13, $actual['data']['menuItems']['edges'] );
 
 		$child_items_via_database_id = [];
 		$parent_id                   = null;
@@ -512,7 +512,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		}
 
 		$this->assertNotNull( $parent_id );
-		$this->assertEquals( 3, count( $child_items_via_database_id ) );
+		$this->assertCount( 3, $child_items_via_database_id );
 
 		$child_items_via_relay_id = [];
 
@@ -523,7 +523,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 			}
 		}
 
-		$this->assertEquals( 3, count( $child_items_via_relay_id ) );
+		$this->assertCount( 3, $child_items_via_relay_id );
 	}
 
 	public function testParentIdWhereArgsNonExplicit(): void {
@@ -549,7 +549,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->compareResults( $created['menu_item_ids'], $created['post_ids'], $actual );
 
 		// The fourth menu item has the expected number of child items.
-		$this->assertEquals( 3, count( $actual['data']['menuItems']['edges'][3]['node']['childItems']['edges'] ) );
+		$this->assertCount( 3, $actual['data']['menuItems']['edges'][3]['node']['childItems']['edges'] );
 
 		// Test with database id
 		$variables['where']['parentId'] = 0;
@@ -558,7 +558,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->compareResults( $created['menu_item_ids'], $created['post_ids'], $actual );
 
 		// The fourth menu item has the expected number of child items.
-		$this->assertEquals( 3, count( $actual['data']['menuItems']['edges'][3]['node']['childItems']['edges'] ) );
+		$this->assertCount( 3, $actual['data']['menuItems']['edges'][3]['node']['childItems']['edges'] );
 	}
 
 
@@ -584,7 +584,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 
 		$actual = $this->graphql( compact( 'query', 'variables' ) );
 
-		$this->assertEquals( 3, count( $actual['data']['menuItems']['edges'] ) );
+		$this->assertCount( 3, $actual['data']['menuItems']['edges'] );
 
 		// The parentDatabaseId matches with the requested parent database id
 		$this->assertEquals( $parent_id, $actual['data']['menuItems']['edges'][0]['node']['parentDatabaseId'] );
@@ -594,7 +594,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 
 		$actual = $this->graphql( compact( 'query', 'variables' ) );
 
-		$this->assertEquals( 3, count( $actual['data']['menuItems']['edges'] ) );
+		$this->assertCount( 3, $actual['data']['menuItems']['edges'] );
 
 		// The parentDatabaseId matches with the requested parent database id
 		$this->assertEquals( $parent_id, $actual['data']['menuItems']['edges'][0]['node']['parentDatabaseId'] );
@@ -622,7 +622,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$actual = $this->graphql( compact( 'query', 'variables' ) );
 
 		// Perform some common assertions.
-		$this->assertEquals( 3, count( $actual['data']['menuItems']['edges'] ) );
+		$this->assertCount( 3, $actual['data']['menuItems']['edges'] );
 	}
 
 	public function testDraftPostsVisibility(): void {
@@ -649,7 +649,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertArrayNotHasKey( 'errors', $actual, print_r( $actual, true ) );
 
 		// Unauthenticated request still returns two _menu_ items
-		$this->assertEquals( 6, count( $actual['data']['menuItems']['nodes'] ) );
+		$this->assertCount( 6, $actual['data']['menuItems']['nodes'] );
 
 		$this->assertEquals( null, $actual['data']['menuItems']['edges'][0]['node']['connectedObject'] );
 		$this->assertEquals( null, $actual['data']['menuItems']['edges'][0]['node']['connectedNode'] );
@@ -756,7 +756,7 @@ class MenuItemConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
-		$this->assertEquals( 2, count( $actual['data']['menuItems']['edges'] ) );
+		$this->assertCount( 2, $actual['data']['menuItems']['edges'] );
 
 		$first_post_id  = $expected[0]->ID;
 		$second_post_id = $expected[1]->ID;

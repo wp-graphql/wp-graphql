@@ -18,6 +18,6 @@ class WPGraphQLAccessFunctionsTest extends \lucatume\WPBrowser\TestCase\WPTestCa
 		$actual   = graphql_format_field_name( 'This is some field name' );
 		$expected = 'thisIsSomeFieldName';
 
-		$this->assertEquals( $expected, $actual );
+		$this->assertSame( $expected, $actual );
 	}
 }

@@ -370,7 +370,7 @@ class ThemeConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTest
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
-		$this->assertEquals( 2, count( $actual['data']['themes']['edges'] ) );
+		$this->assertCount( 2, $actual['data']['themes']['edges'] );
 
 		$first_theme_slug  = $expected['nodes'][0]['slug'];
 		$second_theme_slug = $expected['nodes'][1]['slug'];

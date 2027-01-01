@@ -25,7 +25,7 @@ class WPGraphQLTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	 * @covers WPGraphQL::instance()
 	 */
 	public function testInstance(): void {
-		$this->assertTrue( $this->instance instanceof WPGraphQL );
+		$this->assertInstanceOf( \WPGraphQL::class, $this->instance );
 	}
 
 	/**

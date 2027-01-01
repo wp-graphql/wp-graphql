@@ -107,7 +107,7 @@ class MenuConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 
 		$actual = $this->graphql( compact( 'query', 'variables' ) );
 
-		$this->assertEquals( 1, count( $actual['data']['menus']['edges'] ) );
+		$this->assertCount( 1, $actual['data']['menus']['edges'] );
 		$this->assertEquals( $menu_id, $actual['data']['menus']['edges'][0]['node']['databaseId'] );
 		$this->assertEquals( $expected->name, $actual['data']['menus']['edges'][0]['node']['name'] );
 	}
@@ -136,7 +136,7 @@ class MenuConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 
 		$actual = $this->graphql( compact( 'query', 'variables' ) );
 
-		$this->assertEquals( 1, count( $actual['data']['menus']['edges'] ) );
+		$this->assertCount( 1, $actual['data']['menus']['edges'] );
 		$this->assertEquals( $menu_id, $actual['data']['menus']['edges'][0]['node']['databaseId'] );
 		$this->assertEquals( $expected->name, $actual['data']['menus']['edges'][0]['node']['name'] );
 	}
@@ -161,7 +161,7 @@ class MenuConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		wp_set_current_user( $this->admin );
 		$actual = $this->graphql( compact( 'query', 'variables' ) );
 
-		$this->assertEquals( 1, count( $actual['data']['menus']['edges'] ) );
+		$this->assertCount( 1, $actual['data']['menus']['edges'] );
 		$this->assertEquals( $menu_id, $actual['data']['menus']['edges'][0]['node']['databaseId'] );
 		$this->assertEquals( $menu_object->slug, $actual['data']['menus']['edges'][0]['node']['name'] );
 	}
@@ -383,7 +383,7 @@ class MenuConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestC
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
-		$this->assertEquals( 2, count( $actual['data']['menus']['edges'] ) );
+		$this->assertCount( 2, $actual['data']['menus']['edges'] );
 
 		$first  = $expected[0];
 		$second = $expected[1];

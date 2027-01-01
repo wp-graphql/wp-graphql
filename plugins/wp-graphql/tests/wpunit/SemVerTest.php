@@ -10,25 +10,25 @@ class SemVerTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 	public function testGetReleaseType(): void {
 
 		// Test from 1.x.y
-		$this->assertEquals( 'major', SemVer::get_release_type( '1.2.3', '2.0.0' ) );
-		$this->assertEquals( 'minor', SemVer::get_release_type( '1.2.3', '1.3.0' ) );
-		$this->assertEquals( 'patch', SemVer::get_release_type( '1.2.3', '1.2.4' ) );
-		$this->assertEquals( 'prerelease', SemVer::get_release_type( '1.2.3', '1.2.3-alpha.1' ) );
-		$this->assertEquals( 'unknown', SemVer::get_release_type( '1.2.3', 'invalid-version' ) );
+		$this->assertSame( 'major', SemVer::get_release_type( '1.2.3', '2.0.0' ) );
+		$this->assertSame( 'minor', SemVer::get_release_type( '1.2.3', '1.3.0' ) );
+		$this->assertSame( 'patch', SemVer::get_release_type( '1.2.3', '1.2.4' ) );
+		$this->assertSame( 'prerelease', SemVer::get_release_type( '1.2.3', '1.2.3-alpha.1' ) );
+		$this->assertSame( 'unknown', SemVer::get_release_type( '1.2.3', 'invalid-version' ) );
 
 		// Test from 0.1.x
-		$this->assertEquals( 'major', SemVer::get_release_type( '0.1.2', '1.0.0' ) );
-		$this->assertEquals( 'minor', SemVer::get_release_type( '0.1.2', '0.2.0' ) );
-		$this->assertEquals( 'patch', SemVer::get_release_type( '0.1.2', '0.1.3' ) );
-		$this->assertEquals( 'prerelease', SemVer::get_release_type( '0.1.2', '0.1.2-alpha.1' ) );
-		$this->assertEquals( 'unknown', SemVer::get_release_type( '0.1.2', 'invalid-version' ) );
+		$this->assertSame( 'major', SemVer::get_release_type( '0.1.2', '1.0.0' ) );
+		$this->assertSame( 'minor', SemVer::get_release_type( '0.1.2', '0.2.0' ) );
+		$this->assertSame( 'patch', SemVer::get_release_type( '0.1.2', '0.1.3' ) );
+		$this->assertSame( 'prerelease', SemVer::get_release_type( '0.1.2', '0.1.2-alpha.1' ) );
+		$this->assertSame( 'unknown', SemVer::get_release_type( '0.1.2', 'invalid-version' ) );
 
 		// Test from 0.0.1
-		$this->assertEquals( 'major', SemVer::get_release_type( '0.0.1', '1.0.0' ) );
-		$this->assertEquals( 'minor', SemVer::get_release_type( '0.0.1', '0.1.0' ) );
-		$this->assertEquals( 'patch', SemVer::get_release_type( '0.0.1', '0.0.2' ) );
-		$this->assertEquals( 'prerelease', SemVer::get_release_type( '0.0.1', '0.0.1-alpha.1' ) );
-		$this->assertEquals( 'unknown', SemVer::get_release_type( '0.0.1', 'invalid-version' ) );
+		$this->assertSame( 'major', SemVer::get_release_type( '0.0.1', '1.0.0' ) );
+		$this->assertSame( 'minor', SemVer::get_release_type( '0.0.1', '0.1.0' ) );
+		$this->assertSame( 'patch', SemVer::get_release_type( '0.0.1', '0.0.2' ) );
+		$this->assertSame( 'prerelease', SemVer::get_release_type( '0.0.1', '0.0.1-alpha.1' ) );
+		$this->assertSame( 'unknown', SemVer::get_release_type( '0.0.1', 'invalid-version' ) );
 	}
 
 	/**

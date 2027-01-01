@@ -418,7 +418,7 @@ class UserRoleConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLT
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
-		$this->assertEquals( 2, count( $actual['data']['userRoles']['edges'] ) );
+		$this->assertCount( 2, $actual['data']['userRoles']['edges'] );
 
 		$first_user_role_name  = $expected['nodes'][0]['name'];
 		$second_user_role_name = $expected['nodes'][1]['name'];

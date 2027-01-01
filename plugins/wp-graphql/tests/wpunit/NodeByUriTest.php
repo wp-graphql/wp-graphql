@@ -2117,7 +2117,7 @@ class NodeByUriTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 
 		$this->assertArrayNotHasKey( 'errors', $actual );
-		$this->assertSame( null, $actual['data']['page'] );
+		$this->assertNull( $actual['data']['page'] );
 	}
 
 	/**

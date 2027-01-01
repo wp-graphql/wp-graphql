@@ -219,8 +219,8 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		$second_page_expected = wp_list_pluck( $second_page->posts, 'ID' );
 
 		// Aserting like this we get more readable assertion fail message
-		$this->assertEquals( implode( ',', $first_page_expected ), implode( ',', $first_page_actual ), 'First page' );
-		$this->assertEquals( implode( ',', $second_page_expected ), implode( ',', $second_page_actual ), 'Second page' );
+		$this->assertSame( implode( ',', $first_page_expected ), implode( ',', $first_page_actual ), 'First page' );
+		$this->assertSame( implode( ',', $second_page_expected ), implode( ',', $second_page_actual ), 'Second page' );
 	}
 
 	/**
@@ -1375,7 +1375,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		);
 
 		// Assert the same number of created posts are returned when queried for.
-		$this->assertTrue( count( $created_posts ) === count( $actual['data']['allCursorTest']['edges'] ) );
+		$this->assertCount( count( $created_posts ), $actual['data']['allCursorTest']['edges'] );
 
 		$where = [
 			'orderby' => [

@@ -200,7 +200,7 @@ class AssertValidSchemaTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase 
 		// So we Introspect the taxonomy and assert that the enum is created with the association to the post type that
 		// is shown in GraphQL but excludes the other post type
 		$this->assertArrayNotHasKey( 'errors', $actual );
-		$this->assertTrue( 1 === count( $actual['data']['__type']['enumValues'] ) );
+		$this->assertCount( 1, $actual['data']['__type']['enumValues'] );
 		$this->assertSame( \WPGraphQL\Type\WPEnumType::get_safe_name( 'test_content_type' ), $actual['data']['__type']['enumValues'][0]['name'] );
 
 		$variables = [

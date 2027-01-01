@@ -216,7 +216,7 @@ class AuthenticatedRequestCacheTest extends \Codeception\TestCase\WPTestCase {
 			if ( 'Secret Draft Post' === $post['title'] ) {
 				$found_draft = true;
 				// GraphQL returns status in lowercase
-				$this->assertEquals( 'draft', strtolower( $post['status'] ) );
+				$this->assertSame( 'draft', strtolower( $post['status'] ) );
 			}
 		}
 		$this->assertTrue( $found_draft, 'Admin should see the draft post' );

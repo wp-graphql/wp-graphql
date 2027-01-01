@@ -437,7 +437,7 @@ class TypesTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 		// There should be no debug messages by default
 		$this->assertTrue( isset( $actual['extensions']['debug'] ), 'query has debug in the extensions payload' );
 		$this->assertNotEmpty( $actual['extensions']['debug'], 'query has a debug message' );
-		$this->assertNotFalse( strpos( $actual['extensions']['debug'][0]['message'], 'duplicate' ), 'debug message contains the word duplicate' );
+		$this->assertStringContainsString( 'duplicate', $actual['extensions']['debug'][0]['message'], 'debug message contains the word duplicate' );
 
 		// clear the schema
 		// $this->clearSchema();

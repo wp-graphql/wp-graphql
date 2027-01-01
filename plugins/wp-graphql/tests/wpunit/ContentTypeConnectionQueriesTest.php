@@ -312,7 +312,7 @@ class ContentTypeConnectionQueriesTest extends \Tests\WPGraphQL\TestCase\WPGraph
 		$this->assertResponseIsValid( $actual );
 		$this->assertArrayNotHasKey( 'errors', $actual );
 
-		$this->assertEquals( 2, count( $actual['data']['contentTypes']['edges'] ) );
+		$this->assertCount( 2, $actual['data']['contentTypes']['edges'] );
 
 		$first_content_type  = $expected[0];
 		$second_content_type = $expected[1];
