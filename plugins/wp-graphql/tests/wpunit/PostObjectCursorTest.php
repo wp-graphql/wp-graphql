@@ -1261,7 +1261,7 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			static function ( $query_args, $source, $input ) {
 
 				if ( isset( $input['where']['orderby'] ) && is_array( $input['where']['orderby'] ) ) {
-					$new_orderby = isset( $query_args['orderby'] ) ? $query_args['orderby'] : [];
+					$new_orderby = $query_args['orderby'] ?? [];
 
 					if ( ! is_array( $new_orderby ) ) {
 						$new_orderby = [ $new_orderby ];
@@ -1272,10 +1272,10 @@ class PostObjectCursorTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 							continue;
 						}
 
-						$meta_query = isset( $query_args['meta_query'] ) ? $query_args['meta_query'] : [];
+						$meta_query = $query_args['meta_query'] ?? [];
 
 						// set the relation
-						$meta_query['relation'] = isset( $meta_query['relation'] ) ? $meta_query['relation'] : 'AND';
+						$meta_query['relation'] = $meta_query['relation'] ?? 'AND';
 
 						$type = 'NUMERIC';
 

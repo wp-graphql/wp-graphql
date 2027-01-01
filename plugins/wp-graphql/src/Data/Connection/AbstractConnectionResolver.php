@@ -1492,7 +1492,7 @@ abstract class AbstractConnectionResolver {
 	public function get_start_cursor() {
 		$first_edge = $this->edges && ! empty( $this->edges ) ? $this->edges[0] : null;
 
-		return isset( $first_edge['cursor'] ) ? $first_edge['cursor'] : null;
+		return $first_edge['cursor'] ?? null;
 	}
 
 	/**
@@ -1503,7 +1503,7 @@ abstract class AbstractConnectionResolver {
 	public function get_end_cursor() {
 		$last_edge = ! empty( $this->edges ) ? $this->edges[ count( $this->edges ) - 1 ] : null;
 
-		return isset( $last_edge['cursor'] ) ? $last_edge['cursor'] : null;
+		return $last_edge['cursor'] ?? null;
 	}
 
 	/**

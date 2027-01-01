@@ -96,7 +96,7 @@ class PostObjectConnectionResolver extends AbstractConnectionResolver {
 		/**
 		 * @todo This is for b/c. We can just use $this->get_query().
 		 */
-		$query = isset( $this->query ) ? $this->query : $this->get_query();
+		$query = $this->query ?? $this->get_query();
 
 		/** @var int[] */
 		$ids = ! empty( $query->posts ) ? $query->posts : [];

@@ -81,7 +81,7 @@ class PostObjectCursor extends AbstractCursor {
 	 * {@inheritDoc}
 	 */
 	public function to_sql() {
-		$orderby = isset( $this->query_vars['orderby'] ) ? $this->query_vars['orderby'] : null;
+		$orderby = $this->query_vars['orderby'] ?? null;
 
 		$orderby_should_not_convert_to_sql = isset( $orderby ) && in_array(
 			$orderby,

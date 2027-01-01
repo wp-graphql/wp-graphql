@@ -160,7 +160,7 @@ class CommentConnectionResolver extends AbstractConnectionResolver {
 		/**
 		 * @todo This is for b/c. We can just use $this->get_query().
 		 */
-		$queried  = isset( $this->query ) ? $this->query : $this->get_query();
+		$queried  = $this->query ?? $this->get_query();
 		$comments = $queried->get_comments();
 
 		/** @var array<int<0, max>> $ids */

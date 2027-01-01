@@ -148,7 +148,7 @@ class EnqueuedAsset {
 								return __( 'Use `EnqueuedScript.extraData` instead.', 'wp-graphql' );
 							},
 							'resolve'           => static function ( $asset ) {
-								return isset( $asset->extra['data'] ) ? $asset->extra['data'] : null;
+								return $asset->extra['data'] ?? null;
 							},
 						],
 						'group'        => [

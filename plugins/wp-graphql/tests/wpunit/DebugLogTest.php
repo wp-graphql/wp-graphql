@@ -24,7 +24,7 @@ class DebugLogTest extends \lucatume\WPBrowser\TestCase\WPTestCase {
 		$query  = '{posts{nodes{id}}}';
 		$actual = graphql( [ 'query' => $query ] );
 		codecept_debug( $actual );
-		$messages = isset( $actual['extensions']['debug'] ) ? $actual['extensions']['debug'] : null;
+		$messages = $actual['extensions']['debug'] ?? null;
 		$this->assertNotEmpty( $messages );
 		$key = array_search( 'TEST', array_column( $messages, 'type' ) );
 		$this->assertEquals( 'TEST', $messages[ $key ]['type'] );

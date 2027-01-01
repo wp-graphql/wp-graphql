@@ -141,9 +141,9 @@ class Comment {
 							],
 							'resolve'     => static function ( \WPGraphQL\Model\Comment $comment, $args ) {
 								if ( isset( $args['format'] ) && 'raw' === $args['format'] ) {
-									return isset( $comment->contentRaw ) ? $comment->contentRaw : null;
+									return $comment->contentRaw ?? null;
 								} else {
-									return isset( $comment->contentRendered ) ? $comment->contentRendered : null;
+									return $comment->contentRendered ?? null;
 								}
 							},
 						],

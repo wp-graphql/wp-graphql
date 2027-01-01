@@ -199,7 +199,7 @@ class RootQuery {
 								],
 							],
 							'resolve'     => static function ( $_source, array $args, AppContext $context ) {
-								$id_type = isset( $args['idType'] ) ? $args['idType'] : 'id';
+								$id_type = $args['idType'] ?? 'id';
 
 								switch ( $id_type ) {
 									case 'database_id':
@@ -240,7 +240,7 @@ class RootQuery {
 								],
 							],
 							'resolve'     => static function ( $_source, array $args, AppContext $context ) {
-								$id_type = isset( $args['idType'] ) ? $args['idType'] : 'global_id';
+								$id_type = $args['idType'] ?? 'global_id';
 
 								switch ( $id_type ) {
 									case 'database_id':
@@ -374,7 +374,7 @@ class RootQuery {
 								],
 							],
 							'resolve'     => static function ( $_root, $args, $context ) {
-								$id_type = isset( $args['idType'] ) ? $args['idType'] : 'id';
+								$id_type = $args['idType'] ?? 'id';
 
 								$id = null;
 								switch ( $id_type ) {
@@ -413,7 +413,7 @@ class RootQuery {
 								],
 							],
 							'resolve'     => static function ( $_root, $args, $context ) {
-								$id_type = isset( $args['idType'] ) ? $args['idType'] : 'id';
+								$id_type = $args['idType'] ?? 'id';
 
 								$id = null;
 								switch ( $id_type ) {
@@ -489,7 +489,7 @@ class RootQuery {
 								],
 							],
 							'resolve'     => static function ( $source, array $args, AppContext $context ) {
-								$id_type = isset( $args['idType'] ) ? $args['idType'] : 'id';
+								$id_type = $args['idType'] ?? 'id';
 
 								switch ( $id_type ) {
 									case 'database_id':
@@ -569,7 +569,7 @@ class RootQuery {
 								],
 							],
 							'resolve'     => static function ( $source, array $args, AppContext $context ) {
-								$id_type = isset( $args['idType'] ) ? $args['idType'] : 'id';
+								$id_type = $args['idType'] ?? 'id';
 
 								switch ( $id_type ) {
 									case 'database_id':
@@ -637,14 +637,14 @@ class RootQuery {
 								],
 							],
 							'resolve'     => static function ( $root, $args, AppContext $context ) {
-								$idType  = isset( $args['idType'] ) ? $args['idType'] : 'global_id';
+								$idType  = $args['idType'] ?? 'global_id';
 								$term_id = null;
 
 								switch ( $idType ) {
 									case 'slug':
 									case 'name':
 									case 'database_id':
-										$taxonomy = isset( $args['taxonomy'] ) ? $args['taxonomy'] : null;
+										$taxonomy = $args['taxonomy'] ?? null;
 										if ( empty( $taxonomy ) && in_array(
 											$idType,
 											[
@@ -727,7 +727,7 @@ class RootQuery {
 								],
 							],
 							'resolve'     => static function ( $source, array $args, $context ) {
-								$idType = isset( $args['idType'] ) ? $args['idType'] : 'id';
+								$idType = $args['idType'] ?? 'id';
 
 								switch ( $idType ) {
 									case 'database_id':
@@ -749,7 +749,7 @@ class RootQuery {
 										}
 
 										$user = get_user_by( 'login', $args['id'] );
-										$id   = isset( $user->ID ) ? $user->ID : null;
+										$id   = $user->ID ?? null;
 										break;
 									case 'email':
 										$current_user = wp_get_current_user();
@@ -760,11 +760,11 @@ class RootQuery {
 										}
 
 										$user = get_user_by( 'email', $args['id'] );
-										$id   = isset( $user->ID ) ? $user->ID : null;
+										$id   = $user->ID ?? null;
 										break;
 									case 'slug':
 										$user = get_user_by( 'slug', $args['id'] );
-										$id   = isset( $user->ID ) ? $user->ID : null;
+										$id   = $user->ID ?? null;
 										break;
 									case 'id':
 									default:
@@ -866,7 +866,7 @@ class RootQuery {
 						],
 					],
 					'resolve'     => static function ( $source, array $args, AppContext $context ) use ( $post_type_object ) {
-						$idType  = isset( $args['idType'] ) ? $args['idType'] : 'global_id';
+						$idType  = $args['idType'] ?? 'global_id';
 						$post_id = null;
 						switch ( $idType ) {
 							case 'slug':
@@ -987,7 +987,7 @@ class RootQuery {
 						],
 					],
 					'resolve'     => static function ( $_source, array $args, $context ) use ( $tax_object ) {
-						$idType  = isset( $args['idType'] ) ? $args['idType'] : 'global_id';
+						$idType  = $args['idType'] ?? 'global_id';
 						$term_id = null;
 
 						switch ( $idType ) {

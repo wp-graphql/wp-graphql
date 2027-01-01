@@ -283,7 +283,7 @@ class Router {
 	 * @return void
 	 */
 	protected static function set_status( ?int $status_code = null ) {
-		$status_code = null === $status_code ? self::$http_status_code : $status_code;
+		$status_code = $status_code ?? self::$http_status_code;
 
 		// validate that the status code is a valid http status code
 		if ( ! is_numeric( $status_code ) || $status_code < 100 || $status_code > 599 ) {
@@ -567,9 +567,9 @@ class Router {
 
 			// Get the operation params from the request.
 			$params         = self::$request->get_params();
-			$query          = isset( $params->query ) ? $params->query : '';
-			$operation_name = isset( $params->operation ) ? $params->operation : '';
-			$variables      = isset( $params->variables ) ? $params->variables : null;
+			$query          = $params->query ?? '';
+			$operation_name = $params->operation ?? '';
+			$variables      = $params->variables ?? null;
 		} catch ( \Throwable $error ) {
 			// Make sure to clean up the output buffer even if there's an exception
 			if ( ob_get_level() > 0 ) {

@@ -300,31 +300,31 @@ class SettingsRegistry {
 		foreach ( $this->settings_fields as $section => $field ) {
 			foreach ( $field as $option ) {
 				$name     = $option['name'];
-				$type     = isset( $option['type'] ) ? $option['type'] : 'text';
-				$label    = isset( $option['label'] ) ? $option['label'] : '';
-				$callback = isset( $option['callback'] ) ? $option['callback'] : [
+				$type     = $option['type'] ?? 'text';
+				$label    = $option['label'] ?? '';
+				$callback = $option['callback'] ?? [
 					$this,
 					'callback_' . $type,
 				];
 
 				$args = [
 					'id'                => $name,
-					'class'             => isset( $option['class'] ) ? $option['class'] : $name,
+					'class'             => $option['class'] ?? $name,
 					'label_for'         => "{$section}[{$name}]",
-					'desc'              => isset( $option['desc'] ) ? $option['desc'] : '',
+					'desc'              => $option['desc'] ?? '',
 					'name'              => $label,
 					'section'           => $section,
-					'size'              => isset( $option['size'] ) ? $option['size'] : null,
-					'options'           => isset( $option['options'] ) ? $option['options'] : '',
-					'std'               => isset( $option['default'] ) ? $option['default'] : '',
-					'sanitize_callback' => isset( $option['sanitize_callback'] ) ? $option['sanitize_callback'] : '',
+					'size'              => $option['size'] ?? null,
+					'options'           => $option['options'] ?? '',
+					'std'               => $option['default'] ?? '',
+					'sanitize_callback' => $option['sanitize_callback'] ?? '',
 					'type'              => $type,
-					'placeholder'       => isset( $option['placeholder'] ) ? $option['placeholder'] : '',
-					'min'               => isset( $option['min'] ) ? $option['min'] : '',
-					'max'               => isset( $option['max'] ) ? $option['max'] : '',
-					'step'              => isset( $option['step'] ) ? $option['step'] : '',
+					'placeholder'       => $option['placeholder'] ?? '',
+					'min'               => $option['min'] ?? '',
+					'max'               => $option['max'] ?? '',
+					'step'              => $option['step'] ?? '',
 					'disabled'          => isset( $option['disabled'] ) ? (bool) $option['disabled'] : false,
-					'value'             => isset( $option['value'] ) ? $option['value'] : null,
+					'value'             => $option['value'] ?? null,
 				];
 
 				// Show the setting's tradeoffs after its control, for every field type.
@@ -425,7 +425,7 @@ class SettingsRegistry {
 	public function callback_text( array $args ) {
 		$value       = isset( $args['value'] ) && ! empty( $args['value'] ) ? esc_attr( $args['value'] ) : esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 		$size        = isset( $args['size'] ) && ! is_null( $args['size'] ) ? $args['size'] : 'regular';
-		$type        = isset( $args['type'] ) ? $args['type'] : 'text';
+		$type        = $args['type'] ?? 'text';
 		$placeholder = empty( $args['placeholder'] ) ? '' : ' placeholder="' . esc_attr( $args['placeholder'] ) . '"';
 		$disabled    = isset( $args['disabled'] ) && true === $args['disabled'] ? 'disabled' : null;
 		$html        = sprintf( '<input type="%1$s" class="%2$s-text" id="%3$s[%4$s]" name="%3$s[%4$s]" value="%5$s"%6$s %7$s>', $type, $size, $args['section'], $args['id'], $value, $placeholder, $disabled );
@@ -455,7 +455,7 @@ class SettingsRegistry {
 	public function callback_number( array $args ) {
 		$value       = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 		$size        = isset( $args['size'] ) && ! is_null( $args['size'] ) ? $args['size'] : 'regular';
-		$type        = isset( $args['type'] ) ? $args['type'] : 'number';
+		$type        = $args['type'] ?? 'number';
 		$placeholder = empty( $args['placeholder'] ) ? '' : ' placeholder="' . esc_attr( $args['placeholder'] ) . '"';
 		$min         = ( '' === $args['min'] ) ? '' : ' min="' . $args['min'] . '"';
 		$max         = ( '' === $args['max'] ) ? '' : ' max="' . $args['max'] . '"';
@@ -500,7 +500,7 @@ class SettingsRegistry {
 		$html  = '<fieldset>';
 		$html .= sprintf( '<input type="hidden" name="%1$s[%2$s]" value="">', $args['section'], $args['id'] );
 		foreach ( $args['options'] as $key => $label ) {
-			$checked = isset( $value[ $key ] ) ? $value[ $key ] : '0';
+			$checked = $value[ $key ] ?? '0';
 			$html   .= sprintf( '<label for="wpuf-%1$s[%2$s][%3$s]">', $args['section'], $args['id'], $key );
 			$html   .= sprintf( '<input type="checkbox" class="checkbox" id="wpuf-%1$s[%2$s][%3$s]" name="%1$s[%2$s][%3$s]" value="%3$s" %4$s>', $args['section'], $args['id'], $key, checked( $checked, $key, false ) );
 			$html   .= sprintf( '%1$s</label><br>', $label );
@@ -626,7 +626,7 @@ class SettingsRegistry {
 	public function callback_file( array $args ) {
 		$value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 		$size  = isset( $args['size'] ) && ! is_null( $args['size'] ) ? $args['size'] : 'regular';
-		$label = isset( $args['options']['button_label'] ) ? $args['options']['button_label'] : __( 'Choose File', 'wp-graphql' );
+		$label = $args['options']['button_label'] ?? __( 'Choose File', 'wp-graphql' );
 
 		$html  = sprintf( '<input type="text" class="%1$s-text wpsa-url" id="%2$s[%3$s]" name="%2$s[%3$s]" value="%4$s">', $size, $args['section'], $args['id'], $value );
 		$html .= '<input type="button" class="button wpsa-browse" value="' . $label . '">';
@@ -708,7 +708,7 @@ class SettingsRegistry {
 		$selected = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 
 		if ( empty( $selected ) ) {
-			$selected = isset( $args['default'] ) ? $args['default'] : null;
+			$selected = $args['default'] ?? null;
 		}
 
 		$name = $args['section'] . '[' . $args['id'] . ']';
@@ -790,11 +790,7 @@ class SettingsRegistry {
 	public function get_option( $option, $section, $default_value = '' ) {
 		$options = get_option( $section );
 
-		if ( isset( $options[ $option ] ) ) {
-			return $options[ $option ];
-		}
-
-		return $default_value;
+		return $options[ $option ] ?? $default_value;
 	}
 
 	/**

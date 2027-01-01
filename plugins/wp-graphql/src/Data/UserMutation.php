@@ -343,7 +343,7 @@ class UserMutation {
 	private static function verify_user_role( $role, $user_id ) {
 		global $wp_roles;
 
-		$potential_role = isset( $wp_roles->role_objects[ $role ] ) ? $wp_roles->role_objects[ $role ] : '';
+		$potential_role = $wp_roles->role_objects[ $role ] ?? '';
 
 		if ( empty( $wp_roles->role_objects[ $role ] ) ) {
 			// Translators: The placeholder is the name of the user role

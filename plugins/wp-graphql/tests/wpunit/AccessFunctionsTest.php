@@ -45,7 +45,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 					return $value;
 				},
 				'parseLiteral' => static function ( $valueNode, array $variables = null ) {
-					return isset( $valueNode->value ) ? $valueNode->value : null;
+					return $valueNode->value ?? null;
 				},
 			]
 		);
@@ -1013,7 +1013,7 @@ class AccessFunctionsTest extends \Tests\WPGraphQL\TestCase\WPGraphQLTestCase {
 			[
 				'type'    => 'String',
 				'resolve' => static function ( $root ) {
-					return isset( $root['someRootField'] ) ? $root['someRootField'] : null;
+					return $root['someRootField'] ?? null;
 				},
 			]
 		);

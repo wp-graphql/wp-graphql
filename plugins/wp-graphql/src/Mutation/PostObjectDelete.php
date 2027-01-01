@@ -151,7 +151,7 @@ class PostObjectDelete {
 			$locked_user_id = PostObjectMutation::check_edit_lock( $post_id, $input );
 			if ( false !== $locked_user_id ) {
 				$user         = get_userdata( (int) $locked_user_id );
-				$display_name = isset( $user->display_name ) ? $user->display_name : 'unknown';
+				$display_name = $user->display_name ?? 'unknown';
 				/* translators: %s: User's display name. */
 				throw new UserError( esc_html( sprintf( __( 'You cannot delete this item. %s is currently editing.', 'wp-graphql' ), $display_name ) ) );
 			}

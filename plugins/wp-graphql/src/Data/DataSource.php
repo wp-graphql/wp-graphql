@@ -862,7 +862,7 @@ class DataSource {
 					$type = 'MenuItem';
 					break;
 				case $node instanceof \_WP_Dependency:
-					$type = isset( $node->type ) ? $node->type : null;
+					$type = $node->type ?? null;
 					break;
 				default:
 					$type = null;

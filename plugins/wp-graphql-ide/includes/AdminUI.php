@@ -32,7 +32,7 @@ class AdminUI {
 		$app_context = AssetEnqueue::app_context();
 
 		$graphql_ide_settings = get_option( 'graphql_ide_settings', [] );
-		$link_behavior        = isset( $graphql_ide_settings['graphql_ide_link_behavior'] ) ? $graphql_ide_settings['graphql_ide_link_behavior'] : 'drawer';
+		$link_behavior        = $graphql_ide_settings['graphql_ide_link_behavior'] ?? 'drawer';
 
 		if ( 'drawer' === $link_behavior && ! current_screen_is_dedicated_ide_page() ) {
 			$wp_admin_bar->add_node(
@@ -63,7 +63,7 @@ class AdminUI {
 
 		// Remove the legacy submenu without affecting the ability to directly link to the legacy IDE (wp-admin/admin.php?page=graphiql-ide).
 		$graphql_ide_settings = get_option( 'graphql_ide_settings', [] );
-		$show_legacy_editor   = isset( $graphql_ide_settings['graphql_ide_show_legacy_editor'] ) ? $graphql_ide_settings['graphql_ide_show_legacy_editor'] : 'off';
+		$show_legacy_editor   = $graphql_ide_settings['graphql_ide_show_legacy_editor'] ?? 'off';
 
 		if ( 'off' === $show_legacy_editor ) {
 			remove_submenu_page( 'graphiql-ide', 'graphiql-ide' );
@@ -92,7 +92,7 @@ class AdminUI {
 		}
 
 		$graphql_ide_settings = get_option( 'graphql_ide_settings', [] );
-		$show_legacy_editor   = isset( $graphql_ide_settings['graphql_ide_show_legacy_editor'] ) ? $graphql_ide_settings['graphql_ide_show_legacy_editor'] : 'off';
+		$show_legacy_editor   = $graphql_ide_settings['graphql_ide_show_legacy_editor'] ?? 'off';
 
 		$graphql_ide  = null;
 		$graphiql_ide = null;

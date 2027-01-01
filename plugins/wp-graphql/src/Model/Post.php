@@ -338,7 +338,7 @@ class Post extends Model {
 	 * @param \WP_Post_Type|null $post_type_object The post type.
 	 */
 	private static function get_edit_others_cap( ?\WP_Post_Type $post_type_object ): string {
-		return isset( $post_type_object->cap->edit_others_posts ) ? $post_type_object->cap->edit_others_posts : 'edit_others_posts';
+		return $post_type_object->cap->edit_others_posts ?? 'edit_others_posts';
 	}
 
 	/**
@@ -475,8 +475,8 @@ class Post extends Model {
 		 * can read private posts see them even without edit capabilities.
 		 */
 		$required_cap = 'private' === $status
-			? ( isset( $post_type_object->cap->read_private_posts ) ? $post_type_object->cap->read_private_posts : 'read_private_posts' )
-			: ( isset( $post_type_object->cap->edit_posts ) ? $post_type_object->cap->edit_posts : 'edit_posts' );
+			? ( $post_type_object->cap->read_private_posts ?? 'read_private_posts' )
+			: ( $post_type_object->cap->edit_posts ?? 'edit_posts' );
 
 		if ( ! current_user_can( $required_cap ) ) {
 			return true;
@@ -508,9 +508,9 @@ class Post extends Model {
 			$parent_post_type_obj = $post_type_object;
 
 			if ( 'private' === $parent->post_status ) {
-				$cap = isset( $parent_post_type_obj->cap->read_private_posts ) ? $parent_post_type_obj->cap->read_private_posts : 'read_private_posts';
+				$cap = $parent_post_type_obj->cap->read_private_posts ?? 'read_private_posts';
 			} else {
-				$cap = isset( $parent_post_type_obj->cap->edit_post ) ? $parent_post_type_obj->cap->edit_post : 'edit_post';
+				$cap = $parent_post_type_obj->cap->edit_post ?? 'edit_post';
 			}
 
 			if ( ! current_user_can( $cap, $parent->ID ) ) {
@@ -549,7 +549,7 @@ class Post extends Model {
 					'callback'   => function () {
 						return ! empty( $this->data->post_content ) ? $this->data->post_content : null;
 					},
-					'capability' => isset( $this->post_type_object->cap->edit_posts ) ? $this->post_type_object->cap->edit_posts : 'edit_posts',
+					'capability' => $this->post_type_object->cap->edit_posts ?? 'edit_posts',
 				],
 				'contentRendered'           => function () {
 					$content = ! empty( $this->data->post_content ) ? $this->data->post_content : null;
@@ -611,7 +611,7 @@ class Post extends Model {
 					'callback'   => function () {
 						return ! empty( $this->data->post_excerpt ) ? $this->data->post_excerpt : null;
 					},
-					'capability' => isset( $this->post_type_object->cap->edit_posts ) ? $this->post_type_object->cap->edit_posts : 'edit_posts',
+					'capability' => $this->post_type_object->cap->edit_posts ?? 'edit_posts',
 				],
 				'excerptRendered'           => function () {
 					$excerpt = ! empty( $this->data->post_excerpt ) ? $this->data->post_excerpt : '';
@@ -758,7 +758,7 @@ class Post extends Model {
 
 						return is_array( $revisions ) && ! empty( $revisions ) ? array_values( $revisions )[0] : null;
 					},
-					'capability' => isset( $this->post_type_object->cap->edit_posts ) ? $this->post_type_object->cap->edit_posts : 'edit_posts',
+					'capability' => $this->post_type_object->cap->edit_posts ?? 'edit_posts',
 				],
 				'previewRevisionId'         => function () {
 					return ! empty( $this->previewRevisionDatabaseId ) ? Relay::toGlobalId( 'post', (string) $this->previewRevisionDatabaseId ) : null;
@@ -833,7 +833,7 @@ class Post extends Model {
 					'callback'   => function () {
 						return ! empty( $this->data->post_title ) ? $this->data->post_title : null;
 					},
-					'capability' => isset( $this->post_type_object->cap->edit_posts ) ? $this->post_type_object->cap->edit_posts : 'edit_posts',
+					'capability' => $this->post_type_object->cap->edit_posts ?? 'edit_posts',
 				],
 				'titleRendered'             => function () {
 					$id    = ! empty( $this->data->ID ) ? $this->data->ID : null;
@@ -888,7 +888,7 @@ class Post extends Model {
 						'callback'   => function () {
 							return ! empty( $this->data->post_excerpt ) ? $this->data->post_excerpt : null;
 						},
-						'capability' => isset( $this->post_type_object->cap->edit_posts ) ? $this->post_type_object->cap->edit_posts : 'edit_posts',
+						'capability' => $this->post_type_object->cap->edit_posts ?? 'edit_posts',
 					],
 					'captionRendered'     => function () {
 						$caption = apply_filters( 'the_excerpt', apply_filters( 'get_the_excerpt', $this->data->post_excerpt, $this->data ) );
@@ -899,7 +899,7 @@ class Post extends Model {
 						'callback'   => function () {
 							return ! empty( $this->data->post_content ) ? $this->data->post_content : null;
 						},
-						'capability' => isset( $this->post_type_object->cap->edit_posts ) ? $this->post_type_object->cap->edit_posts : 'edit_posts',
+						'capability' => $this->post_type_object->cap->edit_posts ?? 'edit_posts',
 					],
 					'descriptionRendered' => function () {
 						return ! empty( $this->data->post_content ) ? apply_filters( 'the_content', $this->data->post_content ) : null;
