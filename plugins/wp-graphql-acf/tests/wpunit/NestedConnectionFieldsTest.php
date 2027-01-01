@@ -17,10 +17,6 @@ class NestedConnectionFieldsTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAc
 		}
 	}
 
-	public function tearDown(): void {
-		parent::tearDown();
-	}
-
 	/**
 	 * Each test registers its own repeater, as the schema keeps the type of a repeater registered by an earlier test.
 	 *

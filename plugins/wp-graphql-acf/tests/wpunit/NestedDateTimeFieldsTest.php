@@ -20,10 +20,6 @@ class NestedDateTimeFieldsTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfT
 		}
 	}
 
-	public function tearDown(): void {
-		parent::tearDown();
-	}
-
 	/**
 	 * Register an ACF repeater field.
 	 *

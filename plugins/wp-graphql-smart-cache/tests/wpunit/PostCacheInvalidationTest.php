@@ -2,14 +2,6 @@
 
 class PostCacheInvalidationTest extends \TestCase\WPGraphQLSmartCache\TestCase\WPGraphQLSmartCacheTestCaseWithSeedDataAndPopulatedCaches {
 
-	public function setUp(): void {
-		parent::setUp();
-	}
-
-	public function tearDown(): void {
-		parent::tearDown();
-	}
-
 	public function testItWorks(): void {
 		$this->assertTrue( true );
 	}

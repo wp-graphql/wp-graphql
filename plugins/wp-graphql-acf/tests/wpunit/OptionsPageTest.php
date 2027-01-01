@@ -13,10 +13,6 @@ class OptionsPageTest extends \Tests\WPGraphQL\Acf\WPUnit\WPGraphQLAcfTestCase {
 		parent::setUp();
 	}
 
-	public function tearDown(): void {
-		parent::tearDown();
-	}
-
 
 
 	public function registerOptionsPage( $config = [] ) {
