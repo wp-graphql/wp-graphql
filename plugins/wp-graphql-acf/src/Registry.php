@@ -29,6 +29,13 @@ class Registry {
 	protected $all_acf_field_groups = [];
 
 	/**
+	 * ACF field keys already looked up in a batch, whether a field was found or not.
+	 *
+	 * @var array<string,bool>
+	 */
+	protected $primed_acf_field_keys = [];
+
+	/**
 	 * @todo should be protected with getter/setter?
 	 * @var array<mixed>
 	 */
@@ -501,6 +508,75 @@ class Registry {
 	}
 
 	/**
+	 * Load the stored ACF fields among the given fields with one query.
+	 *
+	 * FieldConfig looks each field up by its key. Without a persistent object cache that costs
+	 * one query per field. This query takes the arguments of acf_get_field_post(), so it finds
+	 * the same post. A key it doesn't find is still looked up on its own by FieldConfig.
+	 *
+	 * @param array<mixed> $fields ACF fields about to be mapped to the schema.
+	 *
+	 * @since x-release-please-version
+	 */
+	protected function prime_acf_fields( array $fields ): void {
+		$store = acf_get_store( 'fields' );
+		$ids   = [];
+
+		foreach ( $fields as $field ) {
+			$key = $field['key'] ?? '';
+
+			// ACF looks up any other key by ID or by name.
+			if ( ! is_string( $key ) || ! acf_is_field_key( $key ) ) {
+				continue;
+			}
+
+			if ( isset( $this->primed_acf_field_keys[ $key ] ) || $store->has( $key ) || acf_is_local_field( $key ) ) {
+				continue;
+			}
+
+			// FieldConfig doesn't look up the generated key of a cloned field, and a field without
+			// a GraphQL name isn't mapped.
+			if ( ( ! empty( $field['__key'] ) && $key !== $field['__key'] ) || '' === $this->get_graphql_field_name( $field ) ) {
+				continue;
+			}
+
+			$this->primed_acf_field_keys[ $key ] = true;
+			$ids[ $key ]                         = 0;
+		}
+
+		if ( empty( $ids ) ) {
+			return;
+		}
+
+		$query = new \WP_Query(
+			[
+				'posts_per_page'         => count( $ids ),
+				'no_found_rows'          => true,
+				'ignore_sticky_posts'    => true,
+				'post_type'              => 'acf-field',
+				'orderby'                => 'menu_order title',
+				'order'                  => 'ASC',
+				'suppress_filters'       => false,
+				'cache_results'          => true,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+				'post_name__in'          => array_keys( $ids ),
+			]
+		);
+
+		foreach ( $query->posts as $post ) {
+			// ACF takes the first post when several share a key.
+			if ( $post instanceof \WP_Post && isset( $ids[ $post->post_name ] ) && 0 === $ids[ $post->post_name ] ) {
+				$ids[ $post->post_name ] = $post->ID;
+			}
+		}
+
+		foreach ( array_filter( $ids ) as $id ) {
+			acf_get_field( $id );
+		}
+	}
+
+	/**
 	 * Get fields for an ACF Field Group as they should be mapped to the Schema
 	 *
 	 * @param array<mixed> $acf_field_group
@@ -790,6 +866,21 @@ class Registry {
 	 * @throws \Exception
 	 */
 	protected function register_acf_field_groups_to_graphql_impl( array $acf_field_groups ): void {
+		// Load the fields of every group that will be registered in one batch.
+		$fields_to_map = [];
+		$type_names    = [];
+		foreach ( $acf_field_groups as $acf_field_group ) {
+			$type_name = $this->get_field_group_graphql_type_name( $acf_field_group );
+
+			if ( empty( $type_name ) || isset( $type_names[ $type_name ] ) || $this->has_registered_field_group( $type_name ) ) {
+				continue;
+			}
+
+			$type_names[ $type_name ] = true;
+			$fields_to_map            = array_merge( $fields_to_map, $acf_field_group['sub_fields'] ?? $this->get_acf_fields( $acf_field_group ) );
+		}
+		$this->prime_acf_fields( $fields_to_map );
+
 		// Iterate over the field groups and add them to the Schema
 		foreach ( $acf_field_groups as $acf_field_group ) {
 			$type_name = $this->get_field_group_graphql_type_name( $acf_field_group );

@@ -70,8 +70,14 @@ class FieldConfig {
 	 * @throws \GraphQL\Error\Error
 	 */
 	public function __construct( array $acf_field, array $acf_field_group, Registry $registry ) {
+		// A seamless clone gives each field it clones a generated key and keeps the original in
+		// `__key`. ACF stores no field under the generated key, so looking it up only costs a
+		// database query. A group display clone keeps the original key, which is still looked up.
+		$has_generated_key = ! empty( $acf_field['__key'] ) && ( $acf_field['key'] ?? '' ) !== $acf_field['__key'];
+		$loaded_field      = ! empty( $acf_field['key'] ) && ! $has_generated_key ? acf_get_field( $acf_field['key'] ) : false;
+
 		$this->raw_field                     = $acf_field;
-		$this->acf_field                     = ! empty( $acf_field['key'] ) && acf_get_field( $acf_field['key'] ) ? acf_get_field( $acf_field['key'] ) : $acf_field;
+		$this->acf_field                     = $loaded_field ?: $acf_field;
 		$this->acf_field_group               = $acf_field_group;
 		$this->registry                      = $registry;
 		$this->graphql_field_group_type_name = $this->registry->get_field_group_graphql_type_name( $this->acf_field_group );
